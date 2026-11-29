@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=c8ebe8e4f293"></script>
+<script src="./support.js?v=e1caaeec80e5"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c8ebe8e4f293">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=e1caaeec80e5">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=c8ebe8e4f293">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c8ebe8e4f293"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=e1caaeec80e5">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=e1caaeec80e5"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1547,7 +1547,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=c8ebe8e4f293").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=e1caaeec80e5").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -2873,7 +2873,11 @@ class Component extends DCLogic {
   async loadZoneDerived() {
     const s = this.state;
     if (!(s.zoneParty || []).length || !this.client?.zoneDerive) return;   // not before the client is up
-    const body = this.zoneDeriveBody(s), sig = JSON.stringify(body);
+    // The signature kept is the one render's gate compares (zoneDeriveSig, which carries the Development switch).
+    // 2026-11-28: it was JSON.stringify(body), without that switch, so since 2dc0208 the two never matched: every
+    // render asked again and every answer forced a render, 8.7 derives a second for as long as a party was loaded
+    // (measured: the page's thread 28% busy while idle, 7% with them equal).
+    const body = this.zoneDeriveBody(s), sig = this.zoneDeriveSig(s);
     this._deriveSig = sig; this._deriving = true;
     try { const r = await this.client.zoneDerive(body);
       if (this._deriveSig === sig) this.setState({ zoneDerived: r.players || [], zoneDeriveError: null }); }
