@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=9dda82897886"></script>
+<script src="./support.js?v=268022ca961c"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=9dda82897886">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=268022ca961c">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=9dda82897886">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=9dda82897886"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=268022ca961c">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=268022ca961c"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1623,7 +1623,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=9dda82897886").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=268022ca961c").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -3239,7 +3239,7 @@ class Component extends DCLogic {
     const abTips = [T("Damage dealt a second"), T("Share of this player's damage"), T("Casts an hour; parry, thorns and damage over time are not cast"),
       T("Hits an hour; an area ability counts each enemy it hits"), T("Attacks that missed, an hour"), T("Hits out of every attack roll"),
       T("Critical hits out of the hits that landed"), T("Average damage of a hit that landed"), T("Mana these casts spent an hour"),
-      T("Share of the run this buff was on the player"),
+      T("A buff: the share of the run it was on the player. A debuff: the share of the monsters' time alive they carried it"),
       T("An estimate of the damage this buff or debuff added to the party's hits a second: damage and amplify buffs by their share of the pool, accuracy, evasion and armour by the change in hit chance and mitigation, critical buffs on the crits, speed buffs by the time they saved. Hover a value for whose hits it was")];
     const abRows = [...mine].map(k => { const uses = p.abilityCastsPerHour?.[k] || p.consumablesUsedPerHour?.[k] || 0, cost = costOf(k);
       return { k, dmg: p.damageBySourcePerHour?.[k] || 0, uses, st: st[k] || null, mana: cost != null && p.abilityCastsPerHour?.[k] ? p.abilityCastsPerHour[k] * cost : 0,
@@ -3258,7 +3258,10 @@ class Component extends DCLogic {
       { v: sumSt.r ? pc(sumSt.h / sumSt.r) : pc(p.hitRate), al: "right" }, { v: sumSt.h ? pc(sumSt.c / sumSt.h) : "–", al: "right" }, { v: "", al: "right" },
       { v: nf(abRows.reduce((a, r) => a + r.mana, 0)), al: "right" }, { v: "", al: "right" }, { v: totAdded ? `≈ ${ps1(totAdded)}` : "–", al: "right" }];
     out.abTitle = TF("{name} · abilities", { name: p.hrid });
-    out.abNote = p.effectiveDamagePerHour != null ? TF("eDPS {e} against {d} damage / s: Added is what this player's buffs and debuffs put on everyone's hits.", { e: ps1(p.effectiveDamagePerHour), d: ps1(dealt) }) : "";
+    // METER-2: Added is damage on hits; a counterfactual (Critical Aura off) gained the party 16.0% while fighting
+    // against 17.5% credited, but only 12.6% over the whole run, since the waits between waves do not shrink.
+    out.abNote = p.effectiveDamagePerHour != null ? [TF("eDPS {e} against {d} damage / s: Added is what this player's buffs and debuffs put on everyone's hits.", { e: ps1(p.effectiveDamagePerHour), d: ps1(dealt) }),
+      T("A whole run gains less than that: kills come sooner, but the waits between waves do not shrink.")].join(" ") : "";
 
     // ---- where the damage taken came from ----
     const tk = [];
