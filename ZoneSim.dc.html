@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=e0c2e5b5e6b1"></script>
+<script src="./support.js?v=03b1f5a3e37e"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=e0c2e5b5e6b1">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=03b1f5a3e37e">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=e0c2e5b5e6b1">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=e0c2e5b5e6b1"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=03b1f5a3e37e">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=03b1f5a3e37e"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1508,7 +1508,8 @@ class Component extends DCLogic {
     zoneManaOpen: false, zoneNotExport: false,
     zoneRestoredAt: null, zoneCmp: { a: null, b: null }, zoneCmpGrain: "totals",
     // Default view (operator, 2026-09-16): every result section collapsed to its header, which carries the total.
-    zoneSecOpen: { rates: true, xp: false, damage: true, consumables: false, lootIn: false, lootOut: false },
+    // Every card section starts folded (operator, 2026-12-03: "quite a few things open expanded").
+    zoneSecOpen: { rates: false, xp: false, damage: false, consumables: false, lootIn: false, lootOut: false },
   };
   // The client, the public-page flag and whether the tab is showing all come from whoever mounted us.
   get client() { return this.props.client; }
@@ -1635,7 +1636,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=e0c2e5b5e6b1").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=03b1f5a3e37e").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -2249,7 +2250,7 @@ class Component extends DCLogic {
    * the idle estimate said "under a second" against a measured 13 s).
    */
   /** A Results card section's open state: Rates opens unless closed, the rest only when opened. */
-  static zoneSecOn(open, k) { return k === "rates" ? open?.[k] !== false : open?.[k] === true; }
+  static zoneSecOn(open, k) { return open?.[k] === true; }
 
   static laneHours(hoursList, lanes) {
     const L = Math.max(1, Math.floor(Number(lanes)) || 1);
@@ -3157,6 +3158,8 @@ class Component extends DCLogic {
       label: zones.length > 1 ? Component.tf("{zone} · T{tier} +{n} more", { zone: Component.t(first.name), tier: first.difficultyTier ?? 0, n: zones.length - 1 }) : zones[0] || "Run",
       rows: R.candidates.filter(Boolean).length,
       hours: R.hours, seed: R.seed, serverLagMs: Number(R.serverLagMs) || 0,
+      // The run's wall time (operator, 2026-12-03: a run opened from the list said "0 ms" -- the log never kept it).
+      ms: Number(R.ms) > 0 ? Number(R.ms) : null,
       waveTransitionDelayMs: Number(R.waveTransitionDelayMs) || 0, pricing: R.pricing, party: (R.party || []).slice(),
       candidates: JSON.parse(JSON.stringify(R.candidates)),
       derived: s.zoneDerived ? JSON.parse(JSON.stringify(s.zoneDerived)) : null,
@@ -3226,8 +3229,10 @@ class Component extends DCLogic {
       go: () => set({ zoneMeterPick: p && x.hrid === p.hrid ? "" : x.hrid }) }));
     const total = [{ v: T("Party"), al: "left" }, ...cols.map(([, , t]) => ({ v: t, al: "right" }))];
     // Folds (operator, 2026-12-02: "why is this not collapsable?"): the card and each section, open by default.
-    const fold = s.zoneMeterFold || {}, isOpen = k => fold[k] !== false;
-    const flip = k => () => this.setState(prev => ({ zoneMeterFold: { ...(prev.zoneMeterFold || {}), [k]: (prev.zoneMeterFold || {})[k] === false } }));
+    // The Party card starts folded (operator, 2026-12-03); opened, its three sections show.
+    const openOf = (f, k) => (k === "card" ? f[k] === true : f[k] !== false);
+    const fold = s.zoneMeterFold || {}, isOpen = k => openOf(fold, k);
+    const flip = k => () => this.setState(prev => ({ zoneMeterFold: { ...(prev.zoneMeterFold || {}), [k]: !openOf(prev.zoneMeterFold || {}, k) } }));
     const folds = Object.fromEntries(["", "ab", "tk", "d"].flatMap(k => [[`${k}${k ? "Open" : "open"}`, isOpen(k || "card")], [`${k}${k ? "Caret" : "caret"}`, isOpen(k || "card") ? "▾" : "▸"], [`${k}${k ? "Toggle" : "toggle"}`, flip(k || "card")]]));
     const out = { show: true, ...folds, hide: () => set({ zoneMeterPick: "" }), head, rows, total, cols: gridCols, minW: `${110 + cols.length * 72}px`, picked: !!p, pickedName: p?.hrid || "",
       isOld: !ps.some(x => x.abilityStats), oldNote: T("This run is from before the detailed meter: hits, crits, uptime, Added and the killing blows need a new run.") };
@@ -4671,10 +4676,11 @@ class Component extends DCLogic {
       else rows.sort((a, b) => a.i - b.i);
       const c = list[Math.min(s.zoneOpen, list.length - 1)];
       const sec = (R.ms || 0) / 1000;
-      // While the stream is open there is no wall time yet — the row count stands in for it.
+      // While the stream is open there is no wall time yet — the row count stands in for it. A run whose time was not
+      // kept (logged before 1.0.82) shows none rather than "0 ms".
       const timing = s.zoneRunning ? Component.tf("{n} of {total} back", { n: list.length, total: (R.candidates || []).length })
-        : sec < 1 ? `${Math.round(sec * 1000)} ms` : `${nf(sec, 1)} s`;
-      header = Component.tf("{players} players · {h} h · seed {seed}", { players: (R.party || []).length, h: nf(R.hours, R.hours < 1 ? 2 : 0), seed: R.seed }) + (Number(R.serverLagMs) > 0 ? Component.tf(" · server lag {n} ms", { n: nf(R.serverLagMs, Number(R.serverLagMs) % 1 ? 1 : 0) }) : "") + (Number(R.waveTransitionDelayMs) > 0 ? Component.tf(" · wave gap {n} ms", { n: nf(R.waveTransitionDelayMs, Number(R.waveTransitionDelayMs) % 1 ? 1 : 0) }) : "") + Component.tf(" · loot {loot} · consumables {consumables} · keys {keys}", { loot: sideShort("loot", R.pricing?.loot), consumables: sideShort("consumables", R.pricing?.consumables), keys: sideShort("keys", R.pricing?.keys) }) + (R.pricing?.keys === "craft" && R.pricing?.keyMaterials ? Component.tf(" from materials {v}", { v: sideShort("keyMaterials", R.pricing.keyMaterials) }) : "") + (R.pricing?.mode === "iron" ? Component.t(" · iron") : "") + (Number(R.marketTimestamp) > 0 ? Component.tf(" · prices {age}", { age: (() => { const a = Math.max(0, Date.now() - Number(R.marketTimestamp)); return a < 90e3 ? Component.t("just now") : a < 90 * 60e3 ? Component.tf("{n} min old", { n: Math.round(a / 60e3) }) : Component.tf("{n} h old", { n: Math.round(a / 36e5) }); })() }) : "") + ` · ${timing}`;
+        : !(Number(R.ms) > 0) ? "" : sec < 1 ? `${Math.round(sec * 1000)} ms` : `${nf(sec, 1)} s`;
+      header = Component.tf("{players} players · {h} h · seed {seed}", { players: (R.party || []).length, h: nf(R.hours, R.hours < 1 ? 2 : 0), seed: R.seed }) + (Number(R.serverLagMs) > 0 ? Component.tf(" · server lag {n} ms", { n: nf(R.serverLagMs, Number(R.serverLagMs) % 1 ? 1 : 0) }) : "") + (Number(R.waveTransitionDelayMs) > 0 ? Component.tf(" · wave gap {n} ms", { n: nf(R.waveTransitionDelayMs, Number(R.waveTransitionDelayMs) % 1 ? 1 : 0) }) : "") + Component.tf(" · loot {loot} · consumables {consumables} · keys {keys}", { loot: sideShort("loot", R.pricing?.loot), consumables: sideShort("consumables", R.pricing?.consumables), keys: sideShort("keys", R.pricing?.keys) }) + (R.pricing?.keys === "craft" && R.pricing?.keyMaterials ? Component.tf(" from materials {v}", { v: sideShort("keyMaterials", R.pricing.keyMaterials) }) : "") + (R.pricing?.mode === "iron" ? Component.t(" · iron") : "") + (Number(R.marketTimestamp) > 0 ? Component.tf(" · prices {age}", { age: (() => { const a = Math.max(0, Date.now() - Number(R.marketTimestamp)); return a < 90e3 ? Component.t("just now") : a < 90 * 60e3 ? Component.tf("{n} min old", { n: Math.round(a / 60e3) }) : Component.tf("{n} h old", { n: Math.round(a / 36e5) }); })() }) : "") + `${timing ? ` · ${timing}` : ""}`;
       const secOpen = s.zoneSecOpen || {}, secDefs = [["rates", Component.t("Rates")], ["xp", Component.t("XP / h")],
         ["damage", Component.t("Damage by source")], ["casts", Component.t("Casts & mana")], ["taken", Component.t("Damage taken")], ["restored", Component.t("HP & mana restored")],
         ["consumables", Component.t("Consumables")], ["lootIn", Component.t("Loot in")], ["lootOut", Component.t("Loot out")]];
