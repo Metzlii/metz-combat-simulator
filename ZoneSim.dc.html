@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=0d13c766b3d8"></script>
+<script src="./support.js?v=9dda82897886"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0d13c766b3d8">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=9dda82897886">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=0d13c766b3d8">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0d13c766b3d8"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=9dda82897886">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=9dda82897886"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1005,6 +1005,79 @@
               </sc-if>
             </div>
           </sc-if>
+          <!-- METER-1 (2026-12-02): the party as one table, as Dungeon Stats lays it out; a click on a player opens
+               their abilities, their damage taken by monster and attack, and their deaths, full width. -->
+          <sc-if value="{{ zone.detail.meter.show }}" hint-placeholder-val="{{ false }}">
+            <div class="card elev-sm" style="gap:8px;padding:var(--space-3);min-width:0">
+              <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+                <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Party</span>
+                <span class="text-muted" style="font-size:12.5px">Click a player for their abilities, damage taken and deaths</span>
+              </div>
+              <div style="overflow-x:auto">
+                <div style="display:flex;flex-direction:column;gap:1px;min-width:{{ zone.detail.meter.minW }};font-size:13px">
+                  <div class="text-muted" style="display:grid;grid-template-columns:{{ zone.detail.meter.cols }};gap:8px;padding:2px 8px;font-size:12px">
+                    <sc-for list="{{ zone.detail.meter.head }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for>
+                  </div>
+                  <sc-for list="{{ zone.detail.meter.rows }}" as="r" hint-placeholder-count="5">
+                    <button class="btn" aria-expanded="{{ r.open }}" style="display:grid;grid-template-columns:{{ zone.detail.meter.cols }};gap:8px;padding:4px 8px;width:100%;text-align:left;justify-content:stretch;border-color:transparent;border-radius:var(--radius-sm);background:{{ r.bg }};font-weight:400;font-family:inherit" style-hover="background:color-mix(in srgb, var(--color-accent-500) 10%, transparent)" onClick="{{ r.go }}">
+                      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-accent-300)"><span class="text-muted" style="font-size:11px">{{ r.caret }}</span> {{ r.name }}</span>
+                      <sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="10"><span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--color-text)">{{ x.v }}</span></sc-for>
+                    </button>
+                  </sc-for>
+                  <div style="display:grid;grid-template-columns:{{ zone.detail.meter.cols }};gap:8px;padding:4px 8px;border-top:1px solid var(--color-divider);font-weight:600">
+                    <sc-for list="{{ zone.detail.meter.total }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for>
+                  </div>
+                </div>
+              </div>
+              <sc-if value="{{ zone.detail.meter.picked }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--color-divider);padding-top:8px">
+                  <sc-if value="{{ zone.detail.meter.isOld }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:12.5px;color:var(--color-accent-2-300)">{{ zone.detail.meter.oldNote }}</span>
+                  </sc-if>
+                  <div style="display:flex;flex-direction:column;gap:3px">
+                    <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.abTitle }}</span>
+                    <div style="overflow-x:auto">
+                      <div style="display:flex;flex-direction:column;gap:1px;min-width:{{ zone.detail.meter.abMinW }};font-size:12.5px">
+                        <div class="text-muted" style="display:grid;grid-template-columns:{{ zone.detail.meter.abCols }};gap:8px;padding:2px 8px;font-size:12px"><sc-for list="{{ zone.detail.meter.abHead }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:help" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                        <sc-for list="{{ zone.detail.meter.abRows }}" as="r" hint-placeholder-count="6">
+                          <div style="display:grid;grid-template-columns:{{ zone.detail.meter.abCols }};gap:8px;padding:2px 8px;border-radius:var(--radius-sm)" style-hover="background:color-mix(in srgb, var(--color-text) 5%, transparent)"><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                        </sc-for>
+                        <div style="display:grid;grid-template-columns:{{ zone.detail.meter.abCols }};gap:8px;padding:3px 8px;border-top:1px solid var(--color-divider);font-weight:600"><sc-for list="{{ zone.detail.meter.abTotal }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                      </div>
+                    </div>
+                    <span class="text-muted" style="font-size:12px">{{ zone.detail.meter.abNote }}</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,640px),1fr));gap:16px">
+                    <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                      <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.tkTitle }}</span>
+                      <div style="display:flex;flex-direction:column;gap:1px;font-size:12.5px">
+                        <div class="text-muted" style="display:grid;grid-template-columns:minmax(170px,2.2fr) repeat(5,minmax(60px,1fr));gap:8px;padding:2px 8px;font-size:12px"><sc-for list="{{ zone.detail.meter.tkHead }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:help" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                        <sc-for list="{{ zone.detail.meter.tkRows }}" as="r" hint-placeholder-count="8">
+                          <div style="display:grid;grid-template-columns:minmax(170px,2.2fr) repeat(5,minmax(60px,1fr));gap:8px;padding:1px 8px 1px calc(8px + {{ r.pad }});color:{{ r.muted }}"><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                        </sc-for>
+                        <div style="display:grid;grid-template-columns:minmax(170px,2.2fr) repeat(5,minmax(60px,1fr));gap:8px;padding:3px 8px;border-top:1px solid var(--color-divider);font-weight:600"><sc-for list="{{ zone.detail.meter.tkTotal }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                      <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.dTitle }}</span>
+                      <span style="font-size:12.5px">{{ zone.detail.meter.dLine }}</span>
+                      <sc-if value="{{ zone.detail.meter.hasDeaths }}" hint-placeholder-val="{{ false }}">
+                        <div style="display:flex;flex-direction:column;gap:1px;font-size:12.5px">
+                          <div class="text-muted" style="display:grid;grid-template-columns:minmax(100px,1.4fr) minmax(100px,1.4fr) repeat(3,minmax(52px,0.8fr));gap:8px;padding:2px 8px;font-size:12px"><sc-for list="{{ zone.detail.meter.dHead }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                          <sc-for list="{{ zone.detail.meter.dRows }}" as="r" hint-placeholder-count="3">
+                            <div style="display:grid;grid-template-columns:minmax(100px,1.4fr) minmax(100px,1.4fr) repeat(3,minmax(52px,0.8fr));gap:8px;padding:1px 8px"><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+          <div style="display:flex;justify-content:flex-end">
+            <button class="btn btn-secondary" style="padding:2px 12px;font-size:12.5px;flex:none" onClick="{{ zone.detail.allSecToggle }}">{{ zone.detail.allSecLabel }}</button>
+          </div>
           <!-- ZONE-73: auto-FILL, not auto-fit. Both wrap the same way as the window narrows, but auto-fit
                collapses the empty tracks, so a solo run stretched one card across the whole page and put its
                label at one edge and its number at the other, unreadable (operator, 2026-09-20). auto-fill keeps
@@ -1279,10 +1352,13 @@
       </div>
       <sc-if value="{{ zone.cmp.ready }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:6px">
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <div role="tablist" aria-label="What to compare" style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
             <sc-for list="{{ zone.cmp.grains }}" as="g" hint-placeholder-count="5">
-              <button class="btn btn-ghost" style="padding:1px 9px;font-size:12.5px;flex:none;{{ g.style }}" onClick="{{ g.go }}">{{ g.label }}</button>
+              <button class="btn btn-secondary" role="tab" aria-selected="{{ g.active }}" style="padding:3px 12px;font-size:13px;flex:none;{{ g.style }}" onClick="{{ g.go }}">{{ g.label }}</button>
             </sc-for>
+            <sc-if value="{{ zone.cmp.hasGroups }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-ghost" style="padding:3px 10px;font-size:12.5px;flex:none;margin-left:auto" onClick="{{ zone.cmp.groupsToggle }}">{{ zone.cmp.groupsLabel }}</button>
+            </sc-if>
           </div>
           <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(90px,0.7fr) minmax(90px,0.7fr) minmax(96px,0.8fr) 62px;gap:8px;padding:0 8px 4px;visibility:{{ zone.cmp.headVisibility }}">
             <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Stat</span>
@@ -1420,7 +1496,7 @@ class Component extends DCLogic {
     zoneManaOpen: false, zoneNotExport: false,
     zoneRestoredAt: null, zoneCmp: { a: null, b: null }, zoneCmpGrain: "totals",
     // Default view (operator, 2026-09-16): every result section collapsed to its header, which carries the total.
-    zoneSecOpen: { rates: true, xp: false, damage: false, consumables: false, lootIn: false, lootOut: false },
+    zoneSecOpen: { rates: true, xp: false, damage: true, consumables: false, lootIn: false, lootOut: false },
   };
   // The client, the public-page flag and whether the tab is showing all come from whoever mounted us.
   get client() { return this.props.client; }
@@ -1547,7 +1623,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=0d13c766b3d8").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=9dda82897886").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -2160,6 +2236,9 @@ class Component extends DCLogic {
    * there are: a single 509 h row takes 509 candidate-hours of wall time, not 509 / lanes (operator, 2026-09-21:
    * the idle estimate said "under a second" against a measured 13 s).
    */
+  /** A Results card section's open state: Rates opens unless closed, the rest only when opened. */
+  static zoneSecOn(open, k) { return k === "rates" ? open?.[k] !== false : open?.[k] === true; }
+
   static laneHours(hoursList, lanes) {
     const L = Math.max(1, Math.floor(Number(lanes)) || 1);
     const load = new Array(L).fill(0);
@@ -3093,6 +3172,135 @@ class Component extends DCLogic {
   // pace, clears an hour, fail rate, wipes an hour, deaths per attempt, the clear-time spread from the kernel's
   // per-run clock (which restarts after a wipe, so the session less the clock's sum is what the wipes cost), and the
   // mean fight time of every wave. Open by itself: that is the point of it.
+  // METER-1 (2026-12-02, operator: "a lot of detail missing and / or buried"): the party as one table, a row a
+  // player, laid out like Dungeon Stats' own meter; a click on a player opens their abilities, where their damage
+  // taken came from and how they died, full width. Runs from before the kernel's meter block show what they have.
+  zoneMeter(c, s, { nf, rate, nice, coin, xp4 }) {
+    const ps = (c?.players || []).filter(Boolean);
+    if (!ps.length || c.ok === false) return { show: false, head: [], rows: [], total: [], cols: "", picked: false };
+    const T = k => Component.t(k), TF = (k, o) => Component.tf(k, o);
+    const set = patch => this.setState(patch);
+    const H = Number(c.simulatedHours) || 0;
+    const pc = (v, d = 1) => (v == null || !Number.isFinite(v) ? "—" : `${nf(v * 100, d)}%`);
+    const ps1 = v => `${rate((v || 0) / 3600)}`;
+    const party = ps.reduce((a, q) => a + (q.damagePerHour || 0), 0);
+    const taken = q => (q.damageTakenPerHour || 0) + (q.hpSpentPerHour || 0);
+    const healed = q => q.healingReceivedPerHour ?? q.healingPerHour ?? 0;
+    const critOf = q => { const all = Object.values(q.abilityStats || {}); const h = all.reduce((a, x) => a + (x.hitsPerHour || 0), 0), cr = all.reduce((a, x) => a + (x.critsPerHour || 0), 0); return h > 0 ? cr / h : null; };
+    const lowOf = q => (q.lowHp?.aliveSeconds > 0 ? q.lowHp.below50Seconds / q.lowHp.aliveSeconds : null);
+    const hasEff = ps.some(q => q.effectiveDamagePerHour != null);
+    // [header, cell(q), total cell, header tip]
+    const cols = [
+      [T("Damage / s"), q => ps1(q.damagePerHour), ps1(party), T("Damage dealt a second")],
+      [T("Share"), q => pc(party > 0 ? (q.damagePerHour || 0) / party : null), party > 0 ? "100.0%" : "—", T("Share of the party's damage")],
+      ...(hasEff ? [[T("eDPS"), q => ps1(q.effectiveDamagePerHour), ps1(ps.reduce((a, q) => a + (q.effectiveDamagePerHour || 0), 0)),
+        T("Effective damage a second: this player's damage, less what the others' buffs and debuffs added to it, plus what this player's added to everyone's. The column sums to the party's damage")]] : []),
+      [T("Taken / s"), q => ps1(taken(q)), ps1(ps.reduce((a, q) => a + taken(q), 0)), T("Damage taken a second, the HP cost of the player's own abilities included")],
+      [T("Healed / s"), q => ps1(healed(q)), ps1(ps.reduce((a, q) => a + healed(q), 0)), T("HP restored to this player a second, every source")],
+      [T("Deaths / h"), q => nf(q.deathsPerHour || 0, 2), nf(ps.reduce((a, q) => a + (q.deathsPerHour || 0), 0), 2), T("Deaths an hour")],
+      [T("Accuracy"), q => pc(q.hitRate), "", T("Attacks that landed, out of every attack roll")],
+      ...(ps.some(q => q.abilityStats) ? [[T("Crit rate"), q => pc(critOf(q)), "", T("Critical hits out of the hits that landed")]] : []),
+      ...(ps.some(q => q.lowHp) ? [[T("Below ½ HP"), q => pc(lowOf(q)), "", T("Share of the time alive this player spent below half HP")]] : []),
+      [T("XP / h"), q => xp4(q.experiencePerHour?.total), xp4(ps.reduce((a, q) => a + (q.experiencePerHour?.total || 0), 0)), T("Experience an hour, every skill")],
+      [T("Profit / day"), q => coin((q.profitPerHour || 0) * 24), coin(ps.reduce((a, q) => a + (q.profitPerHour || 0), 0) * 24), T("Profit a day at the run's prices")],
+    ];
+    const gridCols = `minmax(110px,1.3fr) repeat(${cols.length}, minmax(72px,1fr))`;
+    const pickedName = s.zoneMeterPick === undefined ? ps[0].hrid : s.zoneMeterPick;
+    const p = ps.find(x => x.hrid === pickedName) || null;
+    const head = [{ v: T("Player"), tip: T("Click a player for their abilities, damage taken and deaths"), al: "left" }, ...cols.map(([k, , , tip]) => ({ v: k, tip, al: "right" }))];
+    const rows = ps.map(x => ({ name: x.hrid, open: !!p && x.hrid === p.hrid, caret: p && x.hrid === p.hrid ? "▾" : "▸",
+      bg: p && x.hrid === p.hrid ? "color-mix(in srgb, var(--color-accent-500) 16%, transparent)" : "transparent",
+      cells: cols.map(([, f]) => ({ v: f(x) })),
+      go: () => set({ zoneMeterPick: p && x.hrid === p.hrid ? "" : x.hrid }) }));
+    const total = [{ v: T("Party"), al: "left" }, ...cols.map(([, , t]) => ({ v: t, al: "right" }))];
+    const out = { show: true, head, rows, total, cols: gridCols, minW: `${110 + cols.length * 72}px`, picked: !!p, pickedName: p?.hrid || "",
+      isOld: !ps.some(x => x.abilityStats), oldNote: T("This run is from before the detailed meter: hits, crits, uptime, Added and the killing blows need a new run.") };
+    if (!p) return out;
+
+    // ---- the picked player's abilities ----
+    const costOf = h => ((s.zoneCatalog?.abilities || []).find(a => a.abilityHrid === h) || {}).manaCost;
+    const dealt = p.damagePerHour || 0;
+    const st = p.abilityStats || {}, added = p.addedBySource || {}, up = p.uptime || {};
+    const mine = new Set([...Object.keys(p.damageBySourcePerHour || {}), ...Object.keys(p.abilityCastsPerHour || {}).filter(k => (p.abilityCastsPerHour[k] || 0) > 0), ...Object.keys(added)]);
+    for (const k of Object.keys(p.consumablesUsedPerHour || {})) if (up[k] != null || added[k]) mine.add(k);
+    const abCols = [
+      [T("Damage / s"), r => (r.dmg ? ps1(r.dmg) : "–")],
+      [T("Share"), r => (r.dmg ? pc(dealt > 0 ? r.dmg / dealt : null) : "–")],
+      [T("Uses / h"), r => (r.uses ? nf(r.uses, 1) : "–")],
+      [T("Hits / h"), r => (r.st ? nf(r.st.hitsPerHour, 1) : "–")],
+      [T("Misses / h"), r => (r.st ? nf(r.st.rollsPerHour - r.st.hitsPerHour, 1) : "–")],
+      [T("Accuracy"), r => (r.st ? pc(r.st.accuracy) : "–")],
+      [T("Crit rate"), r => (r.st ? pc(r.st.critRate) : "–")],
+      [T("Damage / hit"), r => (r.st?.damagePerHit ? nf(r.st.damagePerHit) : "–")],
+      [T("Mana / h"), r => (r.mana ? nf(r.mana) : "–")],
+      [T("Uptime"), r => (r.up != null ? pc(r.up) : "–")],
+      [T("Added / s"), r => (r.add ? `≈ ${ps1(r.add.perHour)}` : "–")],
+    ];
+    const abTips = [T("Damage dealt a second"), T("Share of this player's damage"), T("Casts an hour; parry, thorns and damage over time are not cast"),
+      T("Hits an hour; an area ability counts each enemy it hits"), T("Attacks that missed, an hour"), T("Hits out of every attack roll"),
+      T("Critical hits out of the hits that landed"), T("Average damage of a hit that landed"), T("Mana these casts spent an hour"),
+      T("Share of the run this buff was on the player"),
+      T("An estimate of the damage this buff or debuff added to the party's hits a second: damage and amplify buffs by their share of the pool, accuracy, evasion and armour by the change in hit chance and mitigation, critical buffs on the crits, speed buffs by the time they saved. Hover a value for whose hits it was")];
+    const abRows = [...mine].map(k => { const uses = p.abilityCastsPerHour?.[k] || p.consumablesUsedPerHour?.[k] || 0, cost = costOf(k);
+      return { k, dmg: p.damageBySourcePerHour?.[k] || 0, uses, st: st[k] || null, mana: cost != null && p.abilityCastsPerHour?.[k] ? p.abilityCastsPerHour[k] * cost : 0,
+        up: up[k] ?? null, add: added[k] || null }; })
+      .sort((a, b) => (b.dmg - a.dmg) || ((b.add?.perHour || 0) - (a.add?.perHour || 0)) || (b.uses - a.uses));
+    const addTip = r => (r.add ? TF("{n} damage added an hour", { n: nf(r.add.perHour) }) + "\n" + Object.entries(r.add.byPlayerPerHour || {}).sort((a, b) => b[1] - a[1]).map(([who, v]) => `${who}: ${ps1(v)} / s`).join("\n") : "");
+    out.abHead = [{ v: T("Ability"), al: "left", tip: "" }, ...abCols.map(([k], i) => ({ v: k, al: "right", tip: abTips[i] }))];
+    out.abCols = `minmax(150px,1.6fr) repeat(${abCols.length}, minmax(68px,1fr))`;
+    out.abMinW = `${150 + abCols.length * 68}px`;
+    out.abRows = abRows.map(r => ({ cells: [{ v: nice(r.k), al: "left", tip: nice(r.k) }, ...abCols.map(([, f], i) => ({ v: f(r), al: "right", tip: i === abCols.length - 1 ? addTip(r) : "" }))] }));
+    const totAdded = Object.values(added).reduce((a, v) => a + (v.perHour || 0), 0);
+    const sumSt = Object.values(st).reduce((a, x) => ({ r: a.r + x.rollsPerHour, h: a.h + x.hitsPerHour, c: a.c + x.critsPerHour }), { r: 0, h: 0, c: 0 });
+    out.abTotal = [{ v: T("Total"), al: "left" }, { v: ps1(dealt), al: "right" }, { v: dealt > 0 ? "100.0%" : "–", al: "right" },
+      { v: nf(abRows.reduce((a, r) => a + (p.abilityCastsPerHour?.[r.k] || 0), 0), 1), al: "right" },
+      { v: st && sumSt.r ? nf(sumSt.h, 1) : "–", al: "right" }, { v: sumSt.r ? nf(sumSt.r - sumSt.h, 1) : "–", al: "right" },
+      { v: sumSt.r ? pc(sumSt.h / sumSt.r) : pc(p.hitRate), al: "right" }, { v: sumSt.h ? pc(sumSt.c / sumSt.h) : "–", al: "right" }, { v: "", al: "right" },
+      { v: nf(abRows.reduce((a, r) => a + r.mana, 0)), al: "right" }, { v: "", al: "right" }, { v: totAdded ? `≈ ${ps1(totAdded)}` : "–", al: "right" }];
+    out.abTitle = TF("{name} · abilities", { name: p.hrid });
+    out.abNote = p.effectiveDamagePerHour != null ? TF("eDPS {e} against {d} damage / s: Added is what this player's buffs and debuffs put on everyone's hits.", { e: ps1(p.effectiveDamagePerHour), d: ps1(dealt) }) : "";
+
+    // ---- where the damage taken came from ----
+    const tk = [];
+    const own = p.hpSpentPerHour || 0;
+    const takenTot = taken(p);
+    const hitPct = (h, r) => (r > 0 ? pc(h / r) : "–");
+    if (Array.isArray(p.takenDetail) && p.takenDetail.length) {
+      const by = new Map();
+      for (const d of p.takenDetail) { const g = by.get(d.attacker) || { dmg: 0, r: 0, h: 0, list: [] }; g.dmg += d.damagePerHour; g.r += d.rollsPerHour; g.h += d.hitsPerHour; g.list.push(d); by.set(d.attacker, g); }
+      for (const [who, g] of [...by].sort((a, b) => b[1].dmg - a[1].dmg)) {
+        tk.push({ sub: false, cells: [nice(who), ps1(g.dmg), pc(takenTot > 0 ? g.dmg / takenTot : null), nf(g.h, 1), nf(g.r - g.h, 1), hitPct(g.h, g.r)] });
+        if (g.list.length > 1 || g.list[0].how !== "/auto_attack")
+          for (const d of g.list.sort((a, b) => b.damagePerHour - a.damagePerHour))
+            tk.push({ sub: true, cells: [nice(d.how), ps1(d.damagePerHour), pc(takenTot > 0 ? d.damagePerHour / takenTot : null), nf(d.hitsPerHour, 1), nf(d.rollsPerHour - d.hitsPerHour, 1), hitPct(d.hitsPerHour, d.rollsPerHour)] });
+      }
+    } else {
+      for (const [k, v] of Object.entries(p.damageTakenBySourcePerHour || {}).sort((a, b) => b[1] - a[1]))
+        tk.push({ sub: false, cells: [nice(k), ps1(v), pc(takenTot > 0 ? v / takenTot : null), "–", "–", "–"] });
+    }
+    if (own > 0) { tk.push({ sub: false, cells: [T("Own actions (HP cost)"), ps1(own), pc(takenTot > 0 ? own / takenTot : null), "–", "–", "–"] });
+      tk.push({ sub: true, cells: [T("HP spent on Insanity"), ps1(own), pc(takenTot > 0 ? own / takenTot : null), "–", "–", "–"] }); }
+    out.tkHead = [T("Source"), T("Taken / s"), T("Share"), T("Hits / h"), T("Misses / h"), T("Hit %")].map((v, i) => ({ v, al: i ? "right" : "left",
+      tip: [T("A monster, then what it hit with"), T("Damage taken a second"), T("Share of this player's damage taken"), T("Attacks that took HP, an hour"), T("Attacks that missed, were dodged or blocked, an hour"), T("Hits out of the attacks aimed at this player")][i] }));
+    out.tkRows = tk.map(r => ({ pad: r.sub ? "18px" : "0", muted: r.sub ? "var(--color-neutral-400)" : "var(--color-text)", cells: r.cells.map((v, i) => ({ v, al: i ? "right" : "left" })) }));
+    out.tkTotal = [{ v: T("Total"), al: "left" }, { v: ps1(takenTot), al: "right" }, { v: takenTot > 0 ? "100.0%" : "–", al: "right" }, { v: "", al: "right" }, { v: "", al: "right" }, { v: "", al: "right" }];
+    out.tkTitle = TF("{name} · damage taken", { name: p.hrid });
+
+    // ---- deaths and low HP ----
+    const alive = p.lowHp?.aliveSeconds, simS = H * 3600;
+    const facts = [TF("{n} deaths / h", { n: nf(p.deathsPerHour || 0, 2) })];
+    if (alive != null && simS > 0) facts.push(TF("down {pct} of the run", { pct: pc(Math.max(0, 1 - alive / simS)) }));
+    if (p.lowHp?.aliveSeconds > 0) facts.push(TF("below half HP {a} of the time alive, below a quarter {b}", { a: pc(p.lowHp.below50Seconds / p.lowHp.aliveSeconds), b: pc(p.lowHp.below25Seconds / p.lowHp.aliveSeconds) }));
+    out.dTitle = TF("{name} · deaths", { name: p.hrid });
+    out.dLine = facts.join(" · ");
+    const deaths = Array.isArray(p.deathsBy) ? p.deathsBy : [];
+    const allDeaths = deaths.reduce((a, d) => a + d.deaths, 0);
+    out.dRows = deaths.map(d => ({ cells: [{ v: nice(d.attacker), al: "left" }, { v: d.how === "?" ? "–" : nice(d.how), al: "left" }, { v: nf(d.deaths), al: "right" }, { v: pc(allDeaths ? d.deaths / allDeaths : null, 0), al: "right" }, { v: d.perHour > 0 ? TF("every {n} h", { n: nf(1 / d.perHour, 1) }) : "–", al: "right" }] }));
+    out.dHead = [T("Killed by"), T("With"), T("Deaths"), T("Share"), T("How often")].map((v, i) => ({ v, al: i < 2 ? "left" : "right" }));
+    out.hasDeaths = out.dRows.length > 0;
+    return out;
+  }
+
   zoneDungeonDetail(c, s) {
     const none = { hasDungeon: false, dungeon: { open: false, caret: "", head: "", stats: [], waves: [], hasWaves: false, wavesTip: "", wavesN: 0, wavesOpen: false, wavesCaret: "", toggle: () => {}, wavesToggle: () => {} } };
     if (!c || c.ok === false || !c.isDungeon) return none;
@@ -3343,7 +3551,7 @@ class Component extends DCLogic {
         label: `${sv.name} · ${cand.name} T${cand.difficultyTier ?? 0}${sv.lag > 0 ? ` · lag ${sv.lag} ms` : ""}${sv.wave > 0 ? ` · wave ${sv.wave} ms` : ""}`,
         hours: sv.hours, seed: sv.seed, lag: sv.lag, wave: sv.wave }; };
     const A = resolve(s.zoneCmp?.a), B = resolve(s.zoneCmp?.b);
-    const grain = ["totals", "players", "damage", "consumables", "monsters"].includes(s.zoneCmpGrain) ? s.zoneCmpGrain : "totals";   // "loot", "xp" and "derived" were retired 2026-09-19
+    const grain = ["totals", "players", "damage", "taken", "consumables", "monsters"].includes(s.zoneCmpGrain) ? s.zoneCmpGrain : "totals";   // "loot", "xp" and "derived" were retired 2026-09-19
     const ps = c => (c?.cand?.players || []);
     const sum = (c, fn) => ps(c).reduce((a, p) => a + (fn(p) || 0), 0);
     const rows = [];
@@ -3365,14 +3573,15 @@ class Component extends DCLogic {
         pct: av && delta ? `${delta > 0 ? "+" : "−"}${nf(Math.abs(delta / av) * 100, 1)}%` : "",
         color: delta === 0 ? "var(--color-neutral-400)" : good ? "var(--color-accent-300)" : "var(--color-accent-2-300)" });
     };
-    // One collapsible block per player (default closed, operator 2026-09-19): a header row, then that player's rows
-    // only while it is open. Open state is kept per view, so opening Metzli under Per player leaves Damage alone.
+    // One collapsible block per player: a header row, then that player's rows while it is open. Open by default since
+    // 2026-12-02 (operator: the detail was buried behind a click per player; it was closed by default from
+    // 2026-09-19). Open state is kept per view, so closing Metzli under Per player leaves Damage alone.
     let inGroup = false;   // scope-ok: `push` closes over it and is only called after this line
     const cmpOpen = s.zoneCmpOpen || {};
     const group = (nm, sub, fill) => {
-      const key = `${grain}:${nm}`, open = !!cmpOpen[key];
+      const key = `${grain}:${nm}`, open = cmpOpen[key] !== false;
       rows.push({ isGroup: true, isRow: false, label: nm, sub, caret: open ? "\u25be" : "\u25b8",
-        toggle: () => this.setState(st => ({ zoneCmpOpen: { ...(st.zoneCmpOpen || {}), [key]: !(st.zoneCmpOpen || {})[key] } })) });
+        toggle: () => this.setState(st => ({ zoneCmpOpen: { ...(st.zoneCmpOpen || {}), [key]: (st.zoneCmpOpen || {})[key] === false } })) });
       if (open) { inGroup = true; fill(); inGroup = false; }
     };
     // Every figure the Results tab shows, side by side, except the loot-in and loot-out item lists: profit / day
@@ -3400,7 +3609,7 @@ class Component extends DCLogic {
         // The party's deaths are the players' summed, as the Results table has them: the candidate itself carries
         // no deaths figure, and reading one off it showed 0.00 whatever happened.
         push(Component.t("Deaths / h"), sum(A, p => p.deathsPerHour), sum(B, p => p.deathsPerHour), { d: 2, lowerBetter: true });
-        push(Component.t("XP / h, party"), sum(A, p => p.experiencePerHour?.total), sum(B, p => p.experiencePerHour?.total), { d: 4 });
+        push(Component.t("XP / h, party"), sum(A, p => p.experiencePerHour?.total), sum(B, p => p.experiencePerHour?.total), { fmt: v => `${nf(v / 1e6, 4)}M` });
         push(Component.t("Profit / day, party"), sum(A, p => p.profitPerHour) * 24, sum(B, p => p.profitPerHour) * 24, { coins: true });
         // Cowbells are summed per player by the server; the candidate itself carries none.
         const bellsEach = cand => { const list = cand?.players || []; return list.length ? list.reduce((a, p) => a + (p.cowbellsPerHour || 0), 0) * 24 / list.length : 0; };
@@ -3417,12 +3626,18 @@ class Component extends DCLogic {
             push(Component.t("Damage taken / s"), ((a?.damageTakenPerHour || 0) + (a?.hpSpentPerHour || 0)) / 3600, ((b?.damageTakenPerHour || 0) + (b?.hpSpentPerHour || 0)) / 3600, { d: 1, lowerBetter: true });
             push(Component.t("Healing / s"), (a?.healingReceivedPerHour ?? a?.healingPerHour ?? 0) / 3600, (b?.healingReceivedPerHour ?? b?.healingPerHour ?? 0) / 3600, { d: 1 });
             push(Component.t("Hit rate"), (a?.hitRate || 0) * 100, (b?.hitRate || 0) * 100, { d: 1, unit: "%" });
+            // METER-1: the meter's figures, when both runs carry them.
+            { const critOf = p => { const all = Object.values(p?.abilityStats || {}); const h = all.reduce((x, v) => x + (v.hitsPerHour || 0), 0); return h > 0 ? 100 * all.reduce((x, v) => x + (v.critsPerHour || 0), 0) / h : null; };
+              const lowOf = p => (p?.lowHp?.aliveSeconds > 0 ? 100 * p.lowHp.below50Seconds / p.lowHp.aliveSeconds : null);
+              if (a?.effectiveDamagePerHour != null && b?.effectiveDamagePerHour != null) push(Component.t("eDPS"), a.effectiveDamagePerHour / 3600, b.effectiveDamagePerHour / 3600, { d: 1 });
+              if (critOf(a) != null && critOf(b) != null) push(Component.t("Crit rate"), critOf(a), critOf(b), { d: 1, unit: "%" });
+              if (lowOf(a) != null && lowOf(b) != null) push(Component.t("Below ½ HP"), lowOf(a), lowOf(b), { d: 1, unit: "%", lowerBetter: true }); }
             push(Component.t("Deaths / h"), a?.deathsPerHour, b?.deathsPerHour, { d: 2, lowerBetter: true });
             { const av = this.zoneActionsPerMin(a, A.cand, A), bv = this.zoneActionsPerMin(b, B.cand, B);
               // A run too old to carry either figure has no row here rather than a row of zeroes.
               if (av != null || bv != null) push(Component.t("Actions / min"), av, bv, { d: 1 }); }
             push(Component.t("Mana exhaustion"), (a?.manaExhaustionFraction || 0) * 100, (b?.manaExhaustionFraction || 0) * 100, { d: 1, unit: "%", lowerBetter: true });
-            push(Component.t("XP / h"), a?.experiencePerHour?.total, b?.experiencePerHour?.total, { d: 4 });
+            push(Component.t("XP / h"), a?.experiencePerHour?.total, b?.experiencePerHour?.total, { fmt: v => `${nf(v / 1e6, 4)}M` });
             push(Component.t("Profit / day"), pd(a), pd(b), { coins: true }); }); }
       } else if (grain === "damage") {
         for (const nm of names()) { const [a, b] = pair(nm);
@@ -3440,7 +3655,7 @@ class Component extends DCLogic {
           group(nm, Component.tf("{a} \u2192 {b} taken / s", { a: nf(tps(a), 1), b: nf(tps(b), 1) }), () => {
             for (const k of keysOf(p => p?.damageTakenBySourcePerHour, a, b))
               push(`${nice(k)} / s`, (a?.damageTakenBySourcePerHour?.[k] || 0) / 3600, (b?.damageTakenBySourcePerHour?.[k] || 0) / 3600, { d: 1, lowerBetter: true });
-            if ((a?.hpSpentPerHour || 0) > 0 || (b?.hpSpentPerHour || 0) > 0) push(Component.tf("{name} / s", { name: Component.t("HP spent on Insanity") }), (a?.hpSpentPerHour || 0) / 3600, (b?.hpSpentPerHour || 0) / 3600, { d: 1, lowerBetter: true });
+            if ((a?.hpSpentPerHour || 0) > 0 || (b?.hpSpentPerHour || 0) > 0) push(Component.tf("{name} / s", { name: Component.t("Own actions (HP cost)") }), (a?.hpSpentPerHour || 0) / 3600, (b?.hpSpentPerHour || 0) / 3600, { d: 1, lowerBetter: true });
             push(Component.tf("{name} / s", { name: Component.t("Aimed at this player, before evasion and armour") }), (a?.damageRolledAtPerHour || 0) / 3600, (b?.damageRolledAtPerHour || 0) / 3600, { d: 1, lowerBetter: true });
             push(Component.tf("{name} / s", { name: Component.t("Healing received") }), (a?.healingReceivedPerHour ?? a?.healingPerHour ?? 0) / 3600, (b?.healingReceivedPerHour ?? b?.healingPerHour ?? 0) / 3600, { d: 1 }); }); }
       } else if (grain === "consumables") {
@@ -3464,9 +3679,14 @@ class Component extends DCLogic {
       // Every player collapsed leaves only header rows: the column heading has nothing under it, so its text is
       // hidden -- but its row keeps its place, so opening a player does not shift the table down.
       headVisibility: rows.some(r => r.isRow) ? "visible" : "hidden",
+      // Open or close every player block in this view at once.
+      hasGroups: rows.some(r => r.isGroup),
+      groupsLabel: rows.some(r => r.isGroup && r.caret === "▸") ? Component.t("Open every player") : Component.t("Close every player"),
+      groupsToggle: () => { const keys = rows.filter(r => r.isGroup).map(r => `${grain}:${r.label}`), anyShut = rows.some(r => r.isGroup && r.caret === "▸");
+        this.setState(st => ({ zoneCmpOpen: { ...(st.zoneCmpOpen || {}), ...Object.fromEntries(keys.map(k => [k, anyShut])) } })); },
       grains: [["totals", Component.t("Party totals")], ["players", Component.t("Per player")], ["damage", Component.t("Damage by source")], ["taken", Component.t("Damage taken")], ["consumables", Component.t("Consumables")], ["monsters", Component.t("Kills by monster")]]
         .map(([id, label]) => ({ id, label, active: grain === id,
-          style: grain === id ? "color:var(--color-accent-300);border-color:var(--color-accent-600)" : "",
+          style: grain === id ? "color:var(--color-accent-100);border-color:var(--color-accent-500);background:color-mix(in srgb, var(--color-accent-500) 28%, transparent);font-weight:600" : "color:var(--color-text)",
           go: () => set({ zoneCmpGrain: id }) })),
       note: !live.length && !saves.length ? Component.t("Run the sim, then save a run to compare against.")
         : !(A && B) ? Component.t("Pick a candidate on each side.") : (() => {
@@ -4440,10 +4660,14 @@ class Component extends DCLogic {
         // Each section collapses to its own header inside every card; one click applies to every player column
         // at once, so the columns stay row-aligned.
         // Only Rates opens by itself (operator, 2026-09-23): eight sections open on five cards is a wall.
-        sec: Object.fromEntries(secDefs.map(([k, label]) => { const on = k === "rates" ? secOpen[k] !== false : secOpen[k] === true;
+        sec: Object.fromEntries(secDefs.map(([k, label]) => { const on = Component.zoneSecOn(secOpen, k);
           return [k, { label, open: on, caret: on ? "▾" : "▸",
             // Functional update: two headers clicked in the same frame must not overwrite each other.
-            toggle: () => this.setState(st => ({ zoneSecOpen: { ...st.zoneSecOpen, [k]: !(st.zoneSecOpen?.[k] !== false) } })) }]; })),
+            toggle: () => this.setState(st => ({ zoneSecOpen: { ...st.zoneSecOpen, [k]: !Component.zoneSecOn(st.zoneSecOpen || {}, k) } })) }]; })),
+        allSecOpen: secDefs.every(([k]) => Component.zoneSecOn(secOpen, k)),
+        allSecLabel: secDefs.every(([k]) => Component.zoneSecOn(secOpen, k)) ? Component.t("Close every section") : Component.t("Open every section"),
+        allSecToggle: () => this.setState(st => { const open = !secDefs.every(([k]) => Component.zoneSecOn(st.zoneSecOpen || {}, k));
+          return { zoneSecOpen: Object.fromEntries(secDefs.map(([k]) => [k, open])) }; }),
         // One click opens the mana breakdown in every player column at once, so the columns stay row-aligned.
         manaOpen: !!s.zoneManaOpen, manaCaret: s.zoneManaOpen ? "▾" : "▸",
         manaToggle: () => this.setState(st => ({ zoneManaOpen: !st.zoneManaOpen })),
@@ -4480,7 +4704,7 @@ class Component extends DCLogic {
           // applied (CORR-16, the Guild Trial panel's count), is a hover note (operator, 2026-09-19): about 3x more.
           rates: [[Component.t("Damage / s"), rate(p.damagePerHour / 3600)],
             [Component.t("Damage taken / s"), rate(((p.damageTakenPerHour || 0) + (p.hpSpentPerHour || 0)) / 3600),
-              [(p.hpSpentPerHour || 0) > 0 ? Component.tf("landed {a} / s · HP spent on Insanity {b} / s — KikiMeter counts both", { a: rate((p.damageTakenPerHour || 0) / 3600), b: rate(p.hpSpentPerHour / 3600) }) : "",
+              [(p.hpSpentPerHour || 0) > 0 ? Component.tf("landed {a} / s · own actions (HP cost) {b} / s — the in-game meters count both", { a: rate((p.damageTakenPerHour || 0) / 3600), b: rate(p.hpSpentPerHour / 3600) }) : "",
                 p.damageRolledAt != null ? Component.tf("aimed at this player: {n} / s before evasion and armour", { n: rate((p.damageRolledAtPerHour || 0) / 3600) }) : ""]
                 .filter(Boolean).join("\n")],
             [Component.t("Healing / s"), rate((p.healingReceivedPerHour ?? p.healingPerHour ?? 0) / 3600),
@@ -4518,8 +4742,8 @@ class Component extends DCLogic {
           xp: Object.entries(p.experiencePerHour || {}).filter(([k, v]) => k !== "total" && v > 0).sort((a, b) => b[1] - a[1])
             .map(([k, v]) => ({ k: Component.t(k[0].toUpperCase() + k.slice(1)), v: xp4(v), tip: `${nf(v, 4)} XP / h` })),
           damage: Object.entries(p.damageBySourcePerHour || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({
-            k: nice(k), v: big(v),
-            casts: p.abilityCastsPerHour?.[k] != null ? `${nf(p.abilityCastsPerHour[k], 1)}/h` : "",
+            k: nice(k), v: `${rate(v / 3600)} / s`,
+            casts: (p.damagePerHour || 0) > 0 ? `${nf(100 * v / p.damagePerHour, 0)}%` : "",
             tip: `${nice(k)}${p.abilityCastsPerHour?.[k] != null ? Component.tf(" · {n} casts / h", { n: nf(p.abilityCastsPerHour[k], 1) }) : ""}${Component.tf(" · {n} damage / h", { n: nf(v) })}` })),
           // Casts & mana (0Flux, 2026-09-23): each ability's casts an hour and the mana those casts spent -- casts
           // times the ability's mana cost from the catalog, since the game charges a flat cost per cast. A trigger
@@ -4552,12 +4776,16 @@ class Component extends DCLogic {
           // thorns and retaliation from the player's own hits, each with its share of what landed; then the two
           // figures the Rates row keeps in its hover -- the Insanity sacrifice (the meter counts it as taken) and
           // what was aimed at the player before evasion and armour -- and the healing that answered it.
-          taken: (() => { const total = Object.values(p.damageTakenBySourcePerHour || {}).reduce((a, v) => a + v, 0);
-            return Object.entries(p.damageTakenBySourcePerHour || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({
-              k: nice(k), v: `${rate(v / 3600)} / s`, share: total > 0 ? `${nf(100 * v / total, 0)}%` : "",
-              tip: `${nice(k)}${Component.tf(" · {n} damage taken / h", { n: nf(v) })}${total > 0 ? ` · ${nf(100 * v / total, 1)}%` : ""}` })); })(),
+          // The Insanity sacrifice is a row of its own, "Own actions (HP cost)", the way Dungeon Stats lists it (operator,
+          // 2026-12-02), and the shares run over the total with it in, so they sum to the header's figure.
+          taken: (() => { const own = p.hpSpentPerHour || 0;
+            const src = Object.entries(p.damageTakenBySourcePerHour || {}).map(([k, v]) => [nice(k), v, ""]);
+            if (own > 0) src.push([Component.t("Own actions (HP cost)"), own, ` · ${Component.t("HP spent on Insanity")}`]);
+            const total = src.reduce((a, r) => a + r[1], 0);
+            return src.sort((a, b) => b[1] - a[1]).map(([k, v, why]) => ({
+              k, v: `${rate(v / 3600)} / s`, share: total > 0 ? `${nf(100 * v / total, 0)}%` : "",
+              tip: `${k}${why}${Component.tf(" · {n} damage taken / h", { n: nf(v) })}${total > 0 ? ` · ${nf(100 * v / total, 1)}%` : ""}` })); })(),
           takenNotes: [
-            (p.hpSpentPerHour || 0) > 0 ? { k: Component.t("HP spent on Insanity"), v: `${rate((p.hpSpentPerHour || 0) / 3600)} / s`, tip: Component.t("The player's own Insanity casts; the in-game meter counts it as damage taken, and so does the total above") } : null,
             p.damageRolledAt != null ? { k: Component.t("Aimed at this player, before evasion and armour"), v: `${rate((p.damageRolledAtPerHour || 0) / 3600)} / s`, tip: Component.t("Every roll aimed at the player, evaded swings included — what the game's own panels count") } : null,
             { k: Component.t("Healing received"), v: `${rate((p.healingReceivedPerHour ?? p.healingPerHour ?? 0) / 3600)} / s`, tip: Component.t("HP restored to this player from every source") },
           ].filter(Boolean),
@@ -4596,7 +4824,8 @@ class Component extends DCLogic {
           pad("consumables", { k: "\u00a0", v: "", cost: "" });
           pad("income", { k: "\u00a0", meta: "", total: "", tip: "" });
           pad("expenses", { k: "\u00a0", meta: "", total: "", tip: "" });
-          return built; })() };
+          return built; })(),
+        meter: this.zoneMeter(c, s, { nf, rate, nice, coin, xp4 }) };
     }
     const sortBtn = (key, label) => ({ key, label, active: (s.zoneSort?.key || "queued") === key,
       color: (s.zoneSort?.key || "queued") === key ? "var(--color-accent-300)" : "var(--color-neutral-400)",
