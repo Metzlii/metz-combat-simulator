@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=268022ca961c"></script>
+<script src="./support.js?v=e0c2e5b5e6b1"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=268022ca961c">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=e0c2e5b5e6b1">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=268022ca961c">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=268022ca961c"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=e0c2e5b5e6b1">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=e0c2e5b5e6b1"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1009,10 +1009,11 @@
                their abilities, their damage taken by monster and attack, and their deaths, full width. -->
           <sc-if value="{{ zone.detail.meter.show }}" hint-placeholder-val="{{ false }}">
             <div class="card elev-sm" style="gap:8px;padding:var(--space-3);min-width:0">
-              <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
-                <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Party</span>
+              <button class="btn" style="display:flex;gap:8px;align-items:baseline;justify-content:flex-start;width:100%;padding:0;border-color:transparent;background:transparent;text-align:left" style-hover="color:var(--color-accent-300)" aria-expanded="{{ zone.detail.meter.open }}" onClick="{{ zone.detail.meter.toggle }}">
+                <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.caret }} Party</span>
                 <span class="text-muted" style="font-size:12.5px">Click a player for their abilities, damage taken and deaths</span>
-              </div>
+              </button>
+              <sc-if value="{{ zone.detail.meter.open }}" hint-placeholder-val="{{ true }}">
               <div style="overflow-x:auto">
                 <div style="display:flex;flex-direction:column;gap:1px;min-width:{{ zone.detail.meter.minW }};font-size:13px">
                   <div class="text-muted" style="display:grid;grid-template-columns:{{ zone.detail.meter.cols }};gap:8px;padding:2px 8px;font-size:12px">
@@ -1031,11 +1032,16 @@
               </div>
               <sc-if value="{{ zone.detail.meter.picked }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--color-divider);padding-top:8px">
+                  <div style="display:flex;gap:10px;align-items:baseline">
+                    <span style="font-size:13.5px;color:var(--color-accent-300)">{{ zone.detail.meter.pickedName }}</span>
+                    <button class="btn btn-secondary" style="padding:1px 10px;font-size:12.5px;flex:none;margin-left:auto" onClick="{{ zone.detail.meter.hide }}">Hide details</button>
+                  </div>
                   <sc-if value="{{ zone.detail.meter.isOld }}" hint-placeholder-val="{{ false }}">
                     <span style="font-size:12.5px;color:var(--color-accent-2-300)">{{ zone.detail.meter.oldNote }}</span>
                   </sc-if>
                   <div style="display:flex;flex-direction:column;gap:3px">
-                    <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.abTitle }}</span>
+                    <button class="btn" style="display:flex;gap:8px;align-items:baseline;justify-content:flex-start;width:100%;padding:0;border-color:transparent;background:transparent;text-align:left" style-hover="color:var(--color-accent-300)" aria-expanded="{{ zone.detail.meter.abOpen }}" onClick="{{ zone.detail.meter.abToggle }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.abCaret }} {{ zone.detail.meter.abTitle }}</span></button>
+                    <sc-if value="{{ zone.detail.meter.abOpen }}" hint-placeholder-val="{{ true }}">
                     <div style="overflow-x:auto">
                       <div style="display:flex;flex-direction:column;gap:1px;min-width:{{ zone.detail.meter.abMinW }};font-size:12.5px">
                         <div class="text-muted" style="display:grid;grid-template-columns:{{ zone.detail.meter.abCols }};gap:8px;padding:2px 8px;font-size:12px"><sc-for list="{{ zone.detail.meter.abHead }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:help" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
@@ -1046,20 +1052,24 @@
                       </div>
                     </div>
                     <span class="text-muted" style="font-size:12px">{{ zone.detail.meter.abNote }}</span>
+                    </sc-if>
                   </div>
-                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,640px),1fr));gap:16px">
+                  <div style="display:flex;flex-direction:column;gap:12px">
                     <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
-                      <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.tkTitle }}</span>
-                      <div style="display:flex;flex-direction:column;gap:1px;font-size:12.5px">
-                        <div class="text-muted" style="display:grid;grid-template-columns:minmax(170px,2.2fr) repeat(5,minmax(60px,1fr));gap:8px;padding:2px 8px;font-size:12px"><sc-for list="{{ zone.detail.meter.tkHead }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:help" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                      <button class="btn" style="display:flex;gap:8px;align-items:baseline;justify-content:flex-start;width:100%;padding:0;border-color:transparent;background:transparent;text-align:left" style-hover="color:var(--color-accent-300)" aria-expanded="{{ zone.detail.meter.tkOpen }}" onClick="{{ zone.detail.meter.tkToggle }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.tkCaret }} {{ zone.detail.meter.tkTitle }}</span></button>
+                      <sc-if value="{{ zone.detail.meter.tkOpen }}" hint-placeholder-val="{{ true }}">
+                      <div style="overflow-x:auto"><div style="display:flex;flex-direction:column;gap:1px;font-size:12.5px;min-width:{{ zone.detail.meter.abMinW }}">
+                        <div class="text-muted" style="display:grid;grid-template-columns:{{ zone.detail.meter.abCols }};gap:8px;padding:2px 8px;font-size:12px"><sc-for list="{{ zone.detail.meter.tkHead }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:help" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
                         <sc-for list="{{ zone.detail.meter.tkRows }}" as="r" hint-placeholder-count="8">
-                          <div style="display:grid;grid-template-columns:minmax(170px,2.2fr) repeat(5,minmax(60px,1fr));gap:8px;padding:1px 8px 1px calc(8px + {{ r.pad }});color:{{ r.muted }}"><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                          <div style="display:grid;grid-template-columns:{{ zone.detail.meter.abCols }};gap:8px;padding:1px 8px;color:{{ r.muted }}"><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="6"><span style="padding-left:{{ x.pad }};text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
                         </sc-for>
-                        <div style="display:grid;grid-template-columns:minmax(170px,2.2fr) repeat(5,minmax(60px,1fr));gap:8px;padding:3px 8px;border-top:1px solid var(--color-divider);font-weight:600"><sc-for list="{{ zone.detail.meter.tkTotal }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
-                      </div>
+                        <div style="display:grid;grid-template-columns:{{ zone.detail.meter.abCols }};gap:8px;padding:3px 8px;border-top:1px solid var(--color-divider);font-weight:600"><sc-for list="{{ zone.detail.meter.tkTotal }}" as="x" hint-placeholder-count="6"><span style="text-align:{{ x.al }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums" title="{{ x.tip }}">{{ x.v }}</span></sc-for></div>
+                      </div></div>
+                      </sc-if>
                     </div>
                     <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
-                      <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.dTitle }}</span>
+                      <button class="btn" style="display:flex;gap:8px;align-items:baseline;justify-content:flex-start;width:100%;padding:0;border-color:transparent;background:transparent;text-align:left" style-hover="color:var(--color-accent-300)" aria-expanded="{{ zone.detail.meter.dOpen }}" onClick="{{ zone.detail.meter.dToggle }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.meter.dCaret }} {{ zone.detail.meter.dTitle }}</span></button>
+                      <sc-if value="{{ zone.detail.meter.dOpen }}" hint-placeholder-val="{{ true }}">
                       <span style="font-size:12.5px">{{ zone.detail.meter.dLine }}</span>
                       <sc-if value="{{ zone.detail.meter.hasDeaths }}" hint-placeholder-val="{{ false }}">
                         <div style="display:flex;flex-direction:column;gap:1px;font-size:12.5px">
@@ -1069,9 +1079,11 @@
                           </sc-for>
                         </div>
                       </sc-if>
+                      </sc-if>
                     </div>
                   </div>
                 </div>
+              </sc-if>
               </sc-if>
             </div>
           </sc-if>
@@ -1623,7 +1635,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=268022ca961c").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=e0c2e5b5e6b1").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -3177,7 +3189,7 @@ class Component extends DCLogic {
   // taken came from and how they died, full width. Runs from before the kernel's meter block show what they have.
   zoneMeter(c, s, { nf, rate, nice, coin, xp4 }) {
     const ps = (c?.players || []).filter(Boolean);
-    if (!ps.length || c.ok === false) return { show: false, head: [], rows: [], total: [], cols: "", picked: false };
+    if (!ps.length || c.ok === false) return { show: false, open: false, head: [], rows: [], total: [], cols: "", picked: false };
     const T = k => Component.t(k), TF = (k, o) => Component.tf(k, o);
     const set = patch => this.setState(patch);
     const H = Number(c.simulatedHours) || 0;
@@ -3213,7 +3225,11 @@ class Component extends DCLogic {
       cells: cols.map(([, f]) => ({ v: f(x) })),
       go: () => set({ zoneMeterPick: p && x.hrid === p.hrid ? "" : x.hrid }) }));
     const total = [{ v: T("Party"), al: "left" }, ...cols.map(([, , t]) => ({ v: t, al: "right" }))];
-    const out = { show: true, head, rows, total, cols: gridCols, minW: `${110 + cols.length * 72}px`, picked: !!p, pickedName: p?.hrid || "",
+    // Folds (operator, 2026-12-02: "why is this not collapsable?"): the card and each section, open by default.
+    const fold = s.zoneMeterFold || {}, isOpen = k => fold[k] !== false;
+    const flip = k => () => this.setState(prev => ({ zoneMeterFold: { ...(prev.zoneMeterFold || {}), [k]: (prev.zoneMeterFold || {})[k] === false } }));
+    const folds = Object.fromEntries(["", "ab", "tk", "d"].flatMap(k => [[`${k}${k ? "Open" : "open"}`, isOpen(k || "card")], [`${k}${k ? "Caret" : "caret"}`, isOpen(k || "card") ? "▾" : "▸"], [`${k}${k ? "Toggle" : "toggle"}`, flip(k || "card")]]));
+    const out = { show: true, ...folds, hide: () => set({ zoneMeterPick: "" }), head, rows, total, cols: gridCols, minW: `${110 + cols.length * 72}px`, picked: !!p, pickedName: p?.hrid || "",
       isOld: !ps.some(x => x.abilityStats), oldNote: T("This run is from before the detailed meter: hits, crits, uptime, Added and the killing blows need a new run.") };
     if (!p) return out;
 
@@ -3283,10 +3299,13 @@ class Component extends DCLogic {
     }
     if (own > 0) { tk.push({ sub: false, cells: [T("Own actions (HP cost)"), ps1(own), pc(takenTot > 0 ? own / takenTot : null), "–", "–", "–"] });
       tk.push({ sub: true, cells: [T("HP spent on Insanity"), ps1(own), pc(takenTot > 0 ? own / takenTot : null), "–", "–", "–"] }); }
-    out.tkHead = [T("Source"), T("Taken / s"), T("Share"), T("Hits / h"), T("Misses / h"), T("Hit %")].map((v, i) => ({ v, al: i ? "right" : "left",
-      tip: [T("A monster, then what it hit with"), T("Damage taken a second"), T("Share of this player's damage taken"), T("Attacks that took HP, an hour"), T("Attacks that missed, were dodged or blocked, an hour"), T("Hits out of the attacks aimed at this player")][i] }));
-    out.tkRows = tk.map(r => ({ pad: r.sub ? "18px" : "0", muted: r.sub ? "var(--color-neutral-400)" : "var(--color-text)", cells: r.cells.map((v, i) => ({ v, al: i ? "right" : "left" })) }));
-    out.tkTotal = [{ v: T("Total"), al: "left" }, { v: ps1(takenTot), al: "right" }, { v: takenTot > 0 ? "100.0%" : "–", al: "right" }, { v: "", al: "right" }, { v: "", al: "right" }, { v: "", al: "right" }];
+    // On the Abilities table's columns (operator, 2026-12-02: the two tables' columns should line up): Taken / s under
+    // Damage / s, Share under Share, Hits and Misses under theirs, Hit % under Accuracy; the rest left blank.
+    const onGrid = six => { const blank = () => ({ v: "", al: "right", pad: "0", tip: "" }); return [six[0], six[1], six[2], blank(), six[3], six[4], six[5], ...Array.from({ length: abCols.length - 6 }, blank)]; };
+    out.tkHead = onGrid([T("Source"), T("Taken / s"), T("Share"), T("Hits / h"), T("Misses / h"), T("Hit %")].map((v, i) => ({ v, al: i ? "right" : "left", pad: "0",
+      tip: [T("A monster, then what it hit with"), T("Damage taken a second"), T("Share of this player's damage taken"), T("Attacks that took HP, an hour"), T("Attacks that missed, were dodged or blocked, an hour"), T("Hits out of the attacks aimed at this player")][i] })));
+    out.tkRows = tk.map(r => ({ muted: r.sub ? "var(--color-neutral-400)" : "var(--color-text)", cells: onGrid(r.cells.map((v, i) => ({ v, al: i ? "right" : "left", pad: i === 0 && r.sub ? "16px" : "0", tip: "" }))) }));
+    out.tkTotal = onGrid([{ v: T("Total"), al: "left" }, { v: ps1(takenTot), al: "right" }, { v: takenTot > 0 ? "100.0%" : "–", al: "right" }, { v: "", al: "right" }, { v: "", al: "right" }, { v: "", al: "right" }].map(x => ({ ...x, pad: "0", tip: "" })));
     out.tkTitle = TF("{name} · damage taken", { name: p.hrid });
 
     // ---- deaths and low HP ----
