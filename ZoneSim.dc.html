@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=2752ec39bf86"></script>
+<script src="./support.js?v=eb4920a9e6e2"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=2752ec39bf86">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=eb4920a9e6e2">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=2752ec39bf86">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=2752ec39bf86"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=eb4920a9e6e2">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=eb4920a9e6e2"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1603,6 +1603,9 @@ class Component extends DCLogic {
   // DEV-1: the Development opt-in (the About tab's option, kept in this browser). The belt and talismans are edited
   // and fought with only while it is on.
   static zoneDevOn() { try { return localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } }
+  // PERF-Z12: the low-health counter (Below ½ HP), an option under About's Development tools, kept in this browser.
+  // Off by default: it costs about 3% of a run and was built to check the kernel against the game.
+  static zoneLowHpOn() { try { return localStorage.getItem("gts.zone.lowhp.v1") === "1"; } catch { return false; } }
   static zoneOffsetText(key, value) {
     const pct = (Component.ZONE_OFFSET_STATS[key] || [])[1] === "percent", n = (Number(value) || 0) * (pct ? 100 : 1);
     const shown = (Math.round(Math.abs(n) * 1e6) / 1e6).toLocaleString("en-US", { maximumFractionDigits: 4 });
@@ -1784,7 +1787,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=2752ec39bf86").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=eb4920a9e6e2").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -2571,6 +2574,7 @@ class Component extends DCLogic {
     if (!s.zoneConcOverride) delete pricing.drinkConcentration;   // the server reads it off the pouch
     const body = { players, candidates: all, hours: Number(s.zoneHours) || 1000,
       seed: Math.floor(Number(s.zoneSeed) || 1) || 1, pricing, accountBuffs: item.buffs || s.zoneBuffs };
+    if (Component.zoneLowHpOn()) body.lowHp = true;   // PERF-Z12: only when the reader ticked it
     // Pinned: a tree's entries use their root's seed (and wave delay); a root or a lone entry uses its board's
     // baseline, so a change is read against the same dice.
     const sig = this.zoneBoardSig(all, body.hours), sameBoard = pin.board === sig;
@@ -4052,7 +4056,7 @@ class Component extends DCLogic {
     const rows = [];
     const NA = { notApplicable: true };
     // A difference between two XP / h figures in the unit its own size calls for: 7.6k, not 0.0076M.
-    const xpGap = v => (v >= 999500 ? `${nf(v / 1e6, 3)}M` : v >= 1000 ? `${nf(v / 1e3, 1)}k` : nf(v, 0));
+    const xpGap = v => (v >= 999500 ? `${nf(v / 1e6, 3)}M` : v >= 1000 ? `${nf(v / 1e3, 1)}K` : nf(v, 0));
     const push = (label, a, b, { d = 1, lowerBetter = false, coins = false, per = "", unit = "", fmt = null, dfmt = null } = {}) => {
       // A side with no such figure at all (a planet's run time, a dungeon's EPH, a dungeon that never cleared)
       // is passed as NA: shown as a dash, and the row carries no delta. A missing field is still 0, as ever.
@@ -4980,7 +4984,8 @@ class Component extends DCLogic {
       return (x < 0 ? "−" : "") + (a >= 1e9 ? (a / 1e9).toFixed(2) + "B" : a >= 1e6 ? (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? Math.round(a / 1e3) + "K" : String(Math.round(a))); };
     const big = v => Number(v || 0) >= 1e6 ? (Number(v) / 1e6).toFixed(2) + "M" : nf(v);
     // XP/h is read at full precision in the detail cards: four decimals either side of the M abbreviation.
-    const xp4 = v => Number(v || 0) >= 1e6 ? (Number(v) / 1e6).toFixed(4) + "M" : nf(v, 4);
+    // Four decimals of a million, or below that thousands with one decimal (961.8K): the same 100 XP step either way.
+    const xp4 = v => { const x = Number(v || 0); return x >= 999950 ? (x / 1e6).toFixed(4) + "M" : x >= 1000 ? `${nf(x / 1e3, 1)}K` : nf(x, 1); };
     // Per-second figures are small enough to read plainly: a decimal under 100, whole numbers above.
     const rate = v => { const x = Number(v) || 0; return x >= 1e6 ? (x / 1e6).toFixed(2) + "M" : nf(x, x < 100 ? 1 : 0); };
     const nice = h => { const k = String(h || "");

@@ -3399,6 +3399,7 @@
  "Toughness": "堅韌",
  "Toxic Pollen": "劇毒粉塵",
  "Toxic Pollen Debuff": "劇毒粉塵減益",
+ "Track time at low health. Each player on Results gains Below ½ HP, the share of their time alive spent under half and under a quarter of their health, and Compare shows it for two runs that both have it. It was added to check the simulator against the game; keeping it makes a run about 3% slower, so it is off unless you tick this. A run made while it was off does not have the figure.": "記錄低生命時間。「結果」中每名玩家會多出「低於 ½ 生命」，即存活時間中生命低於一半和低於四分之一的占比；「比較」在兩次模擬都有該資料時顯示它。它是為了將模擬器與遊戲對照而加入的；記錄它會讓一次模擬慢約 3%，因此除非勾選，否則保持關閉。關閉時進行的模擬沒有這項資料。",
  "Trainee": "實習級",
  "Trainee Alchemy Charm": "實習煉金護符",
  "Trainee Attack Charm": "實習攻擊護符",

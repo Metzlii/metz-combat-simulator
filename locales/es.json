@@ -3331,6 +3331,7 @@
  "Toughness": "Dureza",
  "Toxic Pollen": "Polen Tóxico",
  "Toxic Pollen Debuff": "Debuff de Polen Tóxico",
+ "Track time at low health. Each player on Results gains Below ½ HP, the share of their time alive spent under half and under a quarter of their health, and Compare shows it for two runs that both have it. It was added to check the simulator against the game; keeping it makes a run about 3% slower, so it is off unless you tick this. A run made while it was off does not have the figure.": "Registrar el tiempo con poca salud. Cada jugador en Resultados gana Bajo ½ PS, la parte de su tiempo con vida pasada por debajo de la mitad y de un cuarto de su salud, y Comparar lo muestra para dos ejecuciones que lo tengan ambas. Se añadió para contrastar el simulador con el juego; mantenerlo hace una ejecución alrededor de un 3% más lenta, así que está desactivado salvo que marques esto. Una ejecución hecha con la opción desactivada no tiene la cifra.",
  "Trainee": "Aprendiz",
  "Trainee Alchemy Charm": "Amuleto de Alquimia de Aprendiz",
  "Trainee Attack Charm": "Amuleto de Ataque de Aprendiz",

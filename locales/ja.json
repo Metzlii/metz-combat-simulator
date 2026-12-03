@@ -3396,6 +3396,7 @@
  "Toughness": "剛健",
  "Toxic Pollen": "毒の花粉",
  "Toxic Pollen Debuff": "毒花粉デバフ",
+ "Track time at low health. Each player on Results gains Below ½ HP, the share of their time alive spent under half and under a quarter of their health, and Compare shows it for two runs that both have it. It was added to check the simulator against the game; keeping it makes a run about 3% slower, so it is off unless you tick this. A run made while it was off does not have the figure.": "低HPの時間を記録します。結果の各プレイヤーに「HP ½ 未満」（生存時間のうち HP が半分未満・4分の1未満だった割合）が加わり、比較では両方の実行にこの値がある場合に表示されます。シミュレーターをゲームと照合するために追加したもので、記録すると実行が約3%遅くなるため、チェックしない限りオフです。オフのときに行った実行にはこの値がありません。",
  "Trainee": "見習い",
  "Trainee Alchemy Charm": "見習い錬金のお守り",
  "Trainee Attack Charm": "見習い攻撃のお守り",

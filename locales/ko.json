@@ -3396,6 +3396,7 @@
  "Toughness": "강인함",
  "Toxic Pollen": "맹독 꽃가루",
  "Toxic Pollen Debuff": "맹독 꽃가루 디버프",
+ "Track time at low health. Each player on Results gains Below ½ HP, the share of their time alive spent under half and under a quarter of their health, and Compare shows it for two runs that both have it. It was added to check the simulator against the game; keeping it makes a run about 3% slower, so it is off unless you tick this. A run made while it was off does not have the figure.": "낮은 HP 시간을 기록합니다. 결과의 각 플레이어에 HP ½ 미만(생존 시간 중 HP가 절반 미만, 4분의 1 미만이었던 비율)이 추가되고, 비교에서는 두 실행 모두에 이 값이 있을 때 표시됩니다. 시뮬레이터를 게임과 대조하려고 추가한 것으로, 기록하면 실행이 약 3% 느려지므로 선택하지 않으면 꺼져 있습니다. 꺼진 상태에서 한 실행에는 이 값이 없습니다.",
  "Trainee": "견습",
  "Trainee Alchemy Charm": "견습 연금술 부적",
  "Trainee Attack Charm": "견습 공격 부적",

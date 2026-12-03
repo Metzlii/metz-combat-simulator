@@ -3395,6 +3395,7 @@
  "Toughness": "Закалка",
  "Toxic Pollen": "Ядовитая пыльца",
  "Toxic Pollen Debuff": "Дебафф Ядовитой пыльцы",
+ "Track time at low health. Each player on Results gains Below ½ HP, the share of their time alive spent under half and under a quarter of their health, and Compare shows it for two runs that both have it. It was added to check the simulator against the game; keeping it makes a run about 3% slower, so it is off unless you tick this. A run made while it was off does not have the figure.": "Отслеживать время с низким здоровьем. У каждого игрока в «Результатах» появляется «Ниже ½ HP» — доля времени в живых, проведённая ниже половины и ниже четверти здоровья, а «Сравнить» показывает её для двух прогонов, в которых она есть. Это добавлено для сверки симулятора с игрой; с ним прогон идёт примерно на 3% медленнее, поэтому оно выключено, пока вы не отметите этот пункт. В прогоне, сделанном без него, этой цифры нет.",
  "Trainee": "Ученик",
  "Trainee Alchemy Charm": "Ученический оберег алхимии",
  "Trainee Attack Charm": "Ученический оберег атаки",
