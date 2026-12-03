@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=369a7a28ba20"></script>
+<script src="./support.js?v=5bf0a3d8a9df"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=369a7a28ba20">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=5bf0a3d8a9df">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=369a7a28ba20">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=369a7a28ba20"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=5bf0a3d8a9df">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=5bf0a3d8a9df"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1607,7 +1607,7 @@ class Component extends DCLogic {
   // Off by default: it costs about 3% of a run and was built to check the kernel against the game.
   static zoneLowHpOn() { try { return localStorage.getItem("gts.zone.lowhp.v1") === "1"; } catch { return false; } }
   // PERF-Z14: the detailed damage meter (eDPS, hits and crits per ability, uptime, Added, damage taken by attack,
-  // killing blows), the same kind of option. Off by default: about 9% of a run's time goes to it.
+  // killing blows), the same kind of option. Off by default: a run with it takes about 13% longer in a dungeon, 7% on a planet.
   static zoneMeterOn() { try { return localStorage.getItem("gts.zone.meter.v1") === "1"; } catch { return false; } }
   static zoneOffsetText(key, value) {
     const pct = (Component.ZONE_OFFSET_STATS[key] || [])[1] === "percent", n = (Number(value) || 0) * (pct ? 100 : 1);
@@ -1790,7 +1790,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=369a7a28ba20").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=5bf0a3d8a9df").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
