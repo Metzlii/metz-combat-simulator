@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-03T08:32:40.814Z",
- "commit": "d4933fe",
+ "builtAt": "2026-12-03T08:46:41.430Z",
+ "commit": "86875c9",
  "page": "9bac88b6af5dc696655418cc7ab07d30c44b63a02873a157dcf3bfb8da3f67c9",
  "firstLoad": {
   "files": [
@@ -13,8 +13,8 @@
  },
  "site": {
   "files": 56,
-  "bytes": 19684528,
-  "gzip": 3607607
+  "bytes": 19692348,
+  "gzip": 3610029
  },
  "files": {
   "assets/actions_sprite.svg": {
@@ -46,12 +46,12 @@
    "gzip": 4141
   },
   "IconPick.dc.html": {
-   "bytes": 11238,
-   "gzip": 3780
+   "bytes": 12638,
+   "gzip": 4210
   },
   "index.html": {
-   "bytes": 594487,
-   "gzip": 148178
+   "bytes": 595328,
+   "gzip": 148512
   },
   "init_client_data.json": {
    "bytes": 2751077,
@@ -131,7 +131,7 @@
   },
   "server/zoneApi.mjs": {
    "bytes": 6655,
-   "gzip": 2240
+   "gzip": 2239
   },
   "server/zoneCatalog.mjs": {
    "bytes": 9564,
@@ -147,11 +147,11 @@
   },
   "server/zoneImport.mjs": {
    "bytes": 16358,
-   "gzip": 5816
+   "gzip": 5817
   },
   "server/zoneOptimize.mjs": {
    "bytes": 45220,
-   "gzip": 15995
+   "gzip": 15996
   },
   "server/zoneSim.mjs": {
    "bytes": 18496,
@@ -171,7 +171,7 @@
   },
   "server/zoneUpgrades.mjs": {
    "bytes": 53999,
-   "gzip": 19225
+   "gzip": 19224
   },
   "spira-theme.css": {
    "bytes": 3113,
@@ -203,23 +203,23 @@
   },
   "zone-web/zoneClient.js": {
    "bytes": 8804,
-   "gzip": 3316
+   "gzip": 3317
   },
   "zone-web/zoneCountWorker.js": {
    "bytes": 923,
-   "gzip": 547
+   "gzip": 546
   },
   "zone-web/zoneProbe.js": {
    "bytes": 1320,
-   "gzip": 742
+   "gzip": 743
   },
   "zone-web/zoneProbeWorker.js": {
    "bytes": 162,
-   "gzip": 147
+   "gzip": 146
   },
   "zone-web/zoneRollsWorker.js": {
    "bytes": 380,
-   "gzip": 274
+   "gzip": 273
   },
   "zone-web/zoneWorker.js": {
    "bytes": 273,
@@ -227,11 +227,11 @@
   },
   "zoneApi.js": {
    "bytes": 6389,
-   "gzip": 2453
+   "gzip": 2452
   },
   "ZoneSim.dc.html": {
-   "bytes": 493684,
-   "gzip": 125944
+   "bytes": 499263,
+   "gzip": 127604
   },
   "_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css": {
    "bytes": 13029,
