@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=08a9d8228468"></script>
+<script src="./support.js?v=ddd90d1465c7"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=08a9d8228468">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=ddd90d1465c7">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=08a9d8228468">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=08a9d8228468"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=ddd90d1465c7">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=ddd90d1465c7"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -21,6 +21,28 @@
     input[type=range] { accent-color: var(--color-accent); }
     input[type=checkbox] { accent-color: var(--color-accent); width: 15px; height: 15px; margin: 0; }
     @keyframes gtsSpin { to { transform: rotate(360deg); } }
+    /* Toolasha (another author's userscript) puts its own import button under the paste box: green, bold, styled
+       inline. The page dresses it as one of its own buttons (operator, 2026-12-03) -- the script is not ours to
+       change, and !important in a stylesheet is what beats an inline style. The ids are Toolasha's
+       (combat-sim-integration-metz.js); if it renames them these rules simply stop applying. */
+    #toolasha-metz-import-container { display: none !important; gap: 6px 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+    /* Its own observer takes it away a quarter second after the paste box folds (operator, 2026-12-03: "lags behind");
+       it is a sibling after the box, so it shows only while the box is there and leaves in the same frame. */
+    #zone-export-paste ~ #toolasha-metz-import-container { display: flex !important; }
+    #toolasha-metz-import-container > button {
+      display: inline-flex !important; align-items: center; justify-content: center; flex: none; margin: 0 !important;
+      font-family: var(--font-heading) !important; font-weight: var(--font-heading-weight) !important; line-height: 1.2 !important;
+      background: transparent !important; border-radius: var(--radius-md) !important; opacity: 1 !important;
+    }
+    #toolasha-metz-import-button { color: var(--color-accent) !important; border: 1px solid var(--color-accent) !important; padding: 3px 12px !important; font-size: 13.5px !important; }
+    #toolasha-metz-import-button:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent) !important; }
+    #toolasha-metz-import-button:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent) !important; }
+    /* Its three-second status is a background colour: green for imported or copied, red for failed. */
+    #toolasha-metz-import-button[style*="rgb(40, 167, 69)"] { background: color-mix(in srgb, var(--color-accent) 22%, transparent) !important; }
+    #toolasha-metz-import-button[style*="rgb(220, 53, 69)"] { color: var(--color-accent-2-300) !important; border-color: var(--color-accent-2-500) !important; background: color-mix(in srgb, var(--color-accent-2-500) 14%, transparent) !important; }
+    #toolasha-metz-import-container > button:not(#toolasha-metz-import-button) { color: var(--color-accent) !important; border: 1px solid transparent !important; padding: 2px 8px !important; font-size: 12.5px !important; }
+    #toolasha-metz-import-container > button:not(#toolasha-metz-import-button):hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent) !important; }
+    #toolasha-metz-import-container > div { flex-basis: 100%; margin: 0 !important; }
   </style>
 </helmet>
 
@@ -32,11 +54,12 @@
   </sc-if>
 
   <sc-if value="{{ view.setup }}" hint-placeholder-val="{{ true }}">
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8);align-items:start">
+  <div style="display:flex;flex-direction:column;gap:var(--space-8)">
     <!-- import -->
     <div data-tour="import" style="display:flex;flex-direction:column;gap:var(--space-3)">
       <div class="field" style="margin:0">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <!-- min-height: the same box as the tool bar that opens Results and Optimize, so the three tabs start alike. -->
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:30.8px">
           <!-- Once a party is in, the header is a button like Pricing's (operator, 2026-09-21: "the small chevron
                is easy to miss"); before that the box is open and there is nothing to toggle. -->
           <sc-if value="{{ zone.hasParty }}" hint-placeholder-val="{{ false }}">
@@ -105,126 +128,19 @@
           </sc-if>
         </div>
       </sc-if>
-      <!-- The queue is BUILT here and READ on the right (operator, 2026-09-21): zone, tier, hours, Add to Queue,
-           the count, then the Run button. The export box above collapses once an import is in. -->
-      <div data-tour="queue" style="display:grid;grid-template-columns:minmax(0,300px) 104px auto;gap:8px;align-items:end;justify-content:start">
-        <div class="field"><label>Zone</label>
-          <dc-import name="IconPick" value="{{ zone.pickZone }}" groups="{{ zone.zoneGroups }}" on-pick="{{ zone.setZone }}"
-            placeholder="Pick a zone" height="{{ 31 }}" font-size="{{ 13 }}" fallback-glyph="ph-planet" hint-size="100%,31px"></dc-import>
-        </div>
-        <div class="field"><label>Tier</label>
-          <select class="input" value="{{ zone.pickTier }}" onChange="{{ zone.setTier }}">
-            <sc-for list="{{ zone.tierOpts }}" as="t" hint-placeholder-count="3"><option value="{{ t.value }}">{{ t.label }}</option></sc-for>
-          </select>
-        </div>
-        <!-- Hours moved up from the foot of the page (operator, 2026-09-21): it is set with the queue, not with
-             the advanced settings it used to sit beside. -->
-        <div class="field" style="margin:0;width:104px;flex:none"><label>Hours</label>
-          <input class="input" type="number" min="1" max="8760" step="1" style="font-variant-numeric:tabular-nums" value="{{ zone.hours }}" onInput="{{ zone.setHours }}">
-        </div>
-        <button class="btn btn-primary" style="padding:0 20px;min-height:30px;font-size:14px;font-weight:600;letter-spacing:0.02em;flex:none" disabled="{{ zone.addDisabled }}" onClick="{{ zone.add }}">Add to Queue</button>
-        <!-- Beside Add to Queue rather than at the foot of the column (operator, 2026-09-21: "we have the space,
-             so let's use less lines"). -->
-        <div style="display:flex;gap:6px;align-items:center;font-size:12.5px;grid-column:2 / -1;align-self:center" class="text-muted" title="Solo encounters are hidden by default — a party never sims them">
-          <input type="checkbox" style="cursor:pointer;flex:none" checked="{{ zone.showSingles }}" onChange="{{ zone.toggleSingles }}"><span>{{ zone.singlesLabel }}</span>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <sc-if value="{{ zone.addNote }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="font-size:13px">{{ zone.addNote }}</span></sc-if>
-        <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.queueLine }}</span>
-      </div>
-      <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.hoursNote }}</div>
-      <!-- The Run button sits right under Add to Queue (operator, 2026-09-21: "some people have been getting
-           confused about how to start a sim"). It used to live at the foot of the page beside Account buffs, a
-           long way from where the queue is built, and its gold alone was not finding it for everyone. -->
-    <div data-tour="run" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <!-- ZONE-75: people were not finding how to start a run, so the button wears the brand's gold
-             (accent-2, the colour of the mark in the header) instead of sharing the accent every other control
-             uses. Nothing else on the page is this colour. -->
-        <button class="btn" style="padding:5px 18px;font-size:14px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" disabled="{{ zone.runDisabled }}" onClick="{{ zone.run }}">{{ zone.runLabel }}</button>
-        <sc-if value="{{ zone.running }}" hint-placeholder-val="{{ false }}">
-          <button class="btn btn-ghost" style="padding:3px 10px;font-size:13px;flex:none" title="The candidates already running finish; nothing else starts" onClick="{{ zone.stop }}">Stop</button>
-        </sc-if>
-      </div>
-      <!-- Progress, asked for by players (2026-09-21): a run is silent between the click and its first row. The
-           bar moves on the estimate while the current candidates run and lands on each row as it arrives, so it
-           climbs steadily and never goes back. -->
-      <sc-if value="{{ zone.running }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:10px;align-items:center;align-self:stretch;max-width:520px">
-          <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ zone.progressPct }}" style="flex:1;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--color-accent-2-500) 16%, transparent)">
-            <div style="{{ zone.progressStyle }}"></div>
-          </div>
-          <span style="font-size:12.5px;font-variant-numeric:tabular-nums;flex:none;min-width:3.5ch;text-align:right;color:var(--color-accent-2-200)">{{ zone.progressLabel }}</span>
-        </div>
-        <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.runNote }}</div>
-      </sc-if>
-      <sc-if value="{{ zone.pinned }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-300)">
-          <span style="text-wrap:pretty">{{ zone.pinNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Run on the Seed in the field instead — the run will not be directly comparable to the baseline" onClick="{{ zone.unpin }}">Use my own seed</button>
-        </div>
-      </sc-if>
-      <sc-if value="{{ zone.pinMiss }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-2-300)">
-          <span style="text-wrap:pretty">{{ zone.pinMissNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Set every queued row to the hours the baseline ran it for, so the next run is pinned to it" onClick="{{ zone.matchBaselineHours }}">Match the baseline's hours</button>
-        </div>
-      </sc-if>
-      <!-- A run of an edited party is not a baseline, and until now nothing said so: the pin line simply never
-           appeared (operator, 2026-09-21, "the baseline text doesn't seem to be showing anymore"). -->
-      <sc-if value="{{ zone.noBase }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px" class="text-muted">
-          <span style="text-wrap:pretty">{{ zone.noBaseNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Load that run's party as the import and pin its seed, so the next run is compared against it" onClick="{{ zone.useLastAsBaseline }}">Use it as the baseline</button>
-        </div>
-      </sc-if>
-      <sc-if value="{{ zone.stopped }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:12.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.stoppedNote }}</div>
-      </sc-if>
-      <sc-if value="{{ zone.hasRunError }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.runError }}</div>
-      </sc-if>
-    </div>
-      <sc-if value="{{ zone.hasListError }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.listError }}</div>
-      </sc-if>
-      <sc-if value="{{ zone.zoneWarn }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:13px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.zoneWarn }}</div>
-      </sc-if>
-    </div>
-
-    <!-- candidates -->
-    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
-      <!-- Clear belongs to the queue it empties (operator, 2026-09-21: "not stranded in the page"), on the
-           heading's right, where the ✕ of each row already is. -->
-      <div style="display:flex;gap:8px;align-items:baseline">
-        <div class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Queue</div>
-        <sc-if value="{{ zone.hasCands }}" hint-placeholder-val="{{ false }}">
-          <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;flex:none;margin-left:auto" title="Empty the queue — measured runs are kept" onClick="{{ zone.clearCands }}">{{ zone.clearCandsLabel }}</button>
-        </sc-if>
-      </div>
-      <sc-if value="{{ zone.hasCands }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:2px;max-height:140px;overflow-y:auto;padding-right:2px">
-          <sc-for list="{{ zone.cands }}" as="c" hint-placeholder-count="3">
-            <div style="display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:3px 8px;border-radius:var(--radius-sm);background:var(--color-bg)">
-              <span style="width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)" title="{{ c.icon.title }}">
-                <sc-if value="{{ c.icon.has }}" hint-placeholder-val="{{ false }}">{{ c.icon.mark }}</sc-if>
-                <sc-if value="{{ c.icon.glyph }}" hint-placeholder-val="{{ true }}"><i class="{{ c.icon.glyph }}" style="font-size:13px;line-height:1" aria-hidden="true"></i></sc-if>
-              </span>
-              <span style="font-size:13.5px;min-width:0">{{ c.label }}</span>
-              <span class="text-muted" style="font-size:12.5px;white-space:nowrap">{{ c.note }}</span>
-              <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" onClick="{{ c.remove }}">✕</button>
-            </div>
-          </sc-for>
-        </div>
-      </sc-if>
     </div>
   </div>
 
   <!-- loadout editor: one player at a time — rail picks, doll edits, derived panel reads -->
   <sc-if value="{{ zone.editor.has }}" hint-placeholder-val="{{ false }}">
-    <div style="display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--space-6);align-items:start;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
+  <!-- QUEUE-1: the whole party section folds (operator, 2026-12-03), down to one line that says who is seated. -->
+  <div style="display:flex;flex-direction:column;gap:var(--space-3);padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
+    <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+      <button class="btn btn-primary" style="padding:3px 12px;font-size:13.5px;flex:none" title="Show or hide the party and the loadout editor" data-tour="sec-party" onClick="{{ zone.togglePartyOpen }}">Party {{ zone.partyCaret }}</button>
+      <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.partySummary }}</span>
+    </div>
+    <sc-if value="{{ zone.partyOpen }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--space-6);align-items:start">
 
       <div style="display:flex;flex-direction:column;gap:var(--space-3);min-width:0">
       <div data-tour="party" style="display:flex;flex-direction:column;gap:4px">
@@ -757,7 +673,230 @@
       </div>
 
     </div>
+    </sc-if>
+  </div>
   </sc-if>
+
+  <!-- QUEUE-1 (operator, 2026-12-03): import, set the party up, pick zones, Simulate -- in that order down the page.
+       The zones sit between the party and the run options; the queue on the right takes one party setup at a time. -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--space-8);align-items:start;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
+    <div style="display:flex;flex-direction:column;gap:var(--space-3);min-width:0">
+      <!-- The section folds to one line naming what is selected, like Party above it (operator, 2026-12-03). -->
+      <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+        <button class="btn btn-primary" style="padding:3px 12px;font-size:13.5px;flex:none" title="Show or hide the zone picker and the selected zones" data-tour="sec-zones" onClick="{{ zone.toggleZonesOpen }}">Zones {{ zone.zonesCaret }}</button>
+        <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.zonesSummary }}</span>
+      </div>
+      <sc-if value="{{ zone.zonesOpen }}" hint-placeholder-val="{{ true }}">
+      <!-- QUEUE-1 (operator, 2026-12-03): the zones are a SELECTION that stays set, not the queue. Zone, tier, hours,
+           Add zone; the selected list under it. "Queue this party" on the right freezes the party with them. -->
+      <div data-tour="zones" style="display:grid;grid-template-columns:minmax(0,300px) 104px auto;gap:8px;align-items:end;justify-content:start">
+        <div class="field"><label>Zone</label>
+          <dc-import name="IconPick" value="{{ zone.pickZone }}" groups="{{ zone.zoneGroups }}" on-pick="{{ zone.setZone }}"
+            placeholder="Pick a zone" height="{{ 31 }}" font-size="{{ 13 }}" fallback-glyph="ph-planet" hint-size="100%,31px"></dc-import>
+        </div>
+        <div class="field"><label>Tier</label>
+          <select class="input" value="{{ zone.pickTier }}" onChange="{{ zone.setTier }}">
+            <sc-for list="{{ zone.tierOpts }}" as="t" hint-placeholder-count="3"><option value="{{ t.value }}">{{ t.label }}</option></sc-for>
+          </select>
+        </div>
+        <!-- Hours moved up from the foot of the page (operator, 2026-09-21): it is set with the queue, not with
+             the advanced settings it used to sit beside. -->
+        <div class="field" style="margin:0;width:104px;flex:none"><label>Hours</label>
+          <input class="input" type="number" min="1" max="8760" step="1" style="font-variant-numeric:tabular-nums" value="{{ zone.hours }}" onInput="{{ zone.setHours }}">
+        </div>
+        <button class="btn btn-primary" style="padding:0 20px;min-height:30px;font-size:14px;font-weight:600;letter-spacing:0.02em;flex:none" disabled="{{ zone.addDisabled }}" onClick="{{ zone.add }}">Add zone</button>
+        <!-- Beside Add zone rather than at the foot of the column (operator, 2026-09-21: "we have the space,
+             so let's use less lines"). -->
+        <div style="display:flex;gap:6px;align-items:center;font-size:12.5px;grid-column:2 / -1;align-self:center" class="text-muted" title="Solo encounters are hidden by default — a party never sims them">
+          <input type="checkbox" style="cursor:pointer;flex:none" checked="{{ zone.showSingles }}" onChange="{{ zone.toggleSingles }}"><span>{{ zone.singlesLabel }}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <sc-if value="{{ zone.addNote }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="font-size:13px">{{ zone.addNote }}</span></sc-if>
+        <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.queueLine }}</span>
+      </div>
+      <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.hoursNote }}</div>
+      <sc-if value="{{ zone.hasListError }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.listError }}</div>
+      </sc-if>
+      <sc-if value="{{ zone.zoneWarn }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.zoneWarn }}</div>
+      </sc-if>
+      <!-- the selected zones -->
+    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <!-- Clear belongs to the queue it empties (operator, 2026-09-21: "not stranded in the page"), on the
+           heading's right, where the ✕ of each row already is. -->
+      <div style="display:flex;gap:8px;align-items:baseline">
+        <div class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Selected zones</div>
+        <sc-if value="{{ zone.hasCands }}" hint-placeholder-val="{{ false }}">
+          <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;flex:none;margin-left:auto" title="Clear the selected zones; queued parties keep the zones they were queued with" onClick="{{ zone.clearCands }}">{{ zone.clearCandsLabel }}</button>
+        </sc-if>
+      </div>
+      <sc-if value="{{ zone.hasCands }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:2px;max-height:140px;overflow-y:auto;padding-right:2px">
+          <sc-for list="{{ zone.cands }}" as="c" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:3px 8px;border-radius:var(--radius-sm);background:var(--color-bg)">
+              <span style="width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)" title="{{ c.icon.title }}">
+                <sc-if value="{{ c.icon.has }}" hint-placeholder-val="{{ false }}">{{ c.icon.mark }}</sc-if>
+                <sc-if value="{{ c.icon.glyph }}" hint-placeholder-val="{{ true }}"><i class="{{ c.icon.glyph }}" style="font-size:13px;line-height:1" aria-hidden="true"></i></sc-if>
+              </span>
+              <span style="font-size:13.5px;min-width:0">{{ c.label }}</span>
+              <span class="text-muted" style="font-size:12.5px;white-space:nowrap">{{ c.note }}</span>
+              <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" onClick="{{ c.remove }}">✕</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+      </sc-if>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-4);min-width:0">
+      <!-- QUEUE-1: the queue. Each entry is the whole party as it stood when queued, with the zones selected then; it
+           stays here until its run is on Results (operator, 2026-12-03), so a Stop leaves the queue to resume. -->
+      <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+        <!-- QUEUE-12: the section folds to one line, like Party and Zones beside it. -->
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+          <button class="btn btn-primary" style="padding:3px 12px;font-size:13.5px;flex:none" title="Show or hide the queue's controls" data-tour="sec-queue" onClick="{{ zone.toggleQueueSec }}">Queue {{ zone.queueSecCaret }}</button>
+          <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.queueSecSummary }}</span>
+          <sc-if value="{{ zone.queueSecShut }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ zone.runHere }}" hint-placeholder-val="{{ true }}">
+            <button class="btn" style="padding:2px 14px;font-size:13px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" disabled="{{ zone.runDisabled }}" onClick="{{ zone.run }}">{{ zone.runLabel }}</button>
+            </sc-if>
+            <sc-if value="{{ zone.running }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-ghost" style="padding:2px 10px;font-size:13px;flex:none" title="Stops every running party; they go back to waiting in the queue, and Simulate resumes them" onClick="{{ zone.stop }}">Stop</button>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ zone.q.hasWaiting }}" hint-placeholder-val="{{ false }}">
+            <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;flex:none;margin-left:auto" title="Remove every party that is waiting; running ones carry on" onClick="{{ zone.q.clear }}">{{ zone.q.clearLabel }}</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{ zone.queueSecOpen }}" hint-placeholder-val="{{ true }}">
+        <div data-tour="queue-add" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-primary" style="padding:3px 14px;font-size:13.5px;flex:none" disabled="{{ zone.q.addDisabled }}" title="Freeze the party as it is set up now, with the selected zones, as one queue entry. Keep editing and queue again to test another change." onClick="{{ zone.q.add }}">Queue this party</button>
+          <sc-if value="{{ zone.q.hasRoots }}" hint-placeholder-val="{{ false }}">
+            <div style="width:240px;max-width:100%;flex:0 1 auto;min-width:0">
+              <dc-import name="IconPick" value="{{ zone.q.into }}" options="{{ zone.q.intoItems }}" on-pick="{{ zone.q.pickInto }}"
+                title="{{ zone.q.intoTip }}" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="240px,27px"></dc-import>
+            </div>
+          </sc-if>
+          <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.q.note }}</span>
+        </div>
+        <sc-if value="{{ zone.q.showList }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:2px;max-height:320px;overflow-y:auto;padding-right:2px">
+            <sc-if value="{{ zone.q.dragging }}" hint-placeholder-val="{{ false }}">
+              <div class="text-muted" style="font-size:12.5px;padding:5px 8px;border:1px dashed var(--color-divider);border-radius:var(--radius-sm);text-align:center" onDragOver="{{ zone.q.soloOver }}" onDrop="{{ zone.q.soloDrop }}">Drop here to make it an entry of its own</div>
+            </sc-if>
+            <sc-for list="{{ zone.q.items }}" as="q" hint-placeholder-count="2">
+              <div draggable="{{ q.canDrag }}" title="{{ q.dragTip }}" onDragStart="{{ q.dragStart }}" onDragOver="{{ q.dragOver }}" onDrop="{{ q.drop }}" onDragEnd="{{ q.dragEnd }}" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 8px;border-radius:var(--radius-sm);background:var(--color-bg);{{ q.rowStyle }}">
+                <sc-if value="{{ q.editing }}" hint-placeholder-val="{{ false }}">
+                  <input class="input" id="{{ q.nameId }}" style="min-height:25px;padding:1px 6px;font-size:13px;flex:1 1 190px;min-width:0;box-sizing:border-box" maxlength="80" title="Name this entry. Leave it empty for the automatic name. Enter keeps it, Esc cancels." placeholder="{{ q.autoLabel }}" value="{{ q.nameDraft }}" onInput="{{ q.nameInput }}" onKeyDown="{{ q.nameKey }}" onBlur="{{ q.nameCommit }}">
+                </sc-if>
+                <sc-if value="{{ q.notEditing }}" hint-placeholder-val="{{ true }}">
+                  <button class="btn btn-ghost" style="display:flex;flex-direction:column;align-items:flex-start;flex:1 1 190px;min-width:0;padding:0;border-color:transparent;text-align:left" title="Show every change in this party" onClick="{{ q.toggle }}">
+                    <span style="font-size:13.5px;text-wrap:pretty">{{ q.caret }} {{ q.label }}</span>
+                    <span class="text-muted" style="font-size:12px;text-wrap:pretty;font-weight:400">{{ q.sub }}</span>
+                  </button>
+                </sc-if>
+                <span style="display:flex;gap:4px 8px;align-items:center;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:100%;margin-left:auto">
+                  <sc-if value="{{ q.isBase }}" hint-placeholder-val="{{ false }}">
+                    <span style="padding:0 7px;font-size:12px;border:1px solid var(--color-accent-500);border-radius:var(--radius-sm);color:var(--color-accent-200);background:color-mix(in srgb, var(--color-accent-700) 35%, transparent)" title="{{ q.baseTip }}">Baseline</span>
+                  </sc-if>
+                  <sc-if value="{{ q.canStep }}" hint-placeholder-val="{{ false }}">
+                    <span style="display:inline-flex;gap:2px;flex:none">
+                      <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry up" disabled="{{ q.upOff }}" onClick="{{ q.stepUp }}">↑</button>
+                      <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry down" disabled="{{ q.downOff }}" onClick="{{ q.stepDown }}">↓</button>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{ q.canMove }}" hint-placeholder-val="{{ false }}">
+                    <div style="width:118px;flex:none">
+                      <dc-import name="IconPick" value="" options="{{ q.moveItems }}" on-pick="{{ q.movePick }}" fixed="{{ true }}"
+                        placeholder="{{ q.movePlaceholder }}" title="{{ q.moveTip }}" height="{{ 24 }}" font-size="{{ 12 }}" fallback-glyph="ph-arrows-out-cardinal" hint-size="118px,24px"></dc-import>
+                    </div>
+                  </sc-if>
+                  <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this entry" onClick="{{ q.rename }}">✎</button>
+                  <span style="font-size:12.5px;white-space:nowrap;{{ q.statusStyle }}" title="{{ q.statusTip }}">{{ q.status }}</span>
+                  <span style="width:24px;flex:none;display:inline-flex;justify-content:center">
+                  <sc-if value="{{ q.canRemove }}" hint-placeholder-val="{{ true }}">
+                    <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" title="Remove this party from the queue" onClick="{{ q.remove }}">✕</button>
+                  </sc-if>
+                  </span>
+                </span>
+                <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex:1 1 100%;display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 14px;font-size:12.5px">
+                    <span class="text-muted">{{ q.changesHead }}</span>
+                    <sc-for list="{{ q.changes }}" as="c" hint-placeholder-count="2">
+                      <span style="text-wrap:pretty">· {{ c.text }}</span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        </sc-if>
+      </div>
+      <!-- The Run button sits right under Add to Queue (operator, 2026-09-21: "some people have been getting
+           confused about how to start a sim"). It used to live at the foot of the page beside Account buffs, a
+           long way from where the queue is built, and its gold alone was not finding it for everyone. -->
+    <sc-if value="{{ zone.queueSecOpen }}" hint-placeholder-val="{{ true }}">
+    <div data-tour="run" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <!-- ZONE-75: people were not finding how to start a run, so the button wears the brand's gold
+             (accent-2, the colour of the mark in the header) instead of sharing the accent every other control
+             uses. Nothing else on the page is this colour. -->
+        <sc-if value="{{ zone.runHere }}" hint-placeholder-val="{{ true }}">
+        <button class="btn" style="padding:5px 18px;font-size:14px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" disabled="{{ zone.runDisabled }}" onClick="{{ zone.run }}">{{ zone.runLabel }}</button>
+        </sc-if>
+        <sc-if value="{{ zone.stopHere }}" hint-placeholder-val="{{ false }}">
+          <button class="btn btn-ghost" style="padding:3px 10px;font-size:13px;flex:none" title="Stops every running party; they go back to waiting in the queue, and Simulate resumes them" onClick="{{ zone.stop }}">Stop</button>
+        </sc-if>
+        <!-- QUEUE-1: a party queued while others run starts at once by default; unticked, it waits for Simulate. -->
+        <label class="text-muted" style="display:flex;gap:6px;align-items:center;font-size:12.5px;cursor:pointer;margin:0" title="On: a party queued while a simulation is running starts at once. Off: it waits until you press Simulate again.">
+          <input type="checkbox" style="cursor:pointer;flex:none" checked="{{ zone.q.auto }}" onChange="{{ zone.q.toggleAuto }}"><span>Start queued parties right away</span>
+        </label>
+      </div>
+      <!-- Progress, asked for by players (2026-09-21): a run is silent between the click and its first row. The
+           bar moves on the estimate while the current candidates run and lands on each row as it arrives, so it
+           climbs steadily and never goes back. With the docked queue panel it is drawn there instead. -->
+      <sc-if value="{{ zone.runningHere }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:10px;align-items:center;align-self:stretch;max-width:520px">
+          <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ zone.progressPct }}" style="flex:1;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--color-accent-2-500) 16%, transparent)">
+            <div style="{{ zone.progressStyle }}"></div>
+          </div>
+          <span style="font-size:12.5px;font-variant-numeric:tabular-nums;flex:none;min-width:3.5ch;text-align:right;color:var(--color-accent-2-200)">{{ zone.progressLabel }}</span>
+        </div>
+        <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.runNote }}</div>
+      </sc-if>
+      <sc-if value="{{ zone.pinned }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-300)">
+          <span style="text-wrap:pretty">{{ zone.pinNote }}</span>
+          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Run on the Seed in the field instead — the run will not be directly comparable to the baseline" onClick="{{ zone.unpin }}">Use my own seed</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ zone.pinMiss }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-2-300)">
+          <span style="text-wrap:pretty">{{ zone.pinMissNote }}</span>
+          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Set every queued row to the hours the baseline ran it for, so the next run is pinned to it" onClick="{{ zone.matchBaselineHours }}">Match the baseline's hours</button>
+        </div>
+      </sc-if>
+      <!-- A run of an edited party is not a baseline, and until now nothing said so: the pin line simply never
+           appeared (operator, 2026-09-21, "the baseline text doesn't seem to be showing anymore"). -->
+      <sc-if value="{{ zone.noBase }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px" class="text-muted">
+          <span style="text-wrap:pretty">{{ zone.noBaseNote }}</span>
+          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Load that run's party as the import and pin its seed, so the next run is compared against it" onClick="{{ zone.useLastAsBaseline }}">Use it as the baseline</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ zone.stopped }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.stoppedNote }}</div>
+      </sc-if>
+      <sc-if value="{{ zone.hasRunError }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.runError }}</div>
+      </sc-if>
+    </div>
+    </sc-if>
+    </div>
+  </div>
 
   <!-- run options -->
   <div data-tour="pricing" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:var(--space-4) var(--space-6);align-items:start;padding-top:var(--space-2);border-top:1px solid var(--color-divider)">
@@ -870,7 +1009,7 @@
   <sc-if value="{{ view.results }}" hint-placeholder-val="{{ false }}">
   <!-- results: which run is being read, then that run -->
   <sc-if value="{{ zone.hasRuns }}" hint-placeholder-val="{{ false }}">
-    <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:var(--space-4)">
+    <div data-tour="runs" style="display:flex;flex-direction:column;gap:5px;margin-bottom:var(--space-4)">
       <div style="display:flex;gap:9px;align-items:baseline;flex-wrap:wrap">
         <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Runs</span>
         <span class="text-muted" style="font-size:12.5px">{{ zone.pickerNote }}</span>
@@ -880,17 +1019,22 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:3px;max-height:160px;overflow-y:auto;padding:2px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);background:var(--color-surface)">
         <sc-for list="{{ zone.runs }}" as="r" hint-placeholder-count="3">
-          <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding-right:6px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);flex:none;{{ r.style }}">
-            <button class="btn" onClick="{{ r.pick }}" style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:baseline;text-align:left;padding:5px 9px;border:none;background:transparent;min-width:0" style-hover="background:color-mix(in srgb, var(--color-text) 6%, transparent)">
-              <span style="font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.label }}</span>
-              <span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums;justify-self:end;white-space:nowrap">{{ r.sub }}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;padding-right:6px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);flex:none;{{ r.style }}">
+            <sc-if value="{{ r.editing }}" hint-placeholder-val="{{ false }}">
+              <input class="input" id="{{ r.nameId }}" style="min-height:27px;margin:2px 4px;padding:1px 6px;font-size:13.5px;min-width:0;box-sizing:border-box;flex:1 1 220px" maxlength="80" title="Name this saved run. Enter keeps it, Esc cancels." placeholder="{{ r.autoLabel }}" value="{{ r.nameDraft }}" onInput="{{ r.nameInput }}" onKeyDown="{{ r.nameKey }}" onBlur="{{ r.nameCommit }}">
+            </sc-if>
+            <sc-if value="{{ r.notEditing }}" hint-placeholder-val="{{ true }}">
+            <button class="btn" onClick="{{ r.pick }}" style="display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;justify-content:flex-start;text-align:left;padding:5px 9px;border:none;background:transparent;min-width:0;flex:1 1 260px" style-hover="background:color-mix(in srgb, var(--color-text) 6%, transparent)">
+              <span style="font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 150px">{{ r.label }}</span>
+              <span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.sub }}</span>
               <sc-if value="{{ r.mark }}" hint-placeholder-val="{{ false }}">
                 <span class="tag tag-outline" style="font-size:10.5px;flex:none">{{ r.mark }}</span>
               </sc-if>
             </button>
-            <div style="display:flex;gap:6px;align-items:center;flex:none">
+            </sc-if>
+            <div style="display:flex;gap:6px;align-items:center;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:100%;margin-left:auto">
               <sc-if value="{{ r.saved }}" hint-placeholder-val="{{ false }}">
-                <span class="tag tag-accent" style="font-size:10.5px;flex:none" title="Kept in this browser; manage it on the Saved tab">saved</span>
+                <span class="tag tag-accent" style="font-size:10.5px;flex:none" title="Kept in this browser until you forget it">saved</span>
               </sc-if>
               <sc-if value="{{ r.canSave }}" hint-placeholder-val="{{ false }}">
                 <button class="btn btn-secondary" style="padding:1px 9px;font-size:12.5px;flex:none" title="Keep this run for good. Unsaved runs are dropped 12 hours after the session they belong to, or whenever you clear them" onClick="{{ r.save }}">Save</button>
@@ -898,8 +1042,11 @@
               <sc-if value="{{ r.canSetup }}" hint-placeholder-val="{{ false }}">
                 <button class="btn btn-ghost" style="padding:1px 9px;font-size:12.5px;flex:none" title="Load this run's party, board and settings into Setup as the baseline, seed and hours pinned — change one thing and run to see what it was worth" onClick="{{ r.setup }}">Use as Baseline</button>
               </sc-if>
+              <sc-if value="{{ r.canRename }}" hint-placeholder-val="{{ false }}">
+                <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this run" onClick="{{ r.rename }}">✎</button>
+              </sc-if>
               <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}">
-                <button class="btn btn-ghost" style="padding:0 5px;font-size:12px;flex:none" title="Discard this run — it was never saved, so nothing is kept of it" onClick="{{ r.remove }}">✕</button>
+                <button class="btn btn-ghost" style="padding:0 5px;font-size:12px;flex:none" title="{{ r.removeTip }}" onClick="{{ r.remove }}">✕</button>
               </sc-if>
             </div>
           </div>
@@ -1298,7 +1445,7 @@
       </sc-if>
     </div>
   </sc-if>
-  <sc-if value="{{ zone.running }}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{ zone.runningHere }}" hint-placeholder-val="{{ false }}">
     <div class="card elev-sm" style="padding:var(--space-4);gap:6px">
       <div class="card-kicker">Simulating</div>
       <div style="font-size:14px">{{ zone.runNote }}</div>
@@ -1483,7 +1630,7 @@ class Component extends DCLogic {
     zoneActive: null,
     // Pirate Cove T2 is the board a party reaches for first, so every zone picker opens there rather than on
     // an empty select. An import that names its own zone still wins.
-    zoneList: null, zoneListError: null, zonePick: "/actions/combat/pirate_cove", zoneTier: 2, zoneCands: [], zoneTasks: {}, zoneSendNote: null,
+    zoneList: null, zoneListError: null, zonePick: "/actions/combat/pirate_cove", zoneTier: 2, zoneCands: [], zoneQueue: [], zoneQueueOpen: {}, zoneQueueInto: "", zoneQDrag: null, zoneQOver: null, zoneQueueEdit: null, zoneRunEdit: null, zoneAutoStart: true, zonePartyOpen: false, zoneZonesOpen: false, zoneQueueSecOpen: false, zoneTasks: {}, zoneSendNote: null,
     // Solo encounters (maxPartySize 1) are the long tail of the zone list and never what a party sims,
     // so the dropdown hides them until asked. They stay in the task-monster select regardless.
     zoneShowSingles: false,
@@ -1636,7 +1783,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=08a9d8228468").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=ddd90d1465c7").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1645,10 +1792,15 @@ class Component extends DCLogic {
     // from outside -- an upgrade or a levelling plan is an errand in the game, but a trigger value is a number
     // this page owns, and retyping twelve of them by hand is how they get mistyped.
     globalThis.addEventListener?.("zone-apply-triggers", this._onApplyTriggers = e => this.applyTunedTriggers(e.detail?.changes || []));
+    globalThis.addEventListener?.("zone-queue-search", this._onQueueSearch = e => this.queueZoneSearch(e.detail || {}));
     // The talisman set Talisman Stat Weighting found, put on its player here (2026-11-28, operator).
     globalThis.addEventListener?.("zone-apply-talismans", this._onApplyTalismans = e => this.applyFoundTalismans(e.detail || {}));
     // The walkthrough's demo party goes when the guide closes (Zones.dc.html asks through this event).
     globalThis.addEventListener?.("zone-demo-clear", this._onDemoClear = () => this.clearZoneParty());
+    // GUIDE-2: the walkthrough names the sections its step points into; they are shown open while it does, whatever
+    // the visitor has stored, and nothing is written to the preferences.
+    globalThis.addEventListener?.("zone-tour-open", this._onTourOpen = e => { const open = Object.fromEntries((e?.detail?.open || []).map(k => [k, true]));
+      if (JSON.stringify(open) !== JSON.stringify(this.state.zoneTourOpen || {})) this.setState({ zoneTourOpen: open }); });
   }
   // ——— The session, across a refresh ———
   // A refresh used to cost the imported party, every run of the session and the whole editor state, none of
@@ -1683,6 +1835,8 @@ class Component extends DCLogic {
         patch.zoneFormat = p.format || null;
       }
       if (Array.isArray(p.cands)) patch.zoneCands = p.cands;
+      if (Array.isArray(p.queue)) patch.zoneQueue = Component.zoneQueuePrune(p.queue.filter(q => q && Array.isArray(q.seated)).map(q => ({ ...q, status: q.status === "done" ? "done" : "waiting", done: 0 })));
+      if (typeof p.queueInto === "string") patch.zoneQueueInto = p.queueInto;
       if (p.tasks) patch.zoneTasks = p.tasks;
       if (Array.isArray(p.runLog)) patch.zoneRunLog = p.runLog;
       if (p.baseline) patch.zoneBaseline = p.baseline;
@@ -1704,23 +1858,25 @@ class Component extends DCLogic {
       : { ...r, candidates: [], derived: null, players: null, trimmed: true });
     const snap = { at: Date.now(), party: s.zoneParty || [], base: s.zoneBase || null,
       active: s.zoneActive || null, format: s.zoneFormat || null,
-      cands: s.zoneCands || [], tasks: s.zoneTasks || {}, runLog: log, baseline: s.zoneBaseline || null };
+      cands: s.zoneCands || [], queue: (s.zoneQueue || []).map(q => ({ ...q, status: q.status === "done" ? "done" : "waiting", done: 0 })), queueInto: s.zoneQueueInto || "", tasks: s.zoneTasks || {}, runLog: log, baseline: s.zoneBaseline || null };
     const put = payload => localStorage.setItem(Component.ZONE_SESSION_KEY, JSON.stringify(payload));
     try { put(snap); }
-    catch { try { put({ ...snap, runLog: log.slice(0, 1).map(r => ({ ...r, derived: null })) }); }
+    catch { try { put({ ...snap, runLog: log.slice(0, 1).map(r => ({ ...r, derived: null })), queue: snap.queue.map(q => ({ ...q, derived: null })) }); }
       catch { try { put({ ...snap, runLog: [] }); } catch (e) { console.warn("zone session not stored:", e?.message || e); } } }
   }
   componentDidUpdate() { this.queueZoneSession(); }
   componentWillUnmount() {
     if (this._onApplyTriggers) globalThis.removeEventListener?.("zone-apply-triggers", this._onApplyTriggers);
+    if (this._onQueueSearch) globalThis.removeEventListener?.("zone-queue-search", this._onQueueSearch);
     if (this._onApplyTalismans) globalThis.removeEventListener?.("zone-apply-talismans", this._onApplyTalismans);
-    if (this._onDemoClear) globalThis.removeEventListener?.("zone-demo-clear", this._onDemoClear); clearTimeout(this._sessionT); clearTimeout(this._zoneAutoT); clearInterval(this._zoneTicker); this.writeZoneSession(); }
+    if (this._onDemoClear) globalThis.removeEventListener?.("zone-demo-clear", this._onDemoClear);
+    if (this._onTourOpen) globalThis.removeEventListener?.("zone-tour-open", this._onTourOpen); clearTimeout(this._sessionT); clearTimeout(this._zoneAutoT); clearInterval(this._zoneTicker); this.writeZoneSession(); }
   // The run settings — hours, seed, server lag, wave delay, the pricing block and whether Advanced is open —
   // describe how this visitor measures, not what they are measuring, so they outlive a refresh. Only these keys
   // are read back: an unknown key in storage from an older build is ignored rather than restored into state.
   static ZONE_PREFS_KEY = "gts.zone.prefs.v1";
   static ZONE_PREFS_FIELDS = ["zoneHours", "zoneSeed", "zoneWaveMs", "zoneAdv",
-    "zonePricing", "zoneConcOverride", "zonePriceOpen", "zoneBuffsOpen"];
+    "zonePricing", "zoneConcOverride", "zonePriceOpen", "zoneBuffsOpen", "zoneAutoStart", "zonePartyOpen", "zoneZonesOpen", "zoneQueueSecOpen"];
   loadZonePrefs() {
     try { const p = JSON.parse(localStorage.getItem(Component.ZONE_PREFS_KEY) || "null");
       if (!p || typeof p !== "object") return;
@@ -1741,6 +1897,24 @@ class Component extends DCLogic {
     try {
       const s = this.state, set = patch => this.setState(patch);
       const out = { zone: this.zoneVals(s, set), view: this.viewFlags() };
+      // QUEUE-6: the public site draws the queue as a docked panel on every tab, and this component's own tree is
+      // hidden off its tabs -- so the queue's view (rows, handlers, Simulate/Stop, progress) is reported up whenever
+      // anything in it changes. The signature is the guard: the parent re-renders this component in turn.
+      if (this.props.onSimRuns) { const n = (out.zone.runs || []).length, on = Component.zoneSimRunning(s), sent = `${n}|${on ? 1 : 0}`;
+        if (sent !== this._simRunsSent) { this._simRunsSent = sent; Promise.resolve().then(() => this.props.onSimRuns?.({ count: n, running: on })); } }
+      if (this.props.onQueue) {
+        const z = out.zone, Q = s.zoneQueue || [];
+        if (Q !== this._dockQ) { this._dockQ = Q; this._dockN = (this._dockN || 0) + 1; }
+        const sig = [this._dockN, s.zoneQDrag, s.zoneQOver, JSON.stringify(s.zoneQueueOpen || {}), JSON.stringify(s.zoneQueueEdit || 0), z.q.into, z.q.clearLabel, z.runLabel, z.runDisabled, z.running,
+          z.progressPct, z.runNote, z.stopped, Component.zoneSimRunning(s), globalThis.document?.documentElement?.lang || "",
+          // what the rows say: names arrive with the catalogue, after a restored queue was first reported
+          (z.q.items || []).map(x => `${x.label}~${x.sub}~${x.status}`).join("^")].join("|");
+        if (sig !== this._dockSig) { this._dockSig = sig;
+          const dock = { q: z.q, counts: { waiting: Q.filter(x => x.status === "waiting").length, running: Q.filter(x => x.status === "running").length, total: Q.length },
+            run: z.run, runLabel: z.runLabel, runDisabled: z.runDisabled, running: !!z.running, simRunning: Component.zoneSimRunning(s), stop: z.stop,
+            progressPct: z.progressPct, progressStyle: z.progressStyle, progressLabel: z.progressLabel, runNote: z.runNote, stopped: z.stopped, stoppedNote: z.stoppedNote };
+          Promise.resolve().then(() => this.props.onQueue?.(dock)); }
+      }
       // Nothing is fetched until the tab is first shown. The full application mounts this from its first render
       // (so the party, the edits and the last run survive a trip through the other tabs) and passes active=false
       // until the tab is picked; from then on these are the gates the tab has always used — one request each,
@@ -2121,102 +2295,344 @@ class Component extends DCLogic {
       this.setState({ zoneMarketBusy: false, zoneMarketMsg: Component.t("Could not reach the price feed.") });
     }
   }
-  async runZoneSim() {
-    // Prices no older than 59 minutes at run time (operator, 2026-09-21: a run priced on an 8 h old feed). The
-    // feed publishes about hourly; a forced refresh fetches it and the run's own market lookup then reads the
-    // fresh copy (the loader's minute memo holds it). If the feed cannot be reached the run goes ahead on the
-    // copy it has, and the Pricing panel says so.
-    if (this.client?.zoneMarketRefresh) {
-      const m = this.state.zoneMarket;
-      const age = m?.timestamp ? Date.now() - Number(m.timestamp) : Infinity;
-      if (age > 59 * 60e3) await this.refreshZoneMarket();
-    }
+  // QUEUE-1 (operator, 2026-12-03): the queue holds PARTY SETUPS, not zones. "Queue this party" freezes the Setup
+  // page's party as it stands (every player's gear, abilities, food, levels, offsets, seating and task monster) together
+  // with the zones selected at that moment; each entry runs as one run, logged and titled by its changes like a run
+  // always was. The party stays editable while entries run, so a string of small changes can be queued one after
+  // another without waiting for the previous one to finish. Entries share the worker pool: the pool takes jobs in
+  // the order they were handed in, so a later entry's zones run as lanes free up.
+  zoneQueueItem() {
+    const s = this.state, seated = this.zoneActiveParty(s), t = this.zoneRunTitle(seated);
+    const clone = x => (x == null ? x : JSON.parse(JSON.stringify(x)));
+    return { id: `q${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at: Date.now(),
+      title: t.title, count: t.count,
+      who: seated.map((q, k) => q?.record?.name || Component.tf("Player {n}", { n: k + 1 })).join(", "),
+      seated: clone(seated), cands: (s.zoneCands || []).map(c => ({ ...c })), tasks: { ...(s.zoneTasks || {}) },
+      derived: clone(s.zoneDerived), buffs: clone(s.zoneBuffs), status: "waiting", done: 0, total: (s.zoneCands || []).length };
+  }
+  queueZoneParty() {
     const s = this.state;
-    const all = (s.zoneCands || []).slice();
-    // Only the party is simulated — benched imports stay in the editor and are not sent.
-    const players = this.zoneActiveParty(s).map(p => ({ ...p, record: { ...p.record, taskMonsterHrid: s.zoneTasks[p.record?.name] || null } }));
-    // The headline belongs to the party as it was when Run was pressed: the form stays editable while a run is in
-    // flight, and an edit made meanwhile describes the next run, not this one. Snapshotted here, read at log time.
-    const seatedAtStart = this.zoneActiveParty(s);
-    const tStart = this.zoneRunTitle(seatedAtStart);
-    this._runMeta = { title: tStart.title, count: tStart.count,
-      who: seatedAtStart.map((q, k) => q?.record?.name || Component.tf("Player {n}", { n: k + 1 })).join(", ") };
+    if (!(s.zoneCands || []).length || !this.zoneActiveParty(s).length) return;
+    const item = this.zoneQueueItem();
+    // QUEUE-4: the "into" picker beside the button files the entry under a baseline (it sticks until changed).
+    const into = this.zoneQueueIntoRoot();
+    if (into) item.parent = into;
+    this.setState(st => ({ zoneQueue: [...(st.zoneQueue || []), item] }), () => {
+      // Queued while entries are running: it joins them at once, unless the toggle beside Simulate says to wait.
+      if (this._zoneRunningIds?.size && !this._zoneStopped && this.state.zoneAutoStart !== false) this.startZoneItem(item.id);
+    });
+  }
+  // QUEUE-8 (operator, 2026-12-03): what a queue row is called. A name the user typed wins. A party under a baseline
+  // is named by what it changes FROM THAT BASELINE (it inherits the rest), so moving it re-names it; an entry on its
+  // own keeps the title it was queued with (its changes from the import).
+  zoneItemLabel(x, queue) {
+    if (x.name) return x.name;
+    if (x.kind === "search") return [Component.t("Optimizer"), Component.t(String(x.title || "")), x.where, x.who0 || Component.t("whole party")].filter(Boolean).join(" \u00b7 ");
+    const root = Component.zoneQueueRoot(x, queue);
+    if (root && root.kind !== "search") { const d = this.zoneRunTitle(x.seated, root.seated); return d.count ? d.title : Component.t("Same as the baseline"); }
+    return x.title === "Baseline" ? Component.t("Party as imported") : Component.t(String(x.title || ""));
+  }
+  zoneRenameItem(id, text) {
+    const Q = this.state.zoneQueue || [], x = Q.find(q => q.id === id);
+    if (!x) return this.setState({ zoneQueueEdit: null });
+    const auto = this.zoneItemLabel({ ...x, name: null }, Q), name = String(text || "").trim().slice(0, 80);
+    this.setState(st => ({ zoneQueueEdit: null, zoneQueue: (st.zoneQueue || []).map(q => (q.id === id ? { ...q, name: name && name !== auto ? name : null } : q)) }));
+  }
+  // The baseline the "into" picker names, if it is still in the queue (a search is never a baseline).
+  zoneQueueIntoRoot() {
+    const s = this.state;
+    return s.zoneQueueInto && (s.zoneQueue || []).some(q => q.id === s.zoneQueueInto && !q.parent && q.kind !== "search") ? s.zoneQueueInto : "";
+  }
+  // QUEUE-7 (operator, 2026-12-03): the queue takes Optimize searches. The page shell sends the tool's request as it
+  // stands (`run`: which search; `body`: the request, the party frozen in it; `tool`/`where`/`who`: what the row says).
+  // Filed under a baseline, the search runs on THAT party when it starts, not the one frozen here -- so moving it
+  // between trees changes whose party it measures. The shell runs it (zone-search-run); searches go one at a time,
+  // since each fills the lanes and its answer lands in its tool's one set of results.
+  // QUEUE-14: `instant` is a tool's own Run button -- the search goes to the TOP of the queue, on its own, ahead of
+  // everything in lane priority, and starts now (after the search that is running, if one is).
+  queueZoneSearch({ run, body, tool, where, who, instant = false }) {
+    if (!run || !body) return;
+    const into = instant ? "" : this.zoneQueueIntoRoot(), Q0 = this.state.zoneQueue || [];
+    const item = { id: `q${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at: instant && Q0.length ? Math.min(...Q0.map(x => x.at || 0)) - 1 : Date.now(), kind: "search",
+      search: { run, body }, title: String(tool || "Search"), where: String(where || ""), who0: String(who || ""), count: 1, who: "", seated: [], cands: [], tasks: {},
+      derived: null, buffs: null, status: "waiting", done: 0, total: 1, parent: into || null };
+    this.setState(st => ({ zoneQueue: instant ? [item, ...(st.zoneQueue || [])] : [...(st.zoneQueue || []), item] }), () => {
+      if (instant || (this._zoneRunningIds?.size && !this._zoneStopped && this.state.zoneAutoStart !== false)) this.startZoneItem(item.id);
+    });
+  }
+  async startZoneSearch(id, item0) {
+    this._zoneSearchWant = this._zoneSearchWant || new Set();
+    if (this._zoneSearchBusy) { this._zoneSearchWant.add(id); return; }   // it starts when the running search ends
+    this._zoneSearchBusy = id; this._zoneSearchWant.delete(id);
+    this._zoneBatch.set(id, { done: 0, total: 1 }); this._zoneRunningIds.add(id);
+    this.zonePatchItem(id, { status: "running", done: 0, total: 1, error: null });
+    const root = Component.zoneQueueRoot(item0, this.state.zoneQueue || []);
+    const body = { ...item0.search.body };
+    if (root && (root.seated || []).length) {
+      body.players = root.seated.map(p => ({ ...p, record: { ...p.record, taskMonsterHrid: (root.tasks || {})[p.record?.name] || null } }));
+      if (root.buffs) body.accountBuffs = root.buffs;
+    }
+    const ctl = { abort: null, taken: false, stopped: () => !!this._zoneStopped };
+    this._zoneStreams.set(id, { abort: () => ctl.abort?.() });
+    const out = await new Promise(resolve => {
+      globalThis.dispatchEvent?.(new CustomEvent("zone-search-run", { detail: { id, run: item0.search.run, body, priority: item0.at, ctl, done: resolve, name: (this.state.zoneQueue || []).find(x => x.id === id)?.name || item0.name || "" } }));
+      if (!ctl.taken) resolve({ error: Component.t("This page has no Optimize tools to run a queued search.") });
+    });
+    this._zoneStreams?.delete(id); this._zoneRunningIds?.delete(id); this._zoneSearchBusy = null;
+    const stopped = !!out?.stopped || !!this._zoneStopped, error = out?.error || null;
+    this.zonePatchItem(id, !stopped && !error ? { status: "gone" } : { status: "waiting", done: 0, error });
+    this.setState(st => ({ zoneQueue: Component.zoneQueuePrune(st.zoneQueue), ...(error ? { zoneRunError: error } : {}) }));
+    // The next search that was asked to start, in the order shown. A Stop ends the line.
+    if (stopped) { this._zoneSearchWant.clear(); return; }
+    const next = Component.zoneQueueOrdered(this.state.zoneQueue || []).find(q => q.id !== id && q.kind === "search" && q.status === "waiting" && this._zoneSearchWant.has(q.id));
+    if (next) this.startZoneItem(next.id);
+  }
+  // Simulate: every waiting entry starts. With nothing waiting, the party as it stands is queued first, so the
+  // plain path -- import, pick zones, Simulate -- is still one press.
+  runZoneQueue() {
+    const s = this.state;
+    const add = (s.zoneQueue || []).some(q => q.status === "waiting") ? [] : [this.zoneQueueItem()].filter(q => q.cands.length && q.seated.length);
+    this.setState(st => ({ zoneQueue: [...(st.zoneQueue || []), ...add] }), () => {
+      // In the order shown: each baseline ahead of the parties compared with it.
+      const ids = Component.zoneQueueOrdered(this.state.zoneQueue || []).filter(q => q.status === "waiting").map(q => q.id);
+      for (const id of ids) this.startZoneItem(id);
+    });
+  }
+  // QUEUE-4 (operator, 2026-12-03): baseline TREES. Dropping one entry onto another makes the target a baseline and
+  // files the dragged entry under it (indented); dropping onto a child joins that child's tree. Every entry of a tree
+  // is read against its root and shares the root's seed, so the root keeps its place (greyed, "done") after its run
+  // until the last entry under it has finished. An entry on its own behaves as before: the party as imported is
+  // the baseline of the batch. `parent` is the root's id (one level only); `run` is a root's pinned run id + seed.
+  // A party is being simulated. An Optimize search running alone is the queue at work, but not a simulation run.
+  static zoneSimRunning(s) {
+    const Q = s.zoneQueue || [];
+    return !!s.zoneRunning && !(Q.some(q => q.status === "running") && Q.every(q => q.status !== "running" || q.kind === "search"));
+  }
+  static zoneQueueRoot(q, queue) { return q?.parent ? (queue || []).find(x => x.id === q.parent) || null : null; }
+  static zoneQueueOrdered(queue) {
+    const Q = queue || [], roots = Q.filter(q => !q.parent || !Q.some(x => x.id === q.parent));
+    return roots.flatMap(r => [r, ...Q.filter(x => x.parent === r.id)]);
+  }
+  static zoneQueueHasKids(id, queue) { return (queue || []).some(x => x.parent === id && x.status !== "gone"); }
+  // Finished entries leave; a child whose root left stands alone; a finished root stays only while it has children.
+  static zoneQueuePrune(queue) {
+    let Q = (queue || []).filter(x => x.status !== "gone");
+    Q = Q.map(x => (x.parent && !Q.some(y => y.id === x.parent) ? { ...x, parent: null } : x));
+    return Q.filter(x => x.status !== "done" || Q.some(y => y.parent === x.id));
+  }
+  // Move a waiting entry: under `targetId`'s tree, or on its own with no target. Dropped onto one of its own
+  // children, that child becomes the root of the tree instead.
+  zoneMoveItem(id, targetId) {
+    this.setState(st => {
+      const Q = st.zoneQueue || [], a = Q.find(x => x.id === id);
+      if (!a || a.status !== "waiting") return null;
+      if (!targetId) return a.parent ? { zoneQueue: Q.map(x => (x.id === id ? { ...x, parent: null } : x)) } : null;
+      const t = Q.find(x => x.id === targetId);
+      if (!t || t.id === id || (t.kind === "search" && !t.parent)) return null;   // a search is never a baseline
+      // Entries already running were seeded from this root; it cannot become someone's child under them.
+      if (Q.some(x => x.parent === id && x.status !== "waiting")) return null;
+      const root = t.parent && Q.some(x => x.id === t.parent) ? t.parent : t.id;
+      this._zoneRootPins?.delete(id);
+      if (root === id) {
+        if (t.status !== "waiting") return null;
+        return { zoneQueue: Q.map(x => (x.id === t.id ? { ...x, parent: null } : x.id === id ? { ...x, parent: t.id, run: null } : x.parent === id ? { ...x, parent: t.id } : x)) };
+      }
+      if (a.parent === root) return null;
+      return { zoneQueue: Q.map(x => (x.id === id ? { ...x, parent: root, run: null } : x.parent === id ? { ...x, parent: root } : x)) };
+    }, () => {
+      // An entry filed under a root that has already run turns that run into a baseline in the log.
+      const Q = this.state.zoneQueue || [];
+      const ids = new Set(Q.filter(q => q.status === "done" && q.run?.runId && Q.some(x => x.parent === q.id)).map(q => q.run.runId));
+      if ([...ids].some(r => (this.state.zoneRunLog || []).some(e => e.id === r && !e.isBaseline)))
+        this.setState(st => ({ zoneRunLog: (st.zoneRunLog || []).map(e => (ids.has(e.id) ? { ...e, isBaseline: true, basedOn: null } : e)) }));
+    });
+  }
+  // QUEUE-11 (operator, 2026-12-03): the order inside a tree is the user's to set, and so is the order of the trees.
+  // The queue's order IS the array's (baselines in array order, each one's entries in array order under it), and an
+  // entry's `at` is its lane priority -- so after a reorder the same timestamps are dealt out again in the order shown.
+  static zoneQueueRetime(Q) {
+    const ord = Component.zoneQueueOrdered(Q), ats = ord.map(x => x.at || 0).sort((a, b) => a - b), at = new Map(ord.map((x, i) => [x.id, ats[i]]));
+    return Q.map(x => (at.has(x.id) && at.get(x.id) !== x.at ? { ...x, at: at.get(x.id) } : x));
+  }
+  // A waiting entry takes `targetId`'s place among its siblings (the entries under one baseline, or the baselines
+  // themselves): it lands after the target when it came from above, before it when it came from below. With the
+  // target its own baseline it goes first under it.
+  zoneReorderItem(id, targetId, before = false) {
+    this.setState(st => {
+      const Q = Component.zoneQueueOrdered(st.zoneQueue || []), a = Q.find(x => x.id === id), t = Q.find(x => x.id === targetId);
+      if (!a || !t || a.id === t.id || a.status !== "waiting") return null;
+      const up = x => (x.parent && Q.some(y => y.id === x.parent) ? x.parent : null);
+      const rest = Q.filter(x => x.id !== id);
+      let at = -1;
+      if (up(a) === t.id) at = rest.findIndex(x => x.parent === t.id);                       // first under its baseline
+      else if (up(a) === up(t)) at = rest.indexOf(t) + (!before && Q.indexOf(a) < Q.indexOf(t) ? 1 : 0);   // the sibling's place
+      if (at < 0) return null;
+      const next = Component.zoneQueueOrdered([...rest.slice(0, at), a, ...rest.slice(at)]);
+      if (next.every((x, i) => x === Q[i])) return null;
+      return { zoneQueue: Component.zoneQueueRetime(next) };
+    });
+  }
+  // One step up or down among its siblings (the arrow buttons: a touch screen does not drag).
+  zoneStepItem(id, dir) {
+    const Q = this.state.zoneQueue || [], ord = Component.zoneQueueOrdered(Q), a = ord.find(x => x.id === id);
+    if (!a) return;
+    const root = Component.zoneQueueRoot(a, Q);
+    const sibs = root ? ord.filter(x => x.parent === root.id) : ord.filter(x => !Component.zoneQueueRoot(x, Q));
+    const t = sibs[sibs.indexOf(a) + dir];
+    if (t) this.zoneReorderItem(id, t.id);
+  }
+  // A drop: inside its own tree it is a reorder; anywhere else it files the entry under that tree -- and, dropped on
+  // one of that tree's entries rather than its baseline, at that entry's place.
+  zoneDropItem(id, targetId) {
+    const Q = this.state.zoneQueue || [], a = Q.find(x => x.id === id), t = Q.find(x => x.id === targetId);
+    if (!a || !t || a.id === t.id) return;
+    const up = x => (x.parent && Q.some(y => y.id === x.parent) ? x.parent : null);
+    if (up(a) && (up(a) === up(t) || up(a) === t.id)) return this.zoneReorderItem(id, targetId);
+    this.zoneMoveItem(id, targetId);
+    if (up(t) && up(t) !== id) this.zoneReorderItem(id, targetId, true);
+  }
+  // The seed and wave delay a run of this board would use now: the board's baseline pin, then the Advanced override.
+  zonePinFor(cands, hours) {
+    const s = this.state, out = { seed: Math.floor(Number(s.zoneSeed) || 1) || 1, wave: null };
+    const bl = s.zoneBaseline;
+    if (bl && bl.board === this.zoneBoardSig(cands, hours)) { out.seed = bl.seed; if (bl.wave > 0) out.wave = bl.wave; }
+    // ZONE-50: the WHOLE gap in ms. Empty leaves the kernel's measured table alone, so nothing is sent.
+    const waveRaw = String(s.zoneWaveMs ?? "").trim(), waveMs = Number(waveRaw);
+    if (waveRaw !== "" && Number.isFinite(waveMs)) out.wave = waveMs;
+    return out;
+  }
+  // A root's run id and dice, fixed the first time it or one of its children starts, so both read the same.
+  zoneRootPin(root) {
+    this._zoneRootPins = this._zoneRootPins || new Map();
+    let pin = root.run || this._zoneRootPins.get(root.id);
+    if (!pin) {
+      const hours = Number(this.state.zoneHours) || 1000;
+      pin = { runId: `r${Date.now().toString(36)}${root.id.slice(-4)}`, board: this.zoneBoardSig(root.cands, hours), ...this.zonePinFor(root.cands, hours) };
+      this._zoneRootPins.set(root.id, pin);
+    }
+    return pin;
+  }
+  zonePatchItem(id, patch) {
+    // The batch's progress is counted apart from the queue: a finished entry leaves the queue, its sims still count.
+    const b = this._zoneBatch?.get(id);
+    if (b && patch && typeof patch === "object") {
+      if (patch.status === "waiting") { b.done = 0; b.total = 0; }
+      else { if (patch.done != null) b.done = patch.done; if (patch.total != null) b.total = patch.total; if (patch.status === "gone" || patch.status === "done") b.done = b.total; } }
+    this.setState(st => {
+      const queue = (st.zoneQueue || []).map(q => (q.id === id ? { ...q, ...(typeof patch === "function" ? patch(q) : patch) } : q));
+      const running = queue.some(q => q.status === "running");
+      // Progress is the batch's: every entry started since the queue was last idle.
+      const parts = [...(this._zoneBatch?.values() || [])];
+      return { zoneQueue: queue, zoneRunning: running,
+        zoneProgress: running ? { done: parts.reduce((a, p) => a + p.done, 0), total: parts.reduce((a, p) => a + p.total, 0), estimatedSeconds: null } : null };
+    });
+  }
+  async startZoneItem(id) {
+    const item0 = (this.state.zoneQueue || []).find(q => q.id === id);
+    if (!item0 || item0.status !== "waiting" || this._zoneRunningIds?.has(id)) return;
+    // Counted on the instance, not in state: Simulate starts several entries in one tick, before any setState lands.
+    if (!this._zoneRunningIds?.size) {   // a new batch
+      this._zoneRunningIds = new Set(); this._zoneBatchBase = null;
+      this._zoneBatch = new Map(); this._zoneStopped = false; this._zoneLive = null; this._zoneStreams = new Map();
+      this.startZoneTicker();
+      this.setState({ zoneRunError: null, zoneOpen: 0 });
+    }
+    if (item0.kind === "search") return this.startZoneSearch(id, item0);
+    this._zoneBatch.set(id, { done: 0, total: item0.cands.length }); this._zoneRunningIds.add(id);
+    // QUEUE-4: a child needs its root's run id and seed, so a waiting root starts first.
+    const Q0 = this.state.zoneQueue || [], root0 = Component.zoneQueueRoot(item0, Q0);
+    if (root0 && root0.status === "waiting") this.startZoneItem(root0.id);
+    const pin = this.zoneRootPin(root0 || item0);
+    this.zonePatchItem(id, { status: "running", done: 0, total: item0.cands.length, error: null, ...(root0 ? {} : { run: pin }) });
+    // Prices no older than 59 minutes at run time (operator, 2026-09-21: a run priced on an 8 h old feed). One
+    // refresh serves every entry that starts while it is in flight.
+    if (this.client?.zoneMarketRefresh) {
+      const m = this.state.zoneMarket, age = m?.timestamp ? Date.now() - Number(m.timestamp) : Infinity;
+      if (age > 59 * 60e3) { this._zoneMarketP = this._zoneMarketP || this.refreshZoneMarket().finally(() => { this._zoneMarketP = null; }); await this._zoneMarketP; }
+    }
+    if (this._zoneStopped) { this._zoneRunningIds.delete(id); this.zonePatchItem(id, { status: "waiting", done: 0 }); return; }
+    const s = this.state, item = (s.zoneQueue || []).find(q => q.id === id) || item0;
+    const all = item.cands.slice();
+    // Only the party is simulated -- benched imports stay in the editor and are not sent.
+    const players = item.seated.map(p => ({ ...p, record: { ...p.record, taskMonsterHrid: item.tasks[p.record?.name] || null } }));
     const pricing = { ...Component.ZONE_PRICE_DEFAULTS, ...s.zonePricing };
     if (!s.zoneConcOverride) delete pricing.drinkConcentration;   // the server reads it off the pouch
     const body = { players, candidates: all, hours: Number(s.zoneHours) || 1000,
-      seed: Math.floor(Number(s.zoneSeed) || 1) || 1, pricing, accountBuffs: s.zoneBuffs };
-    // Pinned to this board's baseline: same seed. A single upgrade moves XP by a fraction of a percent, so a
-    // run measured on other seeds or over other hours cannot be subtracted from the baseline — the difference
-    // would be mostly variance. The hours are part of the board now (each row carries its own), so a board
-    // that matches already runs every row for the hours the baseline did; only the seed is left to pin. The
-    // pin is shown next to Run, and can be dropped there.
-    const bl = s.zoneBaseline;
-    if (bl && bl.board === this.zoneBoardSig(all, body.hours)) { body.seed = bl.seed;
-      // The wave delay scales every rate, so it is pinned with the seed and the hours: a pinned run that
-      // changed it would show a difference that is not the loadout's.
-      if (bl.wave > 0) body.waveTransitionDelayMs = bl.wave; else delete body.waveTransitionDelayMs; }
-    // ZONE-50: the WHOLE gap in ms. Empty is not "no delay" — it leaves the kernel's measured table alone, so
-    // nothing is sent. Time between waves, not time inside a fight.
-    const waveRaw = String(s.zoneWaveMs ?? "").trim(), waveMs = Number(waveRaw);
-    if (waveRaw !== "" && Number.isFinite(waveMs)) body.waveTransitionDelayMs = waveMs;
-    this.startZoneTicker();
+      seed: Math.floor(Number(s.zoneSeed) || 1) || 1, pricing, accountBuffs: item.buffs || s.zoneBuffs };
+    // Pinned: a tree's entries use their root's seed (and wave delay); a root or a lone entry uses its board's
+    // baseline, so a change is read against the same dice.
+    const sig = this.zoneBoardSig(all, body.hours), sameBoard = pin.board === sig;
+    const dice = sameBoard ? pin : this.zonePinFor(all, body.hours);
+    body.seed = dice.seed;
+    if (dice.wave != null) body.waveTransitionDelayMs = dice.wave;
+    const runId = root0 ? `r${Date.now().toString(36)}${id.slice(-4)}` : pin.runId;
+    // A lone unedited party is the batch's baseline, as before trees.
+    if (!root0 && item.count === 0 && !Component.zoneQueueHasKids(id, Q0)) this._zoneBatchBase = { runId, board: sig };
+    const meta = { ...item, runId };
+    // Whether a root is a baseline is settled when it finishes: entries may be filed under it while it runs.
+    const settleMeta = () => {
+      const Qn = this.state.zoneQueue || [], me = Qn.find(x => x.id === id) || item, rootNow = Component.zoneQueueRoot(me, Qn);
+      if (me.name) meta.title = me.name;
+      else if (rootNow?.name) { const d = this.zoneRunTitle(me.seated, rootNow.seated); meta.title = d.count ? `${rootNow.name} + ${d.title}` : `${rootNow.name} (${Component.t("same party")})`; }
+      if (root0) { meta.asBaseline = false; meta.basedOn = sameBoard ? pin.runId : null; return; }
+      const kids = Component.zoneQueueHasKids(id, this.state.zoneQueue) || (this.state.zoneRunLog || []).some(e => e.basedOn === runId);
+      meta.asBaseline = kids || item.count === 0;
+      meta.basedOn = kids ? null : item.count !== 0 && this._zoneBatchBase?.board === sig ? this._zoneBatchBase.runId : undefined;
+    };
+    // RESULTS-4: Results holds finished runs only. The first entry to start is the one Results turns to WHEN IT
+    // FINISHES; until then the page keeps showing what it showed, and progress is the queue panel's.
+    if (!this._zoneLive) this._zoneLive = id;
+    const live = () => this._zoneLive === id;
+    let R = null;
+    // An entry leaves the queue only once its run is on the Results page (operator, 2026-12-03). A Stop or an error
+    // puts it back to waiting, nothing logged, so Simulate later resumes the queue as it was.
+    const finish = (res, { stopped = false, error = null } = {}) => {
+      const list = (res?.candidates || []).filter(Boolean);
+      const complete = !stopped && !error && !res?.stopped && list.length > 0;
+      const finished = complete ? { ...res, candidates: list, stopped: false } : null;
+      if (finished) { settleMeta(); this.logZoneRun(finished, meta); if (live() || !this._zoneLive) this.setState({ zoneResult: finished, zoneOpen: 0 }); }
+      if (live()) this._zoneLive = null;
+      this._zoneStreams?.delete(id); this._zoneRunningIds?.delete(id);
+      // A finished root with entries still under it stays (done) so they keep its seed and link.
+      const keep = complete && !root0 && Component.zoneQueueHasKids(id, this.state.zoneQueue);
+      this.zonePatchItem(id, complete ? { status: keep ? "done" : "gone" } : { status: "waiting", done: 0, error });
+      this.setState(st => ({ zoneQueue: Component.zoneQueuePrune(st.zoneQueue), ...(error ? { zoneRunError: error } : {}) }));
+      if (finished) this.props.onResults?.();
+      // The pace is learned only from an entry that had the lanes to itself.
+      if (finished && this._zoneBatch?.size === 1) this.recordZonePace({ seconds: (Number(finished.ms) || 0) / 1000, laneHours: Component.laneHours(all.map(c => Component.rowHours(c, body.hours)), this.zoneLanes()) });
+    };
     if (!this.client.zoneRunStream) {   // a server older than ZONE-P7: one plain request, no rows until the end
-      this.setState({ zoneRunning: true, zoneRunError: null, zoneProgress: null });
-      try { const r = await this.client.zoneRun(body);
-        this.setState({ zoneRunning: false, zoneResult: r, zoneOpen: 0 });
-        this.logZoneRun(r);
-        this.props.onResults?.();
-        this.recordZonePace({ seconds: (Number(r?.ms) || 0) / 1000, laneHours: Component.laneHours(all.map(c => Component.rowHours(c, body.hours)), this.zoneLanes()) });
-      } catch (e) { this.setState({ zoneRunning: false, zoneRunError: `${e.message || e}`.replace(/^\d{3}\s*/, "") }); }
+      try { finish(await this.client.zoneRun(body)); }
+      catch (e) { finish(null, { error: `${e.message || e}`.replace(/^\d{3}\s*/, "") }); }
       return;
     }
     // The work bound decides the request count: one for any ordinary board, several only when
     // candidates × hours exceeds maxCandidateHours. Row indices are offset so the table keeps queue order.
     const LIM = { ...Component.ZONE_LIMIT_DEFAULTS, ...(s.zoneLimits || {}) };
     const starts = []; { let o = 0; for (const g of this.zoneChunks(LIM, all, body.hours)) { starts.push([o, g]); o += g.length; } }
-    this.setState({ zoneRunning: true, zoneRunError: null, zoneResult: null, zoneOpen: 0,
-      zoneProgress: { done: 0, total: all.length, estimatedSeconds: null } });
-    this._zoneStopped = false;
     try { let tail = null;
       for (const [offset, group] of starts) {
         if (this._zoneStopped) break;
-        const stream = this.client.zoneRunStream({ ...body, candidates: group }, {
-          // head lands before the first candidate runs: the envelope the table reads, with empty rows to fill.
-          onHead: h => this.setState(st => ({
-            zoneResult: offset > 0 && st.zoneResult ? st.zoneResult : { ...h, candidates: new Array(all.length).fill(null) },
-            zoneProgress: { ...(st.zoneProgress || {}), total: all.length,
-              estimatedSeconds: offset > 0 ? (st.zoneProgress?.estimatedSeconds ?? null)
-                : (h.estimatedSeconds != null ? h.estimatedSeconds * starts.length : null) } })),
-          // Rows arrive in completion order; `index` is the row's place in its request, offset back to the queue.
-          onRow: m => this.setState(st => { const R = st.zoneResult || { candidates: new Array(all.length).fill(null) };
-            const list = (R.candidates || []).slice();
-            list[offset + m.index] = m.candidate;
-            return { zoneResult: { ...R, candidates: list },
-              zoneProgress: { ...(st.zoneProgress || {}), done: list.filter(Boolean).length, total: all.length } }; }) });
-        this._zoneStream = stream;
+        const stream = this.client.zoneRunStream({ ...body, candidates: group }, { priority: item.at,
+          onHead: h => { R = offset > 0 && R ? R : { ...h, candidates: new Array(all.length).fill(null) }; },
+          // Rows arrive in completion order; `index` is the row's place in its request, offset back to the board.
+          onRow: m => { const list = (R?.candidates || new Array(all.length).fill(null)).slice(); list[offset + m.index] = m.candidate;
+            R = { ...(R || {}), candidates: list };
+            this.zonePatchItem(id, { done: list.filter(Boolean).length }); } });
+        this._zoneStreams?.set(id, stream);
         const t = await stream.done;
         tail = { ms: (tail?.ms || 0) + (t?.ms || 0), evaluated: (tail?.evaluated || 0) + (t?.evaluated || 0), stopped: !!t?.stopped };
         if (t?.stopped) break;
       }
-      let finished = null;
-      this.setState(st => { const R = st.zoneResult || {};
-        // Candidates never started (a Stop) simply never arrived — drop the empty slots rather than show gaps.
-        const list = (R.candidates || []).filter(Boolean);
-        finished = { ...R, candidates: list, ms: tail?.ms ?? R.ms ?? null,
-          evaluated: tail?.evaluated ?? list.length, stopped: !!tail?.stopped || !!this._zoneStopped };
-        return { zoneRunning: false, zoneProgress: null, zoneOpen: 0, zoneResult: finished }; });
-      this.logZoneRun(finished);
-      this.props.onResults?.();
-      if (!tail?.stopped && !this._zoneStopped) this.recordZonePace({ seconds: (Number(tail?.ms) || 0) / 1000, laneHours: Component.laneHours(all.map(c => Component.rowHours(c, body.hours)), this.zoneLanes()) });
+      finish(R && { ...R, ms: tail?.ms ?? R.ms ?? null, evaluated: tail?.evaluated ?? null }, { stopped: !!tail?.stopped || !!this._zoneStopped });
     } catch (e) {
-      if (`${e?.name}` === "AbortError") this.setState(st => { const R = st.zoneResult || {};
-        return { zoneRunning: false, zoneProgress: null,
-          zoneResult: { ...R, candidates: (R.candidates || []).filter(Boolean), stopped: true } }; });
-      else this.setState({ zoneRunning: false, zoneProgress: null, zoneRunError: `${e.message || e}`.replace(/^\d{3}\s*/, "") });
+      if (`${e?.name}` === "AbortError") finish(R, { stopped: true });
+      else finish(R, { error: `${e.message || e}`.replace(/^\d{3}\s*/, "") });
     }
-    this._zoneStream = null;
   }
-  stopZoneSim() { this._zoneStopped = true; this._zoneStream?.abort(); }
+  // Stop ends every running entry at once (the pool's interrupt is the whole pool). Each goes back to waiting, so the
+  // queue stays as it was for a later Simulate.
+  stopZoneSim() { this._zoneStopped = true; this._zoneSearchWant?.clear(); for (const st of this._zoneStreams?.values() || []) st.abort(); }
   zoneLanes() { return Math.max(1, Number(this.state.zoneLimits?.concurrency) || Component.ZONE_LIMIT_DEFAULTS.concurrency); }
   // The server fits its own seconds-per-candidate-hour from the runs it has served and sends it in
   // /zone-sim/limits. With no server the runs happen here, so the page fits the visitor's machine the same way:
@@ -3068,10 +3484,11 @@ class Component extends DCLogic {
   // What tells two runs apart is not the zone — the same board is usually re-run — but what the party was. So a
   // run is headlined by its distance from the import: "Baseline" when nothing was touched, otherwise the change
   // itself ("Rippling Trident +12 → +14"), with a count when there are several.
-  zoneRunTitle(party) {
-    const base = this.state.zoneBase || [];
+  // `baseParty` (QUEUE-3): another party to compare with instead of the import -- a queue entry against the baseline entry.
+  zoneRunTitle(party, baseParty) {
+    const base = baseParty || this.state.zoneBase || [];
     // A fresh import IS the baseline — there is nothing it could differ from yet.
-    if (!base.length || !(party || []).length) return { title: "Baseline", count: 0 };
+    if (!base.length || !(party || []).length) return { title: "Baseline", count: 0, changes: [] };
     // Same as Zones' itemName: the title-cased hrid is the game's English name, translated before the star.
     const nm = h => {
       // By HRID first -- the only lookup that survives the game's punctuation ("Magician's Hat").
@@ -3099,9 +3516,18 @@ class Component extends DCLogic {
       for (const [slot, y] of was) if (!now.has(slot)) changes.push(`${who}${Component.tf("{item} off", { item: nm(y.itemHrid) })}`);
       const abWas = new Map((b?.loadout?.abilities || []).filter(a => a && a.hrid).map(a => [a.hrid, Number(a.level) || 1]));
       const abNow = new Map((p?.loadout?.abilities || []).filter(a => a && a.hrid).map(a => [a.hrid, Number(a.level) || 1]));
-      for (const [h, lv] of abNow) { if (!abWas.has(h)) changes.push(`${who}${Component.tf("{item} slotted", { item: nm(h) })}`);
-        else if (abWas.get(h) !== lv) changes.push(`${who}${nm(h)} ${abWas.get(h)} → ${lv}`); }
-      for (const [h] of abWas) if (!abNow.has(h)) changes.push(`${who}${Component.tf("{item} unslotted", { item: nm(h) })}`);
+      // An ability put where another was is ONE change -- a swap -- not a slotting and an unslotting (operator,
+      // 2026-12-03: two lines for one swap waste the row and read as two edits). Paired by slot first, then in order.
+      const slotOf = (q, h) => (q?.loadout?.abilities || []).findIndex(a => a && a.hrid === h);
+      const abIn = [...abNow.keys()].filter(h => !abWas.has(h)), abOut = [...abWas.keys()].filter(h => !abNow.has(h));
+      const swaps = [];
+      for (const h of abIn.slice()) { const g = abOut.find(o => slotOf(b, o) === slotOf(p, h));
+        if (g) { swaps.push([g, h]); abIn.splice(abIn.indexOf(h), 1); abOut.splice(abOut.indexOf(g), 1); } }
+      while (abIn.length && abOut.length) swaps.push([abOut.shift(), abIn.shift()]);
+      for (const [g, h] of swaps) changes.push(`${who}${nm(g)} → ${nm(h)}`);
+      for (const h of abIn) changes.push(`${who}${Component.tf("{item} slotted", { item: nm(h) })}`);
+      for (const [h, lv] of abNow) if (abWas.has(h) && abWas.get(h) !== lv) changes.push(`${who}${nm(h)} ${abWas.get(h)} → ${lv}`);
+      for (const h of abOut) changes.push(`${who}${Component.tf("{item} unslotted", { item: nm(h) })}`);
       // Cast conditions change a run as much as gear does, and are the edit most likely to be tried against a
       // baseline — so they are compared per ability, not only the ability list.
       const trg = (q, key) => JSON.stringify((q?.loadout?.abilityTriggers || {})[key] ?? null);
@@ -3134,16 +3560,17 @@ class Component extends DCLogic {
         const a = Number(oWas[k]) || 0, c = Number(oNow[k]) || 0;
         if (a !== c) changes.push(`${who}${Component.t((Component.ZONE_OFFSET_STATS[k] || [k])[0])} ${Component.zoneOffsetText(k, c)}`); }
     }
-    if (!changes.length) return { title: "Baseline", count: 0 };
-    return { title: changes.length === 1 ? changes[0] : Component.tf("{first} · +{n} more", { first: changes[0], n: changes.length - 1 }), count: changes.length };
+    if (!changes.length) return { title: "Baseline", count: 0, changes: [] };
+    return { changes, title: changes.length === 1 ? changes[0] : Component.tf("{first} · +{n} more", { first: changes[0], n: changes.length - 1 }), count: changes.length };
   }
-  logZoneRun(R) {
+  logZoneRun(R, meta = null) {
     if (!R || !(R.candidates || []).length) return;
     const s = this.state, first = R.candidates.find(Boolean) || {};
     const zones = [...new Set(R.candidates.filter(Boolean).map(c => `${Component.t(c.name)} · T${c.difficultyTier ?? 0}`))];
     // The party the run actually simulated, as objects: `R.party` is the server's echo, which carries no loadout.
-    const seated = this.zoneActiveParty(s);
-    const m = this._runMeta;   // the snapshot taken when Run was pressed, if this run came from the Run button
+    // QUEUE-1: a queue entry carries the party as it was queued; the page may have moved on since.
+    const seated = meta?.seated || this.zoneActiveParty(s);
+    const m = meta;
     const t = m ? { title: m.title, count: m.count } : this.zoneRunTitle(seated);
     const whoAtStart = m ? m.who : null;
     // Who fought is part of telling two runs apart — a five-player board and a solo test of the same zone are
@@ -3151,10 +3578,13 @@ class Component extends DCLogic {
     const whoLine = whoAtStart ?? seated.map((q, k) => q?.record?.name || Component.tf("Player {n}", { n: k + 1 })).join(", ");
     const board = this.zoneBoardSig(R.candidates, R.hours);
     const bl = s.zoneBaseline;
-    const linked = bl && bl.board === board && t.count > 0 ? bl.id : null;
-    const entry = { id: `r${Date.now().toString(36)}`, at: Date.now(),
+    const isBase = meta && meta.asBaseline != null ? !!meta.asBaseline : t.count === 0;
+    // An unchanged party that is not the baseline (another entry was marked) is named for what it is.
+    if (!isBase && t.title === "Baseline") t.title = "Party as imported";
+    const linked = meta?.basedOn !== undefined ? meta.basedOn : bl && bl.board === board && !isBase ? bl.id : null;
+    const entry = { id: meta?.runId || `r${Date.now().toString(36)}`, at: Date.now(),
       title: whoLine ? `${t.title} — ${whoLine}` : t.title,
-      diffs: t.count, board, isBaseline: t.count === 0, basedOn: linked,
+      diffs: t.count, board, isBaseline: isBase, basedOn: linked,
       label: zones.length > 1 ? Component.tf("{zone} · T{tier} +{n} more", { zone: Component.t(first.name), tier: first.difficultyTier ?? 0, n: zones.length - 1 }) : zones[0] || "Run",
       rows: R.candidates.filter(Boolean).length,
       hours: R.hours, seed: R.seed, serverLagMs: Number(R.serverLagMs) || 0,
@@ -3162,22 +3592,23 @@ class Component extends DCLogic {
       ms: Number(R.ms) > 0 ? Number(R.ms) : null,
       waveTransitionDelayMs: Number(R.waveTransitionDelayMs) || 0, pricing: R.pricing, party: (R.party || []).slice(),
       candidates: JSON.parse(JSON.stringify(R.candidates)),
-      derived: s.zoneDerived ? JSON.parse(JSON.stringify(s.zoneDerived)) : null,
+      derived: meta ? (meta.derived || null) : s.zoneDerived ? JSON.parse(JSON.stringify(s.zoneDerived)) : null,
       // Enough to rebuild Setup from: the party as it fought (the server's echoed `party` is names only), the
       // account buffs, and the board as queued. This is what makes a saved baseline a starting point and not
       // just a column of numbers.
       players: JSON.parse(JSON.stringify(seated)),
-      buffs: s.zoneBuffs ? JSON.parse(JSON.stringify(s.zoneBuffs)) : null,
-      cands: (s.zoneCands || []).map(c => ({ zone: c.zone, difficultyTier: c.difficultyTier, hours: Number(c.hours) || R.hours })),
-      tasks: { ...(s.zoneTasks || {}) } };
+      buffs: meta?.buffs ? meta.buffs : s.zoneBuffs ? JSON.parse(JSON.stringify(s.zoneBuffs)) : null,
+      cands: (meta?.cands || s.zoneCands || []).map(c => ({ zone: c.zone, difficultyTier: c.difficultyTier, hours: Number(c.hours) || R.hours })),
+      tasks: { ...(meta?.tasks || s.zoneTasks || {}) } };
     // A finished run is the newest run, not a pick from the list — so the stale warning applies to it again.
     this.setState(st => ({ zoneShow: null, zoneStale: false, zoneRunLog: [entry, ...(st.zoneRunLog || [])].slice(0, Component.ZONE_LOG_CAP),
       // An unedited run on a board becomes that board's baseline, and from then on every run of the same board
       // reuses its seed and its hours — a change is only readable against a measurement made the same way.
-      zoneBaseline: t.count === 0
+      zoneBaseline: isBase
         ? { id: entry.id, board, seed: entry.seed, hours: entry.hours,
             lag: Number(entry.serverLagMs) || 0, wave: Number(entry.waveTransitionDelayMs) || 0 }
         : st.zoneBaseline }));
+    return entry;
   }
   // ZONE-57: a dungeon's clear speed reads as the time one run takes, the way it is timed in game -- 14:03, not
   // 4.27 clears an hour. Seconds matter here: two builds a hundredth of a clear apart are eleven seconds apart per
@@ -3431,24 +3862,26 @@ class Component extends DCLogic {
     // The headline is what the party was (Baseline, or the change from it); the zone board is the sub-line.
     const entries = [
       // A saved session run goes by its saved name, so a rename on the Saved tab shows here too.
-      ...log.map(r => ({ id: r.id, at: r.at, label: saves.find(x => x.fromRun === r.id)?.name || Component.runTitle(r.title || r.label), where: r.label, rows: (r.candidates || []).length,
-        hours: this.zoneRunHours(r), saved: savedFrom.has(r.id), session: true,
+      ...log.map(r => ({ id: r.id, at: r.at, label: saves.find(x => x.fromRun === r.id)?.name || r.name || Component.runTitle(r.title || r.label), where: r.label, rows: (r.candidates || []).length,
+        hours: this.zoneRunHours(r), saved: savedFrom.has(r.id), session: true, saveId: saves.find(x => x.fromRun === r.id)?.id || null,
         baseline: !!r.isBaseline, linked: !!r.basedOn })),
       ...saves.filter(x => !x.fromRun || !log.some(r => r.id === x.fromRun))
         .map(sv => ({ id: sv.id, at: sv.at || 0, label: sv.name || sv.title || "Saved run", where: sv.title || sv.label || "", rows: (sv.candidates || []).length,
-          hours: this.zoneRunHours(sv), saved: true, session: false })),
+          hours: this.zoneRunHours(sv), saved: true, session: false, saveId: sv.id })),
     ].sort((a, b) => (b.at || 0) - (a.at || 0));
     // A run still on the wire is not in the log yet, so it gets its own row at the top while it lasts.
     // A finished run is the log's newest entry and is marked there; only a run still on the wire (or a result the log
     // does not hold) gets a row of its own. It used to test the log for `zoneShow` -- null for the latest run -- so a
     // finished run was listed twice, as "This run" and as its logged self.
-    const latestOnScreen = !s.zoneRunning && !s.zoneShow && !!s.zoneResult && log.length > 0;
-    const live = s.zoneRunning || (!s.zoneShow && !!s.zoneResult && !log.length);
+    // RESULTS-4: nothing running is listed here; the queue panel shows what is in flight.
+    const latestOnScreen = !s.zoneShow && !!s.zoneResult && log.length > 0;
+    const live = !s.zoneShow && !!s.zoneResult && !log.length;
     // With nothing run this session the newest saved run is what Results opens, so it is the marked row.
     const autoId = !s.zoneShow && !s.zoneResult ? entries[0]?.id || null : null;
-    const rows = [];
-    if (live) rows.push({ label: s.zoneRunning ? "Running now" : "This run", sub: "on screen",
-      mark: s.zoneRunning ? "live" : "", current: !s.zoneShow, pick: () => set({ zoneShow: null, zoneOpen: 0 }) });
+    const rows = [], edit = s.zoneRunEdit, noop = () => {};
+    const plainRow = { unsaved: false, canRename: false, editing: false, notEditing: true, removeTip: "", nameId: "", nameDraft: "", autoLabel: "", rename: noop, nameInput: noop, nameKey: noop, nameCommit: noop };
+    if (live) rows.push({ ...plainRow, label: "This run", sub: "on screen",
+      mark: "", current: !s.zoneShow, pick: () => set({ zoneShow: null, zoneOpen: 0 }) });
     for (const e of entries) rows.push({
       label: e.label,
       sub: [e.where, (e.rows === 1 ? Component.tf("{n} row", { n: nf(e.rows) }) : Component.tf("{n} rows", { n: nf(e.rows) })), e.hours > 0 ? `${nf(e.hours)} h` : "",
@@ -3462,7 +3895,22 @@ class Component extends DCLogic {
       saved: e.saved, canSave: e.session && !e.saved, save: () => this.saveLoggedRun(e.id),
       canSetup: true, setup: () => this.useZoneBaseline(e.id),
       // Only an unsaved run is discarded from here. A saved one is managed where it is kept, on the Saved tab.
-      canRemove: e.session && !e.saved, remove: () => this.removeLoggedRun(e.id),
+      // RESULTS-3 (operator, 2026-12-03): the Saved tab is gone, so a saved run is renamed and forgotten here. ✕ on a
+      // saved run forgets the save: a run of this session goes back to unsaved, an older one leaves the list.
+      unsaved: e.session && !e.saved,
+      canRemove: (e.session && !e.saved) || !!e.saveId, remove: () => (e.saveId ? this.deleteZoneSave(e.saveId) : this.removeLoggedRun(e.id)),
+      removeTip: e.saveId ? Component.t("Forget this saved run. A run of this session goes back to unsaved; an older one leaves the list.") : Component.t("Discard this run — it was never saved, so nothing is kept of it"),
+      // RESULTS-8 (operator, 2026-12-03): any run is renamed here, saved or not. An unsaved run keeps the name on its
+      // log entry, and takes it along when it is saved.
+      canRename: true, editing: edit?.id === e.id, notEditing: edit?.id !== e.id, nameId: `zone-run-name-${e.id}`,
+      nameDraft: edit?.id === e.id ? edit.text : "", autoLabel: e.label,
+      rename: () => { set({ zoneRunEdit: { id: e.id, text: e.label } });
+        setTimeout(() => { const el = globalThis.document?.getElementById(`zone-run-name-${e.id}`); if (el) { el.focus(); el.select?.(); } }, 40); },
+      nameInput: ev => set({ zoneRunEdit: { id: e.id, text: ev.target.value } }),
+      nameKey: ev => { if (ev.key === "Enter") { ev.preventDefault(); this.renameZoneRun(e, ev.target.value); set({ zoneRunEdit: null }); }
+        else if (ev.key === "Escape") { ev.preventDefault(); this._zoneRunEditDrop = Date.now(); set({ zoneRunEdit: null }); } },
+      nameCommit: ev => { if (Date.now() - (this._zoneRunEditDrop || 0) < 400) return;
+        if (this.state.zoneRunEdit?.id === e.id) { this.renameZoneRun(e, ev.target.value); set({ zoneRunEdit: null }); } },
     });
     return rows.map(r => ({ ...r,
       style: r.current
@@ -3474,8 +3922,8 @@ class Component extends DCLogic {
     if (!entry || (s.zoneSaves || []).some(x => x.fromRun === id)) return;
     const { id: _runId, label, rows, ...rest } = entry;
     const save = { ...rest, id: `s${Date.now().toString(36)}`, fromRun: id, label,
-      // Named by its headline (every row already shows when it ran); the Saved tab renames it.
-      name: entry.title || label };
+      // Named as its row was (RESULTS-8), else by its headline (every row already shows when it ran).
+      name: entry.name || entry.title || label };
     this.writeZoneSaves([save, ...(s.zoneSaves || [])]);
   }
   // ZONE-58: a run can be dropped from the list. The log outlives a reload -- it rides along in the session
@@ -3508,6 +3956,13 @@ class Component extends DCLogic {
       return patch;
     });
   }
+  // A row's new name: a saved run's goes on its save; an unsaved run's on its log entry (empty = the automatic name).
+  renameZoneRun(e, text) {
+    if (e.saveId) return this.renameZoneSave(e.saveId, text);
+    const name = String(text || "").trim().slice(0, 80);
+    this.setState(st => ({ zoneRunLog: (st.zoneRunLog || []).map(r => { if (r.id !== e.id) return r;
+      const { name: _was, ...rest } = r; return name && name !== Component.runTitle(r.title || r.label) ? { ...rest, name } : rest; }) }));
+  }
   renameZoneSave(id, name) {
     this.writeZoneSaves((this.state.zoneSaves || []).map(x => x.id === id ? { ...x, name } : x));
   }
@@ -3527,7 +3982,8 @@ class Component extends DCLogic {
       board: this.zoneBoardSig(r.candidates, r.hours), isBaseline: !!r.isBaseline, basedOn: r.basedOn || null,
       hours: r.hours, seed: r.seed, lag: Number(r.serverLagMs) || 0, wave: Number(r.waveTransitionDelayMs) || 0,
       // A saved run keeps the name it was given; a session run is named by its headline.
-      name: kind === "save" ? (r.name || Component.runTitle(r.title) || Component.t("Saved run")) : (Component.runTitle(r.title || r.label) || Component.t("Run")),
+      name: kind === "save" ? (r.name || Component.runTitle(r.title) || Component.t("Saved run"))
+        : ((s.zoneSaves || []).find(x => x.fromRun === r.id)?.name || r.name || Component.runTitle(r.title || r.label) || Component.t("Run")),
     });
     const sources = [
       ...log.map(r => asSource(r, "run")),
@@ -3734,7 +4190,7 @@ class Component extends DCLogic {
       canSave: !live.length, doSave: () => this.saveZoneRun(),
       // This session's finished runs, newest first: each one savable from the list, and marked once it is.
       session: (s.zoneRunLog || []).map(r => { const saved = saves.some(x => x.fromRun === r.id);
-        return { label: r.title || r.label, saved, savedLabel: saved ? "saved" : "",
+        return { label: r.name || r.title || r.label, saved, savedLabel: saved ? "saved" : "",
           sub: `${r.label} · ${r.rows === 1 ? Component.tf("{n} row", { n: nf(r.rows) }) : Component.tf("{n} rows", { n: nf(r.rows) })} · ${nf(r.hours)} h · ${new Date(r.at).toLocaleTimeString(document.documentElement.lang || undefined, { hour: "numeric", minute: "2-digit" })}`,
           setup: () => this.useZoneBaseline(r.id),
           save: () => this.saveLoggedRun(r.id) }; }),
@@ -3943,7 +4399,7 @@ class Component extends DCLogic {
       : isMagicWeapon ? Component.tf("{weapon} is a magic weapon — attack interval and attack speed do not apply.", { weapon: weaponName })
       : isPhysicalWeapon ? (weaponStyles.some(x => /ranged/.test(x)) ? Component.tf("{weapon} is a ranged weapon — cast speed does not apply.", { weapon: weaponName }) : Component.tf("{weapon} is a melee weapon — cast speed does not apply.", { weapon: weaponName }))
       : weaponWorn ? "" : Component.t("No weapon in hand, so every stat is listed.");
-    const derivedOpen = !!s.zoneDerivedOpen;
+    const derivedOpen = !!s.zoneDerivedOpen || !!s.zoneTourOpen?.derived;
     // One formatter for both the permanent rows and LOAD-2c's temporary ones: the server sends the same
     // key / label / format / lowerIsBetter vocabulary for each, so a temporary row must read like the row it moves.
     // Decimals per format (server's suggestion, 2026-09-17 — the page rounds, the server keeps full precision):
@@ -4379,7 +4835,7 @@ class Component extends DCLogic {
       // `percent` carries the kernel's own ratio — 0.1068 is 10.68% — because that is the number the
       // simulation multiplies by, and pre-rounding it would break the promise that sources sum to the total.
       derivedOpen: derivedOpen, derivedCaret: derivedOpen ? "▾" : "▸",
-      toggleDerived: () => set({ zoneDerivedOpen: !derivedOpen }),
+      toggleDerived: () => set({ zoneDerivedOpen: !derivedOpen, ...(s.zoneTourOpen?.derived ? { zoneTourOpen: { ...s.zoneTourOpen, derived: false } } : {}) }),
       // ZONE-178: what-if offsets. They live on the player's record, so they stay through a loadout pick and go
       // with Reset player; they count as an edit, and name the runs made with them.
       ...(() => { const offs = p.record?.statOffsets || {}, set2 = Object.keys(offs).filter(k2 => Number(offs[k2]));
@@ -4882,19 +5338,27 @@ class Component extends DCLogic {
       : Component.t(" · pace not measured here yet — the built-in figure until your first run");
     // Past the work bound the queue simply goes out as several requests; nothing to block.
     const reqCount = Math.max(1, this.zoneChunks(LIM, cands, hours).length);
-    const block = !party.length ? Component.t("Import a character first") : !cands.length ? Component.t("Queue a zone and tier") : "";
-    const candNoteText = Component.tf("{n} of {max} queued", { n: nf(cands.length), max: nf(MAX_CANDIDATES) }) + (cands.length >= MAX_CANDIDATES ? Component.t(" · the server's row cap for one board") : reqCount > 1 ? Component.tf(" · over {ch} candidate-hours at {h} h, so {req} requests of up to {rows}", { ch: nf(LIM.maxCandidateHours), h: nf(hours, hours < 1 ? 2 : 0), req: nf(reqCount), rows: nf(chunkRows) }) : "");
+    const queue = s.zoneQueue || [], waiting = queue.filter(q => q.status === "waiting");
+    const block = !party.length ? Component.t("Import a character first") : !cands.length && !waiting.length ? Component.t("Select a zone and tier") : "";
+    const partyChanges = seated.length ? this.zoneRunTitle(seated).count : 0;
+    const candNoteText = Component.tf("{n} of {max} selected", { n: nf(cands.length), max: nf(MAX_CANDIDATES) }) + (cands.length >= MAX_CANDIDATES ? Component.t(" · the server's row cap for one board") : reqCount > 1 ? Component.tf(" · over {ch} candidate-hours at {h} h, so {req} requests of up to {rows}", { ch: nf(LIM.maxCandidateHours), h: nf(hours, hours < 1 ? 2 : 0), req: nf(reqCount), rows: nf(chunkRows) }) : "");
     const runNoteText = s.zoneRunning
-      ? (s.zoneProgress
-          ? Component.tf("{done} of {total} sims{est}. Results appear as each one finishes; Stop keeps what is done.", { done: s.zoneProgress.done, total: s.zoneProgress.total,
+      ? (queue.some(q => q.status === "running") && queue.every(q => q.status !== "running" || q.kind === "search")
+          ? Component.t("An Optimize search is running; its answer will be on the Results tab.")
+          : s.zoneProgress
+          ? Component.tf("{done} of {total} sims{est}. Results appear as each party finishes; Stop puts unfinished parties back in the queue.", { done: s.zoneProgress.done, total: s.zoneProgress.total,
             // Time left from this run's own pace only (operator, 2026-11-28): done sims took the elapsed time, so the rest take that per sim.
             est: (() => { const d = Number(s.zoneProgress.done) || 0, t = Number(s.zoneProgress.total) || 0, el = this._zoneRunStart ? (Date.now() - this._zoneRunStart) / 1000 : 0;
-              return d > 0 && t > d && el > 0 ? Component.tf(" · about {t} left", { t: secText(el * (t - d) / d) }) : ""; })() })
+              return d > 0 && t > d && el > 0 && !queue.some(q => q.kind === "search" && q.status === "running") ? Component.tf(" · {t} left", { t: secText(el * (t - d) / d) }) : ""; })() })
           : Component.tf("Takes {t}. You can keep editing while it runs.", { t: secText(estSec) }))
       : cands.length ? (cands.length === 1 ? Component.tf("1 zone × {h} simulated hours · takes {t}.", { h: nf(candHours, candHours < 1 ? 2 : 0), t: secText(estSec) })
         : uniformHours ? Component.tf("{n} zones × {h} simulated hours · takes {t}.", { n: cands.length, h: nf(candHours / cands.length, candHours / cands.length < 1 ? 2 : 0), t: secText(estSec) })
         : Component.tf("{n} zones · {total} simulated hours in all · takes {t}.", { n: cands.length, total: nf(candHours, candHours < 1 ? 2 : 0), t: secText(estSec) })) : "";
 
+    // GUIDE-2: open = the visitor's stored choice, or the walkthrough's hold on the section.
+    const tourOpen = s.zoneTourOpen || {};
+    const foldOpen = (k, field) => s[field] === true || !!tourOpen[k];
+    const foldToggle = (k, field) => { const shown = foldOpen(k, field); if (tourOpen[k]) this.setState({ zoneTourOpen: { ...tourOpen, [k]: false } }); this.setZonePrefs({ [field]: !shown }); };
     return {
       intro: Component.t("One to five characters, pasted from their combat-simulator exports, run through every zone and tier you queue. Rates come from a full combat simulation of the imported party; XP per hour is within a few percent of in-game tracking for a five-player dungeon party."),
       text: s.zoneText, setText: e => { set({ zoneText: e.target.value, zoneImportError: null, zoneNotExport: false }); this.queueZoneAutoImport(); },
@@ -5126,7 +5590,114 @@ class Component extends DCLogic {
       buffDropLabel: `${Component.t("Community drop level")} (0–${this.zoneBuffDef("communityDropQuantity").maxLevel})`,
       // The rate each level gives, beside its field: read from the fields, never a fixed percentage.
       buffXpPct: `+${pct(bf.communityExperience)}%`, buffDropPct: `+${pct(bf.communityDropQuantity)}%`,
-      runDisabled: !!block || s.zoneRunning, runLabel: s.zoneRunning ? Component.t("Simulating…") : block || (cands.length === 1 ? Component.t("Simulate 1 zone") : Component.tf("Simulate {n} zones", { n: cands.length })),
+      // QUEUE-1: Simulate starts every waiting party; with none waiting it queues the party as it stands first.
+      runDisabled: !!block || (s.zoneRunning && !waiting.length),
+      // QUEUE-13/14: with the docked panel (always on screen), Start and Stop are its header's and only there.
+      runHere: !this.props.onQueue,
+      runLabel: block || (waiting.length ? (waiting.some(q => q.kind === "search") ? (waiting.length === 1 ? Component.t("Start 1 queued entry") : Component.tf("Start {n} queued entries", { n: waiting.length }))
+          : waiting.length === 1 ? Component.t("Simulate 1 queued party") : Component.tf("Simulate {n} queued parties", { n: waiting.length }))
+        : s.zoneRunning ? Component.t("Simulating…") : cands.length === 1 ? Component.t("Simulate 1 zone") : Component.tf("Simulate {n} zones", { n: cands.length })),
+      q: {
+        add: () => this.queueZoneParty(), addDisabled: !seated.length || !cands.length,
+        note: !cands.length ? Component.t("Select zones first; each queued party runs every zone selected when it was queued.")
+          : partyChanges ? Component.tf("Queues the party with its changes ({n}) on the {z} selected.", { n: partyChanges, z: cands.length === 1 ? Component.t("1 zone") : Component.tf("{n} zones", { n: cands.length }) })
+          : Component.tf("Queues the party as imported on the {z} selected.", { z: cands.length === 1 ? Component.t("1 zone") : Component.tf("{n} zones", { n: cands.length }) }),
+        has: queue.length > 0, hasWaiting: waiting.length > 0,
+        // QUEUE-6: with a parent drawing the docked panel, the rows live there; alone, the list stays here.
+        showList: queue.length > 0 && !this.props.onQueue,
+        clear: () => set({ zoneQueue: Component.zoneQueuePrune(queue.filter(x => x.status !== "waiting")) }),
+        // QUEUE-4: where "Queue this party" files the entry -- a new entry of its own, or under a baseline.
+        ...(() => { const ord = Component.zoneQueueOrdered(queue), roots = ord.filter(x => !x.parent && x.kind !== "search");
+          const name = x => `${ord.indexOf(x) + 1}. ${this.zoneItemLabel(x, queue)}`;
+          const into = roots.some(r => r.id === s.zoneQueueInto) ? s.zoneQueueInto : "";
+          return { hasRoots: roots.length > 0, into, roots: roots.map(r => ({ value: r.id, name: name(r) })), intoItems: [{ value: "", label: Component.t("as a new entry"), glyph: "ph-plus" },
+              ...roots.map(r => ({ value: r.id, label: Component.tf("under {title}", { title: name(r) }), glyph: "ph-tree-structure" }))],
+            pickInto: v => set({ zoneQueueInto: v || "" }),
+            intoTip: Component.t("Where the next party goes: an entry of its own, or under a baseline it is compared with"),
+            dragging: !!s.zoneQDrag && !!(queue.find(x => x.id === s.zoneQDrag)?.parent),
+            soloOver: e => e.preventDefault(),
+            soloDrop: e => { e.preventDefault(); const d = this.state.zoneQDrag; set({ zoneQDrag: null, zoneQOver: null }); if (d) this.zoneMoveItem(d, ""); } }; })(),
+        clearLabel: Component.tf("Clear {n} waiting", { n: nf(waiting.length) }),
+        auto: s.zoneAutoStart !== false, toggleAuto: () => this.setZonePrefs({ zoneAutoStart: s.zoneAutoStart === false }),
+        items: (() => { const ord = Component.zoneQueueOrdered(queue);
+          // A queued search is named as its saved answer would be: Optimizer · the tool · the zone · who it is about.
+          const name = y => `${ord.indexOf(y) + 1}. ${this.zoneItemLabel(y, queue)}`;
+          const edit = s.zoneQueueEdit;
+          const partyOf = y => (y.kind === "search" ? (y.search?.body?.players || []).map(p => p?.record?.name).filter(Boolean).join(", ") : y.who);
+          const roots = ord.filter(y => !y.parent && y.kind !== "search");
+          return ord.map(x => {
+          const isSearch = x.kind === "search";
+          const root = Component.zoneQueueRoot(x, queue), kids = Component.zoneQueueHasKids(x.id, queue);
+          const waitingX = x.status === "waiting", done = x.status === "done";
+          const moveTargets = waitingX && !queue.some(y => y.parent === x.id && y.status !== "waiting")
+            ? roots.filter(r => r.id !== x.id && r.id !== x.parent) : [];
+          const title = String(x.title || "");
+          const zonesTxt = isSearch ? "" : x.cands.length === 1 ? (() => { const c = x.cands[0], d = byHrid(c.zone); return `${d ? Component.t(d.name) : c.zone} · T${c.difficultyTier}`; })()
+            : Component.tf("{n} zones", { n: x.cands.length });
+          const run = x.status === "running";
+          return { label: name(x),
+            sub: isSearch ? (root ? Component.tf("on the party of {title}", { title: name(root) }) : Component.t("on the party as it was when queued"))
+              : [zonesTxt, `${nf(Component.rowHours(x.cands[0] || {}, hours))} h`, x.who].filter(Boolean).join(" \u00b7 "),
+            status: run ? (isSearch ? Component.t("running") : Component.tf("{d} / {t}", { d: x.done || 0, t: x.total || x.cands.length })) : done ? Component.t("done") : x.error ? Component.t("failed, will retry") : Component.t("waiting"),
+            statusTip: x.error || (run ? (isSearch ? Component.t("Its progress and its answer are on the Results tab") : Component.t("Zones finished out of zones in this party's run")) : done ? Component.t("On Results. It stays here while parties compared with it are still to run.")
+              : Component.t("Starts when you press Simulate")),
+            statusStyle: run ? "color:var(--color-accent-2-200)" : x.error ? "color:var(--color-accent-2-300)" : "color:var(--color-neutral-300)",
+            isBase: kids, baseTip: Component.t("The baseline of the parties indented under it: they are compared with it and share its seed."),
+            // Children sit indented on a rule in the accent; a finished root is greyed; the drop target lights up.
+            rowStyle: [root ? "margin-left:18px;border-left:2px solid color-mix(in srgb, var(--color-accent-500) 55%, transparent)" : "",
+              done ? "opacity:0.6" : "", waitingX ? "cursor:grab" : "",
+              s.zoneQDrag && s.zoneQOver === x.id && s.zoneQDrag !== x.id ? "outline:1px dashed var(--color-accent-400);outline-offset:-1px" : ""].filter(Boolean).join(";"),
+            canDrag: waitingX && edit?.id !== x.id ? "true" : "false",
+            // QUEUE-8: rename in place. Enter or leaving the field keeps it; Esc drops it; empty goes back to the automatic name.
+            editing: edit?.id === x.id, notEditing: edit?.id !== x.id, nameId: `zq-name-${x.id}`, nameDraft: edit?.id === x.id ? edit.text : "",
+            autoLabel: this.zoneItemLabel({ ...x, name: null }, queue),
+            rename: () => { set({ zoneQueueEdit: { id: x.id, text: this.zoneItemLabel(x, this.state.zoneQueue || []) } });
+              setTimeout(() => { const el = globalThis.document?.getElementById(`zq-name-${x.id}`); if (el) { el.focus(); el.select?.(); } }, 40); },
+            nameInput: e => set({ zoneQueueEdit: { id: x.id, text: e.target.value } }),
+            nameKey: e => { if (e.key === "Enter") { e.preventDefault(); this.zoneRenameItem(x.id, e.target.value); } else if (e.key === "Escape") { e.preventDefault(); this._zoneQEditDrop = Date.now(); set({ zoneQueueEdit: null }); } },
+            nameCommit: e => { if (Date.now() - (this._zoneQEditDrop || 0) < 400) return; if (this.state.zoneQueueEdit?.id === x.id) this.zoneRenameItem(x.id, e.target.value); },
+            dragTip: !waitingX ? "" : root ? Component.t("Drag onto another entry under this baseline to take its place, or onto another party to move it there")
+              : isSearch ? Component.t("Drag onto a party to run this search on that party") : Component.t("Drag onto another party to compare it with that one"),
+            dragStart: e => { if (!waitingX) { e.preventDefault(); return; } try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", x.id); } catch {} set({ zoneQDrag: x.id, zoneQOver: null }); },
+            dragOver: e => { e.preventDefault(); if (this.state.zoneQDrag && this.state.zoneQOver !== x.id) set({ zoneQOver: x.id }); },
+            drop: e => { e.preventDefault(); const d = this.state.zoneQDrag; set({ zoneQDrag: null, zoneQOver: null }); if (d && d !== x.id) this.zoneDropItem(d, x.id); },
+            dragEnd: () => set({ zoneQDrag: null, zoneQOver: null }),
+            // QUEUE-11: one step up or down among its siblings -- the entries under its baseline, or the baselines.
+            ...(() => { const sibs = root ? ord.filter(y => y.parent === root.id) : ord.filter(y => !Component.zoneQueueRoot(y, queue)), i = sibs.indexOf(x);
+              const upOk = waitingX && i > 0, downOk = waitingX && i >= 0 && i < sibs.length - 1;
+              return { canStep: upOk || downOk, upOff: !upOk, downOff: !downOk, stepUp: () => this.zoneStepItem(x.id, -1), stepDown: () => this.zoneStepItem(x.id, 1) }; })(),
+            // The same moves without a mouse (touch screens do not drag).
+            canMove: moveTargets.length > 0 || (waitingX && !!root),
+            moveItems: [...(root && waitingX ? [{ value: "-", label: Component.t("on its own"), glyph: "ph-arrow-line-left" }] : []),
+              ...moveTargets.map(r => ({ value: r.id, label: Component.tf("under {title}", { title: name(r) }), glyph: "ph-tree-structure" }))],
+            movePick: v => { if (v) this.zoneMoveItem(x.id, v === "-" ? "" : v); },
+            movePlaceholder: Component.t("Move…"), moveTip: Component.t("Compare this party with another, or make it an entry of its own"),
+            // QUEUE-3: the row opens to every change, so a list of small variants can be told apart at a glance.
+            open: !!(s.zoneQueueOpen || {})[x.id], caret: (s.zoneQueueOpen || {})[x.id] ? "▾" : "▸",
+            toggle: () => set({ zoneQueueOpen: { ...(s.zoneQueueOpen || {}), [x.id]: !(s.zoneQueueOpen || {})[x.id] } }),
+            ...(() => { if (!(s.zoneQueueOpen || {})[x.id]) return { changes: [], changesHead: "" };
+              if (isSearch) return { changes: [{ text: partyOf(root || x) }], changesHead: root ? Component.tf("An Optimize search on the party of the baseline ({title}):", { title: name(root) }) : Component.t("An Optimize search on the party as it was when queued:") };
+              const d = this.zoneRunTitle(x.seated, root ? root.seated : null);
+              const head = root ? Component.tf("Changes from the baseline ({title}):", { title: name(root) }) : Component.t("Changes from the import:");
+              return { changesHead: head, changes: (d.changes || []).length ? d.changes.map(c => ({ text: c })) : [{ text: Component.t("none — the same party") }] }; })(),
+            canRemove: !run, remove: () => set({ zoneQueue: Component.zoneQueuePrune((this.state.zoneQueue || []).filter(y => y.id !== x.id)) }) }; }); })(),
+      },
+      // QUEUE-12: the Queue section of Setup folds too; folded, its line says what is waiting.
+      // Every Setup section starts folded (operator, 2026-12-03: a new visitor's first screen is the folded one); what
+      // the visitor opens or shuts is kept with the other preferences. Open means stored as true.
+      // GUIDE-2: a section the walkthrough is pointing into is open while it does; pressing its button then answers
+      // to what is on screen and drops the guide's hold.
+      queueSecOpen: foldOpen("queue", "zoneQueueSecOpen"), toggleQueueSec: () => foldToggle("queue", "zoneQueueSecOpen"),
+      queueSecCaret: foldOpen("queue", "zoneQueueSecOpen") ? "▾" : "▸", queueSecShut: !foldOpen("queue", "zoneQueueSecOpen") && !this.props.onQueue, stopHere: !!s.zoneRunning && !this.props.onQueue, runningHere: !!s.zoneRunning && !this.props.onQueue,
+      queueSecSummary: (() => { const Q = s.zoneQueue || [], run = Q.filter(x => x.status === "running").length, wait = Q.filter(x => x.status === "waiting").length;
+        return [run ? Component.tf("{n} running", { n: run }) : "", wait ? Component.tf("{n} waiting", { n: wait }) : ""].filter(Boolean).join(" · ") || Component.t("nothing queued"); })(),
+      zonesOpen: foldOpen("zones", "zoneZonesOpen"), toggleZonesOpen: () => foldToggle("zones", "zoneZonesOpen"),
+      zonesCaret: foldOpen("zones", "zoneZonesOpen") ? "▾" : "▸",
+      zonesSummary: !cands.length ? Component.t("none selected")
+        : cands.slice(0, 3).map(c => { const d = byHrid(c.zone); return `${d ? Component.t(d.name) : c.zone} T${c.difficultyTier ?? 0}`; }).join(", ") + (cands.length > 3 ? Component.tf(" +{n} more", { n: cands.length - 3 }) : ""),
+      partyOpen: foldOpen("party", "zonePartyOpen"), togglePartyOpen: () => foldToggle("party", "zonePartyOpen"),
+      partyCaret: foldOpen("party", "zonePartyOpen") ? "▾" : "▸",
+      partySummary: [Component.tf("{n} seated", { n: seated.length }), partyChanges === 1 ? Component.t("1 change from the import") : partyChanges ? Component.tf("{n} changes from the import", { n: partyChanges }) : Component.t("as imported")].join(" · "),
       // Plain words for players: how many zones, how long, and what happens as it runs. The batching and pace
       // detail stays in the code; it is not something a player acts on.
       ...(() => { const f = this.zoneProgressFraction(s), pct = Math.round(f * 100);
@@ -5158,10 +5729,11 @@ class Component extends DCLogic {
             h: nf(Component.rowHours(pinMiss.row, hours), Component.rowHours(pinMiss.row, hours) < 1 ? 2 : 0), bh: nf(pinMiss.baseHours, pinMiss.baseHours < 1 ? 2 : 0) }) : "",
       matchBaselineHours: () => { if (!pinMiss) return;
         set({ zoneCands: cands.map(c => ({ ...c, hours: pinMiss.want.get(`${c.zone}@${c.difficultyTier ?? 0}`) || Component.rowHours(c, hours) })) }); },
-      stop: () => this.stopZoneSim(),
-      stopped: !!R?.stopped,
-      stoppedNote: R?.stopped ? Component.tf("Stopped: {n} of {total} zones ran.", { n: nf((R.candidates || []).length), total: nf(cands.length) }) : "",
-      run: () => this.runZoneSim(),
+      stop: () => { this.setState({ zoneStopNote: true }); this.stopZoneSim(); },
+      // A Stop leaves the queue as it was (QUEUE-1): say so, and that Simulate picks it up again.
+      stopped: !!s.zoneStopNote && !s.zoneRunning && waiting.length > 0,
+      stoppedNote: waiting.some(q => q.kind === "search") ? Component.t("Stopped. Unfinished entries are back in the queue; Start resumes them.") : Component.t("Stopped. Unfinished parties are back in the queue; Simulate resumes them."),
+      run: () => { this.setState({ zoneStopNote: false }); this.runZoneQueue(); },
       running: s.zoneRunning, runError: s.zoneRunError || "", hasRunError: !!s.zoneRunError,
       // ZONE-66: the panel opens for a run that produced REFUSALS and nothing else. It used to need a
       // successful row, and the refusal list lived inside that same condition -- so a board every candidate
@@ -5175,9 +5747,9 @@ class Component extends DCLogic {
       empty: !R && !s.zoneRunning && !runs.length,
       runs, hasRuns: runs.length > 0, pickerNote: (runs.length === 1 ? Component.t("1 run to look at") : Component.tf("{n} runs to look at", { n: runs.length })),
       // ZONE-58: the whole pile of unsaved runs in one go, which is what a cluttered list actually needs.
-      unsavedRuns: runs.filter(r => r.canRemove).length,
-      canClearUnsaved: runs.filter(r => r.canRemove).length > 1,
-      clearUnsavedLabel: Component.tf("Clear {n} unsaved", { n: runs.filter(r => r.canRemove).length }),
+      unsavedRuns: runs.filter(r => r.unsaved).length,
+      canClearUnsaved: runs.filter(r => r.unsaved).length > 1,
+      clearUnsavedLabel: Component.tf("Clear {n} unsaved", { n: runs.filter(r => r.unsaved).length }),
       clearUnsaved: () => this.clearUnsavedRuns(),
       header, rows, refused, hasRefused: refused.length > 0, rateLabel, rateHeadTip,
       // The sort value stays the pace either way (higher is faster), so a mixed board ranks in one direction even
