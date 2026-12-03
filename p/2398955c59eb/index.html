@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="708b22169d42"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="43e105d9c4f6"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=708b22169d42"></script>
+<script src="./support.js?v=43e105d9c4f6"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=708b22169d42">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=43e105d9c4f6">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=708b22169d42">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=708b22169d42"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=43e105d9c4f6">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=43e105d9c4f6"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -310,9 +310,6 @@
             </sc-if>
           </div>
           <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto">
-            <sc-if value="{{ res.running }}" hint-placeholder-val="{{ false }}">
-              <button class="btn btn-secondary" style="padding:3px 14px;font-size:13px" onClick="{{ res.stop }}">Stop</button>
-            </sc-if>
             <sc-if value="{{ res.isTriggers }}" hint-placeholder-val="{{ false }}">
               <sc-if value="{{ up.trig.canApply }}" hint-placeholder-val="{{ false }}">
                 <button class="btn btn-secondary" style="padding:3px 12px;font-size:13px" title="Write these values into the party on Setup, so the next run measures them" onClick="{{ up.trig.applyToSetup }}">Apply to Setup</button>
@@ -1320,38 +1317,23 @@
             <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
               <sc-if value="{{ up.onUpgrades }}" hint-placeholder-val="{{ true }}">
-                <sc-if value="{{ up.running }}" hint-placeholder-val="{{ false }}">
-                  <button class="btn btn-secondary" style="padding:4px 16px;font-size:14px" onClick="{{ up.stop }}">Stop</button>
-                </sc-if>
                 <sc-if value="{{ up.idleButton }}" hint-placeholder-val="{{ true }}">
                   <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ up.runDisabled }}" onClick="{{ up.run }}">Find upgrades</button>
                 </sc-if>
               </sc-if>
               <sc-if value="{{ up.trigView }}" hint-placeholder-val="{{ false }}">
-                <sc-if value="{{ up.trig.running }}" hint-placeholder-val="{{ false }}">
-                  <button class="btn btn-secondary" style="padding:4px 16px;font-size:14px" onClick="{{ up.stop }}">Stop</button>
-                </sc-if>
                 <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ up.runDisabled }}" onClick="{{ up.trigRun }}">{{ up.trigRunLabel }}</button>
               </sc-if>
               <sc-if value="{{ up.onSkills }}" hint-placeholder-val="{{ false }}">
-                <sc-if value="{{ up.skills.running }}" hint-placeholder-val="{{ false }}">
-                  <button class="btn btn-secondary" style="padding:4px 16px;font-size:14px" onClick="{{ up.stop }}">Stop</button>
-                </sc-if>
                 <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ up.skillsRunDisabled }}" onClick="{{ up.skills.run }}">Measure the curves</button>
                   <sc-if value="{{ up.skills.noneOn }}" hint-placeholder-val="{{ false }}">
                     <span class="text-muted" style="font-size:12.5px">Every skill is unticked under Charm per skill — there is nothing to measure.</span>
                   </sc-if>
               </sc-if>
               <sc-if value="{{ up.onLoadouts }}" hint-placeholder-val="{{ false }}">
-                <sc-if value="{{ up.ld.running }}" hint-placeholder-val="{{ false }}">
-                  <button class="btn btn-secondary" style="padding:4px 16px;font-size:14px" onClick="{{ up.stop }}">Stop</button>
-                </sc-if>
                 <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ up.ldRunDisabled }}" onClick="{{ up.ld.run }}">Sweep loadouts × planets</button>
               </sc-if>
               <sc-if value="{{ up.foodView }}" hint-placeholder-val="{{ false }}">
-                <sc-if value="{{ up.food.running }}" hint-placeholder-val="{{ false }}">
-                  <button class="btn btn-secondary" style="padding:4px 16px;font-size:14px" onClick="{{ up.stop }}">Stop</button>
-                </sc-if>
                 <sc-if value="{{ up.food.idleButton }}" hint-placeholder-val="{{ true }}">
                   <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ up.runDisabled }}" onClick="{{ up.food.run }}">{{ up.food.runLabel }}</button>
                 </sc-if>
@@ -2649,10 +2631,10 @@
         <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">{{ dock.summary }}</span>
         <span style="display:flex;gap:6px;align-items:center;margin-left:auto">
           <sc-if value="{{ dock.canRun }}" hint-placeholder-val="{{ true }}">
-            <button class="btn" style="padding:2px 12px;font-size:13px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" title="Start every waiting entry" onClick="{{ dock.run }}">{{ dock.runLabel }}</button>
+            <button class="btn" style="padding:2px 12px;font-size:13px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" title="{{ dock.runTip }}" disabled="{{ dock.runOff }}" onClick="{{ dock.run }}">{{ dock.runLabel }}</button>
           </sc-if>
           <sc-if value="{{ dock.running }}" hint-placeholder-val="{{ false }}">
-            <button class="btn btn-ghost" style="padding:2px 10px;font-size:13px;flex:none" title="Stops every running party; they go back to waiting in the queue, and Simulate resumes them" onClick="{{ dock.stop }}">Stop</button>
+            <button class="btn btn-ghost" style="padding:2px 10px;font-size:13px;flex:none" title="Stops everything that is running. Each entry goes back to waiting in the queue, and Start resumes it." onClick="{{ dock.stop }}">Stop</button>
           </sc-if>
         </span>
       </div>
@@ -3402,7 +3384,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=708b22169d42");
+      const i18n = await import("./i18n.js?v=43e105d9c4f6");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -3427,7 +3409,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=708b22169d42");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=43e105d9c4f6");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -3796,7 +3778,7 @@ class Component extends DCLogic {
     const s = this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=708b22169d42");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=43e105d9c4f6");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -3817,7 +3799,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=708b22169d42");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=43e105d9c4f6");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4584,7 +4566,7 @@ class Component extends DCLogic {
       exclude.length ? Component.tf("{n} excluded", { n: exclude.length }) : ""].filter(Boolean).join(" \u00b7 ");
     const secOpen = !!(s.upSec || {}).foodWhat;
     const isMana = shownGoal === "mana", shownList = isMana ? manaRows() : list;
-    return { running: !!s.foodRunning, idleButton: !s.foodRunning, run: () => this.findUpgrades("food"),
+    return { running: !!s.foodRunning, idleButton: true, run: () => this.queueSearch({ instant: true }),
       goalMana: goalBtn("mana"), goalSurvival: goalBtn("survival"), goalSwap: goalBtn("swap"),
       isMana: goal === "mana", isSwap: goal === "swap", isSurvival: goal === "survival", showWhat: goal !== "survival",
       goalNote: goal === "mana" ? Component.t("The cheapest mana food that loses you no casts. Every gummy and yogurt, alone and together, on its default trigger and eaten later; ranked by what the food costs a day.")
@@ -4622,7 +4604,8 @@ class Component extends DCLogic {
   // QUEUE-7 (operator, 2026-12-03): "Queue this search". The request is built exactly as the tool's own button builds
   // it and handed to the queue (ZoneSim owns it); the queue sends it back as zone-search-run when its turn comes.
   static QUEUE_MODES = ["upgrades", "triggers", "skills", "food", "loadouts"];
-  queueSearch() {
+  // QUEUE-14: `instant` is the tool's own Run button -- the same entry, at the top of the queue and started now.
+  queueSearch({ instant = false } = {}) {
     const s = this.state, mode = s.upMode || "upgrades";
     if (!Component.QUEUE_MODES.includes(mode) || !(s.party || []).length || (mode !== "loadouts" && !this.upVal("zone"))) return;
     const survival = this.foodSurvival();
@@ -4634,8 +4617,11 @@ class Component extends DCLogic {
     const where = mode === "loadouts" || !zone ? "" : `${Component.t(zone.name)} T${body.difficultyTier ?? 0}`;
     // Named as a saved answer is (operator, 2026-12-03): the tool, the zone, and the one player it is about or the party.
     const names = (body.players || []).map(p => p?.record?.name).filter(Boolean);
+    // Pressed to run now: Results opens on this tool, unless another search has to finish first.
+    if (instant && !Component.RES_MODES.some(m => this.state[this.resKeys(m).running]))
+      this.setState(st => ({ tab: "results", fresh: false, resType: run, resEdit: null, resFresh: { ...(st.resFresh || {}), [run]: false } }));
     globalThis.dispatchEvent?.(new CustomEvent("zone-queue-search", { detail: { run, body, tool: Component.OPT_MODE_LABEL[mode] || "", where,
-      who: body.player || (names.length === 1 ? names[0] : "") } }));
+      who: body.player || (names.length === 1 ? names[0] : ""), instant } }));
   }
   async runQueuedSearch({ run, body, priority, ctl, done, name }) {
     const K = run === "food" ? "foodRunning" : run === "upgrades" ? "upRunning" : this.modeState(run).running;
@@ -4770,7 +4756,7 @@ class Component extends DCLogic {
       setPasses: e => this.setMode("triggers", { passes: Math.max(1, Math.floor(Number(e.target.value) || 1)) }),
       running: !!s.trigRunning, idle: !s.trigRunning && !(s.trigSteps || []).length && !s.trigDone && !s.trigError,
       error: s.trigError || "", noClears: gm === "eph" ? this.noClearsNote(s, head, "triggers") : "",
-      run: () => this.runMode("triggers"),
+      run: () => this.queueSearch({ instant: true }),
       stage: head ? `${Component.stageText(head.stage || "measuring", head.current)}${head.partyDps ? Component.tf(" \u00b7 party DPS {n}", { n: nf(head.partyDps) }) : ""}${s.trigRunning ? ` \u00b7 ${this.trigClock(head)}` : ""}` : Component.t("measuring the party as it stands\u2026"),
       // Progress bar (2026-11-28): the runs the search planned, as on Upgrades and Food & drinks.
       pct: `${((Component.planShare(head) ?? 0) * 100).toFixed(1)}%`, sims: Component.simsText(head?.jobsDone, head?.plannedJobs, head?.elapsedMs),
@@ -4870,7 +4856,7 @@ class Component extends DCLogic {
       hasBestAlt: !!done?.bestAlt && done.bestAlt.index !== done.best?.index,
       bestAltLine: done?.bestAlt && done.bestAlt.index !== done.best?.index ? Component.tf("Best by {measure}: {picks} on {where} \u2014 {value} \u00b7 {other} \u00b7 {deaths} deaths an hour.", { measure: done.altMetric === "xp" ? "XP / h" : Component.t("Profit / h"), picks: picksText(done.bestAlt), where: `${Component.t(done.bestAlt.zoneName)} T${done.bestAlt.difficultyTier}`, value: `${fmt(done.altMetric === "xp" ? done.bestAlt.xp : done.bestAlt.profit)} ${done.altMetric === "xp" ? "XP / h" : Component.t("Profit / h")}`, other: done.altMetric === "xp" ? `${fmt(done.bestAlt.profit)} ${Component.t("Profit / h")}` : `${fmt(done.bestAlt.xp)} XP / h`, deaths: (Number(done.bestAlt.deathsPerHour) || 0).toFixed(2) }) : "",
       countLine: !party.length ? "" : Component.tf("At most {z} zone-tiers \u00d7 {l} loadout combinations screened, fewer once the climbing and pruning cut in; then up to {c} confirmed.", { z: nf(zoneTiers), l: nf(1 + combos), c: nf(Math.max(1, Math.floor(Number(f("confirm")) || 10)) + Math.max(0, Math.floor(Number(f("confirmAlt")) || 0))) }),
-      run: () => this.runMode("loadouts"), running: !!s.ldRunning, error: s.ldError || "",
+      run: () => this.queueSearch({ instant: true }), running: !!s.ldRunning, error: s.ldError || "",
       idle: !s.ldRunning && !done && !rows.length && !s.ldError,
       stage: `${Component.stageText(head?.stage || "starting\u2026")}${head?.live ? Component.tf(" \u00b7 {n} runs", { n: nf(head.live) }) : ""}${head?.jobsDone ? Component.tf(" \u00b7 {n} done", { n: nf(head.jobsDone) }) : ""}${s.ldRunning ? ` \u00b7 ${this.runClock()}` : ""}`,
       // Progress bar (2026-11-28): sims done out of the sims the search expects (its estimate firms up phase by phase).
@@ -5059,7 +5045,7 @@ class Component extends DCLogic {
       noneOn: this.skillsOn().length === 0,
       running: !!s.skillRunning, error: s.skillError || "", noClears: this.noClearsNote(s, s.skillHead, "skills"),
       idle: !s.skillRunning && !rows.length && !done && !s.skillError,
-      run: () => this.runMode("skills"),
+      run: () => this.queueSearch({ instant: true }),
       stage: `${Component.t(s.skillHead?.stage || "measuring how fast each skill levels\u2026")}${s.skillRunning ? ` \u00b7 ${this.runClock()}` : ""}`,
       // Progress bar (2026-11-28): the search ends when every point is within the precision target, and the error falls with
       // the square root of the runs, so the share done is about (target / worst error)^2.
@@ -5292,7 +5278,7 @@ class Component extends DCLogic {
       // search's button and answer under the other two goals.
       trigView: onTrig, foodView: mode === "food" && !survival,
       trigRunLabel: survival ? Component.t("Tune healing food") : Component.t("Tune triggers"),
-      trigRun: () => (survival ? this.runMode("triggers", { scope: "food", foodRestore: "hp", goal: { metric: "eph" }, budgetMinutes: this.foodCap() || null }) : this.runMode("triggers")),
+      trigRun: () => this.queueSearch({ instant: true }),
       // Clear results: only for the tool on screen, only when it holds an answer (or an error), never mid-search.
       canClear: !(s.upRunning || s.trigRunning || s.skillRunning || s.foodRunning || s.ldRunning) && (resMode === "loadouts" ? !!((s.ldRows || []).length || s.ldHead || s.ldError) : resMode === "food" ? !!((s.foodRows || []).length || s.foodHead || s.foodError) : resMode === "upgrades"
         ? !!((s.upRows || []).length || s.upHead || s.upError)
@@ -5504,16 +5490,17 @@ class Component extends DCLogic {
         : Component.t("Capes cannot be bought, so every protect is priced as a Mirror of Protection. Raise this if you hold spares of that kind and would burn them first."),
       pouchLevel: String(enh.pouchLevel), setPouchLevel: e => this.setEnh({ pouchLevel: Number(e.target.value) || 0 }),
       observatory: String(enh.observatory), setObservatory: e => this.setEnh({ observatory: Number(e.target.value) || 0 }),
-      running: !!s.upRunning, idleButton: !s.upRunning,
-      runDisabled: !ready || !has,
+      running: !!s.upRunning, idleButton: true,
+      // QUEUE-14: a tool's Run button is a queue entry at the top; a tool that is searching cannot take a second.
+      runDisabled: !ready || !has || this.optRunning(resMode),
       // ZONE-62: the skills run additionally needs at least one skill ticked. The other two modes are unaffected,
       // which is why this is its own flag rather than a term in the shared one.
-      skillsRunDisabled: !ready || !has || this.skillsOn().length === 0,
+      skillsRunDisabled: !ready || !has || this.skillsOn().length === 0 || !!s.skillRunning,
       runNote: onLd ? "" : !has ? "" : !(s.party || []).length ? "" : !v("zone") ? Component.t("pick a zone first")
         : (names.length === 1 ? Component.tf("{n} player", { n: names.length }) : Component.tf("{n} players", { n: names.length })) + ` \u00b7 ${zone ? `${Component.t(zone.name)} T${tier}` : ""}`
         + (onSkill ? (skillCap ? Component.tf(" \u00b7 up to {n} min", { n: skillCap }) : "") : (() => { const est = onTrig ? trigEst : upEst, cap = onFood ? foodCap : onTrig ? trigCap : upCap;
           return est != null ? ` \u00b7 ${Component.tf("about {t}", { t: Component.durText(cap ? Math.min(est, cap * 60000) : est) })}` : cap ? Component.tf(" \u00b7 up to {n} min", { n: cap }) : ""; })()),
-      run: () => this.findUpgrades(), stop: () => this.stopUpgrades(),
+      run: () => this.queueSearch({ instant: true }), stop: () => this.stopUpgrades(),
       // QUEUE-7: the tool's request into the queue. The picker is the queue's own "into" choice, shared with Setup.
       canQueue: Component.QUEUE_MODES.includes(mode),
       queueDisabled: !has || !(s.party || []).length || (onLd ? false : !v("zone")) || (onSkill && this.skillsOn().length === 0),
@@ -5762,18 +5749,21 @@ class Component extends DCLogic {
   }
   dockVals() {
     const s = this.state, d = s.queueDock, q = d?.q, c = d?.counts || {};
-    if (!q || (!(q.items || []).length && !d.running)) return { show: false, q: { items: [] } };
+    if (!q) return { show: false, q: { items: [] } };
+    const has = (q.items || []).length > 0 || !!d.running;   // QUEUE-14: empty, the panel is its header line
     if (this._dockOpen == null) { try { this._dockOpen = localStorage.getItem(Component.DOCK_KEY) !== "0"; } catch { this._dockOpen = true; } }
-    const open = s.dockOpen ?? this._dockOpen, size = this.dockSize();
+    const want = s.dockOpen ?? this._dockOpen, open = want && has, size = this.dockSize();
     const parts = [c.running ? Component.tf("{n} running", { n: c.running }) : "", c.waiting ? Component.tf("{n} waiting", { n: c.waiting }) : ""].filter(Boolean);
     const note = d.running ? d.runNote : d.stopped ? d.stoppedNote : "";
     return { show: true, open, caret: open ? "▾" : "▸",
-      toggle: () => { try { localStorage.setItem(Component.DOCK_KEY, open ? "0" : "1"); } catch {} this.setState({ dockOpen: !open }); },
-      summary: parts.join(" · "), q,
+      toggle: () => { try { localStorage.setItem(Component.DOCK_KEY, want ? "0" : "1"); } catch {} this.setState({ dockOpen: !want }); },
+      summary: parts.join(" · ") || Component.t("nothing queued"), q,
       sized: open && size?.h ? "1" : "0", sizeStyle: Component.dockSizeCss(size, open),
       resizeT: e => this.dockResize(e, "t"), resizeL: e => this.dockResize(e, "l"), resizeTL: e => this.dockResize(e, "tl"),
       resizeReset: () => this.dockResizeReset(),
-      canRun: !!c.waiting && !d.runDisabled, run: d.run, runLabel: d.runLabel, running: !!d.running, stop: d.stop,
+      // The one Start: every waiting entry, or -- with none -- the party as it stands on Setup.
+      canRun: !!c.waiting || !d.running, runOff: !!d.runDisabled, run: d.run, runLabel: d.runLabel, running: !!d.running, stop: d.stop,
+      runTip: c.waiting ? Component.t("Start every waiting entry") : Component.t("Simulate the party as it stands on Setup, on the zones selected there"),
       progressPct: d.progressPct, progressStyle: d.progressStyle, progressLabel: d.progressLabel,
       hasNote: !!note, note };
   }
