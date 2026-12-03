@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=5b29299b5b62"></script>
+<script src="./support.js?v=2752ec39bf86"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=5b29299b5b62">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=2752ec39bf86">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=5b29299b5b62">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=5b29299b5b62"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=2752ec39bf86">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=2752ec39bf86"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1784,7 +1784,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=5b29299b5b62").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=2752ec39bf86").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -4051,7 +4051,9 @@ class Component extends DCLogic {
     const sum = (c, fn) => ps(c).reduce((a, p) => a + (fn(p) || 0), 0);
     const rows = [];
     const NA = { notApplicable: true };
-    const push = (label, a, b, { d = 1, lowerBetter = false, coins = false, per = "", unit = "", fmt = null } = {}) => {
+    // A difference between two XP / h figures in the unit its own size calls for: 7.6k, not 0.0076M.
+    const xpGap = v => (v >= 999500 ? `${nf(v / 1e6, 3)}M` : v >= 1000 ? `${nf(v / 1e3, 1)}k` : nf(v, 0));
+    const push = (label, a, b, { d = 1, lowerBetter = false, coins = false, per = "", unit = "", fmt = null, dfmt = null } = {}) => {
       // A side with no such figure at all (a planet's run time, a dungeon's EPH, a dungeon that never cleared)
       // is passed as NA: shown as a dash, and the row carries no delta. A missing field is still 0, as ever.
       if (a === NA || b === NA) {
@@ -4064,7 +4066,7 @@ class Component extends DCLogic {
       // `fmt` renders a row that is not a plain number -- a clock, for the average run time.
       const show = v => fmt ? fmt(v) : (coins ? coin(v) : nf(v, d)) + unit;
       rows.push({ isRow: true, isGroup: false, indent: inGroup ? "18px" : "0", label, a: show(av), b: show(bv),
-        delta: `${delta > 0 ? "+" : delta < 0 ? "−" : ""}${fmt ? fmt(Math.abs(delta)) : (coins ? coin(Math.abs(delta)) : nf(Math.abs(delta), d)) + unit}${per}`,
+        delta: `${delta > 0 ? "+" : delta < 0 ? "−" : ""}${dfmt ? dfmt(Math.abs(delta)) : fmt ? fmt(Math.abs(delta)) : (coins ? coin(Math.abs(delta)) : nf(Math.abs(delta), d)) + unit}${per}`,
         pct: av && delta ? `${delta > 0 ? "+" : "−"}${nf(Math.abs(delta / av) * 100, 1)}%` : "",
         color: delta === 0 ? "var(--color-neutral-400)" : good ? "var(--color-accent-300)" : "var(--color-accent-2-300)" });
     };
@@ -4104,7 +4106,7 @@ class Component extends DCLogic {
         // The party's deaths are the players' summed, as the Results table has them: the candidate itself carries
         // no deaths figure, and reading one off it showed 0.00 whatever happened.
         push(Component.t("Deaths / h"), sum(A, p => p.deathsPerHour), sum(B, p => p.deathsPerHour), { d: 2, lowerBetter: true });
-        push(Component.t("XP / h, party"), sum(A, p => p.experiencePerHour?.total), sum(B, p => p.experiencePerHour?.total), { fmt: v => `${nf(v / 1e6, 4)}M` });
+        push(Component.t("XP / h, party"), sum(A, p => p.experiencePerHour?.total), sum(B, p => p.experiencePerHour?.total), { fmt: v => `${nf(v / 1e6, 4)}M`, dfmt: xpGap });
         push(Component.t("Profit / day, party"), sum(A, p => p.profitPerHour) * 24, sum(B, p => p.profitPerHour) * 24, { coins: true });
         // Cowbells are summed per player by the server; the candidate itself carries none.
         const bellsEach = cand => { const list = cand?.players || []; return list.length ? list.reduce((a, p) => a + (p.cowbellsPerHour || 0), 0) * 24 / list.length : 0; };
@@ -4132,7 +4134,7 @@ class Component extends DCLogic {
               // A run too old to carry either figure has no row here rather than a row of zeroes.
               if (av != null || bv != null) push(Component.t("Actions / min"), av, bv, { d: 1 }); }
             push(Component.t("Mana exhaustion"), (a?.manaExhaustionFraction || 0) * 100, (b?.manaExhaustionFraction || 0) * 100, { d: 1, unit: "%", lowerBetter: true });
-            push(Component.t("XP / h"), a?.experiencePerHour?.total, b?.experiencePerHour?.total, { fmt: v => `${nf(v / 1e6, 4)}M` });
+            push(Component.t("XP / h"), a?.experiencePerHour?.total, b?.experiencePerHour?.total, { fmt: v => `${nf(v / 1e6, 4)}M`, dfmt: xpGap });
             push(Component.t("Profit / day"), pd(a), pd(b), { coins: true }); }); }
       } else if (grain === "damage") {
         for (const nm of names()) { const [a, b] = pair(nm);
