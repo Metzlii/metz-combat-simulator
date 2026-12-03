@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=062d6bcbe8cb"></script>
+<script src="./support.js?v=448be84f67cf"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=062d6bcbe8cb">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=448be84f67cf">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=062d6bcbe8cb">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=062d6bcbe8cb"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=448be84f67cf">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=448be84f67cf"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1784,7 +1784,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=062d6bcbe8cb").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=448be84f67cf").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -2413,6 +2413,17 @@ class Component extends DCLogic {
   static zoneQueueOrdered(queue) {
     const Q = queue || [], roots = Q.filter(q => !q.parent || !Q.some(x => x.id === q.parent));
     return roots.flatMap(r => [r, ...Q.filter(x => x.parent === r.id)]);
+  }
+  // QUEUE-16: the number an entry is called by, as an outline. Entries that stand on their own count 1, 2, 3;
+  // the entries under a baseline take its number and a letter (1a, 1b ... 1z, 1aa).
+  static zoneQueueNumbers(queue) {
+    const Q = queue || [], out = new Map();
+    const letters = k => { let t = ""; for (let n = k + 1; n > 0; n = Math.floor((n - 1) / 26)) t = String.fromCharCode(97 + (n - 1) % 26) + t; return t; };
+    Q.filter(q => !q.parent || !Q.some(x => x.id === q.parent)).forEach((r, i) => {
+      out.set(r.id, String(i + 1));
+      Q.filter(x => x.parent === r.id).forEach((c, k) => out.set(c.id, (i + 1) + letters(k)));
+    });
+    return out;
   }
   static zoneQueueHasKids(id, queue) { return (queue || []).some(x => x.parent === id && x.status !== "gone"); }
   // Finished entries leave; a child whose root left stands alone; a finished root stays only while it has children.
@@ -5608,8 +5619,8 @@ class Component extends DCLogic {
         showList: queue.length > 0 && !this.props.onQueue,
         clear: () => set({ zoneQueue: Component.zoneQueuePrune(queue.filter(x => x.status !== "waiting")) }),
         // QUEUE-4: where "Queue this party" files the entry -- a new entry of its own, or under a baseline.
-        ...(() => { const ord = Component.zoneQueueOrdered(queue), roots = ord.filter(x => !x.parent && x.kind !== "search");
-          const name = x => `${ord.indexOf(x) + 1}. ${this.zoneItemLabel(x, queue)}`;
+        ...(() => { const ord = Component.zoneQueueOrdered(queue), roots = ord.filter(x => !x.parent && x.kind !== "search"), qNum = Component.zoneQueueNumbers(queue);
+          const name = x => `${qNum.get(x.id)}. ${this.zoneItemLabel(x, queue)}`;
           const into = roots.some(r => r.id === s.zoneQueueInto) ? s.zoneQueueInto : "";
           return { hasRoots: roots.length > 0, into, roots: roots.map(r => ({ value: r.id, name: name(r) })), intoItems: [{ value: "", label: Component.t("as a new entry"), glyph: "ph-plus" },
               ...roots.map(r => ({ value: r.id, label: Component.tf("under {title}", { title: name(r) }), glyph: "ph-tree-structure" }))],
@@ -5620,9 +5631,9 @@ class Component extends DCLogic {
             soloDrop: e => { e.preventDefault(); const d = this.state.zoneQDrag; set({ zoneQDrag: null, zoneQOver: null }); if (d) this.zoneMoveItem(d, ""); } }; })(),
         clearLabel: Component.tf("Clear {n} waiting", { n: nf(waiting.length) }),
         auto: s.zoneAutoStart !== false, toggleAuto: () => this.setZonePrefs({ zoneAutoStart: s.zoneAutoStart === false }),
-        items: (() => { const ord = Component.zoneQueueOrdered(queue);
+        items: (() => { const ord = Component.zoneQueueOrdered(queue), qNum = Component.zoneQueueNumbers(queue);
           // A queued search is named as its saved answer would be: Optimizer · the tool · the zone · who it is about.
-          const name = y => `${ord.indexOf(y) + 1}. ${this.zoneItemLabel(y, queue)}`;
+          const name = y => `${qNum.get(y.id)}. ${this.zoneItemLabel(y, queue)}`;
           const edit = s.zoneQueueEdit;
           const partyOf = y => (y.kind === "search" ? (y.search?.body?.players || []).map(p => p?.record?.name).filter(Boolean).join(", ") : y.who);
           const roots = ord.filter(y => !y.parent && y.kind !== "search");
