@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="43e105d9c4f6"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="0baad20fa182"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=43e105d9c4f6"></script>
+<script src="./support.js?v=0baad20fa182"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=43e105d9c4f6">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0baad20fa182">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=43e105d9c4f6">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=43e105d9c4f6"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=0baad20fa182">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0baad20fa182"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -355,7 +355,8 @@
               </sc-if>
               <sc-if value="{{ up.ld.hasRanked }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:4px">
-                  <h4 style="margin:0;font-size:15px">{{ up.ld.rankedTitle }}</h4>
+                  <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ res.sec.ldRanked.toggle }}"><h4 style="margin:0;font-size:15px">{{ res.sec.ldRanked.caret }} {{ up.ld.rankedTitle }}</h4></button>
+                  <sc-if value="{{ res.sec.ldRanked.open }}" hint-placeholder-val="{{ true }}">
                   <div style="display:grid;grid-template-columns:28px minmax(0,1.1fr) minmax(0,1.4fr) 150px 120px 80px 110px;gap:10px;padding:0 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
                     <span>#</span><span>Zone</span><span>Loadout</span><span>{{ up.ld.unit }}</span><span>{{ up.ld.otherUnit }}</span><span title="Deaths an hour">Deaths / h</span><span style="text-align:right">Measured</span>
                   </div>
@@ -370,6 +371,7 @@
                       <span class="text-muted" style="text-align:right;font-size:12px;font-variant-numeric:tabular-nums" title="{{ r.measuredTitle }}">{{ r.measured }}</span>
                     </div>
                   </sc-for>
+                  </sc-if>
                 </div>
               </sc-if>
               <sc-if value="{{ up.ld.hasMatrix }}" hint-placeholder-val="{{ false }}">
@@ -429,7 +431,7 @@
             <sc-if value="{{ up.hasRows }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;flex-direction:column;gap:6px">
                 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-                  <h4 style="margin:0;font-size:15px">Ranked</h4>
+                  <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ res.sec.upRanked.toggle }}"><h4 style="margin:0;font-size:15px">{{ res.sec.upRanked.caret }} Ranked</h4></button>
                   <div class="seg" style="flex:none">
                     <button class="seg-opt" style="font-size:12.5px;border:0;{{ up.xpStyle }}" onClick="{{ up.pickXp }}">XP / h</button>
                     <button class="seg-opt" style="font-size:12.5px;border:0;{{ up.profitStyle }}" onClick="{{ up.pickProfit }}">Profit / h</button>
@@ -437,15 +439,17 @@
                   </div>
                   <span class="text-muted" style="font-size:12.5px;text-wrap:pretty;min-width:0">{{ up.rankNote }}</span>
                 </div>
+                <sc-if value="{{ res.sec.upRanked.open }}" hint-placeholder-val="{{ true }}">
                 <div style="display:grid;grid-template-columns:32px minmax(0,1fr) 168px 120px;gap:10px;padding:0 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
                   <span>#</span><span>Upgrade</span><span style="text-align:right">{{ up.gainHead }}</span><span style="text-align:right">{{ up.perHead }}</span>
                 </div>
                 <sc-if value="{{ up.hasCombos }}" hint-placeholder-val="{{ false }}">
                   <div style="display:flex;flex-direction:column;gap:4px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--color-divider)">
                     <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:2px 0">
-                      <h4 style="margin:0;font-size:14px">Combinations</h4>
+                      <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ res.sec.upCombos.toggle }}"><h4 style="margin:0;font-size:14px">{{ res.sec.upCombos.caret }} Combinations</h4></button>
                       <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ up.comboNote }}</span>
                     </div>
+                    <sc-if value="{{ res.sec.upCombos.open }}" hint-placeholder-val="{{ true }}">
                     <sc-for list="{{ up.combos }}" as="c" hint-placeholder-count="2">
                       <div style="display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:var(--radius-sm);border:1px solid {{ c.border }};background:{{ c.bg }}">
                         <div style="display:grid;grid-template-columns:32px minmax(0,1fr) 168px 120px;gap:10px;align-items:baseline">
@@ -478,13 +482,14 @@
                         </sc-if>
                       </div>
                     </sc-for>
+                    </sc-if>
                   </div>
                 </sc-if>
                 <div style="display:flex;flex-direction:column;gap:4px">
                   <sc-for list="{{ up.rows }}" as="r" hint-placeholder-count="3">
                     <sc-if value="{{ r.divider }}" hint-placeholder-val="{{ false }}">
                       <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 0 2px;margin-top:4px;border-top:1px solid var(--color-divider)">
-                        <h4 style="margin:0;font-size:14px">{{ r.label }}</h4>
+                        <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ r.toggle }}"><h4 style="margin:0;font-size:14px">{{ r.caret }} {{ r.label }}</h4></button>
                         <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ r.sub }}</span>
                       </div>
                     </sc-if>
@@ -552,15 +557,17 @@
                     </sc-if>
                   </sc-for>
                 </div>
+                </sc-if>
               </div>
             </sc-if>
 
             <sc-if value="{{ up.hasUnpriced }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;flex-direction:column;gap:6px;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
                 <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
-                  <h4 style="margin:0;font-size:15px">Measured, not priced</h4>
+                  <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ res.sec.upUnpriced.toggle }}"><h4 style="margin:0;font-size:15px">{{ res.sec.upUnpriced.caret }} Measured, not priced</h4></button>
                   <span class="text-muted" style="font-size:12.5px">ranked by gain alone</span>
                 </div>
+                <sc-if value="{{ res.sec.upUnpriced.open }}" hint-placeholder-val="{{ true }}">
                 <sc-for list="{{ up.unpriced }}" as="r" hint-placeholder-count="1">
                   <div style="display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:10px;padding:7px 10px;border-radius:var(--radius-sm);background:var(--color-bg);align-items:baseline">
                     <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
@@ -573,6 +580,7 @@
                     </div>
                   </div>
                 </sc-for>
+                </sc-if>
               </div>
             </sc-if>
 
@@ -598,19 +606,22 @@
               </sc-if>
               <sc-if value="{{ up.trig.hasCombined }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:5px;padding:9px 11px;border:1px solid var(--color-accent-700);border-radius:var(--radius-sm);background:color-mix(in srgb, var(--color-accent-800) 26%, transparent)">
-                  <div class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">All of it together</div>
+                  <button class="btn btn-ghost" style="display:flex;align-items:baseline;align-self:flex-start;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" title="Show or hide this section" onClick="{{ res.sec.trigAll.toggle }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ res.sec.trigAll.caret }} All of it together</span></button>
                   <div style="font-size:15px;color:var(--color-accent-300);font-variant-numeric:tabular-nums">{{ up.trig.combined }}</div>
+                  <sc-if value="{{ res.sec.trigAll.open }}" hint-placeholder-val="{{ true }}">
                   <sc-for list="{{ up.trig.changes }}" as="c" hint-placeholder-count="3">
                     <div style="font-size:12.5px;font-variant-numeric:tabular-nums;text-wrap:pretty">{{ c.head }}<span style="color:var(--color-accent-2-400);font-weight:700">{{ c.to }}</span></div>
                   </sc-for>
                   <sc-if value="{{ up.trig.noChange }}" hint-placeholder-val="{{ false }}">
                     <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">Nothing moved — the party's own values won every sweep.</div>
                   </sc-if>
+                  </sc-if>
                 </div>
               </sc-if>
               <sc-if value="{{ up.trig.hasSteps }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px">
-                  <div class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">The walk</div>
+                  <button class="btn btn-ghost" style="display:flex;align-items:baseline;align-self:flex-start;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" title="Show or hide this section" onClick="{{ res.sec.trigWalk.toggle }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ res.sec.trigWalk.caret }} The walk</span></button>
+                  <sc-if value="{{ res.sec.trigWalk.open }}" hint-placeholder-val="{{ true }}">
                   <sc-for list="{{ up.trig.walkPasses }}" as="ps" hint-placeholder-count="2">
                     <div style="display:flex;flex-direction:column;gap:4px;padding:7px 9px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);background:var(--color-surface)">
                       <button class="btn" style="display:flex;gap:8px;align-items:baseline;justify-content:flex-start;width:100%;padding:0;border-color:transparent;background:transparent;text-align:left" style-hover="color:var(--color-accent-300)" onClick="{{ ps.toggle }}">
@@ -637,14 +648,17 @@
                       </sc-if>
                     </div>
                   </sc-for>
+                  </sc-if>
                 </div>
               </sc-if>
               <sc-if value="{{ up.trig.hasTargets }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:3px;padding-top:var(--space-2);border-top:1px solid var(--color-divider)">
-                  <div class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Trigger values, from most to least impactful</div>
+                  <button class="btn btn-ghost" style="display:flex;align-items:baseline;align-self:flex-start;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" title="Show or hide this section" onClick="{{ res.sec.trigTargets.toggle }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ res.sec.trigTargets.caret }} Trigger values, from most to least impactful</span></button>
+                  <sc-if value="{{ res.sec.trigTargets.open }}" hint-placeholder-val="{{ true }}">
                   <sc-for list="{{ up.trig.targets }}" as="t" hint-placeholder-count="4">
                     <div style="display:flex;gap:10px;justify-content:space-between;font-size:12.5px" class="text-muted"><span>{{ t.text }}</span><span style="font-variant-numeric:tabular-nums">{{ t.share }}</span></div>
                   </sc-for>
+                  </sc-if>
                 </div>
               </sc-if>
             </sc-if>
@@ -668,7 +682,7 @@
               <sc-if value="{{ up.skills.hasCurves }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px">
                   <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
-                    <h4 style="margin:0;font-size:15px">Gain against days of levelling</h4>
+                    <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ res.sec.skillCurves.toggle }}"><h4 style="margin:0;font-size:15px">{{ res.sec.skillCurves.caret }} Gain against days of levelling</h4></button>
                     <div class="seg" style="flex:none">
                       <button class="seg-opt" style="font-size:12.5px;{{ up.skills.ephStyle }}" onClick="{{ up.skills.pickEph }}">{{ up.skills.ephLabel }}</button>
                       <button class="seg-opt" style="font-size:12.5px;{{ up.skills.xpStyle }}" onClick="{{ up.skills.pickXp }}">XP / h</button>
@@ -676,6 +690,7 @@
                     </div>
                     <span class="text-muted" style="font-size:12.5px">{{ up.skills.axisNote }}</span>
                   </div>
+                  <sc-if value="{{ res.sec.skillCurves.open }}" hint-placeholder-val="{{ true }}">
                   <div class="ch-wrap">
                     <svg viewBox="0 0 560 196" style="width:100%;height:auto;display:block" role="img" aria-label="{{ up.skills.chartLabel }}">
                       <sc-for list="{{ up.skills.yTicks }}" as="t" hint-placeholder-count="5">
@@ -714,10 +729,13 @@
                     </sc-for>
                   </div>
                   <div class="text-muted" style="font-size:12px;text-wrap:pretty">{{ up.skills.note }}</div>
+                  </sc-if>
                 </div>
               </sc-if>
               <sc-if value="{{ up.skills.hasRanked }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:4px">
+                  <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ res.sec.skillRanked.toggle }}"><h4 style="margin:0;font-size:15px">{{ res.sec.skillRanked.caret }} Ranked</h4></button>
+                  <sc-if value="{{ res.sec.skillRanked.open }}" hint-placeholder-val="{{ true }}">
                   <div style="display:grid;grid-template-columns:minmax(0,1fr) 150px 140px 150px 110px;gap:10px;padding:0 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
                     <span>Skill</span><span>{{ up.skills.gainHead }}</span><span>{{ up.skills.midHead }}</span><span>Cost</span><span style="text-align:right" title="The gain divided by the days of levelling it takes to reach — what the ranking is on">{{ up.skills.perHead }}</span>
                   </div>
@@ -730,6 +748,7 @@
                       <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.per }}</span>
                     </div>
                   </sc-for>
+                  </sc-if>
                 </div>
               </sc-if>
             </sc-if>
@@ -748,9 +767,11 @@
               <sc-if value="{{ up.food.hasRows }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-direction:column;gap:6px">
                   <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+                    <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ res.sec.foodRanked.toggle }}"><h4 style="margin:0;font-size:15px">{{ res.sec.foodRanked.caret }} Ranked</h4></button>
                     <span class="text-muted" style="font-size:12.5px;text-wrap:pretty;min-width:0">{{ up.food.rankNote }}</span>
                     <span class="text-muted" style="font-size:12.5px;margin-left:auto">{{ up.food.done }}</span>
                   </div>
+                  <sc-if value="{{ res.sec.foodRanked.open }}" hint-placeholder-val="{{ true }}">
                   <div style="display:grid;grid-template-columns:32px minmax(0,1fr) 168px 150px;gap:10px;padding:0 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
                     <span>#</span><span>Change</span><span style="text-align:right">{{ up.food.gainHead }}</span><span style="text-align:right">Also</span>
                   </div>
@@ -758,7 +779,7 @@
                     <sc-for list="{{ up.food.rows }}" as="fr" hint-placeholder-count="3">
                       <sc-if value="{{ fr.divider }}" hint-placeholder-val="{{ false }}">
                         <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 0 2px;margin-top:4px;border-top:1px solid var(--color-divider)">
-                          <h4 style="margin:0;font-size:14px">{{ fr.label }}</h4>
+                          <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ fr.toggle }}"><h4 style="margin:0;font-size:14px">{{ fr.caret }} {{ fr.label }}</h4></button>
                           <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ fr.sub }}</span>
                         </div>
                       </sc-if>
@@ -784,6 +805,7 @@
                       </sc-if>
                     </sc-for>
                   </div>
+                  </sc-if>
                 </div>
               </sc-if>
             </sc-if>
@@ -795,9 +817,6 @@
 
     <sc-if value="{{ onOptimize }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;flex-direction:column;gap:var(--space-4);line-height:1.5">
-        <sc-if value="{{ up.notTalisman }}" hint-placeholder-val="{{ true }}">
-        <h3 style="margin:0;font-size:17px">Upgrade finder</h3>
-        </sc-if>
         <div class="seg" style="align-self:flex-start">
           <button class="seg-opt" data-tour="mode-upgrades" style="font-size:13px;{{ up.modeUpgrades.style }}" onClick="{{ up.modeUpgrades.go }}">Upgrades</button>
           <button class="seg-opt" data-tour="mode-triggers" style="font-size:13px;{{ up.modeTriggers.style }}" onClick="{{ up.modeTriggers.go }}">Trigger values</button>
@@ -2638,7 +2657,17 @@
           </sc-if>
         </span>
       </div>
-      <sc-if value="{{ dock.running }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ dock.search.on }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="display:flex;gap:8px;align-items:center">
+            <span aria-hidden="true" style="flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--color-accent-800);border-top-color:var(--color-accent);animation:gtsSpin 0.9s linear infinite"></span>
+            <span style="font-size:12.5px;font-variant-numeric:tabular-nums;text-wrap:pretty;min-width:0">{{ dock.search.stage }}</span>
+          </div>
+          <div style="height:4px;border-radius:2px;background:color-mix(in srgb, var(--color-neutral-700) 60%, transparent);overflow:hidden"><div style="height:100%;width:{{ dock.search.pct }};background:var(--color-accent);box-shadow:0 0 8px var(--color-accent)"></div></div>
+          <span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums">{{ dock.search.sims }}</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ dock.simRunning }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;gap:10px;align-items:center">
           <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ dock.progressPct }}" style="flex:1;height:6px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--color-accent-2-500) 16%, transparent)">
             <div style="{{ dock.progressStyle }}"></div>
@@ -3384,7 +3413,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=43e105d9c4f6");
+      const i18n = await import("./i18n.js?v=0baad20fa182");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -3409,7 +3438,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=43e105d9c4f6");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=0baad20fa182");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -3778,7 +3807,7 @@ class Component extends DCLogic {
     const s = this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=43e105d9c4f6");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=0baad20fa182");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -3799,7 +3828,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=43e105d9c4f6");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=0baad20fa182");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4617,9 +4646,6 @@ class Component extends DCLogic {
     const where = mode === "loadouts" || !zone ? "" : `${Component.t(zone.name)} T${body.difficultyTier ?? 0}`;
     // Named as a saved answer is (operator, 2026-12-03): the tool, the zone, and the one player it is about or the party.
     const names = (body.players || []).map(p => p?.record?.name).filter(Boolean);
-    // Pressed to run now: Results opens on this tool, unless another search has to finish first.
-    if (instant && !Component.RES_MODES.some(m => this.state[this.resKeys(m).running]))
-      this.setState(st => ({ tab: "results", fresh: false, resType: run, resEdit: null, resFresh: { ...(st.resFresh || {}), [run]: false } }));
     globalThis.dispatchEvent?.(new CustomEvent("zone-queue-search", { detail: { run, body, tool: Component.OPT_MODE_LABEL[mode] || "", where,
       who: body.player || (names.length === 1 ? names[0] : ""), instant } }));
   }
@@ -5286,8 +5312,8 @@ class Component extends DCLogic {
         : !!((s.skillRows || []).length || s.skillHead || s.skillError)),
       clearResults: () => this.clearOptimize(resMode),
       // RESULTS-1: where this tool's answer is read.
-      hasAnswer: Component.RES_MODES.includes(resMode) && this.resHas(resMode),
-      answerNote: this.optRunning(resMode) ? Component.t("This search is running. Its progress and its answer are on the Results tab.") : Component.t("This tool's last answer is on the Results tab."),
+      hasAnswer: Component.RES_MODES.includes(resMode) && !this.optRunning(resMode) && this.resHas(resMode),
+      answerNote: Component.t("This tool's last answer is on the Results tab."),
       seeAnswer: () => this.setState({ tab: "results", fresh: false, resType: resMode }),
       saveResults: () => this.saveOptimize(resMode),
       // CSV is the skills answer only: it is a ranked table plus curves, which is what a rectangular file can
@@ -5560,6 +5586,26 @@ class Component extends DCLogic {
   // tool. A tool's list and its answer are drawn here, the answer in the blocks that used to sit on the Optimize
   // tab. Each tool still holds ONE answer in state; a row is that answer, a search running now, or a record that
   // opening puts back into the tool's state.
+  // RESULTS-5: every section of a results panel folds, and what is folded is remembered.
+  static RES_FOLD_KEY = "gts.zone.results.fold.v1";
+  static RES_SECS = ["ldRanked", "upRanked", "upCombos", "upLower", "upUnpriced", "trigAll", "trigWalk", "trigTargets", "skillCurves", "skillRanked", "foodRanked", "foodLower"];
+  resFold() {
+    if (!this._resFold) { try { this._resFold = JSON.parse(localStorage.getItem(Component.RES_FOLD_KEY) || "{}") || {}; } catch { this._resFold = {}; } }
+    return this.state.resFold || this._resFold;
+  }
+  resSec(key) {
+    const shut = !!this.resFold()[key];
+    return { open: !shut, caret: shut ? "\u25b8" : "\u25be",
+      toggle: () => { const next = { ...this.resFold(), [key]: !shut }; try { localStorage.setItem(Component.RES_FOLD_KEY, JSON.stringify(next)); } catch {} this.setState({ resFold: next }); } };
+  }
+  // A list with one divider row (a second group under the first): the divider is that group's header, and folded
+  // it takes its rows with it.
+  resFoldRows(rows, key) {
+    const i = (rows || []).findIndex(r => r.divider);
+    if (i < 0) return rows;
+    const sec = this.resSec(key);
+    return [...rows.slice(0, i), { ...rows[i], caret: sec.caret, toggle: sec.toggle }, ...(sec.open ? rows.slice(i + 1) : [])];
+  }
   static RES_MODES = ["upgrades", "triggers", "skills", "food", "loadouts"];
   static RES_TYPES = ["sim", "upgrades", "triggers", "skills", "food", "loadouts"];
   resKeys(mode) {
@@ -5622,10 +5668,8 @@ class Component extends DCLogic {
     const plain = { saved: false, canSave: false, save: none, canRemove: false, remove: none, removeTip: "", canRename: false, rename: none,
       editing: false, notEditing: true, nameId: "", nameDraft: "", autoLabel: "", nameInput: none, nameKey: none, nameCommit: none };
     this._resAt = this._resAt || {};
-    if (s[K.running]) {
-      rows.push({ ...plain, at: Number.MAX_SAFE_INTEGER, label: this.resLabel(mode, s[K.head], this._optName?.[mode], true), sub: Component.t("searching now"),
-        mark: Component.t("live"), current: true, pick: show });
-    } else if (this.resHas(mode) && !(sig && saves.some(x => x.sig === sig))) {
+    // RESULTS-4: a search in flight is the queue panel's to show; it is listed here once it has finished.
+    if (!s[K.running] && this.resHas(mode) && !(sig && saves.some(x => x.sig === sig))) {
       // An answer the tool holds that no record carries: a failed search, one with nothing to keep, a loadout sweep.
       const key = `${mode}|${sig}`; this._resAt[key] = this._resAt[key] || Date.now();
       rows.push({ ...plain, at: this._resAt[key], label: this.resLabel(mode, s[K.head], this._optName?.[mode], true), sub: when(this._resAt[key]),
@@ -5682,21 +5726,21 @@ class Component extends DCLogic {
   }
   resVals() {
     const s = this.state, on = s.tab === "results", type = this.resType(), mode = type === "sim" ? null : type, K = mode ? this.resKeys(mode) : null;
-    const has = !!mode && this.resHas(mode), rows = mode ? this.resRows(mode) : [];
+    const busy = !!(K && s[K.running]), has = !!mode && !busy && this.resHas(mode), rows = mode ? this.resRows(mode) : [];
     const cur = mode && !s[K.running] ? (s.optSaves || []).find(x => x.mode === mode && x.sig && x.sig === this.resSig(mode)) : null;
     const name = t => (t === "sim" ? Component.t("Simulations") : Component.t(Component.OPT_MODE_LABEL[t] || ""));
-    return { on, optOn: on && !!mode, show: on && has,
-      // The type bar: how many of each there are to read, and a dot on one that is running or has something new.
+    return { on, optOn: on && !!mode, show: on && has, sec: Object.fromEntries(Component.RES_SECS.map(k => [k, this.resSec(k)])),
+      // The type bar: how many of each there are to read, and a dot on one that finished out of sight.
       types: Component.RES_TYPES.map(t => { const n = t === "sim" ? Number(s.simRuns?.count) || 0 : this.resRows(t).length;
-        const live = t === "sim" ? !!s.simRuns?.running : !!s[this.resKeys(t).running], fresh = !!(s.resFresh || {})[t] && t !== type;
-        return { label: name(t), count: String(n), hasCount: n > 0, dot: live || fresh, go: () => this.pickResType(t),
-          tip: live ? Component.t("Running now") : fresh ? Component.t("Finished since you last looked") : "",
+        const fresh = !!(s.resFresh || {})[t] && t !== type;
+        return { label: name(t), count: String(n), hasCount: n > 0, dot: fresh, go: () => this.pickResType(t),
+          tip: fresh ? Component.t("Finished since you last looked") : "",
           style: t === type ? "border:0;background:color-mix(in srgb, var(--color-accent-700) 34%, transparent);color:var(--color-text)" : "border:0;background:transparent;color:var(--color-neutral-300)" }; }),
       rows: rows.map(r => ({ ...r, style: r.current ? "border-color:var(--color-accent);background:color-mix(in srgb, var(--color-accent) 12%, transparent)" : "border-color:var(--color-divider);background:transparent" })),
       hasRows: rows.length > 0, listNote: rows.length === 1 ? Component.t("1 answer to look at") : Component.tf("{n} answers to look at", { n: rows.length }),
       empty: on && !!mode && !rows.length,
-      emptyNote: mode ? Component.tf("No {tool} answer yet. Set a search up on the Optimize tab; its progress and its answer show here.", { tool: name(mode) }) : "",
-      pickOne: on && !!mode && rows.length > 0 && !has,
+      emptyNote: mode ? Component.tf("No {tool} answer yet. Run a search from the Optimize tab; its answer shows here when it finishes.", { tool: name(mode) }) : "",
+      pickOne: on && !!mode && rows.length > 0 && !has && !busy,
       isUpgrades: mode === "upgrades", isTriggers: mode === "triggers", isSkills: mode === "skills", isFood: mode === "food", isLoadouts: mode === "loadouts",
       title: mode ? this.resLabel(mode, s[K.head], cur ? cur.custom : this._optName?.[mode]) : "",
       party: cur ? this.optSaveParty(cur) : "", hasParty: !!(cur && (cur.party || []).length),
@@ -5747,14 +5791,17 @@ class Component extends DCLogic {
     if (el) { el.style.width = ""; el.style.height = ""; el.dataset.sized = "0"; }
     this.setState({ dockSize: null });
   }
-  dockVals() {
+  dockVals(up) {
     const s = this.state, d = s.queueDock, q = d?.q, c = d?.counts || {};
-    if (!q) return { show: false, q: { items: [] } };
+    // RESULTS-4: the search in flight -- its stage, its bar and its count -- is shown here, not on Results.
+    const sv = s.upRunning ? up : s.trigRunning ? up?.trig : s.skillRunning ? up?.skills : s.foodRunning ? up?.food : s.ldRunning ? up?.ld : null;
+    const search = sv ? { on: true, stage: sv.stage || "", pct: sv.pct || "0%", sims: sv.sims || "" } : { on: false, stage: "", pct: "0%", sims: "" };
+    if (!q) return { show: false, q: { items: [] }, search };
     const has = (q.items || []).length > 0 || !!d.running;   // QUEUE-14: empty, the panel is its header line
     if (this._dockOpen == null) { try { this._dockOpen = localStorage.getItem(Component.DOCK_KEY) !== "0"; } catch { this._dockOpen = true; } }
     const want = s.dockOpen ?? this._dockOpen, open = want && has, size = this.dockSize();
     const parts = [c.running ? Component.tf("{n} running", { n: c.running }) : "", c.waiting ? Component.tf("{n} waiting", { n: c.waiting }) : ""].filter(Boolean);
-    const note = d.running ? d.runNote : d.stopped ? d.stoppedNote : "";
+    const note = d.running ? (search.on && !d.simRunning ? "" : d.runNote) : d.stopped ? d.stoppedNote : "";
     return { show: true, open, caret: open ? "▾" : "▸",
       toggle: () => { try { localStorage.setItem(Component.DOCK_KEY, want ? "0" : "1"); } catch {} this.setState({ dockOpen: !want }); },
       summary: parts.join(" · ") || Component.t("nothing queued"), q,
@@ -5764,12 +5811,15 @@ class Component extends DCLogic {
       // The one Start: every waiting entry, or -- with none -- the party as it stands on Setup.
       canRun: !!c.waiting || !d.running, runOff: !!d.runDisabled, run: d.run, runLabel: d.runLabel, running: !!d.running, stop: d.stop,
       runTip: c.waiting ? Component.t("Start every waiting entry") : Component.t("Simulate the party as it stands on Setup, on the zones selected there"),
-      progressPct: d.progressPct, progressStyle: d.progressStyle, progressLabel: d.progressLabel,
+      progressPct: d.progressPct, progressStyle: d.progressStyle, progressLabel: d.progressLabel, simRunning: !!d.simRunning, search,
       hasNote: !!note, note };
   }
 
   renderVals() {
     const s = this.state, lanes = Number(s.client?.zoneLanes) || Number(s.client?.workers) || 1;
+    const up = this.upgradeVals();
+    up.rows = this.resFoldRows(up.rows, "upLower");
+    if (up.food) up.food.rows = this.resFoldRows(up.food.rows, "foodLower");
     const onSim = Component.SIM_TABS.includes(s.tab);
     // The component is never unmounted — a tab of its own is a view, and Optimize and About simply cover it.
     if (onSim) this._simView = s.tab;
@@ -5807,13 +5857,13 @@ class Component extends DCLogic {
       noteResults: () => this.noteResults(),
       noteParty: p => this.noteParty(p),
       noteQueue: v => this.setState({ queueDock: v }),
-      dock: this.dockVals(),
+      dock: this.dockVals(up),
       res: this.resVals(),
       noteSimRuns: v => { const a = this.state.simRuns || {}; if (a.count !== v?.count || !!a.running !== !!v?.running) this.setState({ simRuns: { count: v?.count || 0, running: !!v?.running } }); },
       onOptimize: s.tab === "optimize", onAbout: s.tab === "about",
       onDevelopment: s.development && s.tab === "development",
       development: !!s.development, toggleDevelopment: e => this.setDevelopment(!!e.target.checked),
-      up: this.upgradeVals(),
+      up,
       dev: this.devVals(),
       roll: this.talOn() ? this.devRollVals() : { prices: [], plans: [], once: [], talismanOpts: [], weightOpts: [] },
       // Where the work happens, rather than which server answered — there is none.

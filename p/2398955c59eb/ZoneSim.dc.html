@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=43e105d9c4f6"></script>
+<script src="./support.js?v=0baad20fa182"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=43e105d9c4f6">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0baad20fa182">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=43e105d9c4f6">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=43e105d9c4f6"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=0baad20fa182">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0baad20fa182"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -36,7 +36,8 @@
     <!-- import -->
     <div data-tour="import" style="display:flex;flex-direction:column;gap:var(--space-3)">
       <div class="field" style="margin:0">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <!-- min-height: the same box as the tool bar that opens Results and Optimize, so the three tabs start alike. -->
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:30.8px">
           <!-- Once a party is in, the header is a button like Pricing's (operator, 2026-09-21: "the small chevron
                is easy to miss"); before that the box is open and there is nothing to toggle. -->
           <sc-if value="{{ zone.hasParty }}" hint-placeholder-val="{{ false }}">
@@ -834,8 +835,8 @@
       </div>
       <!-- Progress, asked for by players (2026-09-21): a run is silent between the click and its first row. The
            bar moves on the estimate while the current candidates run and lands on each row as it arrives, so it
-           climbs steadily and never goes back. -->
-      <sc-if value="{{ zone.running }}" hint-placeholder-val="{{ false }}">
+           climbs steadily and never goes back. With the docked queue panel it is drawn there instead. -->
+      <sc-if value="{{ zone.runningHere }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;gap:10px;align-items:center;align-self:stretch;max-width:520px">
           <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ zone.progressPct }}" style="flex:1;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--color-accent-2-500) 16%, transparent)">
             <div style="{{ zone.progressStyle }}"></div>
@@ -1422,7 +1423,7 @@
       </sc-if>
     </div>
   </sc-if>
-  <sc-if value="{{ zone.running }}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{ zone.runningHere }}" hint-placeholder-val="{{ false }}">
     <div class="card elev-sm" style="padding:var(--space-4);gap:6px">
       <div class="card-kicker">Simulating</div>
       <div style="font-size:14px">{{ zone.runNote }}</div>
@@ -1760,7 +1761,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=43e105d9c4f6").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=0baad20fa182").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1878,12 +1879,12 @@ class Component extends DCLogic {
         const z = out.zone, Q = s.zoneQueue || [];
         if (Q !== this._dockQ) { this._dockQ = Q; this._dockN = (this._dockN || 0) + 1; }
         const sig = [this._dockN, s.zoneQDrag, s.zoneQOver, JSON.stringify(s.zoneQueueOpen || {}), JSON.stringify(s.zoneQueueEdit || 0), z.q.into, z.q.clearLabel, z.runLabel, z.runDisabled, z.running,
-          z.progressPct, z.runNote, z.stopped, globalThis.document?.documentElement?.lang || "",
+          z.progressPct, z.runNote, z.stopped, Component.zoneSimRunning(s), globalThis.document?.documentElement?.lang || "",
           // what the rows say: names arrive with the catalogue, after a restored queue was first reported
           (z.q.items || []).map(x => `${x.label}~${x.sub}~${x.status}`).join("^")].join("|");
         if (sig !== this._dockSig) { this._dockSig = sig;
           const dock = { q: z.q, counts: { waiting: Q.filter(x => x.status === "waiting").length, running: Q.filter(x => x.status === "running").length, total: Q.length },
-            run: z.run, runLabel: z.runLabel, runDisabled: z.runDisabled, running: !!z.running, stop: z.stop,
+            run: z.run, runLabel: z.runLabel, runDisabled: z.runDisabled, running: !!z.running, simRunning: Component.zoneSimRunning(s), stop: z.stop,
             progressPct: z.progressPct, progressStyle: z.progressStyle, progressLabel: z.progressLabel, runNote: z.runNote, stopped: z.stopped, stoppedNote: z.stoppedNote };
           Promise.resolve().then(() => this.props.onQueue?.(dock)); }
       }
@@ -2551,8 +2552,9 @@ class Component extends DCLogic {
       meta.asBaseline = kids || item.count === 0;
       meta.basedOn = kids ? null : item.count !== 0 && this._zoneBatchBase?.board === sig ? this._zoneBatchBase.runId : undefined;
     };
-    // The Results tab follows one entry at a time as its rows land: the first to start while none is followed.
-    if (!this._zoneLive) { this._zoneLive = id; this.setState({ zoneResult: null, zoneShow: null }); }
+    // RESULTS-4: Results holds finished runs only. The first entry to start is the one Results turns to WHEN IT
+    // FINISHES; until then the page keeps showing what it showed, and progress is the queue panel's.
+    if (!this._zoneLive) this._zoneLive = id;
     const live = () => this._zoneLive === id;
     let R = null;
     // An entry leaves the queue only once its run is on the Results page (operator, 2026-12-03). A Stop or an error
@@ -2562,7 +2564,6 @@ class Component extends DCLogic {
       const complete = !stopped && !error && !res?.stopped && list.length > 0;
       const finished = complete ? { ...res, candidates: list, stopped: false } : null;
       if (finished) { settleMeta(); this.logZoneRun(finished, meta); if (live() || !this._zoneLive) this.setState({ zoneResult: finished, zoneOpen: 0 }); }
-      else if (live()) this.setState({ zoneResult: null });
       if (live()) this._zoneLive = null;
       this._zoneStreams?.delete(id); this._zoneRunningIds?.delete(id);
       // A finished root with entries still under it stays (done) so they keep its seed and link.
@@ -2586,11 +2587,10 @@ class Component extends DCLogic {
       for (const [offset, group] of starts) {
         if (this._zoneStopped) break;
         const stream = this.client.zoneRunStream({ ...body, candidates: group }, { priority: item.at,
-          onHead: h => { R = offset > 0 && R ? R : { ...h, candidates: new Array(all.length).fill(null) }; if (live()) this.setState({ zoneResult: R }); },
+          onHead: h => { R = offset > 0 && R ? R : { ...h, candidates: new Array(all.length).fill(null) }; },
           // Rows arrive in completion order; `index` is the row's place in its request, offset back to the board.
           onRow: m => { const list = (R?.candidates || new Array(all.length).fill(null)).slice(); list[offset + m.index] = m.candidate;
             R = { ...(R || {}), candidates: list };
-            if (live()) this.setState({ zoneResult: R });
             this.zonePatchItem(id, { done: list.filter(Boolean).length }); } });
         this._zoneStreams?.set(id, stream);
         const t = await stream.done;
@@ -3846,15 +3846,15 @@ class Component extends DCLogic {
     // A finished run is the log's newest entry and is marked there; only a run still on the wire (or a result the log
     // does not hold) gets a row of its own. It used to test the log for `zoneShow` -- null for the latest run -- so a
     // finished run was listed twice, as "This run" and as its logged self.
-    const simRunning = Component.zoneSimRunning(s);
-    const latestOnScreen = !simRunning && !s.zoneShow && !!s.zoneResult && log.length > 0;
-    const live = simRunning || (!s.zoneShow && !!s.zoneResult && !log.length);
+    // RESULTS-4: nothing running is listed here; the queue panel shows what is in flight.
+    const latestOnScreen = !s.zoneShow && !!s.zoneResult && log.length > 0;
+    const live = !s.zoneShow && !!s.zoneResult && !log.length;
     // With nothing run this session the newest saved run is what Results opens, so it is the marked row.
     const autoId = !s.zoneShow && !s.zoneResult ? entries[0]?.id || null : null;
     const rows = [], edit = s.zoneRunEdit, noop = () => {};
     const plainRow = { unsaved: false, canRename: false, editing: false, notEditing: true, removeTip: "", nameId: "", nameDraft: "", autoLabel: "", rename: noop, nameInput: noop, nameKey: noop, nameCommit: noop };
-    if (live) rows.push({ ...plainRow, label: simRunning ? "Running now" : "This run", sub: "on screen",
-      mark: simRunning ? "live" : "", current: !s.zoneShow, pick: () => set({ zoneShow: null, zoneOpen: 0 }) });
+    if (live) rows.push({ ...plainRow, label: "This run", sub: "on screen",
+      mark: "", current: !s.zoneShow, pick: () => set({ zoneShow: null, zoneOpen: 0 }) });
     for (const e of entries) rows.push({
       label: e.label,
       sub: [e.where, (e.rows === 1 ? Component.tf("{n} row", { n: nf(e.rows) }) : Component.tf("{n} rows", { n: nf(e.rows) })), e.hours > 0 ? `${nf(e.hours)} h` : "",
@@ -5307,7 +5307,7 @@ class Component extends DCLogic {
     const candNoteText = Component.tf("{n} of {max} selected", { n: nf(cands.length), max: nf(MAX_CANDIDATES) }) + (cands.length >= MAX_CANDIDATES ? Component.t(" · the server's row cap for one board") : reqCount > 1 ? Component.tf(" · over {ch} candidate-hours at {h} h, so {req} requests of up to {rows}", { ch: nf(LIM.maxCandidateHours), h: nf(hours, hours < 1 ? 2 : 0), req: nf(reqCount), rows: nf(chunkRows) }) : "");
     const runNoteText = s.zoneRunning
       ? (queue.some(q => q.status === "running") && queue.every(q => q.status !== "running" || q.kind === "search")
-          ? Component.t("An Optimize search is running; its progress and its answer are on the Results tab.")
+          ? Component.t("An Optimize search is running; its answer will be on the Results tab.")
           : s.zoneProgress
           ? Component.tf("{done} of {total} sims{est}. Results appear as each party finishes; Stop puts unfinished parties back in the queue.", { done: s.zoneProgress.done, total: s.zoneProgress.total,
             // Time left from this run's own pace only (operator, 2026-11-28): done sims took the elapsed time, so the rest take that per sim.
@@ -5643,7 +5643,7 @@ class Component extends DCLogic {
       },
       // QUEUE-12: the Queue section of Setup folds too; folded, its line says what is waiting.
       queueSecOpen: s.zoneQueueSecOpen !== false, toggleQueueSec: () => this.setZonePrefs({ zoneQueueSecOpen: s.zoneQueueSecOpen === false }),
-      queueSecCaret: s.zoneQueueSecOpen !== false ? "▾" : "▸", queueSecShut: s.zoneQueueSecOpen === false && !this.props.onQueue, stopHere: !!s.zoneRunning && !this.props.onQueue,
+      queueSecCaret: s.zoneQueueSecOpen !== false ? "▾" : "▸", queueSecShut: s.zoneQueueSecOpen === false && !this.props.onQueue, stopHere: !!s.zoneRunning && !this.props.onQueue, runningHere: !!s.zoneRunning && !this.props.onQueue,
       queueSecSummary: (() => { const Q = s.zoneQueue || [], run = Q.filter(x => x.status === "running").length, wait = Q.filter(x => x.status === "waiting").length;
         return [run ? Component.tf("{n} running", { n: run }) : "", wait ? Component.tf("{n} waiting", { n: wait }) : ""].filter(Boolean).join(" · ") || Component.t("nothing queued"); })(),
       zonesOpen: s.zoneZonesOpen !== false, toggleZonesOpen: () => this.setZonePrefs({ zoneZonesOpen: s.zoneZonesOpen === false }),
