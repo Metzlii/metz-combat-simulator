@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=98fcbbb7825d"></script>
+<script src="./support.js?v=d7be0d42ac18"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=98fcbbb7825d">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=d7be0d42ac18">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=98fcbbb7825d">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=98fcbbb7825d"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=d7be0d42ac18">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=d7be0d42ac18"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -21,6 +21,25 @@
     input[type=range] { accent-color: var(--color-accent); }
     input[type=checkbox] { accent-color: var(--color-accent); width: 15px; height: 15px; margin: 0; }
     @keyframes gtsSpin { to { transform: rotate(360deg); } }
+    /* Toolasha (another author's userscript) puts its own import button under the paste box: green, bold, styled
+       inline. The page dresses it as one of its own buttons (operator, 2026-12-03) -- the script is not ours to
+       change, and !important in a stylesheet is what beats an inline style. The ids are Toolasha's
+       (combat-sim-integration-metz.js); if it renames them these rules simply stop applying. */
+    #toolasha-metz-import-container { display: flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+    #toolasha-metz-import-container > button {
+      display: inline-flex !important; align-items: center; justify-content: center; flex: none; margin: 0 !important;
+      font-family: var(--font-heading) !important; font-weight: var(--font-heading-weight) !important; line-height: 1.2 !important;
+      background: transparent !important; border-radius: var(--radius-md) !important; opacity: 1 !important;
+    }
+    #toolasha-metz-import-button { color: var(--color-accent) !important; border: 1px solid var(--color-accent) !important; padding: 3px 12px !important; font-size: 13.5px !important; }
+    #toolasha-metz-import-button:hover { background: color-mix(in srgb, var(--color-accent) 12%, transparent) !important; }
+    #toolasha-metz-import-button:active { background: color-mix(in srgb, var(--color-accent) 22%, transparent) !important; }
+    /* Its three-second status is a background colour: green for imported or copied, red for failed. */
+    #toolasha-metz-import-button[style*="rgb(40, 167, 69)"] { background: color-mix(in srgb, var(--color-accent) 22%, transparent) !important; }
+    #toolasha-metz-import-button[style*="rgb(220, 53, 69)"] { color: var(--color-accent-2-300) !important; border-color: var(--color-accent-2-500) !important; background: color-mix(in srgb, var(--color-accent-2-500) 14%, transparent) !important; }
+    #toolasha-metz-import-container > button:not(#toolasha-metz-import-button) { color: var(--color-accent) !important; border: 1px solid transparent !important; padding: 2px 8px !important; font-size: 12.5px !important; }
+    #toolasha-metz-import-container > button:not(#toolasha-metz-import-button):hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent) !important; }
+    #toolasha-metz-import-container > div { flex-basis: 100%; margin: 0 !important; }
   </style>
 </helmet>
 
@@ -1608,7 +1627,7 @@ class Component extends DCLogic {
     zoneActive: null,
     // Pirate Cove T2 is the board a party reaches for first, so every zone picker opens there rather than on
     // an empty select. An import that names its own zone still wins.
-    zoneList: null, zoneListError: null, zonePick: "/actions/combat/pirate_cove", zoneTier: 2, zoneCands: [], zoneQueue: [], zoneQueueOpen: {}, zoneQueueInto: "", zoneQDrag: null, zoneQOver: null, zoneQueueEdit: null, zoneRunEdit: null, zoneAutoStart: true, zonePartyOpen: true, zoneZonesOpen: true, zoneTasks: {}, zoneSendNote: null,
+    zoneList: null, zoneListError: null, zonePick: "/actions/combat/pirate_cove", zoneTier: 2, zoneCands: [], zoneQueue: [], zoneQueueOpen: {}, zoneQueueInto: "", zoneQDrag: null, zoneQOver: null, zoneQueueEdit: null, zoneRunEdit: null, zoneAutoStart: true, zonePartyOpen: false, zoneZonesOpen: false, zoneQueueSecOpen: false, zoneTasks: {}, zoneSendNote: null,
     // Solo encounters (maxPartySize 1) are the long tail of the zone list and never what a party sims,
     // so the dropdown hides them until asked. They stay in the task-monster select regardless.
     zoneShowSingles: false,
@@ -1761,7 +1780,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=98fcbbb7825d").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=d7be0d42ac18").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -5642,16 +5661,18 @@ class Component extends DCLogic {
             canRemove: !run, remove: () => set({ zoneQueue: Component.zoneQueuePrune((this.state.zoneQueue || []).filter(y => y.id !== x.id)) }) }; }); })(),
       },
       // QUEUE-12: the Queue section of Setup folds too; folded, its line says what is waiting.
-      queueSecOpen: s.zoneQueueSecOpen !== false, toggleQueueSec: () => this.setZonePrefs({ zoneQueueSecOpen: s.zoneQueueSecOpen === false }),
-      queueSecCaret: s.zoneQueueSecOpen !== false ? "▾" : "▸", queueSecShut: s.zoneQueueSecOpen === false && !this.props.onQueue, stopHere: !!s.zoneRunning && !this.props.onQueue, runningHere: !!s.zoneRunning && !this.props.onQueue,
+      // Every Setup section starts folded (operator, 2026-12-03: a new visitor's first screen is the folded one); what
+      // the visitor opens or shuts is kept with the other preferences. Open means stored as true.
+      queueSecOpen: s.zoneQueueSecOpen === true, toggleQueueSec: () => this.setZonePrefs({ zoneQueueSecOpen: s.zoneQueueSecOpen !== true }),
+      queueSecCaret: s.zoneQueueSecOpen === true ? "▾" : "▸", queueSecShut: s.zoneQueueSecOpen !== true && !this.props.onQueue, stopHere: !!s.zoneRunning && !this.props.onQueue, runningHere: !!s.zoneRunning && !this.props.onQueue,
       queueSecSummary: (() => { const Q = s.zoneQueue || [], run = Q.filter(x => x.status === "running").length, wait = Q.filter(x => x.status === "waiting").length;
         return [run ? Component.tf("{n} running", { n: run }) : "", wait ? Component.tf("{n} waiting", { n: wait }) : ""].filter(Boolean).join(" · ") || Component.t("nothing queued"); })(),
-      zonesOpen: s.zoneZonesOpen !== false, toggleZonesOpen: () => this.setZonePrefs({ zoneZonesOpen: s.zoneZonesOpen === false }),
-      zonesCaret: s.zoneZonesOpen !== false ? "▾" : "▸",
+      zonesOpen: s.zoneZonesOpen === true, toggleZonesOpen: () => this.setZonePrefs({ zoneZonesOpen: s.zoneZonesOpen !== true }),
+      zonesCaret: s.zoneZonesOpen === true ? "▾" : "▸",
       zonesSummary: !cands.length ? Component.t("none selected")
         : cands.slice(0, 3).map(c => { const d = byHrid(c.zone); return `${d ? Component.t(d.name) : c.zone} T${c.difficultyTier ?? 0}`; }).join(", ") + (cands.length > 3 ? Component.tf(" +{n} more", { n: cands.length - 3 }) : ""),
-      partyOpen: s.zonePartyOpen !== false, togglePartyOpen: () => this.setZonePrefs({ zonePartyOpen: s.zonePartyOpen === false }),
-      partyCaret: s.zonePartyOpen !== false ? "▾" : "▸",
+      partyOpen: s.zonePartyOpen === true, togglePartyOpen: () => this.setZonePrefs({ zonePartyOpen: s.zonePartyOpen !== true }),
+      partyCaret: s.zonePartyOpen === true ? "▾" : "▸",
       partySummary: [Component.tf("{n} seated", { n: seated.length }), partyChanges === 1 ? Component.t("1 change from the import") : partyChanges ? Component.tf("{n} changes from the import", { n: partyChanges }) : Component.t("as imported")].join(" · "),
       // Plain words for players: how many zones, how long, and what happens as it runs. The batching and pace
       // detail stays in the code; it is not something a player acts on.
