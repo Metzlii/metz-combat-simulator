@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=d7be0d42ac18"></script>
+<script src="./support.js?v=30c3940b67a0"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=d7be0d42ac18">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=30c3940b67a0">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=d7be0d42ac18">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=d7be0d42ac18"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=30c3940b67a0">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=30c3940b67a0"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1040,7 +1040,7 @@
                 <button class="btn btn-ghost" style="padding:1px 9px;font-size:12.5px;flex:none" title="Load this run's party, board and settings into Setup as the baseline, seed and hours pinned — change one thing and run to see what it was worth" onClick="{{ r.setup }}">Use as Baseline</button>
               </sc-if>
               <sc-if value="{{ r.canRename }}" hint-placeholder-val="{{ false }}">
-                <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this saved run" onClick="{{ r.rename }}">✎</button>
+                <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this run" onClick="{{ r.rename }}">✎</button>
               </sc-if>
               <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ false }}">
                 <button class="btn btn-ghost" style="padding:0 5px;font-size:12px;flex:none" title="{{ r.removeTip }}" onClick="{{ r.remove }}">✕</button>
@@ -1780,7 +1780,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=d7be0d42ac18").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=30c3940b67a0").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -3854,7 +3854,7 @@ class Component extends DCLogic {
     // The headline is what the party was (Baseline, or the change from it); the zone board is the sub-line.
     const entries = [
       // A saved session run goes by its saved name, so a rename on the Saved tab shows here too.
-      ...log.map(r => ({ id: r.id, at: r.at, label: saves.find(x => x.fromRun === r.id)?.name || Component.runTitle(r.title || r.label), where: r.label, rows: (r.candidates || []).length,
+      ...log.map(r => ({ id: r.id, at: r.at, label: saves.find(x => x.fromRun === r.id)?.name || r.name || Component.runTitle(r.title || r.label), where: r.label, rows: (r.candidates || []).length,
         hours: this.zoneRunHours(r), saved: savedFrom.has(r.id), session: true, saveId: saves.find(x => x.fromRun === r.id)?.id || null,
         baseline: !!r.isBaseline, linked: !!r.basedOn })),
       ...saves.filter(x => !x.fromRun || !log.some(r => r.id === x.fromRun))
@@ -3892,15 +3892,17 @@ class Component extends DCLogic {
       unsaved: e.session && !e.saved,
       canRemove: (e.session && !e.saved) || !!e.saveId, remove: () => (e.saveId ? this.deleteZoneSave(e.saveId) : this.removeLoggedRun(e.id)),
       removeTip: e.saveId ? Component.t("Forget this saved run. A run of this session goes back to unsaved; an older one leaves the list.") : Component.t("Discard this run — it was never saved, so nothing is kept of it"),
-      canRename: !!e.saveId, editing: !!e.saveId && edit?.id === e.id, notEditing: !(e.saveId && edit?.id === e.id), nameId: `zone-run-name-${e.id}`,
+      // RESULTS-8 (operator, 2026-12-03): any run is renamed here, saved or not. An unsaved run keeps the name on its
+      // log entry, and takes it along when it is saved.
+      canRename: true, editing: edit?.id === e.id, notEditing: edit?.id !== e.id, nameId: `zone-run-name-${e.id}`,
       nameDraft: edit?.id === e.id ? edit.text : "", autoLabel: e.label,
       rename: () => { set({ zoneRunEdit: { id: e.id, text: e.label } });
         setTimeout(() => { const el = globalThis.document?.getElementById(`zone-run-name-${e.id}`); if (el) { el.focus(); el.select?.(); } }, 40); },
       nameInput: ev => set({ zoneRunEdit: { id: e.id, text: ev.target.value } }),
-      nameKey: ev => { if (ev.key === "Enter") { ev.preventDefault(); this.renameZoneSave(e.saveId, ev.target.value); set({ zoneRunEdit: null }); }
+      nameKey: ev => { if (ev.key === "Enter") { ev.preventDefault(); this.renameZoneRun(e, ev.target.value); set({ zoneRunEdit: null }); }
         else if (ev.key === "Escape") { ev.preventDefault(); this._zoneRunEditDrop = Date.now(); set({ zoneRunEdit: null }); } },
       nameCommit: ev => { if (Date.now() - (this._zoneRunEditDrop || 0) < 400) return;
-        if (this.state.zoneRunEdit?.id === e.id) { this.renameZoneSave(e.saveId, ev.target.value); set({ zoneRunEdit: null }); } },
+        if (this.state.zoneRunEdit?.id === e.id) { this.renameZoneRun(e, ev.target.value); set({ zoneRunEdit: null }); } },
     });
     return rows.map(r => ({ ...r,
       style: r.current
@@ -3912,8 +3914,8 @@ class Component extends DCLogic {
     if (!entry || (s.zoneSaves || []).some(x => x.fromRun === id)) return;
     const { id: _runId, label, rows, ...rest } = entry;
     const save = { ...rest, id: `s${Date.now().toString(36)}`, fromRun: id, label,
-      // Named by its headline (every row already shows when it ran); the Saved tab renames it.
-      name: entry.title || label };
+      // Named as its row was (RESULTS-8), else by its headline (every row already shows when it ran).
+      name: entry.name || entry.title || label };
     this.writeZoneSaves([save, ...(s.zoneSaves || [])]);
   }
   // ZONE-58: a run can be dropped from the list. The log outlives a reload -- it rides along in the session
@@ -3946,6 +3948,13 @@ class Component extends DCLogic {
       return patch;
     });
   }
+  // A row's new name: a saved run's goes on its save; an unsaved run's on its log entry (empty = the automatic name).
+  renameZoneRun(e, text) {
+    if (e.saveId) return this.renameZoneSave(e.saveId, text);
+    const name = String(text || "").trim().slice(0, 80);
+    this.setState(st => ({ zoneRunLog: (st.zoneRunLog || []).map(r => { if (r.id !== e.id) return r;
+      const { name: _was, ...rest } = r; return name && name !== Component.runTitle(r.title || r.label) ? { ...rest, name } : rest; }) }));
+  }
   renameZoneSave(id, name) {
     this.writeZoneSaves((this.state.zoneSaves || []).map(x => x.id === id ? { ...x, name } : x));
   }
@@ -3965,7 +3974,8 @@ class Component extends DCLogic {
       board: this.zoneBoardSig(r.candidates, r.hours), isBaseline: !!r.isBaseline, basedOn: r.basedOn || null,
       hours: r.hours, seed: r.seed, lag: Number(r.serverLagMs) || 0, wave: Number(r.waveTransitionDelayMs) || 0,
       // A saved run keeps the name it was given; a session run is named by its headline.
-      name: kind === "save" ? (r.name || Component.runTitle(r.title) || Component.t("Saved run")) : (Component.runTitle(r.title || r.label) || Component.t("Run")),
+      name: kind === "save" ? (r.name || Component.runTitle(r.title) || Component.t("Saved run"))
+        : ((s.zoneSaves || []).find(x => x.fromRun === r.id)?.name || r.name || Component.runTitle(r.title || r.label) || Component.t("Run")),
     });
     const sources = [
       ...log.map(r => asSource(r, "run")),
@@ -4172,7 +4182,7 @@ class Component extends DCLogic {
       canSave: !live.length, doSave: () => this.saveZoneRun(),
       // This session's finished runs, newest first: each one savable from the list, and marked once it is.
       session: (s.zoneRunLog || []).map(r => { const saved = saves.some(x => x.fromRun === r.id);
-        return { label: r.title || r.label, saved, savedLabel: saved ? "saved" : "",
+        return { label: r.name || r.title || r.label, saved, savedLabel: saved ? "saved" : "",
           sub: `${r.label} · ${r.rows === 1 ? Component.tf("{n} row", { n: nf(r.rows) }) : Component.tf("{n} rows", { n: nf(r.rows) })} · ${nf(r.hours)} h · ${new Date(r.at).toLocaleTimeString(document.documentElement.lang || undefined, { hour: "numeric", minute: "2-digit" })}`,
           setup: () => this.useZoneBaseline(r.id),
           save: () => this.saveLoggedRun(r.id) }; }),
