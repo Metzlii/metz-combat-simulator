@@ -2400,7 +2400,7 @@
  "Is Active": "Está activo",
  "Is Inactive": "Está inactivo",
  "Item catalog not served yet — pickers list what the party already owns.": "Aún no se ha servido el catálogo de objetos: los selectores muestran lo que el grupo ya tiene.",
- "Item combinations Count": "Mejoras a combinar",
+ "Item Combinations Count": "Mejoras a combinar",
  "Item icons need the server's sprite sheet ({err}) — showing slot glyphs.": "Los iconos de objeto necesitan la hoja de sprites del servidor ({err}) — se muestran símbolos de ranura.",
  "Item levels": "Niveles de objeto",
  "Item levels you would never buy, comma-separated: no enhancement or refine is tested at these levels.": "Niveles de objeto que nunca comprarías, separados por comas: ninguna mejora ni refinado se prueba en esos niveles.",

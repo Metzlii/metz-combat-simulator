@@ -2454,7 +2454,7 @@
  "Is Active": "已生效",
  "Is Inactive": "未生效",
  "Item catalog not served yet — pickers list what the party already owns.": "尚未提供物品目錄 —— 選擇器只列出隊伍已擁有的物品。",
- "Item combinations Count": "組合升級數",
+ "Item Combinations Count": "組合升級數",
  "Item icons need the server's sprite sheet ({err}) — showing slot glyphs.": "物品圖示需要伺服器的圖集（{err}）—— 改為顯示欄位符號。",
  "Item levels": "物品等級",
  "Item levels you would never buy, comma-separated: no enhancement or refine is tested at these levels.": "你絕不會購買的物品等級，用逗號分隔：這些等級不測試強化或精煉。",

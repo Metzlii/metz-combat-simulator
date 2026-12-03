@@ -2354,7 +2354,7 @@
  "Is Active": "Est Actif",
  "Is Inactive": "Est Inactif",
  "Item catalog not served yet — pickers list what the party already owns.": "Catalogue d'objets pas encore servi — les sélecteurs listent ce que le groupe possède déjà.",
- "Item combinations Count": "Améliorations à combiner",
+ "Item Combinations Count": "Améliorations à combiner",
  "Item icons need the server's sprite sheet ({err}) — showing slot glyphs.": "Les icônes d'objets nécessitent la feuille de sprites du serveur ({err}) — affichage des symboles d'emplacement.",
  "Item levels": "Niveaux d'objet",
  "Item levels you would never buy, comma-separated: no enhancement or refine is tested at these levels.": "Niveaux d'objet que vous n'achèteriez jamais, séparés par des virgules : aucune amélioration ni raffinage n'est testé à ces niveaux.",

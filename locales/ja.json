@@ -2452,7 +2452,7 @@
  "Is Active": "有効",
  "Is Inactive": "無効",
  "Item catalog not served yet — pickers list what the party already owns.": "アイテムカタログはまだ提供されていません — 選択肢はパーティーの所持品のみです。",
- "Item combinations Count": "組み合わせるアップグレード数",
+ "Item Combinations Count": "組み合わせるアップグレード数",
  "Item icons need the server's sprite sheet ({err}) — showing slot glyphs.": "アイテムアイコンにはサーバーのスプライトシートが必要です（{err}）— スロット記号を表示します。",
  "Item levels": "アイテムレベル",
  "Item levels you would never buy, comma-separated: no enhancement or refine is tested at these levels.": "決して買わないアイテムレベルをカンマ区切りで。これらのレベルでは強化も精錬もテストしません。",

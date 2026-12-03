@@ -2452,7 +2452,7 @@
  "Is Active": "활성",
  "Is Inactive": "비활성",
  "Item catalog not served yet — pickers list what the party already owns.": "아이템 카탈로그가 아직 제공되지 않았습니다 — 선택기는 파티가 이미 가진 것만 표시합니다.",
- "Item combinations Count": "조합할 업그레이드 수",
+ "Item Combinations Count": "조합할 업그레이드 수",
  "Item icons need the server's sprite sheet ({err}) — showing slot glyphs.": "아이템 아이콘에는 서버의 스프라이트 시트가 필요합니다 ({err}) — 슬롯 기호를 표시합니다.",
  "Item levels": "아이템 레벨",
  "Item levels you would never buy, comma-separated: no enhancement or refine is tested at these levels.": "절대 사지 않을 아이템 레벨을 쉼표로 구분해 적으세요. 이 레벨에서는 강화도 정제도 테스트하지 않습니다.",
