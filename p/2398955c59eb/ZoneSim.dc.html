@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=631c0935f522"></script>
+<script src="./support.js?v=708b22169d42"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=631c0935f522">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=708b22169d42">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=631c0935f522">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=631c0935f522"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=708b22169d42">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=708b22169d42"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -758,9 +758,6 @@
           </sc-if>
           <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.q.note }}</span>
         </div>
-        <sc-if value="{{ zone.q.docked }}" hint-placeholder-val="{{ false }}">
-          <span class="text-muted" style="font-size:12.5px">{{ zone.q.dockNote }}</span>
-        </sc-if>
         <sc-if value="{{ zone.q.showList }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:2px;max-height:320px;overflow-y:auto;padding-right:2px">
             <sc-if value="{{ zone.q.dragging }}" hint-placeholder-val="{{ false }}">
@@ -1763,7 +1760,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=631c0935f522").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=708b22169d42").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -5558,8 +5555,7 @@ class Component extends DCLogic {
           : Component.tf("Queues the party as imported on the {z} selected.", { z: cands.length === 1 ? Component.t("1 zone") : Component.tf("{n} zones", { n: cands.length }) }),
         has: queue.length > 0, hasWaiting: waiting.length > 0,
         // QUEUE-6: with a parent drawing the docked panel, the rows live there; alone, the list stays here.
-        showList: queue.length > 0 && !this.props.onQueue, docked: queue.length > 0 && !!this.props.onQueue,
-        dockNote: queue.length === 1 ? Component.t("1 entry; the list and its Start button are in the Queue panel.") : Component.tf("{n} entries; the list and its Start button are in the Queue panel.", { n: nf(queue.length) }),
+        showList: queue.length > 0 && !this.props.onQueue,
         clear: () => set({ zoneQueue: Component.zoneQueuePrune(queue.filter(x => x.status !== "waiting")) }),
         // QUEUE-4: where "Queue this party" files the entry -- a new entry of its own, or under a baseline.
         ...(() => { const ord = Component.zoneQueueOrdered(queue), roots = ord.filter(x => !x.parent && x.kind !== "search");
