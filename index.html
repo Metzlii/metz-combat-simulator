@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="448be84f67cf"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="065825a33f9e"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=448be84f67cf"></script>
+<script src="./support.js?v=065825a33f9e"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=448be84f67cf">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=065825a33f9e">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=448be84f67cf">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=448be84f67cf"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=065825a33f9e">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=065825a33f9e"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -79,10 +79,15 @@
       outline: 2px solid var(--color-accent); outline-offset: 5px; border-radius: 6px;
       box-shadow: 0 0 0 9px color-mix(in srgb, var(--color-accent) 18%, transparent); transition: box-shadow .2s ease; }
     /* QUEUE-6: the queue, docked on every tab. Under the walkthrough's backdrop and card. */
-    .queue-dock { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(430px, calc(100vw - 32px));
-      display: flex; flex-direction: column; gap: 8px; padding: 9px 12px; border-radius: var(--radius-md, 10px);
-      border: 1px solid var(--color-divider); background: color-mix(in srgb, var(--color-surface) 94%, #000);
-      box-shadow: 0 10px 34px rgba(0, 0, 0, .5); }
+    .queue-dock { z-index: 40; display: flex; flex-direction: column; gap: 8px; padding: 9px 12px; border-radius: var(--radius-md, 10px);
+      border: 1px solid var(--color-divider); background: color-mix(in srgb, var(--color-surface) 94%, #000); }
+    /* QUEUE-17: in line at the top of the page (the default) it stays in view as the page scrolls; floated, it is a
+       window of its own that can be dragged anywhere. */
+    .queue-dock[data-place="top"] { position: sticky; top: 6px; margin-bottom: var(--space-4); box-shadow: 0 6px 18px rgba(0, 0, 0, .38); }
+    .queue-dock[data-place="top"] .queue-rows { max-height: min(34vh, 300px); }
+    .queue-dock[data-place="top"] .dock-h { display: none; }
+    .queue-dock[data-place="float"] { position: fixed; right: 16px; bottom: 16px; width: min(430px, calc(100vw - 32px)); box-shadow: 0 10px 34px rgba(0, 0, 0, .5); }
+    .queue-dock[data-place="float"] .dock-head { cursor: move; touch-action: none; }
     .queue-dock .queue-rows { display: flex; flex-direction: column; gap: 2px; max-height: min(46vh, 380px); overflow-y: auto; overflow-x: hidden; padding-right: 2px; }
     /* QUEUE-10: a height the user dragged -- the rows take what the panel has left and scroll inside it. */
     .queue-dock[data-sized="1"] .queue-rows { flex: 1 1 auto; min-height: 0; max-height: none; }
@@ -100,9 +105,10 @@
       background: linear-gradient(135deg, transparent 0 3px, var(--color-text-muted, #9aa) 3px 4.2px, transparent 4.2px 6px, var(--color-text-muted, #9aa) 6px 7.2px, transparent 7.2px 9px, var(--color-text-muted, #9aa) 9px 10.2px, transparent 10.2px); }
     .queue-dock .dock-h-tl:hover::after { opacity: 1; }
     @media (max-width: 760px) {
-      .queue-dock { right: 0; left: 0; bottom: 0; width: auto !important; border-radius: var(--radius-md, 10px) var(--radius-md, 10px) 0 0;
+      .queue-dock[data-place="float"] { right: 0 !important; left: 0; bottom: 0 !important; width: auto !important; border-radius: var(--radius-md, 10px) var(--radius-md, 10px) 0 0;
         border-width: 1px 0 0; padding-bottom: calc(9px + env(safe-area-inset-bottom, 0px)); }
-      .queue-dock .queue-rows { max-height: 40vh; }
+      .queue-dock[data-place="float"] .dock-head { cursor: auto; touch-action: auto; }
+      .queue-dock[data-place="float"] .queue-rows { max-height: 40vh; }
       /* a drawer: only its height changes, from a grab bar across the top */
       .queue-dock .dock-h-l, .queue-dock .dock-h-tl { display: none; }
       .queue-dock .dock-h-t { top: -8px; left: 0; height: 18px; }
@@ -218,7 +224,111 @@
   </sc-if>
 
   <main style="flex:1;padding:var(--space-6) var(--space-6) var(--space-8);max-width:1800px;width:100%;margin:0 auto">
-    <sc-if value="{{ booting }}" hint-placeholder-val="{{ true }}">
+    <!-- QUEUE-6 (operator, 2026-12-03): the queue, docked on every tab -- it holds parties now and will hold Optimize
+         searches, so it cannot live on Setup alone. The rows, their handlers and the run controls are ZoneSim's,
+         reported up through on-queue; this is only where they are drawn. Folds to its header line.
+         QUEUE-17: first in <main>, so that in line it sits at the top of every tab; floated it is position: fixed. -->
+    <sc-if value="{{ dock.show }}" hint-placeholder-val="{{ false }}">
+      <div class="queue-dock" data-queue-dock data-place="{{ dock.place }}" data-tour="dock" data-sized="{{ dock.sized }}" style="{{ dock.sizeStyle }}">
+        <sc-if value="{{ dock.gripW }}" hint-placeholder-val="{{ false }}">
+          <div class="dock-h dock-h-l" title="Drag to make the queue wider or narrower. Double-click for the usual size." onPointerDown="{{ dock.resizeL }}" onDoubleClick="{{ dock.resizeReset }}"></div>
+        </sc-if>
+        <sc-if value="{{ dock.gripH }}" hint-placeholder-val="{{ false }}">
+          <div class="dock-h dock-h-t" title="Drag to make the queue taller or shorter. Double-click for the usual size." onPointerDown="{{ dock.resizeT }}" onDoubleClick="{{ dock.resizeReset }}"></div>
+          <div class="dock-h dock-h-tl" title="Drag to resize the queue. Double-click for the usual size." onPointerDown="{{ dock.resizeTL }}" onDoubleClick="{{ dock.resizeReset }}"></div>
+        </sc-if>
+        <div class="dock-head" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" onPointerDown="{{ dock.dragStart }}" onDoubleClick="{{ dock.dragReset }}">
+          <button class="btn btn-ghost" style="padding:1px 8px;font-size:13px;font-weight:600;flex:none" title="Show or hide the queue's entries" onClick="{{ dock.toggle }}">Queue {{ dock.caret }}</button>
+          <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">{{ dock.summary }}</span>
+          <span style="display:flex;gap:6px;align-items:center;margin-left:auto">
+            <sc-if value="{{ dock.canRun }}" hint-placeholder-val="{{ true }}">
+              <button class="btn" style="padding:2px 12px;font-size:13px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" title="{{ dock.runTip }}" disabled="{{ dock.runOff }}" onClick="{{ dock.run }}">{{ dock.runLabel }}</button>
+            </sc-if>
+            <sc-if value="{{ dock.running }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-ghost" style="padding:2px 10px;font-size:13px;flex:none" title="Stops everything that is running. Each entry goes back to waiting in the queue, and Start resumes it." onClick="{{ dock.stop }}">Stop</button>
+            </sc-if>
+            <button class="btn btn-ghost" data-dock-place style="padding:2px 6px;font-size:14px;line-height:1;flex:none" title="{{ dock.placeTip }}" aria-label="{{ dock.placeTip }}" onClick="{{ dock.togglePlace }}"><i class="{{ dock.placeGlyph }}" aria-hidden="true"></i></button>
+          </span>
+        </div>
+        <sc-if value="{{ dock.search.on }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;gap:8px;align-items:center">
+              <span aria-hidden="true" style="flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--color-accent-800);border-top-color:var(--color-accent);animation:gtsSpin 0.9s linear infinite"></span>
+              <span style="font-size:12.5px;font-variant-numeric:tabular-nums;text-wrap:pretty;min-width:0">{{ dock.search.stage }}</span>
+            </div>
+            <div style="height:4px;border-radius:2px;background:color-mix(in srgb, var(--color-neutral-700) 60%, transparent);overflow:hidden"><div style="height:100%;width:{{ dock.search.pct }};background:var(--color-accent);box-shadow:0 0 8px var(--color-accent)"></div></div>
+            <span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums">{{ dock.search.sims }}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ dock.simRunning }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ dock.progressPct }}" style="flex:1;height:6px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--color-accent-2-500) 16%, transparent)">
+              <div style="{{ dock.progressStyle }}"></div>
+            </div>
+            <span style="font-size:12.5px;font-variant-numeric:tabular-nums;flex:none;min-width:3.5ch;text-align:right;color:var(--color-accent-2-200)">{{ dock.progressLabel }}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ dock.open }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ dock.hasNote }}" hint-placeholder-val="{{ false }}">
+            <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ dock.note }}</div>
+          </sc-if>
+          <div class="queue-rows">
+              <sc-if value="{{ dock.q.dragging }}" hint-placeholder-val="{{ false }}">
+                <div class="text-muted" style="font-size:12.5px;padding:5px 8px;border:1px dashed var(--color-divider);border-radius:var(--radius-sm);text-align:center" onDragOver="{{ dock.q.soloOver }}" onDrop="{{ dock.q.soloDrop }}">Drop here to make it an entry of its own</div>
+              </sc-if>
+              <sc-for list="{{ dock.q.items }}" as="q" hint-placeholder-count="2">
+                <div draggable="{{ q.canDrag }}" title="{{ q.dragTip }}" onDragStart="{{ q.dragStart }}" onDragOver="{{ q.dragOver }}" onDrop="{{ q.drop }}" onDragEnd="{{ q.dragEnd }}" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 8px;border-radius:var(--radius-sm);background:var(--color-bg);{{ q.rowStyle }}">
+                  <sc-if value="{{ q.editing }}" hint-placeholder-val="{{ false }}">
+                    <input class="input" id="{{ q.nameId }}" style="min-height:25px;padding:1px 6px;font-size:13px;flex:1 1 190px;min-width:0;box-sizing:border-box" maxlength="80" title="Name this entry. Leave it empty for the automatic name. Enter keeps it, Esc cancels." placeholder="{{ q.autoLabel }}" dc-attr-value="{{ q.nameDraft }}" onInput="{{ q.nameInput }}" onKeyDown="{{ q.nameKey }}" onBlur="{{ q.nameCommit }}">
+                  </sc-if>
+                  <sc-if value="{{ q.notEditing }}" hint-placeholder-val="{{ true }}">
+                    <button class="btn btn-ghost" style="display:flex;flex-direction:column;align-items:flex-start;flex:1 1 190px;min-width:0;padding:0;border-color:transparent;text-align:left" title="Show every change in this party" onClick="{{ q.toggle }}">
+                      <span style="font-size:13.5px;text-wrap:pretty">{{ q.caret }} {{ q.label }}</span>
+                      <span class="text-muted" style="font-size:12px;text-wrap:pretty;font-weight:400">{{ q.sub }}</span>
+                    </button>
+                  </sc-if>
+                  <span style="display:flex;gap:4px 8px;align-items:center;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:100%;margin-left:auto">
+                    <sc-if value="{{ q.isBase }}" hint-placeholder-val="{{ false }}">
+                      <span style="padding:0 7px;font-size:12px;border:1px solid var(--color-accent-500);border-radius:var(--radius-sm);color:var(--color-accent-200);background:color-mix(in srgb, var(--color-accent-700) 35%, transparent)" title="{{ q.baseTip }}">Baseline</span>
+                    </sc-if>
+                    <sc-if value="{{ q.canStep }}" hint-placeholder-val="{{ false }}">
+                      <span style="display:inline-flex;gap:2px;flex:none">
+                        <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry up" disabled="{{ q.upOff }}" onClick="{{ q.stepUp }}">↑</button>
+                        <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry down" disabled="{{ q.downOff }}" onClick="{{ q.stepDown }}">↓</button>
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ q.canMove }}" hint-placeholder-val="{{ false }}">
+                      <div style="width:118px;flex:none">
+                        <dc-import name="IconPick" value="" options="{{ q.moveItems }}" on-pick="{{ q.movePick }}" fixed="{{ true }}"
+                          placeholder="{{ q.movePlaceholder }}" title="{{ q.moveTip }}" height="{{ 24 }}" font-size="{{ 12 }}" fallback-glyph="ph-arrows-out-cardinal" hint-size="118px,24px"></dc-import>
+                      </div>
+                    </sc-if>
+                    <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this entry" onClick="{{ q.rename }}">✎</button>
+                    <span style="font-size:12.5px;white-space:nowrap;{{ q.statusStyle }}" title="{{ q.statusTip }}">{{ q.status }}</span>
+                    <span style="width:24px;flex:none;display:inline-flex;justify-content:center">
+                    <sc-if value="{{ q.canRemove }}" hint-placeholder-val="{{ true }}">
+                      <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" title="Remove this party from the queue" onClick="{{ q.remove }}">✕</button>
+                    </sc-if>
+                    </span>
+                  </span>
+                  <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+                    <div style="flex:1 1 100%;display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 14px;font-size:12.5px">
+                      <span class="text-muted">{{ q.changesHead }}</span>
+                      <sc-for list="{{ q.changes }}" as="c" hint-placeholder-count="2">
+                        <span style="text-wrap:pretty">· {{ c.text }}</span>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+          </div>
+          <sc-if value="{{ dock.q.hasWaiting }}" hint-placeholder-val="{{ false }}">
+            <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;align-self:flex-end" title="Remove every party that is waiting; running ones carry on" onClick="{{ dock.q.clear }}">{{ dock.q.clearLabel }}</button>
+          </sc-if>
+        </sc-if>
+      </div>
+    </sc-if>
+      <sc-if value="{{ booting }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;gap:10px;align-items:center;margin-bottom:var(--space-6);padding:7px 11px;border:1px solid var(--color-accent-800);border-radius:var(--radius-sm);background:color-mix(in srgb, var(--color-accent-800) 20%, transparent)">
         <span aria-hidden="true" style="flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--color-accent-800);border-top-color:var(--color-accent);animation:gtsSpin 0.9s linear infinite"></span>
         <div style="font-size:13px;text-wrap:pretty">Fetching the game data and the kernel — about 1.8 MB, once, then cached. Queue what you like meanwhile; <span class="text-muted">Import and Run unlock the moment it lands.</span></div>
@@ -1748,14 +1858,15 @@
       <div style="display:flex;flex-direction:column;gap:var(--space-6);max-width:74ch;line-height:1.55">
         <div style="display:flex;flex-direction:column;gap:var(--space-2)">
           <h3 style="margin:0;font-size:17px">What this is</h3>
-          <div style="font-size:13.5px;text-wrap:pretty">Paste one to five character exports, queue the zones and tiers you are curious about, and the simulator runs the whole party through each of them — rates, kills, deaths, XP and profit per day, plus a per-player breakdown of where every coin and every point of XP came from.</div>
-          <div style="font-size:13.5px;text-wrap:pretty">It runs entirely in this browser. The kernel is WebAssembly in Web Workers, one lane per core but one, so a queue of candidates goes as wide as your machine allows. Nothing you paste is uploaded — there is no server to upload it to.</div>
+          <div style="font-size:13.5px;text-wrap:pretty">Paste one to five character exports, pick the zones and tiers you are curious about, and the simulator runs the whole party through each of them — rates, kills, deaths, XP and profit per day, a per-player breakdown of where every coin and every point of XP came from, and a damage meter for the party.</div>
+          <div style="font-size:13.5px;text-wrap:pretty">To test a change, queue the party, change something and queue it again: the second run is read against the first. The Optimize tab does the searching for you — upgrades worth their price, trigger values, skill levels, food and drinks, and which saved loadout suits which planet.</div>
+          <div style="font-size:13.5px;text-wrap:pretty">It runs entirely in this browser. The kernel is WebAssembly in Web Workers, one lane per core but one, so a queue or a search goes as wide as your machine allows. Nothing you paste is uploaded — there is no server to upload it to.</div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:var(--space-2)">
           <h4 style="margin:0;font-size:15px">Getting your export</h4>
-          <div style="font-size:13.5px;text-wrap:pretty">Install <a href="https://greasyfork.org/en/scripts/596494-mwi-party-export" target="_blank" rel="noopener" style="color:var(--color-accent-300);text-decoration:underline;text-underline-offset:2px">Metz Combat Sim Helper</a>, open each party member's profile in-game once, then copy the export and paste it into <span style="color:var(--color-accent-300)">Setup → Character exports</span>. The whole party comes across in one paste: equipment, abilities and their triggers, levels, house rooms, consumables and the guild shrine, plus each player's owned gear and their alchemy and enhancing setup, which the Optimize tab uses to price upgrades.</div>
-          <div style="font-size:13.5px;text-wrap:pretty">A single character from another simulator's export works too, pasted the same way. The community buffs are not in any export, so those are fields you set once and this browser remembers. The Moo Pass and the Labyrinth scrolls are per player, in the loadout editor; the sim helper's export says who has a Moo Pass.</div>
+          <div style="font-size:13.5px;text-wrap:pretty">Install <a href="https://greasyfork.org/en/scripts/596494-mwi-party-export" target="_blank" rel="noopener" style="color:var(--color-accent-300);text-decoration:underline;text-underline-offset:2px">Metz Combat Sim Helper</a>, open each party member's profile in-game once, then copy the export and paste it into <span style="color:var(--color-accent-300)">Setup → Character exports</span>. The whole party comes across in one paste: equipment, abilities and their triggers, levels, house rooms, consumables and the guild shrine, plus each player's saved loadouts, owned gear and their alchemy and enhancing setup, which the Optimize tab uses to compare loadouts and price upgrades.</div>
+          <div style="font-size:13.5px;text-wrap:pretty">A Toolasha export, or a single character from another simulator's export, works too, pasted the same way — and so does a setup another player copied or saved from this site, with their changes. The community buffs are not in any export, so those are fields you set once and this browser remembers. The Moo Pass and the Labyrinth scrolls are per player, in the loadout editor; the sim helper's export says who has a Moo Pass.</div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:var(--space-2)">
@@ -1767,9 +1878,10 @@
           <h4 style="margin:0;font-size:15px">Accuracy, and what is approximated</h4>
           <div style="font-size:13.5px;text-wrap:pretty">A run is a full combat simulation, not a formula: same seed, same inputs, same numbers. Market prices come from the game's public feed and refresh hourly. Checked against recorded play:</div>
           <ul class="about-list">
-            <li>Pace on Pirate Cove T2, read three ways, all of them per attempt: a 27.7 h recording of 118 attempts averaged 13:57, 10 complete wipe-free runs timed from the game's own wave messages averaged 14:02 ± 10 s, and 8 separately timed runs averaged 13:52. The kernel reads 13:55 over 5,797 simulated attempts — inside all three, and 0.7 sigma from the tightest of them. The Avg run column divides by clears instead, where the kernel reads 14:04 against that recording's 14:11.</li>
+            <li>Pace on Pirate Cove T2, read three ways, all of them per attempt: a 27.7 h recording of 118 attempts averaged 13:57, 10 complete wipe-free runs timed from the game's own wave messages averaged 14:02 ± 10 s, and 8 separately timed runs averaged 13:52. The kernel reads 14:02 over 5,745 simulated attempts — the same as the second, within one standard error of the third and about two above the first. The Avg run column divides by clears instead, where the kernel reads 14:12 against that recording's 14:11.</li>
+            <li>The same dungeon again in December 2026, with the party's gear of that month: a 14 h recording averaged 799.3 s per attempt, the kernel 799.5 s, with each player's damage within 1.2% of the recording.</li>
             <li>Casts per hour within 0.6% on every ability of the recording player over a 1,184-battle capture, read from the game's own cooldown messages.</li>
-            <li>XP over the same 27.7 h recording: 1.132M an hour in game against 1.134M simulated, within 0.2%.</li>
+            <li>XP over the same 27.7 h recording: 1.132M an hour in game against 1.125M simulated, within 0.6%.</li>
             <li>Party totals against KikiMeter: damage −0.8%, healing −0.4%. Totals, because healing is credited here to the player who receives it and by KikiMeter to the caster.</li>
             <li>A solo open zone (Golem Cave T2, 210.9 h of combat): battles +0.35%, XP +0.61%, coin +0.46% and essence +1.04% above the game.</li>
             <li>Run-to-run spread: 10 runs timed in game vary by a standard deviation of 32 ± 8 s against the simulated 27 s, and 13% of 10-run samples drawn from the kernel scatter at least that widely. No difference the data can see.</li>
@@ -1791,7 +1903,7 @@
           <details class="about-fold">
             <summary>What is not checked yet</summary>
             <ul class="about-list">
-              <li>How often a run fails, which is also what sets the Avg run figure. 1.14% of Pirate Cove T2 attempts wipe here against 2 of 118 recorded in game (1.69%), and none at all in a later 10-run stretch — the same number within the error two failures carry, which is about a percentage point either way. It matters because Avg run divides by CLEARS: per attempt the kernel and that recording agree to 0.3%, per clear they differ by 0.8%, and the whole of that 0.8% is the fail rate.</li>
+              <li>How often a run fails, which is also what sets the Avg run figure. 1.13% of Pirate Cove T2 attempts wipe here against 2 of 118 recorded in game (1.69%), and none at all in a later 10-run stretch — the same number within the error two failures carry, which is about a percentage point either way. It matters because Avg run divides by CLEARS: per attempt the kernel reads 0.6% above that recording, per clear 0.1%, and the gap between those two figures is the fail rate.</li>
               <li>Deaths per hour. Real sessions are too short to measure them well. A 30-minute capture's only deaths were three on one boss wave, against about 0.25 a run here — two boss fights is not evidence either way.</li>
               <li>Life steal and mana leech round down; neither has been tested against the game.</li>
             </ul>
@@ -1801,7 +1913,7 @@
             <ul class="about-list">
               <li>The Task Badge counts: its Task Damage applies against the task monster you name, as in the game. The source simulators leave the badge out.</li>
               <li>A stun, blind or silence runs its full length even when the monster that cast it dies first.</li>
-              <li>A wave spawning cancels whatever spell was mid-cast and starts a fresh one, on planets and in dungeons alike — watched in game, and confirmed in a capture: damage lands after the new cast begins in 2,083 of 2,093 player-waves. Auto-attack rhythm carries across the transition; new monsters start fresh. The source simulators carry the cast through.</li>
+              <li>A wave spawning cancels whatever spell was mid-cast and starts a fresh one, on planets and in dungeons alike — watched in game, and confirmed in a capture: damage lands after the new cast begins in 2,083 of 2,093 player-waves. In a dungeon each player's auto attack restarts as well, a full interval after the wave starts (no first swing came sooner in a capture); on planets the swing rhythm carries across. New monsters start fresh. The source simulators carry the cast through.</li>
               <li>The wave transition is a measured table, not a flat 3.000 s.</li>
               <li>Life Drain heals round up (15 of 15 captured casts).</li>
               <li>Fury adds into the same damage and accuracy pool as other buffs instead of multiplying on top (12 of 12 Stats-panel readings).</li>
@@ -1824,6 +1936,15 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-03</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.87</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li>The Queue panel now sits in line at the top of every tab and stays in view as you scroll. The button at its right end floats it as a window of its own: drag it by its header line, resize it from its top and left edges, and double-click the header to send it back to the corner. The same button puts it back in line.</li>
+                <li>With nothing queued the floating panel has no resize grips. It keeps the width you gave it.</li>
+                <li>About: the accuracy figures are rerun on the current kernel, and the text covers queueing parties, the Optimize tools, Toolasha exports and shared setups.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-03</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.86</b></div>
@@ -2672,109 +2793,9 @@
         <div style="font-size:13.5px;text-wrap:pretty;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">The talisman tools are on the Optimize tab while this option is on: <b>Talisman Stat Weighting</b> (which modifiers are worth the most, at every grade) and <b>Talisman Crafting</b> (the orbs, their odds and their cost to reach a talisman you are happy with).</div>
       </div>
     </sc-if>
-    <!-- Room to scroll the page's last lines clear of the folded queue panel. -->
-    <sc-if value="{{ dock.show }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height:64px"></div></sc-if>
+    <!-- Room to scroll the page's last lines clear of the folded queue panel, when it floats. -->
+    <sc-if value="{{ dock.spacer }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height:64px"></div></sc-if>
   </main>
-  <!-- QUEUE-6 (operator, 2026-12-03): the queue, docked on every tab -- it holds parties now and will hold Optimize
-       searches, so it cannot live on Setup alone. The rows, their handlers and the run controls are ZoneSim's,
-       reported up through on-queue; this is only where they are drawn. Folds to its header line. -->
-  <sc-if value="{{ dock.show }}" hint-placeholder-val="{{ false }}">
-    <div class="queue-dock" data-queue-dock data-tour="dock" data-sized="{{ dock.sized }}" style="{{ dock.sizeStyle }}">
-      <div class="dock-h dock-h-l" title="Drag to make the queue wider or narrower. Double-click for the usual size." onPointerDown="{{ dock.resizeL }}" onDoubleClick="{{ dock.resizeReset }}"></div>
-      <sc-if value="{{ dock.open }}" hint-placeholder-val="{{ true }}">
-        <div class="dock-h dock-h-t" title="Drag to make the queue taller or shorter. Double-click for the usual size." onPointerDown="{{ dock.resizeT }}" onDoubleClick="{{ dock.resizeReset }}"></div>
-        <div class="dock-h dock-h-tl" title="Drag to resize the queue. Double-click for the usual size." onPointerDown="{{ dock.resizeTL }}" onDoubleClick="{{ dock.resizeReset }}"></div>
-      </sc-if>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn btn-ghost" style="padding:1px 8px;font-size:13px;font-weight:600;flex:none" title="Show or hide the queue's entries" onClick="{{ dock.toggle }}">Queue {{ dock.caret }}</button>
-        <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">{{ dock.summary }}</span>
-        <span style="display:flex;gap:6px;align-items:center;margin-left:auto">
-          <sc-if value="{{ dock.canRun }}" hint-placeholder-val="{{ true }}">
-            <button class="btn" style="padding:2px 12px;font-size:13px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" title="{{ dock.runTip }}" disabled="{{ dock.runOff }}" onClick="{{ dock.run }}">{{ dock.runLabel }}</button>
-          </sc-if>
-          <sc-if value="{{ dock.running }}" hint-placeholder-val="{{ false }}">
-            <button class="btn btn-ghost" style="padding:2px 10px;font-size:13px;flex:none" title="Stops everything that is running. Each entry goes back to waiting in the queue, and Start resumes it." onClick="{{ dock.stop }}">Stop</button>
-          </sc-if>
-        </span>
-      </div>
-      <sc-if value="{{ dock.search.on }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <div style="display:flex;gap:8px;align-items:center">
-            <span aria-hidden="true" style="flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--color-accent-800);border-top-color:var(--color-accent);animation:gtsSpin 0.9s linear infinite"></span>
-            <span style="font-size:12.5px;font-variant-numeric:tabular-nums;text-wrap:pretty;min-width:0">{{ dock.search.stage }}</span>
-          </div>
-          <div style="height:4px;border-radius:2px;background:color-mix(in srgb, var(--color-neutral-700) 60%, transparent);overflow:hidden"><div style="height:100%;width:{{ dock.search.pct }};background:var(--color-accent);box-shadow:0 0 8px var(--color-accent)"></div></div>
-          <span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums">{{ dock.search.sims }}</span>
-        </div>
-      </sc-if>
-      <sc-if value="{{ dock.simRunning }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:10px;align-items:center">
-          <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ dock.progressPct }}" style="flex:1;height:6px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--color-accent-2-500) 16%, transparent)">
-            <div style="{{ dock.progressStyle }}"></div>
-          </div>
-          <span style="font-size:12.5px;font-variant-numeric:tabular-nums;flex:none;min-width:3.5ch;text-align:right;color:var(--color-accent-2-200)">{{ dock.progressLabel }}</span>
-        </div>
-      </sc-if>
-      <sc-if value="{{ dock.open }}" hint-placeholder-val="{{ true }}">
-        <sc-if value="{{ dock.hasNote }}" hint-placeholder-val="{{ false }}">
-          <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ dock.note }}</div>
-        </sc-if>
-        <div class="queue-rows">
-            <sc-if value="{{ dock.q.dragging }}" hint-placeholder-val="{{ false }}">
-              <div class="text-muted" style="font-size:12.5px;padding:5px 8px;border:1px dashed var(--color-divider);border-radius:var(--radius-sm);text-align:center" onDragOver="{{ dock.q.soloOver }}" onDrop="{{ dock.q.soloDrop }}">Drop here to make it an entry of its own</div>
-            </sc-if>
-            <sc-for list="{{ dock.q.items }}" as="q" hint-placeholder-count="2">
-              <div draggable="{{ q.canDrag }}" title="{{ q.dragTip }}" onDragStart="{{ q.dragStart }}" onDragOver="{{ q.dragOver }}" onDrop="{{ q.drop }}" onDragEnd="{{ q.dragEnd }}" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 8px;border-radius:var(--radius-sm);background:var(--color-bg);{{ q.rowStyle }}">
-                <sc-if value="{{ q.editing }}" hint-placeholder-val="{{ false }}">
-                  <input class="input" id="{{ q.nameId }}" style="min-height:25px;padding:1px 6px;font-size:13px;flex:1 1 190px;min-width:0;box-sizing:border-box" maxlength="80" title="Name this entry. Leave it empty for the automatic name. Enter keeps it, Esc cancels." placeholder="{{ q.autoLabel }}" dc-attr-value="{{ q.nameDraft }}" onInput="{{ q.nameInput }}" onKeyDown="{{ q.nameKey }}" onBlur="{{ q.nameCommit }}">
-                </sc-if>
-                <sc-if value="{{ q.notEditing }}" hint-placeholder-val="{{ true }}">
-                  <button class="btn btn-ghost" style="display:flex;flex-direction:column;align-items:flex-start;flex:1 1 190px;min-width:0;padding:0;border-color:transparent;text-align:left" title="Show every change in this party" onClick="{{ q.toggle }}">
-                    <span style="font-size:13.5px;text-wrap:pretty">{{ q.caret }} {{ q.label }}</span>
-                    <span class="text-muted" style="font-size:12px;text-wrap:pretty;font-weight:400">{{ q.sub }}</span>
-                  </button>
-                </sc-if>
-                <span style="display:flex;gap:4px 8px;align-items:center;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:100%;margin-left:auto">
-                  <sc-if value="{{ q.isBase }}" hint-placeholder-val="{{ false }}">
-                    <span style="padding:0 7px;font-size:12px;border:1px solid var(--color-accent-500);border-radius:var(--radius-sm);color:var(--color-accent-200);background:color-mix(in srgb, var(--color-accent-700) 35%, transparent)" title="{{ q.baseTip }}">Baseline</span>
-                  </sc-if>
-                  <sc-if value="{{ q.canStep }}" hint-placeholder-val="{{ false }}">
-                    <span style="display:inline-flex;gap:2px;flex:none">
-                      <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry up" disabled="{{ q.upOff }}" onClick="{{ q.stepUp }}">↑</button>
-                      <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry down" disabled="{{ q.downOff }}" onClick="{{ q.stepDown }}">↓</button>
-                    </span>
-                  </sc-if>
-                  <sc-if value="{{ q.canMove }}" hint-placeholder-val="{{ false }}">
-                    <div style="width:118px;flex:none">
-                      <dc-import name="IconPick" value="" options="{{ q.moveItems }}" on-pick="{{ q.movePick }}" fixed="{{ true }}"
-                        placeholder="{{ q.movePlaceholder }}" title="{{ q.moveTip }}" height="{{ 24 }}" font-size="{{ 12 }}" fallback-glyph="ph-arrows-out-cardinal" hint-size="118px,24px"></dc-import>
-                    </div>
-                  </sc-if>
-                  <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this entry" onClick="{{ q.rename }}">✎</button>
-                  <span style="font-size:12.5px;white-space:nowrap;{{ q.statusStyle }}" title="{{ q.statusTip }}">{{ q.status }}</span>
-                  <span style="width:24px;flex:none;display:inline-flex;justify-content:center">
-                  <sc-if value="{{ q.canRemove }}" hint-placeholder-val="{{ true }}">
-                    <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" title="Remove this party from the queue" onClick="{{ q.remove }}">✕</button>
-                  </sc-if>
-                  </span>
-                </span>
-                <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
-                  <div style="flex:1 1 100%;display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 14px;font-size:12.5px">
-                    <span class="text-muted">{{ q.changesHead }}</span>
-                    <sc-for list="{{ q.changes }}" as="c" hint-placeholder-count="2">
-                      <span style="text-wrap:pretty">· {{ c.text }}</span>
-                    </sc-for>
-                  </div>
-                </sc-if>
-              </div>
-            </sc-for>
-        </div>
-        <sc-if value="{{ dock.q.hasWaiting }}" hint-placeholder-val="{{ false }}">
-          <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;align-self:flex-end" title="Remove every party that is waiting; running ones carry on" onClick="{{ dock.q.clear }}">{{ dock.q.clearLabel }}</button>
-        </sc-if>
-      </sc-if>
-    </div>
-  </sc-if>
 </div>
 
 </x-dc>
@@ -3453,7 +3474,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=448be84f67cf");
+      const i18n = await import("./i18n.js?v=065825a33f9e");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -3478,7 +3499,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=448be84f67cf");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=065825a33f9e");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -3849,7 +3870,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=448be84f67cf");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=065825a33f9e");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -3870,7 +3891,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=448be84f67cf");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=065825a33f9e");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4005,7 +4026,8 @@ class Component extends DCLogic {
   // The queue panel is fixed over the foot of the window (the whole foot on a phone): where a card spans it, the
   // window ends at the panel's top.
   tourFloor(left, right) {
-    const d = document.querySelector("[data-queue-dock]")?.getBoundingClientRect();
+    // only a floated panel covers the foot of the page; in line at the top it is part of the page
+    const d = document.querySelector('[data-queue-dock][data-place="float"]')?.getBoundingClientRect();
     return d && d.height > 0 && right > d.left && left < d.right ? Math.min(innerHeight, d.top) : innerHeight;
   }
   tourPlace() {
@@ -5879,8 +5901,63 @@ class Component extends DCLogic {
   // the panel's box straight to the element -- a setState per pointer move would re-render this whole page -- and
   // the size reaches state (and localStorage) once, on release.
   static DOCK_SIZE_KEY = "gts.zone.dock.size.v1";
-  static dockSizeCss(size, open) {
-    return `${size?.w ? `width:min(${size.w}px, calc(100vw - 32px));` : ""}${open && size?.h ? `height:min(${size.h}px, calc(100vh - 32px));` : ""}`;
+  static dockSizeCss(size, open, pos) {
+    const at = pos ? `right:max(0px, min(${pos.r}px, calc(100vw - ${size?.w || 430}px)));bottom:max(0px, min(${pos.b}px, calc(100vh - 56px)));` : "";
+    return `${size?.w ? `width:min(${size.w}px, calc(100vw - 32px));` : ""}${open && size?.h ? `height:min(${size.h}px, calc(100vh - 32px));` : ""}${at}`;
+  }
+  // QUEUE-17: where the panel is -- "top" (in line at the top of the page, the default) or "float" (a window that
+  // can be dragged; its place is kept as its distance from the window's right and bottom edges).
+  static DOCK_PLACE_KEY = "gts.zone.dock.place.v1";
+  static DOCK_POS_KEY = "gts.zone.dock.pos.v1";
+  dockPlace() {
+    if (this._dockPlace === undefined) { try { this._dockPlace = localStorage.getItem(Component.DOCK_PLACE_KEY) === "float" ? "float" : "top"; } catch { this._dockPlace = "top"; } }
+    return this.state.dockPlace || this._dockPlace;
+  }
+  dockPos() {
+    if (this._dockPos === undefined) { try { const p = JSON.parse(localStorage.getItem(Component.DOCK_POS_KEY) || "null"); this._dockPos = p && Number.isFinite(p.r) && Number.isFinite(p.b) ? p : null; } catch { this._dockPos = null; } }
+    return this.state.dockPos !== undefined ? this.state.dockPos : this._dockPos;
+  }
+  setDockPlace(place) {
+    try { localStorage.setItem(Component.DOCK_PLACE_KEY, place); } catch {}
+    const el = document.querySelector("[data-queue-dock]");
+    if (el) { el.style.right = ""; el.style.bottom = ""; }
+    this.setState({ dockPlace: place });
+  }
+  // Floated, the header line is the handle: the panel follows the pointer and stays inside the window.
+  dockDrag(e) {
+    if (this.dockPlace() !== "float" || (e.button != null && e.button !== 0)) return;
+    if (e.target?.closest?.("button, input, select, textarea, a, [role='option'], [role='listbox']")) return;
+    if (globalThis.matchMedia?.("(max-width: 760px)").matches) return;   // the drawer stays where it is
+    const el = e.currentTarget?.closest?.("[data-queue-dock]") || document.querySelector("[data-queue-dock]");
+    if (!el) return;
+    e.preventDefault();
+    const r = el.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY;
+    // the window without its scrollbars: that is what a fixed box is placed against
+    const vw = document.documentElement.clientWidth || window.innerWidth, vh = document.documentElement.clientHeight || window.innerHeight;
+    const r0 = vw - r.right, b0 = vh - r.bottom;
+    const clamp = (v, hi) => Math.round(Math.max(0, Math.min(Math.max(0, hi), v)));
+    let pos = null;
+    const move = ev => {
+      if (!pos && Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 4) return;   // a click, not a drag
+      pos = { r: clamp(r0 - (ev.clientX - x0), vw - r.width), b: clamp(b0 - (ev.clientY - y0), vh - r.height) };
+      el.style.right = `${pos.r}px`; el.style.bottom = `${pos.b}px`;
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+      document.body.style.userSelect = this._dockSel || "";
+      if (!pos) return;
+      try { localStorage.setItem(Component.DOCK_POS_KEY, JSON.stringify(pos)); } catch {}
+      this.setState({ dockPos: pos });
+    };
+    this._dockSel = document.body.style.userSelect; document.body.style.userSelect = "none";
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+  }
+  dockDragReset(e) {
+    if (this.dockPlace() !== "float" || e?.target?.closest?.("button, input, select, textarea, a")) return;
+    try { localStorage.removeItem(Component.DOCK_POS_KEY); } catch {}
+    const el = document.querySelector("[data-queue-dock]");
+    if (el) { el.style.right = ""; el.style.bottom = ""; }
+    this.setState({ dockPos: null });
   }
   dockSize() {
     if (this._dockSize === undefined) { try { this._dockSize = JSON.parse(localStorage.getItem(Component.DOCK_SIZE_KEY) || "null"); } catch { this._dockSize = null; } }
@@ -5897,8 +5974,8 @@ class Component extends DCLogic {
     const clamp = (v, lo, hi) => Math.round(Math.max(lo, Math.min(Math.max(lo, hi), v)));
     let w = null, h = null;
     const move = ev => {
-      if (edge !== "t" && !narrow) { w = clamp(r.width + (x0 - ev.clientX), 340, window.innerWidth - 32); el.style.width = `${w}px`; }
-      if (edge !== "l") { h = clamp(r.height + (y0 - ev.clientY), 150, window.innerHeight - 32); el.style.height = `${h}px`; el.dataset.sized = "1"; }
+      if (edge !== "t" && !narrow) { w = clamp(r.width + (x0 - ev.clientX), 340, Math.min(window.innerWidth - 32, r.right - 8)); el.style.width = `${w}px`; }
+      if (edge !== "l") { h = clamp(r.height + (y0 - ev.clientY), 150, Math.min(window.innerHeight - 32, r.bottom - 8)); el.style.height = `${h}px`; el.dataset.sized = "1"; }
     };
     const up = () => {
       window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
@@ -5922,16 +5999,23 @@ class Component extends DCLogic {
     // RESULTS-4: the search in flight -- its stage, its bar and its count -- is shown here, not on Results.
     const sv = s.upRunning ? up : s.trigRunning ? up?.trig : s.skillRunning ? up?.skills : s.foodRunning ? up?.food : s.ldRunning ? up?.ld : null;
     const search = sv ? { on: true, stage: sv.stage || "", pct: sv.pct || "0%", sims: sv.sims || "" } : { on: false, stage: "", pct: "0%", sims: "" };
-    if (!q) return { show: false, q: { items: [] }, search };
+    if (!q) return { show: false, spacer: false, q: { items: [] }, search };
     const has = (q.items || []).length > 0 || !!d.running;   // QUEUE-14: empty, the panel is its header line
     if (this._dockOpen == null) { try { this._dockOpen = localStorage.getItem(Component.DOCK_KEY) !== "0"; } catch { this._dockOpen = true; } }
     const want = s.dockOpen ?? this._dockOpen, open = want && has, size = this.dockSize();
+    const place = this.dockPlace(), float = place === "float";
     const parts = [c.running ? Component.tf("{n} running", { n: c.running }) : "", c.waiting ? Component.tf("{n} waiting", { n: c.waiting }) : ""].filter(Boolean);
     const note = d.running ? (search.on && !d.simRunning ? "" : d.runNote) : d.stopped ? d.stoppedNote : "";
     return { show: true, open, caret: open ? "▾" : "▸",
       toggle: () => { try { localStorage.setItem(Component.DOCK_KEY, want ? "0" : "1"); } catch {} this.setState({ dockOpen: !want }); },
       summary: parts.join(" · ") || Component.t("nothing queued"), q,
-      sized: open && size?.h ? "1" : "0", sizeStyle: Component.dockSizeCss(size, open),
+      sized: float && open && size?.h ? "1" : "0", sizeStyle: float ? Component.dockSizeCss(size, open, this.dockPos()) : "",
+      // QUEUE-17: no grips on an empty queue (the width a visitor set is kept all the same), none in line.
+      place, spacer: float, gripW: float && has, gripH: float && open,
+      placeGlyph: float ? "ph ph-arrow-line-up" : "ph ph-arrow-square-out",
+      placeTip: float ? Component.t("Put the queue back in line at the top of the page") : Component.t("Float the queue: a window of its own that you can drag anywhere"),
+      togglePlace: () => this.setDockPlace(float ? "top" : "float"),
+      dragStart: e => this.dockDrag(e), dragReset: e => this.dockDragReset(e),
       resizeT: e => this.dockResize(e, "t"), resizeL: e => this.dockResize(e, "l"), resizeTL: e => this.dockResize(e, "tl"),
       resizeReset: () => this.dockResizeReset(),
       // The one Start: every waiting entry, or -- with none -- the party as it stands on Setup.
