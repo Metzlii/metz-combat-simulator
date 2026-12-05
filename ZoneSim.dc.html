@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=c5c6820f3572"></script>
+<script src="./support.js?v=c6c6471ae9c0"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c5c6820f3572">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c6c6471ae9c0">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=c5c6820f3572">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c5c6820f3572"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=c6c6471ae9c0">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c6c6471ae9c0"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1790,7 +1790,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=c5c6820f3572").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=c6c6471ae9c0").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -3708,9 +3708,9 @@ class Component extends DCLogic {
     // ---- the picked player's abilities ----
     const costOf = h => ((s.zoneCatalog?.abilities || []).find(a => a.abilityHrid === h) || {}).manaCost;
     const dealt = p.damagePerHour || 0;
-    const st = p.abilityStats || {}, added = p.addedBySource || {}, up = p.uptime || {};
-    const mine = new Set([...Object.keys(p.damageBySourcePerHour || {}), ...Object.keys(p.abilityCastsPerHour || {}).filter(k => (p.abilityCastsPerHour[k] || 0) > 0), ...Object.keys(added)]);
-    for (const k of Object.keys(p.consumablesUsedPerHour || {})) if (up[k] != null || added[k]) mine.add(k);
+    const st = p.abilityStats || {}, added = p.addedBySource || {}, prev = p.preventedBySource || {}, up = p.uptime || {};
+    const mine = new Set([...Object.keys(p.damageBySourcePerHour || {}), ...Object.keys(p.abilityCastsPerHour || {}).filter(k => (p.abilityCastsPerHour[k] || 0) > 0), ...Object.keys(added), ...Object.keys(prev)]);
+    for (const k of Object.keys(p.consumablesUsedPerHour || {})) if (up[k] != null || added[k] || prev[k]) mine.add(k);
     const abAll = [
       [T("Damage / s"), r => (r.dmg ? ps1(r.dmg) : "–")],
       [T("Share"), r => (r.dmg ? pc(dealt > 0 ? r.dmg / dealt : null) : "–")],
@@ -3723,32 +3723,36 @@ class Component extends DCLogic {
       [T("Mana / h"), r => (r.mana ? nf(r.mana) : "–")],
       [T("Uptime"), r => (r.up != null ? pc(r.up) : "–")],
       [T("Added / s"), r => (r.add ? `≈ ${ps1(r.add.perHour)}` : "–")],
+      [T("Prevented / s"), r => (r.prev ? `≈ ${ps1(r.prev.perHour)}` : "–")],
     ];
     const abTips = [T("Damage dealt a second"), T("Share of this player's damage"), T("Casts an hour; parry, thorns and damage over time are not cast"),
       T("Hits an hour; an area ability counts each enemy it hits"), T("Attacks that missed, an hour"), T("Hits out of every attack roll"),
       T("Critical hits out of the hits that landed"), T("Average damage of a hit that landed"), T("Mana these casts spent an hour"),
       T("A buff: the share of the run it was on the player. A debuff: the share of the monsters' time alive they carried it"),
-      T("An estimate of the damage this buff or debuff added to the party's hits a second: damage and amplify buffs by their share of the pool, accuracy, evasion and armour by the change in hit chance and mitigation, critical buffs on the crits, speed buffs by the time they saved. Hover a value for whose hits it was")];
+      T("The damage this buff or debuff added to the party's hits a second. On each hit, the buffs and debuffs that raised it share what they added together by Shapley value, so the shares add up to the gain; speed buffs are credited with the time they saved. Hover a value for whose hits it was"),
+      T("The damage this buff or debuff kept off the party a second: armour or the resistance an attack goes against, evasion and damage taken on the player, damage and accuracy debuffs on the monster attacking. On each attack, the ones in play share what they kept off together by Shapley value, so the shares add up. Hover a value for whom it protected")];
     // PERF-Z14: a run without the meter block (the default) has no per-hit figures, so those columns are left out
     // instead of dashed. What stays comes from the summary: damage, share, uses and mana.
     const hasMeter = !!p.abilityStats, kept = list => list.filter((_, i) => hasMeter || i < 3 || i === 8);
     const abCols = kept(abAll), abTipsK = kept(abTips);
     const abRows = [...mine].map(k => { const uses = p.abilityCastsPerHour?.[k] || p.consumablesUsedPerHour?.[k] || 0, cost = costOf(k);
       return { k, dmg: p.damageBySourcePerHour?.[k] || 0, uses, st: st[k] || null, mana: cost != null && p.abilityCastsPerHour?.[k] ? p.abilityCastsPerHour[k] * cost : 0,
-        up: up[k] ?? null, add: added[k] || null }; })
-      .sort((a, b) => (b.dmg - a.dmg) || ((b.add?.perHour || 0) - (a.add?.perHour || 0)) || (b.uses - a.uses));
-    const addTip = r => (r.add ? TF("{n} damage added an hour", { n: nf(r.add.perHour) }) + "\n" + Object.entries(r.add.byPlayerPerHour || {}).sort((a, b) => b[1] - a[1]).map(([who, v]) => `${who}: ${ps1(v)} / s`).join("\n") : "");
+        up: up[k] ?? null, add: added[k] || null, prev: prev[k] || null }; })
+      .sort((a, b) => (b.dmg - a.dmg) || ((b.add?.perHour || 0) - (a.add?.perHour || 0)) || ((b.prev?.perHour || 0) - (a.prev?.perHour || 0)) || (b.uses - a.uses));
+    const byWho = x => Object.entries(x.byPlayerPerHour || {}).sort((a, b) => b[1] - a[1]).map(([who, v]) => `${who}: ${ps1(v)} / s`).join("\n");
+    const addTip = r => (r.add ? TF("{n} damage added an hour", { n: nf(r.add.perHour) }) + "\n" + byWho(r.add) : "");
+    const prevTip = r => (r.prev ? TF("{n} damage prevented an hour", { n: nf(r.prev.perHour) }) + "\n" + byWho(r.prev) : "");
     out.abHead = [{ v: T("Ability"), al: "left", tip: "" }, ...abCols.map(([k], i) => ({ v: k, al: "right", tip: abTipsK[i] }))];
     out.abCols = `minmax(150px,1.6fr) repeat(${abCols.length}, minmax(68px,1fr))`;
     out.abMinW = `${150 + abCols.length * 68}px`;
-    out.abRows = abRows.map(r => ({ cells: [{ v: nice(r.k), al: "left", tip: nice(r.k) }, ...abCols.map(([, f], i) => ({ v: f(r), al: "right", tip: i === abCols.length - 1 ? addTip(r) : "" }))] }));
-    const totAdded = Object.values(added).reduce((a, v) => a + (v.perHour || 0), 0);
+    out.abRows = abRows.map(r => ({ cells: [{ v: nice(r.k), al: "left", tip: nice(r.k) }, ...abCols.map(([, f], i) => ({ v: f(r), al: "right", tip: i === abCols.length - 2 ? addTip(r) : i === abCols.length - 1 ? prevTip(r) : "" }))] }));
+    const totAdded = Object.values(added).reduce((a, v) => a + (v.perHour || 0), 0), totPrev = Object.values(prev).reduce((a, v) => a + (v.perHour || 0), 0);
     const sumSt = Object.values(st).reduce((a, x) => ({ r: a.r + x.rollsPerHour, h: a.h + x.hitsPerHour, c: a.c + x.critsPerHour }), { r: 0, h: 0, c: 0 });
     const abTot = [{ v: ps1(dealt), al: "right" }, { v: dealt > 0 ? "100.0%" : "–", al: "right" },
       { v: nf(abRows.reduce((a, r) => a + (p.abilityCastsPerHour?.[r.k] || 0), 0), 1), al: "right" },
       { v: st && sumSt.r ? nf(sumSt.h, 1) : "–", al: "right" }, { v: sumSt.r ? nf(sumSt.r - sumSt.h, 1) : "–", al: "right" },
       { v: sumSt.r ? pc(sumSt.h / sumSt.r) : pc(p.hitRate), al: "right" }, { v: sumSt.h ? pc(sumSt.c / sumSt.h) : "–", al: "right" }, { v: "", al: "right" },
-      { v: nf(abRows.reduce((a, r) => a + r.mana, 0)), al: "right" }, { v: "", al: "right" }, { v: totAdded ? `≈ ${ps1(totAdded)}` : "–", al: "right" }];
+      { v: nf(abRows.reduce((a, r) => a + r.mana, 0)), al: "right" }, { v: "", al: "right" }, { v: totAdded ? `≈ ${ps1(totAdded)}` : "–", al: "right" }, { v: totPrev ? `≈ ${ps1(totPrev)}` : "–", al: "right" }];
     out.abTotal = [{ v: T("Total"), al: "left" }, ...kept(abTot)];
     out.abTitle = TF("{name} · abilities", { name: p.hrid });
     // METER-2: Added is damage on hits; a counterfactual (Critical Aura off) gained the party 16.0% while fighting
