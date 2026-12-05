@@ -14,11 +14,13 @@ const savedWorkers = () => { try { const v = Number(localStorage.getItem(WORKERS
 
 // DEV-1: the visitor's Development opt-in (About tab), read at each request. With it, a run carries
 // `development: true` and the imported belt and talismans fight; without it they are dropped before the kernel.
+// DEV-2: with it every request follows the test server: its rules in the kernel, and its zones, monsters, drinks
+// and trigger conditions in the zone list, the catalog and an import. Without it nothing of the test server is read.
 const devOn = () => { try { return localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } };
 const withDev = body => (devOn() && body && typeof body === "object" ? { ...body, development: true } : body);
 
 export async function connectZoneOnly() {
-  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=5bf0a3d8a9df");
+  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=a5f512c4d6fa");
   let cores = Math.max(1, globalThis.navigator?.hardwareConcurrency || 2);
   const zone = await createBrowserZoneClient({ workers: Math.min(cores, savedWorkers() || Math.max(1, cores - 1)), maxWorkers: cores });
   // The visitor's own lane count (every core but one) stands in for the server's worker pool.
@@ -36,9 +38,9 @@ export async function connectZoneOnly() {
       return w;
     },
     subscribe() { return () => {}; },
-    zones: () => zone.zones(),
-    zoneImport: payload => zone.zoneImport(payload),
-    zoneCatalog: () => zone.zoneCatalog(),
+    zones: () => zone.zones({ development: devOn() }),
+    zoneImport: payload => zone.zoneImport(payload, { development: devOn() }),
+    zoneCatalog: () => zone.zoneCatalog({ development: devOn() }),
     zoneDerive: body => zone.zoneDerive(withDev(body)),
     zoneRun: body => zone.zoneRun(withDev(body)),
     zoneLimits: () => zone.zoneLimits(),
@@ -47,19 +49,19 @@ export async function connectZoneOnly() {
     zoneRunStream: (body, handlers) => zone.zoneRunStream(withDev(body), handlers),
     // ZONE-53 (1): the upgrade finder, passed through exactly as the rest are. Streamed is the form the page
     // uses — a search runs for minutes to hours, and the ranking fills in as rows land.
-    zoneUpgrades: body => zone.zoneUpgrades(body),
-    zoneUpgradesStream: (body, handlers) => zone.zoneUpgradesStream(body, handlers),
+    zoneUpgrades: body => zone.zoneUpgrades(withDev(body)),
+    zoneUpgradesStream: (body, handlers) => zone.zoneUpgradesStream(withDev(body), handlers),
     // 2026-09-25: what an Upgrades request would simulate, by kind, before it runs (the count line under the options).
-    zoneUpgradeCount: body => zone.zoneUpgradeCount(body),
+    zoneUpgradeCount: body => zone.zoneUpgradeCount(withDev(body)),
     // ZONE-53 (2) and (3): the other two optimizers. Same streamed shape as the upgrade finder.
-    zoneTriggers: body => zone.zoneTriggers(body),
-    zoneTriggersStream: (body, handlers) => zone.zoneTriggersStream(body, handlers),
-    zoneSkills: body => zone.zoneSkills(body),
-    zoneSkillsStream: (body, handlers) => zone.zoneSkillsStream(body, handlers),
+    zoneTriggers: body => zone.zoneTriggers(withDev(body)),
+    zoneTriggersStream: (body, handlers) => zone.zoneTriggersStream(withDev(body), handlers),
+    zoneSkills: body => zone.zoneSkills(withDev(body)),
+    zoneSkillsStream: (body, handlers) => zone.zoneSkillsStream(withDev(body), handlers),
     // ZONE-173: the loadout sweep (every saved loadout against every planet and tier), streamed like the others.
-    zoneLoadouts: body => zone.zoneLoadouts(body),
-    zoneLoadoutsStream: (body, handlers) => zone.zoneLoadoutsStream(body, handlers),
-    zoneLoadoutCount: body => zone.zoneLoadoutCount(body),
+    zoneLoadouts: body => zone.zoneLoadouts(withDev(body)),
+    zoneLoadoutsStream: (body, handlers) => zone.zoneLoadoutsStream(withDev(body), handlers),
+    zoneLoadoutCount: body => zone.zoneLoadoutCount(withDev(body)),
     // DEV-1: the Development tab's talisman optimizer (unreleased game content).
     zoneTalismanChoices: () => zone.zoneTalismanChoices(),
     zoneTalismanRolls: body => zone.zoneTalismanRolls(body),
@@ -76,7 +78,7 @@ export async function connectZoneOnly() {
   // follow, with the header's lane count updated through the same event the Workers setting uses.
   (async () => {
     try {
-      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=5bf0a3d8a9df");
+      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=a5f512c4d6fa");
       const measured = Math.max(1, await probeLanes());
       if (measured <= cores) return;
       cores = measured;
