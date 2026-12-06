@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=5d5f7bbe315f"></script>
+<script src="./support.js?v=cd130df3c506"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=5d5f7bbe315f">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=cd130df3c506">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=5d5f7bbe315f">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=5d5f7bbe315f"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=cd130df3c506">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=cd130df3c506"></script>
 </helmet>
 
 <div style="position:relative;min-width:0;width:100%" onKeyDown="{{ onKey }}">
-  <button class="input" type="button" title="{{ title }}" disabled="{{ isDisabled }}" onClick="{{ toggle }}" ref="{{ btnRef }}"
+  <button class="input" type="button" title="{{ title }}" data-tip="{{ curTip }}" disabled="{{ isDisabled }}" onClick="{{ toggle }}" ref="{{ btnRef }}"
     style="display:flex;gap:6px;align-items:center;text-align:left;width:100%;min-width:0;cursor:pointer;min-height:{{ h }}px;padding:2px 6px;font-size:{{ fs }}px;{{ btnStyle }}">
     <span style="width:{{ iconSize }}px;height:{{ iconSize }}px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)">
       <sc-if value="{{ cur.has }}" hint-placeholder-val="{{ false }}">{{ cur.mark }}</sc-if>
@@ -36,7 +36,7 @@
             <div class="text-muted" style="font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;padding:5px 6px 2px">{{ r.label }}</div>
           </sc-if>
           <sc-if value="{{ r.isOption }}" hint-placeholder-val="{{ true }}">
-            <button class="btn btn-ghost" type="button" title="{{ r.title }}" onClick="{{ r.pick }}" onMouseEnter="{{ r.hover }}"
+            <button class="btn btn-ghost" type="button" title="{{ r.title }}" data-tip="{{ r.tip }}" onClick="{{ r.pick }}" onMouseEnter="{{ r.hover }}"
               style="display:flex;gap:7px;align-items:center;width:100%;justify-content:flex-start;text-align:left;padding:3px 6px;border-color:transparent;border-radius:var(--radius-sm);font-size:12.5px;white-space:nowrap;{{ r.style }}">
               <span style="width:20px;height:20px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)">
                 <sc-if value="{{ r.icon.has }}" hint-placeholder-val="{{ false }}">{{ r.icon.mark }}</sc-if>
@@ -103,6 +103,15 @@ class Component extends DCLogic {
         React.createElement("use", { href })) : null };
   }
 
+  // TIP-1: `tipKind` (item | ability) gives every row a hover card (zone-page/gameTips.js). A row's value may
+  // carry its own level after "@" (an owned stack); otherwise the card is at `tipLevel`, the slot's level.
+  tipOf(x) {
+    const kind = this.props.tipKind, v = x && String(x.value || "");
+    if (!kind || !v) return "";
+    const [hrid, own] = v.split("@");
+    return `${kind}|${hrid}|${own !== undefined ? own : (this.props.tipLevel ?? "")}`;
+  }
+
   pick(v) {
     this.setState({ open: false, q: "", hi: -1 });
     const fn = this.props.onPick;
@@ -122,7 +131,8 @@ class Component extends DCLogic {
       for (const x of g.items) {
         n += 1;
         const k = n, sel = String(x.value) === String(P.value ?? "");
-        rows.push({ isHeader: false, isOption: true, label: x.label, title: x.title || x.note || x.label,
+        const tip = this.tipOf(x);
+        rows.push({ isHeader: false, isOption: true, label: x.label, title: tip ? "" : (x.title || x.note || x.label), tip,
           note: x.note || "", hasNote: !!x.note, icon: this.iconFor(x),
           style: k === hi ? "background:color-mix(in srgb, var(--color-accent) 16%, transparent)"
             : sel ? "background:color-mix(in srgb, var(--color-accent) 9%, transparent);color:var(--color-accent-300)" : "",
@@ -136,7 +146,7 @@ class Component extends DCLogic {
       searchable: open && all.length > 9,
       q: this.state.q, setQ: e => this.setState({ q: e.target.value, hi: -1 }),
       rows, h, fs, iconSize: Math.max(16, Math.min(22, h - 9)), glyphSize: Math.max(12, Math.min(16, h - 14)),
-      title: P.title || "", curLabel: cur ? cur.label : (P.placeholder || "Empty"),
+      title: P.title || "", curTip: open ? "" : this.tipOf(cur), curLabel: cur ? cur.label : (P.placeholder || "Empty"),
       labelStyle: cur ? "" : "color:var(--color-neutral-400)",
       btnStyle: `${open ? "border-color:var(--color-accent-600);" : ""}${P.disabled ? "opacity:0.55;cursor:default;" : ""}${P.style || ""}`,
       cur: this.iconFor(cur),

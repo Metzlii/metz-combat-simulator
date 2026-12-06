@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=5d5f7bbe315f"></script>
+<script src="./support.js?v=cd130df3c506"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=5d5f7bbe315f">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=cd130df3c506">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=5d5f7bbe315f">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=5d5f7bbe315f"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=cd130df3c506">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=cd130df3c506"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -352,7 +352,7 @@
                         <button class="btn btn-ghost" style="padding:0 4px;font-size:11.5px;margin-left:auto;flex:none;color:var(--color-accent-300)" title="Put this slot back to the import" onClick="{{ sl.revert }}">reset</button>
                       </sc-if>
                     </div>
-                    <dc-import name="IconPick" value="{{ sl.value }}" groups="{{ sl.groups }}" on-pick="{{ sl.set }}"
+                    <dc-import name="IconPick" value="{{ sl.value }}" groups="{{ sl.groups }}" on-pick="{{ sl.set }}" tip-kind="item" tip-level="{{ sl.enh }}"
                       placeholder="Empty" fallback-glyph="{{ sl.slotGlyph }}" hint-size="100%,29px"></dc-import>
                     <div style="display:flex;gap:5px;align-items:center">
                       <span class="text-muted" style="font-size:12px">Enhance</span>
@@ -431,7 +431,7 @@
                   <div style="display:grid;grid-template-columns:17px 19px minmax(0,1.3fr) 62px minmax(0,1fr) auto;gap:5px;align-items:center">
                     <span draggable="{{ ab.canDrag }}" onDragStart="{{ ab.dragStart }}" onDragEnd="{{ ab.dragEnd }}" class="text-muted" style="font-size:12px;cursor:grab;user-select:none;line-height:1" title="{{ ab.gripTitle }}">{{ ab.grip }}</span>
                     <span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums" title="Cast order">{{ ab.slot }}</span>
-                    <dc-import name="IconPick" value="{{ ab.value }}" groups="{{ zone.editor.abilityGroups }}" on-pick="{{ ab.set }}"
+                    <dc-import name="IconPick" value="{{ ab.value }}" groups="{{ zone.editor.abilityGroups }}" on-pick="{{ ab.set }}" tip-kind="ability" tip-level="{{ ab.level }}"
                       placeholder="Empty" fallback-glyph="ph-lightning" hint-size="100%,29px"></dc-import>
                     <input class="input" type="number" min="1" max="{{ zone.editor.abilityMax }}" step="1" title="Ability level" style="min-height:27px;padding:1px 5px;font-size:12.5px;font-variant-numeric:tabular-nums" disabled="{{ ab.levelDisabled }}" value="{{ ab.level }}" onInput="{{ ab.setLevel }}">
                     <select class="input" style="min-height:29px;padding:2px 6px;font-size:12.5px;min-width:0" title="Game defaults, as soon as it is off cooldown, or your own conditions" disabled="{{ ab.modeDisabled }}" value="{{ ab.mode }}" onChange="{{ ab.setMode }}">
@@ -507,7 +507,7 @@
                     <div style="display:flex;flex-direction:column;gap:3px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);padding:5px 6px;background:var(--color-surface);{{ c.style }}">
                       <div style="display:grid;grid-template-columns:21px minmax(0,1.3fr) minmax(0,1fr) auto;gap:5px;align-items:center">
                         <span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums" title="Slot order">{{ c.slot }}</span>
-                        <dc-import name="IconPick" value="{{ c.value }}" groups="{{ c.groups }}" on-pick="{{ c.set }}"
+                        <dc-import name="IconPick" value="{{ c.value }}" groups="{{ c.groups }}" on-pick="{{ c.set }}" tip-kind="item"
                           placeholder="Empty" fallback-glyph="{{ c.slotGlyph }}" hint-size="100%,29px"></dc-import>
                         <select class="input" style="min-height:29px;padding:2px 6px;font-size:12.5px;min-width:0" title="Game defaults, as soon as it is off cooldown, or your own conditions" disabled="{{ c.modeDisabled }}" value="{{ c.mode }}" onChange="{{ c.setMode }}">
                           <sc-for list="{{ zone.editor.triggerModeOpts }}" as="t" hint-placeholder-count="3"><option value="{{ t.value }}">{{ t.label }}</option></sc-for>
@@ -584,12 +584,12 @@
           <sc-if value="{{ zone.editor.sec.house.open }}" hint-placeholder-val="{{ false }}">
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:6px 10px">
               <sc-for list="{{ zone.editor.rooms }}" as="rm" hint-placeholder-count="8">
-                <div style="display:grid;grid-template-columns:18px minmax(0,1fr) 56px;gap:6px;align-items:center;min-width:0">
+                <div data-tip="{{ rm.tipSpec }}" style="display:grid;grid-template-columns:18px minmax(0,1fr) 56px;gap:6px;align-items:center;min-width:0">
                   <span style="width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)" title="{{ rm.icon.title }}">
                     <sc-if value="{{ rm.icon.has }}" hint-placeholder-val="{{ false }}">{{ rm.icon.mark }}</sc-if>
                     <sc-if value="{{ rm.icon.glyph }}" hint-placeholder-val="{{ true }}"><i class="{{ rm.icon.glyph }}" style="font-size:13px;line-height:1" aria-hidden="true"></i></sc-if>
                   </span>
-                  <span class="text-muted" style="font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ rm.name }}">{{ rm.name }}</span>
+                  <span class="text-muted" style="font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ rm.name }}</span>
                   <input class="input" type="number" min="0" max="8" step="1" style="min-height:27px;padding:1px 5px;font-size:12.5px;width:56px;font-variant-numeric:tabular-nums" value="{{ rm.value }}" onInput="{{ rm.set }}">
                 </div>
               </sc-for>
@@ -606,13 +606,13 @@
             <div style="display:flex;flex-direction:column;gap:6px">
               <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:6px 10px">
                 <sc-for list="{{ zone.editor.buffs }}" as="bf" hint-placeholder-count="8">
-                  <div style="display:grid;grid-template-columns:18px minmax(0,1fr) 56px;gap:6px;align-items:center;min-width:0">
+                  <div data-tip="{{ bf.tipSpec }}" style="display:grid;grid-template-columns:18px minmax(0,1fr) 56px;gap:6px;align-items:center;min-width:0">
                     <span style="width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)" title="{{ bf.icon.title }}">
                       <sc-if value="{{ bf.icon.has }}" hint-placeholder-val="{{ false }}">{{ bf.icon.mark }}</sc-if>
                       <sc-if value="{{ bf.icon.glyph }}" hint-placeholder-val="{{ true }}"><i class="{{ bf.icon.glyph }}" style="font-size:13px;line-height:1" aria-hidden="true"></i></sc-if>
                     </span>
                     <span style="display:flex;gap:5px;align-items:baseline;min-width:0">
-                      <span class="text-muted" style="font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ bf.name }}">{{ bf.name }}</span>
+                      <span class="text-muted" style="font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ bf.name }}</span>
                       <sc-if value="{{ bf.assumed }}" hint-placeholder-val="{{ false }}">
                         <span style="font-size:11px;color:var(--color-accent-2-300);flex:none" title="{{ bf.assumedTip }}">{{ bf.assumedMark }}</span>
                       </sc-if>
@@ -650,7 +650,7 @@
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px">
               <sc-for list="{{ zone.editor.scrolls }}" as="sc" hint-placeholder-count="7">
-                <label style="display:flex;gap:6px;align-items:center;cursor:pointer;font-size:12.5px" title="{{ sc.tip }}"><input type="checkbox" checked="{{ sc.on }}" onChange="{{ sc.toggle }}">{{ sc.label }}</label>
+                <label data-tip="{{ sc.tipSpec }}" style="display:flex;gap:6px;align-items:center;cursor:pointer;font-size:12.5px"><input type="checkbox" checked="{{ sc.on }}" onChange="{{ sc.toggle }}">{{ sc.label }}</label>
               </sc-for>
             </div>
             <span class="text-muted" style="font-size:12px;text-wrap:pretty">This player's Labyrinth scrolls, kept up for the whole run. Not in any export.</span>
@@ -1790,7 +1790,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=5d5f7bbe315f").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=cd130df3c506").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -3312,6 +3312,9 @@ class Component extends DCLogic {
         ? x : { ...x, itemLocationHrid: m.get(x.itemHrid) }) } }; });
   }
   async loadZoneCatalog() {
+    // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
+    if (this.client?.zoneTipData) import("./gameTips.js?v=cd130df3c506").then(async m => { m.installTips(); m.setTipData(await this.client.zoneTipData()); })
+      .catch(e => console.warn("hover cards unavailable", e));
     try { const cat = await this.client.zoneCatalog();
       // The catalog can land after an import, so the party is re-resolved here as well as at import.
       this.setState(s => ({ zoneCatalog: cat, zoneCatalogError: null,
@@ -4799,6 +4802,7 @@ class Component extends DCLogic {
       consumables: [{ kind: "food", label: "Food", items: consumableItems("food") },
         { kind: "drinks", label: "Drinks", items: consumableItems("drinks") }],
       rooms: roomDefs.map(r => ({ hrid: r.hrid, name: Component.t(r.name), value: String(p.record?.rooms?.[r.hrid] ?? 0),
+        tipSpec: `room|${r.hrid}|${Number(p.record?.rooms?.[r.hrid]) || 0}`,
         icon: iconOf("room", r.hrid, r, r.name),
         dirty: (p.record?.rooms?.[r.hrid] ?? 0) !== (b?.record?.rooms?.[r.hrid] ?? 0),
         set: e => this.zoneSetRoom(i, r.hrid, e.target.value) })),
@@ -4815,7 +4819,7 @@ class Component extends DCLogic {
         // The shrine's name is the game's own (guildShrineNames, keyed /guild_shrines/<key>); the server's
         // English is the fallback for a key the locale lacks.
         return { key: bd.key, name: (h => { const w = Component.t(h); return w !== h ? w : bd.name; })(`/guild_shrines/${bd.key}`),
-          icon, value: String(v), max: String(bd.maxLevel ?? 20),
+          icon, value: String(v), max: String(bd.maxLevel ?? 20), tipSpec: bd.hrid ? `shrine|${bd.hrid}|${v}` : "",
           tip: v > 0 && tip ? Component.tf("At level {n}: {tip}", { n: v, tip }) : "",
           assumed: inf, assumedMark: inf ? Component.t("inferred") : "",
           assumedTip: !inf ? "" : inferredFrom[bd.key] ? Component.tf("Not in this export — read from {who}'s", { who: inferredFrom[bd.key] }) : Component.t("Nobody in the party carries shrine levels — 0, not a guess"),
@@ -4864,7 +4868,7 @@ class Component extends DCLogic {
         const pct = v => String(Math.round(Number(v) * 1000) / 10);
         const d = this.zoneAcctDef(key, fallbackValue), on = !!p.record?.scrolls?.[key];
         const name = Component.t(itemHrid) !== itemHrid ? Component.t(itemHrid) : (d.itemName || fallbackName);
-        return { key, on, toggle: () => this.patchPlayer(i, q => { q.record.scrolls = { ...(q.record.scrolls || {}), [key]: !on }; }),
+        return { key, on, tipSpec: `item|${itemHrid}|`, toggle: () => this.patchPlayer(i, q => { q.record.scrolls = { ...(q.record.scrolls || {}), [key]: !on }; }),
           label: Component.tf("{name} (+{pct}%)", { name, pct: pct(d.value) }),
           tip: Component.t("A 30-minute Labyrinth scroll, kept up for the whole run") };
       }),
