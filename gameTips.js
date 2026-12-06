@@ -13,12 +13,19 @@
 //
 // The card carries `sc-interp`, the runtime's marker for data, so i18n.js never re-translates what is already in
 // the visitor's language.
-import { current, t as uiT } from "./i18n.js?v=cd130df3c506";
+import { current, t as uiT } from "./i18n.js?v=1da220a495b0";
 
 let data = null;
 const text = { en: null };
 let lang = "en";
 let card = null, anchor = null;
+
+/**
+ * A card kind the page builds itself (LEVEL-TIP: the skill levels, from the derived stats). `fn(hrid, level)` gets the
+ * two later fields of the row's `data-tip` and returns `{ title, blocks }` or null.
+ */
+const providers = {};
+export function setTipProvider(kind, fn) { providers[kind] = fn; if (anchor) show(anchor); }
 
 /** The game data slice from the client (zoneTipData); a new one replaces the old (the Development switch). */
 export function setTipData(d) { data = d || null; if (anchor) show(anchor); }
@@ -231,6 +238,7 @@ function shrineCard(hrid, level) {
 }
 function model(spec) {
   const [kind, hrid, lv] = String(spec || "").split("|");
+  if (providers[kind]) return providers[kind](hrid, lv);
   const level = lv === "" || lv === undefined ? 0 : Number(lv) || 0;
   if (!hrid) return null;
   return kind === "item" ? itemCard(hrid, level) : kind === "ability" ? abilityCard(hrid, level)
@@ -275,7 +283,8 @@ function place(target) {
 }
 function show(target) {
   anchor = target;
-  const m = data && text.en ? model(target.getAttribute("data-tip")) : null;
+  const spec = target.getAttribute("data-tip") || "";
+  const m = (data && text.en) || providers[spec.split("|")[0]] ? model(spec) : null;
   if (!m || !m.blocks.length) { hide(); anchor = target; return; }
   render(m); place(target);
 }

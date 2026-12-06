@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=cd130df3c506"></script>
+<script src="./support.js?v=1da220a495b0"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=cd130df3c506">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=1da220a495b0">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=cd130df3c506">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=cd130df3c506"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=1da220a495b0">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=1da220a495b0"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -563,12 +563,12 @@
             <!-- Levels, house rooms and shrines share one grid (same tracks, same cell), so their columns line up when all three are open. -->
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:6px 10px">
               <sc-for list="{{ zone.editor.levels }}" as="lv" hint-placeholder-count="7">
-                <div style="display:grid;grid-template-columns:18px minmax(0,1fr) 56px;gap:6px;align-items:center;min-width:0">
-                  <span style="width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)" title="{{ lv.icon.title }}">
+                <div data-tip="{{ lv.tipSpec }}" style="display:grid;grid-template-columns:18px minmax(0,1fr) 56px;gap:6px;align-items:center;min-width:0">
+                  <span style="width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)">
                     <sc-if value="{{ lv.icon.has }}" hint-placeholder-val="{{ false }}">{{ lv.icon.mark }}</sc-if>
                     <sc-if value="{{ lv.icon.glyph }}" hint-placeholder-val="{{ true }}"><i class="{{ lv.icon.glyph }}" style="font-size:13px;line-height:1" aria-hidden="true"></i></sc-if>
                   </span>
-                  <span class="text-muted" style="font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ lv.label }}">{{ lv.label }}</span>
+                  <span class="text-muted" style="font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ lv.label }}</span>
                   <input class="input" type="number" min="1" max="200" step="1" style="min-height:27px;padding:1px 5px;font-size:12.5px;width:56px;font-variant-numeric:tabular-nums" value="{{ lv.value }}" onInput="{{ lv.set }}">
                 </div>
               </sc-for>
@@ -1607,7 +1607,7 @@ class Component extends DCLogic {
   // Off by default: it costs about 3% of a run and was built to check the kernel against the game.
   static zoneLowHpOn() { try { return localStorage.getItem("gts.zone.lowhp.v1") === "1"; } catch { return false; } }
   // PERF-Z14: the detailed damage meter (eDPS, hits and crits per ability, uptime, Added, damage taken by attack,
-  // killing blows), the same kind of option. Off by default: a run with it takes about 13% longer in a dungeon, 7% on a planet.
+  // killing blows), the same kind of option. Off by default: a run with it takes about 80% longer in a dungeon, 40% on a planet.
   static zoneMeterOn() { try { return localStorage.getItem("gts.zone.meter.v1") === "1"; } catch { return false; } }
   static zoneOffsetText(key, value) {
     const pct = (Component.ZONE_OFFSET_STATS[key] || [])[1] === "percent", n = (Number(value) || 0) * (pct ? 100 : 1);
@@ -1790,7 +1790,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=cd130df3c506").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=1da220a495b0").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -3313,7 +3313,10 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=cd130df3c506").then(async m => { m.installTips(); m.setTipData(await this.client.zoneTipData()); })
+    if (this.client?.zoneTipData) import("./gameTips.js?v=1da220a495b0").then(async m => { m.installTips();
+      // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
+      m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
+      m.setTipData(await this.client.zoneTipData()); })
       .catch(e => console.warn("hover cards unavailable", e));
     try { const cat = await this.client.zoneCatalog();
       // The catalog can land after an import, so the party is re-resolved here as well as at import.
@@ -4730,6 +4733,17 @@ class Component extends DCLogic {
         : Component.t("Item catalog not served yet — pickers list what the party already owns."),
       hasCatalogNote: !cat,
       levels: LEVELS.map(([k, label]) => ({ key: k, label: Component.t(label), value: String(p.record?.levels?.[k] ?? ""),
+        // LEVEL-TIP (operator, 2026-12-06): the level's net worth on the finished mid-fight player, from the derived
+        // stats (zoneDerive levelWorth), and what one more level adds. Built here, read by gameTips.js on hover.
+        tipSpec: ((card) => { (this._levelCards ||= {})[`${i}|${k}`] = card; return `level|${k}|${i}`; })((() => {
+          const w = (D?.levelWorth || []).find(x => x.skill === k), lv = Number(p.record?.levels?.[k]) || 1;
+          const rows = list => list.map(x => ({ kv: [Component.t(x.label), fmtDelta(x.value, x.format)] }));
+          if (!w) return { title: `${Component.t(label)} ${nf(lv)}`, blocks: [{ muted: Component.t("Waiting for the derived stats.") }] };
+          const eff = Number(w.effective);
+          return { title: `${Component.t(label)} ${nf(w.level)}`, blocks: [
+            ...(Number.isFinite(eff) && Math.abs(eff - w.level) > 1e-9 ? [{ muted: Component.tf("{n} with drinks and other level buffs", { n: eff.toLocaleString("en-US", { maximumFractionDigits: 2 }) }) }] : []),
+            ...(w.gives.length ? [{ head: Component.t("This level adds") }, ...rows(w.gives)] : [{ muted: Component.t(w.level > 1 ? "None of this character's stats depend on this skill." : "Level 1 adds nothing.") }]),
+            ...(w.next.length ? [{ head: Component.t("One more level adds") }, ...rows(w.next)] : []) ] }; })()),
         icon: iconOf("skill", k, (cat?.skills || []).find(x => x.key === k || String(x.skillHrid || "").endsWith("/" + k)), label),
         dirty: (Number(p.record?.levels?.[k]) || 0) !== (Number(b?.record?.levels?.[k]) || 0),
         set: e => this.zoneSetLevel(i, k, e.target.value) })),
