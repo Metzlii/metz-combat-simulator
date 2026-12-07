@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=b4c5856e1efa"></script>
+<script src="./support.js?v=8e60e570e8c4"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=b4c5856e1efa">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=8e60e570e8c4">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=b4c5856e1efa">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=b4c5856e1efa"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=8e60e570e8c4">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=8e60e570e8c4"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1033,6 +1033,9 @@
             <sc-if value="{{ r.editing }}" hint-placeholder-val="{{ false }}">
               <input class="input" id="{{ r.nameId }}" style="min-height:27px;margin:2px 4px;padding:1px 6px;font-size:13.5px;min-width:0;box-sizing:border-box;flex:1 1 220px" maxlength="80" title="Name this saved run. Enter keeps it, Esc cancels." placeholder="{{ r.autoLabel }}" value="{{ r.nameDraft }}" onInput="{{ r.nameInput }}" onKeyDown="{{ r.nameKey }}" onBlur="{{ r.nameCommit }}">
             </sc-if>
+            <sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-ghost" style="padding:0 0 0 8px;border-color:transparent;font-size:13px;flex:none" title="Show every change in this party" onClick="{{ r.toggle }}">{{ r.caret }}</button>
+            </sc-if>
             <sc-if value="{{ r.notEditing }}" hint-placeholder-val="{{ true }}">
             <button class="btn" onClick="{{ r.pick }}" style="display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;justify-content:flex-start;text-align:left;padding:5px 9px;border:none;background:transparent;min-width:0;flex:1 1 260px" style-hover="background:color-mix(in srgb, var(--color-text) 6%, transparent)">
               <span style="font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 150px">{{ r.label }}</span>
@@ -1059,6 +1062,14 @@
                 <button class="btn btn-ghost" style="padding:0 5px;font-size:12px;flex:none" title="{{ r.removeTip }}" onClick="{{ r.remove }}">✕</button>
               </sc-if>
             </div>
+            <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:1 1 100%;display:flex;flex-direction:column;gap:2px;padding:0 0 5px 30px;font-size:12.5px">
+                <span class="text-muted">{{ r.changesHead }}</span>
+                <sc-for list="{{ r.changes }}" as="c" hint-placeholder-count="2">
+                  <span style="text-wrap:pretty">· {{ c.text }}</span>
+                </sc-for>
+              </div>
+            </sc-if>
           </div>
         </sc-for>
       </div>
@@ -1802,7 +1813,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=b4c5856e1efa").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=8e60e570e8c4").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -3330,7 +3341,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=b4c5856e1efa").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=8e60e570e8c4").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3933,10 +3944,11 @@ class Component extends DCLogic {
       // A saved session run goes by its saved name, so a rename on the Saved tab shows here too.
       ...log.map(r => ({ id: r.id, at: r.at, label: saves.find(x => x.fromRun === r.id)?.name || r.name || Component.runTitle(r.title || r.label), where: r.label, rows: (r.candidates || []).length,
         hours: this.zoneRunHours(r), saved: savedFrom.has(r.id), session: true, saveId: saves.find(x => x.fromRun === r.id)?.id || null,
-        baseline: !!r.isBaseline, linked: !!r.basedOn })),
+        baseline: !!r.isBaseline, linked: !!r.basedOn, basedOn: r.basedOn || null, players: r.players || null })),
       ...saves.filter(x => !x.fromRun || !log.some(r => r.id === x.fromRun))
         .map(sv => ({ id: sv.id, at: sv.at || 0, label: sv.name || sv.title || "Saved run", where: sv.title || sv.label || "", rows: (sv.candidates || []).length,
-          hours: this.zoneRunHours(sv), saved: true, session: false, saveId: sv.id })),
+          hours: this.zoneRunHours(sv), saved: true, session: false, saveId: sv.id,
+          linked: !!sv.basedOn && !sv.isBaseline, basedOn: sv.basedOn || null, players: sv.players || null })),
     ].sort((a, b) => (b.at || 0) - (a.at || 0));
     // A run still on the wire is not in the log yet, so it gets its own row at the top while it lasts.
     // A finished run is the log's newest entry and is marked there; only a run still on the wire (or a result the log
@@ -3948,10 +3960,24 @@ class Component extends DCLogic {
     // With nothing run this session the newest saved run is what Results opens, so it is the marked row.
     const autoId = !s.zoneShow && !s.zoneResult ? entries[0]?.id || null : null;
     const rows = [], edit = s.zoneRunEdit, noop = () => {};
-    const plainRow = { unsaved: false, canRename: false, editing: false, notEditing: true, removeTip: "", nameId: "", nameDraft: "", autoLabel: "", rename: noop, nameInput: noop, nameKey: noop, nameCommit: noop };
+    const plainRow = { canOpen: false, open: false, caret: "", toggle: noop, changesHead: "", changes: [], unsaved: false, canRename: false, editing: false, notEditing: true, removeTip: "", nameId: "", nameDraft: "", autoLabel: "", rename: noop, nameInput: noop, nameKey: noop, nameCommit: noop };
     if (live) rows.push({ ...plainRow, label: "This run", sub: "on screen",
       mark: "", current: !s.zoneShow, pick: () => set({ zoneShow: null, zoneOpen: 0 }) });
+    // 2026-12-07 (operator): a run measured against a baseline opens to every change from it, as its entry did in
+    // the Queue panel. The baseline is looked up among this session's runs, then the saved ones (by the run it came from).
+    const baseOf = e => { if (!e.basedOn || !e.players) return null;
+      const r = log.find(x => x.id === e.basedOn), sv = !r && saves.find(x => x.fromRun === e.basedOn || x.id === e.basedOn);
+      const b = r || sv; if (!b?.players) return null;
+      const name = saves.find(x => x.fromRun === b.id)?.name || b.name || Component.runTitle(b.title || b.label);
+      return { players: b.players, name: String(name || "").split(" — ")[0] }; };   // the name, not the roster after the dash
+    const openMap = s.zoneRunOpen || {};
     for (const e of entries) rows.push({
+      ...(() => { const b = e.linked ? baseOf(e) : null, open = !!b && !!openMap[e.id];
+        const d = open ? this.zoneRunTitle(e.players, b.players) : null;
+        return { canOpen: !!b, open, caret: open ? "▾" : "▸",
+          toggle: () => set({ zoneRunOpen: { ...(this.state.zoneRunOpen || {}), [e.id]: !(this.state.zoneRunOpen || {})[e.id] } }),
+          changesHead: open ? Component.tf("Changes from the baseline ({title}):", { title: b.name }) : "",
+          changes: !open ? [] : (d.changes || []).length ? d.changes.map(c => ({ text: c })) : [{ text: Component.t("none — the same party") }] }; })(),
       label: e.label,
       sub: [e.where, (e.rows === 1 ? Component.tf("{n} row", { n: nf(e.rows) }) : Component.tf("{n} rows", { n: nf(e.rows) })), e.hours > 0 ? `${nf(e.hours)} h` : "",
         new Date(e.at).toDateString() === today ? time(e.at) : day(e.at)].filter(Boolean).join(" · "),
