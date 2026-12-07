@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=95452c09f147"></script>
+<script src="./support.js?v=c42f9fd99767"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=95452c09f147">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c42f9fd99767">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=95452c09f147">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=95452c09f147"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=c42f9fd99767">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c42f9fd99767"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -54,9 +54,11 @@
   </sc-if>
 
   <sc-if value="{{ view.setup }}" hint-placeholder-val="{{ true }}">
-  <div style="display:flex;flex-direction:column;gap:var(--space-8)">
+  <!-- Character exports and Zones share the top row (operator, 2026-12-07); the Queue panel queues the party, so
+       Setup's own Queue section shows only where there is no panel (zone.queueCol). -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--space-8);align-items:start">
     <!-- import -->
-    <div data-tour="import" style="display:flex;flex-direction:column;gap:var(--space-3)">
+    <div data-tour="import" style="display:flex;flex-direction:column;gap:var(--space-3);min-width:0">
       <div class="field" style="margin:0">
         <!-- min-height: the same box as the tool bar that opens Results and Optimize, so the three tabs start alike. -->
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:30.8px">
@@ -129,11 +131,6 @@
         </div>
       </sc-if>
     </div>
-  </div>
-
-  <!-- QUEUE-1 (operator, 2026-12-03), moved above Party 2026-12-07 (operator: scrolling past the party to queue it
-       each time was annoying): import, pick zones and queue, with the party editor under them. The queue on the right takes one party setup at a time. -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--space-8);align-items:start;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
     <div style="display:flex;flex-direction:column;gap:var(--space-3);min-width:0">
       <!-- The section folds to one line naming what is selected, like Party under it (operator, 2026-12-03). -->
       <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
@@ -204,6 +201,43 @@
     </div>
       </sc-if>
     </div>
+  </div>
+
+  <!-- What the next run will be read against, and why the last one stopped: under the top row, queue panel or not. -->
+  <sc-if value="{{ zone.hasRunNotes }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+    <sc-if value="{{ zone.pinned }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-300)">
+        <span style="text-wrap:pretty">{{ zone.pinNote }}</span>
+        <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Run on the Seed in the field instead — the run will not be directly comparable to the baseline" onClick="{{ zone.unpin }}">Use my own seed</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ zone.pinMiss }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-2-300)">
+        <span style="text-wrap:pretty">{{ zone.pinMissNote }}</span>
+        <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Set every queued row to the hours the baseline ran it for, so the next run is pinned to it" onClick="{{ zone.matchBaselineHours }}">Match the baseline's hours</button>
+      </div>
+    </sc-if>
+    <!-- A run of an edited party is not a baseline, and until now nothing said so: the pin line simply never
+         appeared (operator, 2026-09-21, "the baseline text doesn't seem to be showing anymore"). -->
+    <sc-if value="{{ zone.noBase }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px" class="text-muted">
+        <span style="text-wrap:pretty">{{ zone.noBaseNote }}</span>
+        <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Load that run's party as the import and pin its seed, so the next run is compared against it" onClick="{{ zone.useLastAsBaseline }}">Use it as the baseline</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ zone.stopped }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:12.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.stoppedNote }}</div>
+    </sc-if>
+    <sc-if value="{{ zone.hasRunError }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.runError }}</div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ zone.queueCol }}" hint-placeholder-val="{{ false }}">
+  <!-- QUEUE-1 (operator, 2026-12-03): the queue on its own, for a page without the Queue panel. -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--space-8);align-items:start;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
     <div style="display:flex;flex-direction:column;gap:var(--space-4);min-width:0">
       <!-- QUEUE-1: the queue. Each entry is the whole party as it stood when queued, with the zones selected then; it
            stays here until its run is on Results (operator, 2026-12-03), so a Stop leaves the queue to resume. -->
@@ -322,36 +356,11 @@
         </div>
         <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.runNote }}</div>
       </sc-if>
-      <sc-if value="{{ zone.pinned }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-300)">
-          <span style="text-wrap:pretty">{{ zone.pinNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Run on the Seed in the field instead — the run will not be directly comparable to the baseline" onClick="{{ zone.unpin }}">Use my own seed</button>
-        </div>
-      </sc-if>
-      <sc-if value="{{ zone.pinMiss }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-2-300)">
-          <span style="text-wrap:pretty">{{ zone.pinMissNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Set every queued row to the hours the baseline ran it for, so the next run is pinned to it" onClick="{{ zone.matchBaselineHours }}">Match the baseline's hours</button>
-        </div>
-      </sc-if>
-      <!-- A run of an edited party is not a baseline, and until now nothing said so: the pin line simply never
-           appeared (operator, 2026-09-21, "the baseline text doesn't seem to be showing anymore"). -->
-      <sc-if value="{{ zone.noBase }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px" class="text-muted">
-          <span style="text-wrap:pretty">{{ zone.noBaseNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Load that run's party as the import and pin its seed, so the next run is compared against it" onClick="{{ zone.useLastAsBaseline }}">Use it as the baseline</button>
-        </div>
-      </sc-if>
-      <sc-if value="{{ zone.stopped }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:12.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.stoppedNote }}</div>
-      </sc-if>
-      <sc-if value="{{ zone.hasRunError }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.runError }}</div>
-      </sc-if>
     </div>
     </sc-if>
     </div>
   </div>
+  </sc-if>
 
   <!-- loadout editor: one player at a time — rail picks, doll edits, derived panel reads -->
   <sc-if value="{{ zone.editor.has }}" hint-placeholder-val="{{ false }}">
@@ -1793,7 +1802,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=95452c09f147").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=c42f9fd99767").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -2334,7 +2343,7 @@ class Component extends DCLogic {
     if (into) item.parent = into;
     this.setState(st => ({ zoneQueue: [...(st.zoneQueue || []), item] }), () => {
       // Queued while entries are running: it joins them at once, unless the toggle beside Simulate says to wait.
-      if (this._zoneRunningIds?.size && !this._zoneStopped && this.state.zoneAutoStart !== false) this.startZoneItem(item.id);
+      if (this._zoneRunningIds?.size && !this._zoneStopped && this.zoneAutoStartOn()) this.startZoneItem(item.id);
     });
   }
   // QUEUE-8 (operator, 2026-12-03): what a queue row is called. A name the user typed wins. A party under a baseline
@@ -2367,6 +2376,10 @@ class Component extends DCLogic {
   // everything in lane priority, and starts now (after the search that is running, if one is).
   // QUEUE-17 (BankCow, 2026-12-04): when a search is already running the new one waits for it, so it goes just BELOW
   // the running entries, at the top of what waits, instead of sitting numbered above the one that is running.
+  // Whether an entry queued while others run starts at once. Off wherever the Queue panel stands in for Setup's Queue
+  // section (operator, 2026-12-07: the checkbox is not shown there, so it is off for everyone; it can come back later);
+  // the standalone tab keeps its checkbox and the stored choice.
+  zoneAutoStartOn() { return !this.props.onQueue && this.state.zoneAutoStart !== false; }
   queueZoneSearch({ run, body, tool, where, who, instant = false }) {
     if (!run || !body) return;
     const into = instant ? "" : this.zoneQueueIntoRoot(), Q0 = this.state.zoneQueue || [];
@@ -2383,7 +2396,7 @@ class Component extends DCLogic {
       return Component.zoneQueueRetime([...Q.slice(0, after), item, ...Q.slice(after)]);
     };
     this.setState(st => ({ zoneQueue: put(st.zoneQueue || []) }), () => {
-      if (instant || (this._zoneRunningIds?.size && !this._zoneStopped && this.state.zoneAutoStart !== false)) this.startZoneItem(item.id);
+      if (instant || (this._zoneRunningIds?.size && !this._zoneStopped && this.zoneAutoStartOn())) this.startZoneItem(item.id);
     });
   }
   async startZoneSearch(id, item0) {
@@ -3317,7 +3330,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=95452c09f147").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=c42f9fd99767").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -5689,7 +5702,7 @@ class Component extends DCLogic {
             soloOver: e => e.preventDefault(),
             soloDrop: e => { e.preventDefault(); const d = this.state.zoneQDrag; set({ zoneQDrag: null, zoneQOver: null }); if (d) this.zoneMoveItem(d, ""); } }; })(),
         clearLabel: Component.tf("Clear {n} waiting", { n: nf(waiting.length) }),
-        auto: s.zoneAutoStart !== false, toggleAuto: () => this.setZonePrefs({ zoneAutoStart: s.zoneAutoStart === false }),
+        auto: this.zoneAutoStartOn(), toggleAuto: () => this.setZonePrefs({ zoneAutoStart: s.zoneAutoStart === false }),
         items: (() => { const ord = Component.zoneQueueOrdered(queue), qNum = Component.zoneQueueNumbers(queue);
           // A queued search is named as its saved answer would be: Optimizer · the tool · the zone · who it is about.
           const name = y => `${qNum.get(y.id)}. ${this.zoneItemLabel(y, queue)}`;
@@ -5758,6 +5771,8 @@ class Component extends DCLogic {
       // the visitor opens or shuts is kept with the other preferences. Open means stored as true.
       // GUIDE-2: a section the walkthrough is pointing into is open while it does; pressing its button then answers
       // to what is on screen and drops the guide's hold.
+      // 2026-12-07 (operator): with the Queue panel, Setup has no Queue section of its own.
+      queueCol: !this.props.onQueue,
       queueSecOpen: foldOpen("queue", "zoneQueueSecOpen"), toggleQueueSec: () => foldToggle("queue", "zoneQueueSecOpen"),
       queueSecCaret: foldOpen("queue", "zoneQueueSecOpen") ? "▾" : "▸", queueSecShut: !foldOpen("queue", "zoneQueueSecOpen") && !this.props.onQueue, stopHere: !!s.zoneRunning && !this.props.onQueue, runningHere: !!s.zoneRunning && !this.props.onQueue,
       queueSecSummary: (() => { const Q = s.zoneQueue || [], run = Q.filter(x => x.status === "running").length, wait = Q.filter(x => x.status === "waiting").length;
@@ -5806,6 +5821,8 @@ class Component extends DCLogic {
       stoppedNote: waiting.some(q => q.kind === "search") ? Component.t("Stopped. Unfinished entries are back in the queue; Start resumes them.") : Component.t("Stopped. Unfinished parties are back in the queue; Simulate resumes them."),
       run: () => { this.setState({ zoneStopNote: false }); this.runZoneQueue(); },
       running: s.zoneRunning, runError: s.zoneRunError || "", hasRunError: !!s.zoneRunError,
+      // 2026-12-07: the notes under the top row take no room when there is nothing to say.
+      get hasRunNotes() { return !!(this.pinned || this.pinMiss || this.noBase || this.stopped || this.hasRunError); },
       // ZONE-66: the panel opens for a run that produced REFUSALS and nothing else. It used to need a
       // successful row, and the refusal list lived inside that same condition -- so a board every candidate
       // refused (five players against planets, which cap at three) rendered nothing at all, reason included.
