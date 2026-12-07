@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="0454383691a2"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="95452c09f147"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=0454383691a2"></script>
+<script src="./support.js?v=95452c09f147"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0454383691a2">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=95452c09f147">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=0454383691a2">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0454383691a2"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=95452c09f147">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=95452c09f147"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -1490,7 +1490,7 @@
               </sc-if>
               <!-- QUEUE-7: the same request into the queue, to run in its turn beside the queued parties. -->
               <sc-if value="{{ up.canQueue }}" hint-placeholder-val="{{ true }}">
-                <button class="btn btn-primary" style="padding:3px 12px;font-size:13px" disabled="{{ up.queueDisabled }}" title="Add this search to the queue as it is set up now. It runs in its turn with the queued parties, and its answer is read on the Results tab." onClick="{{ up.queueSearch }}">Queue this search</button>
+                <button class="btn btn-primary" style="padding:3px 12px;font-size:13px" disabled="{{ up.queueDisabled }}" title="Add this search to the queue as it is set up now. It runs in its turn with the queued parties, and its answer is read on the Results tab." onClick="{{ up.queueSearch }}">{{ up.queueLabel }}</button>
                 <sc-if value="{{ up.queueHasRoots }}" hint-placeholder-val="{{ false }}">
                   <div style="width:260px;max-width:100%;flex:0 1 auto;min-width:0">
                     <dc-import name="IconPick" value="{{ up.queueInto }}" options="{{ up.queueIntoItems }}" on-pick="{{ up.pickQueueInto }}"
@@ -1634,7 +1634,7 @@
             </sc-if>
             <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ dev.runDisabled }}" onClick="{{ dev.run }}">Find the best talismans</button>
             <!-- QUEUE-7 for the talismans (operator, 2026-12-07): the same request into the queue, with the same baseline picker. -->
-            <button class="btn btn-primary" style="padding:3px 12px;font-size:13px" disabled="{{ dev.queueDisabled }}" title="Add this search to the queue as it is set up now. It runs in its turn with the queued parties, and its answer is read on the Results tab." onClick="{{ dev.queueSearch }}">Queue this search</button>
+            <button class="btn btn-primary" style="padding:3px 12px;font-size:13px" disabled="{{ dev.queueDisabled }}" title="Add this search to the queue as it is set up now. It runs in its turn with the queued parties, and its answer is read on the Results tab." onClick="{{ dev.queueSearch }}">{{ dev.queueLabel }}</button>
             <sc-if value="{{ up.queueHasRoots }}" hint-placeholder-val="{{ false }}">
               <div style="width:260px;max-width:100%;flex:0 1 auto;min-width:0">
                 <dc-import name="IconPick" value="{{ up.queueInto }}" options="{{ up.queueIntoItems }}" on-pick="{{ up.pickQueueInto }}"
@@ -1957,6 +1957,13 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-07</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.110</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li>Every Queue search button names the search it queues — Queue Upgrades search, Queue Food &amp; drinks search and so on — on each Optimize tool and in the Queue panel.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-07</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.109</b></div>
@@ -3677,7 +3684,7 @@ class Component extends DCLogic {
       beltNote: belt ? Component.tf("{slots} talismans, up to {lines} lines", { slots: belt.slots, lines: belt.slots * ch.info.maxModifierCount }) + (Number.isFinite(power) ? ` \u00b7 ${Component.tf("Talisman Power {p}%", { p: (100 * power).toFixed(1) })}` : "") : "",
       running: !!s.devRunning, runDisabled: !!s.devRunning || onCount === 0 || !names.length || !this.upVal("zone") || !s.client?.zoneTalismansStream,
       run: () => this.devRun(), stop: () => this.devStop(), stage, error: s.devError || "",
-      queueSearch: () => this.queueTalismans({ instant: false }), queueDisabled: this.talQueueOff(),
+      queueSearch: () => this.queueTalismans({ instant: false }), queueDisabled: this.talQueueOff(), queueLabel: Component.queueLabel("talWeights"),
       // Progress bar (2026-11-28): the runs the search planned (baseline, every line alone, the build's checks).
       pct: `${((Component.planShare(head) ?? 0) * 100).toFixed(1)}%`, sims: Component.simsText(head?.jobsDone, head?.plannedJobs, head?.elapsedMs),
       hasSet: !!(done && (done.talismans || []).length) && !simSet,
@@ -3761,7 +3768,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=0454383691a2");
+      const i18n = await import("./i18n.js?v=95452c09f147");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -3786,7 +3793,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=0454383691a2");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=95452c09f147");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -3931,6 +3938,8 @@ class Component extends DCLogic {
   // a list nobody curates is one nobody reads. A pressed Save is exempt and never pruned.
   // 20 a tool (operator, 2026-11-28: a whole party's weights and line-by-line sets is ten answers on its own).
   static AUTO_SAVE_KEEP = 20;
+  /** "Queue Upgrades search": a Queue button names the tool whose search it queues (operator, 2026-12-07). */
+  static queueLabel(mode) { return Component.tf("Queue {tool} search", { tool: Component.t(Component.OPT_MODE_LABEL[mode] || "") }); }
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", talWeights: "Talisman Stat Weighting" };
   loadOptSaves() {
     try { const list = JSON.parse(localStorage.getItem(Component.OPT_SAVES_KEY) || "[]"); if (Array.isArray(list)) this.setState({ optSaves: list }); } catch {}
@@ -4157,7 +4166,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=0454383691a2");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=95452c09f147");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -4178,7 +4187,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=0454383691a2");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=95452c09f147");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4245,7 +4254,7 @@ class Component extends DCLogic {
     { id: "results-runs", tab: "results", title: "The run list", body: "Finished runs are listed here for three days. Click one to read it; tags mark the baseline and the runs measured against it. Save keeps a run for good, ✎ renames any run, and ✕ discards it." },
     { id: "results-read", tab: "results", anchor: "content", title: "Reading a run", body: "A run opens with its pace — run time in a dungeon, EPH on a planet — and XP and profit per hour. A dungeon run adds its Dungeon card: clears a day, fail rate, fastest and slowest clear. The Party table puts every player's damage, damage taken, healing and deaths side by side; click a player for their abilities and what hit them. Player cards below hold loot, consumables, casts and mana. Every section folds and stays the way you leave it." },
     { id: "compare", tab: "compare", anchor: "content", title: "Compare", body: "Put two runs side by side, stat by stat, per player or by damage source: a baseline against a change you queued under it, or a saved run against today's." },
-    { id: "optimize", tab: "optimize", mode: "upgrades", title: "Optimize: how a search runs", body: "Five tools search for improvements; pick one in the bar at the top. Fill in its form, then press its main button to start at once, or Queue this search to have it wait its turn. Queued onto a baseline, a search measures that baseline's party instead of the one on Setup. One search runs at a time: its progress shows in the Queue panel, and its answer lands on Results under the tool's name, where you can save and rename it." },
+    { id: "optimize", tab: "optimize", mode: "upgrades", title: "Optimize: how a search runs", body: "Five tools search for improvements; pick one in the bar at the top. Fill in its form, then press its main button to start at once, or its Queue button to have it wait its turn. Queued onto a baseline, a search measures that baseline's party instead of the one on Setup. One search runs at a time: its progress shows in the Queue panel, and its answer lands on Results under the tool's name, where you can save and rename it." },
     { id: "optimize-upgrades", tab: "optimize", mode: "upgrades", anchor: "content", title: "Optimize: Upgrades", body: "Finds the upgrades with the best return for the coins: higher item levels, better items for a slot, refining, ability levels, house rooms and shrines. Choose whose upgrades, the zone and tier, a coin budget, the slots and levels to test and the Top Item Count. Each round drops the weakest on more seeds, then the best few are tried together. Every row shows its gain per coin and the full upgrade plan steps." },
     { id: "optimize-triggers", tab: "optimize", mode: "triggers", anchor: "content", title: "Optimize: Trigger values", body: "Tunes the party's triggers: the enemy-HP triggers on abilities, or the HP and MP thresholds on food — pick under What to tune. A first screen orders them by impact; each pass keeps a new value only when it beats the current one on more seeds, judged on XP / h by default. Apply to Setup changes your party's triggers to the winners in Setup." },
     { id: "optimize-skills", tab: "optimize", mode: "skills", anchor: "content", title: "Optimize: Skill levelling", body: "Shows what wearing each charm would buy. Tick the skills whose charms to compare and the charm for each, and set the horizon in days. Each charm's gain is drawn as a curve over the days ahead — as run time, XP / h or Profit / day — counting every level gained along the way, so the charm worth wearing stands out. It adds seeds until every point is precise enough." },
@@ -5916,6 +5925,8 @@ class Component extends DCLogic {
       canQueue: Component.QUEUE_MODES.includes(mode),
       queueDisabled: !has || !(s.party || []).length || (onLd ? false : !v("zone")) || (onSkill && this.skillsOn().length === 0),
       queueSearch: () => this.queueSearch(),
+      // 2026-12-07 (operator): the button names the search it queues.
+      queueLabel: Component.queueLabel(mode),
       ...(() => { const q = s.queueDock?.q, roots = q?.roots || [];
         return { queueHasRoots: roots.length > 0, queueInto: q?.into || "", pickQueueInto: v => q?.pickInto?.(v),
           queueIntoTip: Component.t("Whose party a queued search measures: the party on Setup as it stands now, or a baseline in the queue"),
@@ -6345,7 +6356,7 @@ class Component extends DCLogic {
     const search = opt && (tal || Component.QUEUE_MODES.includes(mode));
     if (craft || !q || (opt && !search)) return { show: false, hasRoots: false, items: [] };
     const roots = q.roots || [];
-    if (search) return { show: true, label: Component.t("Queue this search"),
+    if (search) return { show: true, label: Component.queueLabel(tal ? "talWeights" : mode),
       tip: Component.tf("Queue the {tool} search as it is set up on Optimize now", { tool: Component.t(Component.OPT_MODE_LABEL[mode] || "") }),
       off: tal ? this.talQueueOff() : !!up?.queueDisabled, go: () => (tal ? this.queueTalismans({ instant: false }) : this.queueSearch()),
       hasRoots: roots.length > 0, into: up?.queueInto || "", items: up?.queueIntoItems || [], pick: up?.pickQueueInto, pickTip: up?.queueIntoTip || "" };
