@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-07T16:38:58.181Z",
- "commit": "8d09149",
+ "builtAt": "2026-12-07T17:15:54.792Z",
+ "commit": "16e1d08",
  "page": "9bac88b6af5dc696655418cc7ab07d30c44b63a02873a157dcf3bfb8da3f67c9",
  "firstLoad": {
   "files": [
@@ -13,8 +13,8 @@
  },
  "site": {
   "files": 69,
-  "bytes": 20661244,
-  "gzip": 3859070
+  "bytes": 20663419,
+  "gzip": 3859606
  },
  "files": {
   "assets/actions_sprite.svg": {
@@ -79,7 +79,7 @@
   },
   "gameTips.js": {
    "bytes": 19187,
-   "gzip": 6622
+   "gzip": 6623
   },
   "i18n.js": {
    "bytes": 9466,
@@ -87,11 +87,11 @@
   },
   "IconPick.dc.html": {
    "bytes": 13238,
-   "gzip": 4475
+   "gzip": 4474
   },
   "index.html": {
-   "bytes": 696163,
-   "gzip": 173016
+   "bytes": 698338,
+   "gzip": 173560
   },
   "init_client_data.json": {
    "bytes": 2751077,
@@ -159,7 +159,7 @@
   },
   "server/lootValue.mjs": {
    "bytes": 8087,
-   "gzip": 3347
+   "gzip": 3346
   },
   "server/marketCore.mjs": {
    "bytes": 1826,
@@ -171,15 +171,15 @@
   },
   "server/testServer.mjs": {
    "bytes": 1061,
-   "gzip": 556
+   "gzip": 555
   },
   "server/zoneApi.mjs": {
    "bytes": 7527,
-   "gzip": 2449
+   "gzip": 2448
   },
   "server/zoneCatalog.mjs": {
    "bytes": 9564,
-   "gzip": 3424
+   "gzip": 3422
   },
   "server/zoneCsv.mjs": {
    "bytes": 2980,
@@ -191,7 +191,7 @@
   },
   "server/zoneImport.mjs": {
    "bytes": 16358,
-   "gzip": 5818
+   "gzip": 5816
   },
   "server/zoneOptimize.mjs": {
    "bytes": 45220,
@@ -211,7 +211,7 @@
   },
   "server/zoneTalismans.mjs": {
    "bytes": 11924,
-   "gzip": 4897
+   "gzip": 4898
   },
   "server/zoneTestServerData.mjs": {
    "bytes": 29235,
@@ -223,7 +223,7 @@
   },
   "server/zoneUpgrades.mjs": {
    "bytes": 53999,
-   "gzip": 19226
+   "gzip": 19225
   },
   "spira-theme.css": {
    "bytes": 3113,
@@ -263,15 +263,15 @@
   },
   "zone-web/zoneProbe.js": {
    "bytes": 1320,
-   "gzip": 742
+   "gzip": 741
   },
   "zone-web/zoneProbeWorker.js": {
    "bytes": 162,
-   "gzip": 147
+   "gzip": 146
   },
   "zone-web/zoneRollsWorker.js": {
    "bytes": 380,
-   "gzip": 273
+   "gzip": 274
   },
   "zone-web/zoneWorker.js": {
    "bytes": 273,
