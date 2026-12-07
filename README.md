@@ -27,7 +27,7 @@ ran: a seed makes a run reproducible.
 ## Credits
 
 - The combat kernel is a Rust port of the community MWI Combat Simulator (AmVoidGuy, shykai, azhu949), by gragatrim,
-  used with permission, and further optimized by Metzli without changing a result. A simulation here runs about 60
+  used with permission, and further optimized by Metzli without changing a result. A simulation here runs about 55
   times faster than the JavaScript original for one player, 55 times for a planet party of three and 85 times for a
   five-player dungeon (measured against shykai's simulator in December 2026: one thread, the same party).
 - Weylan measured the gap between one fight ending and the next starting, on planets.
