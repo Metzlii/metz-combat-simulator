@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="8e05f8d5c8f7"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="0454383691a2"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=8e05f8d5c8f7"></script>
+<script src="./support.js?v=0454383691a2"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=8e05f8d5c8f7">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0454383691a2">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=8e05f8d5c8f7">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=8e05f8d5c8f7"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=0454383691a2">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0454383691a2"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -253,6 +253,17 @@
             <button class="btn btn-ghost" data-dock-place style="padding:2px 6px;font-size:14px;line-height:1;flex:none" title="{{ dock.placeTip }}" aria-label="{{ dock.placeTip }}" onClick="{{ dock.togglePlace }}"><i class="{{ dock.placeGlyph }}" aria-hidden="true"></i></button>
           </span>
         </div>
+        <sc-if value="{{ dock.add.show }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-primary" style="padding:2px 12px;font-size:13px;flex:none" disabled="{{ dock.add.off }}" title="{{ dock.add.tip }}" onClick="{{ dock.add.go }}">{{ dock.add.label }}</button>
+            <sc-if value="{{ dock.add.hasRoots }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:1 1 180px;max-width:280px;min-width:0">
+                <dc-import name="IconPick" value="{{ dock.add.into }}" options="{{ dock.add.items }}" on-pick="{{ dock.add.pick }}"
+                  title="{{ dock.add.pickTip }}" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="100%,27px"></dc-import>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
         <sc-if value="{{ dock.search.on }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:4px">
             <div style="display:flex;gap:8px;align-items:center">
@@ -1479,7 +1490,7 @@
               </sc-if>
               <!-- QUEUE-7: the same request into the queue, to run in its turn beside the queued parties. -->
               <sc-if value="{{ up.canQueue }}" hint-placeholder-val="{{ true }}">
-                <button class="btn btn-secondary" style="padding:3px 12px;font-size:13px" disabled="{{ up.queueDisabled }}" title="Add this search to the queue as it is set up now. It runs in its turn with the queued parties, and its answer is read on the Results tab." onClick="{{ up.queueSearch }}">Queue this search</button>
+                <button class="btn btn-primary" style="padding:3px 12px;font-size:13px" disabled="{{ up.queueDisabled }}" title="Add this search to the queue as it is set up now. It runs in its turn with the queued parties, and its answer is read on the Results tab." onClick="{{ up.queueSearch }}">Queue this search</button>
                 <sc-if value="{{ up.queueHasRoots }}" hint-placeholder-val="{{ false }}">
                   <div style="width:260px;max-width:100%;flex:0 1 auto;min-width:0">
                     <dc-import name="IconPick" value="{{ up.queueInto }}" options="{{ up.queueIntoItems }}" on-pick="{{ up.pickQueueInto }}"
@@ -1549,7 +1560,6 @@
         <sc-if value="{{ up.onTalWeights }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:var(--space-3)">
           <h3 style="margin:0;font-size:17px">Talisman Stat Weighting</h3>
-          <div style="padding:7px 11px;border:1px solid var(--color-accent-800);border-radius:var(--radius-sm);font-size:13px;text-wrap:pretty;max-width:80ch">The test server lists a talisman's Attack Speed line in your stats but does not apply it to your attack interval (reported as a bug). This simulator applies it, so Attack Speed is worth more here than on the test server today.</div>
           <div style="font-size:13.5px;text-wrap:pretty">Which talisman modifiers are worth the most to one player, on one belt, in one zone. Every combat modifier is measured as the only line on the belt, at one grade, and its other grades follow from that value; the modifiers then simply rank by it. This says what to aim for, not what a roll costs.</div>
           <sc-if value="{{ dev.noParty }}" hint-placeholder-val="{{ false }}">
             <div style="padding:7px 11px;border:1px solid var(--color-accent-800);border-radius:var(--radius-sm);font-size:13px;text-wrap:pretty">Import a party on Setup first. The optimizer uses that party as it stands, with the belt below added to the chosen player.</div>
@@ -1623,6 +1633,14 @@
               <button class="btn btn-secondary" style="padding:4px 16px;font-size:14px" onClick="{{ dev.stop }}">Stop</button>
             </sc-if>
             <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ dev.runDisabled }}" onClick="{{ dev.run }}">Find the best talismans</button>
+            <!-- QUEUE-7 for the talismans (operator, 2026-12-07): the same request into the queue, with the same baseline picker. -->
+            <button class="btn btn-primary" style="padding:3px 12px;font-size:13px" disabled="{{ dev.queueDisabled }}" title="Add this search to the queue as it is set up now. It runs in its turn with the queued parties, and its answer is read on the Results tab." onClick="{{ dev.queueSearch }}">Queue this search</button>
+            <sc-if value="{{ up.queueHasRoots }}" hint-placeholder-val="{{ false }}">
+              <div style="width:260px;max-width:100%;flex:0 1 auto;min-width:0">
+                <dc-import name="IconPick" value="{{ up.queueInto }}" options="{{ up.queueIntoItems }}" on-pick="{{ up.pickQueueInto }}"
+                  title="{{ up.queueIntoTip }}" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="260px,27px"></dc-import>
+              </div>
+            </sc-if>
             <span style="font-size:13px;font-variant-numeric:tabular-nums">{{ dev.stage }}</span>
             <sc-if value="{{ dev.canSave }}" hint-placeholder-val="{{ false }}">
               <button class="btn btn-secondary" style="padding:3px 12px;font-size:13px" title="Keep this answer in this browser; a saved answer is never pruned" onClick="{{ dev.saveResults }}">Save results</button>
@@ -1939,6 +1957,16 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-07</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.109</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li>Setup: Zones and Queue are back above Party, so queuing a party no longer means scrolling past the loadout editor.</li>
+                <li>The Queue panel has its own Queue button, with the same choice of baseline beside it. On Optimize it queues the search of the tool that is open; on any other tab it queues the party as set up.</li>
+                <li>Talisman Stat Weighting (Development) has Queue this search, like the other Optimize tools. Queue this search now wears the same teal as Queue this party.</li>
+                <li>The note that the test server ignores a talisman's Attack Speed line is gone: the test server fixed it, and the two now agree.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-06</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.108</b></div>
@@ -3163,12 +3191,18 @@ class Component extends DCLogic {
   // QUEUE (operator, 2026-12-05: "Talisman sims are also not respecting the Queue"): Run and Simulate the set put the
   // search in the queue as every Optimize tool does (QUEUE-7/14): at the top, started now or after the search that
   // is running, and it runs at its queue time's lane priority. `devRun(q)` is the queue handing it back.
-  queueTalismans() {
-    const c = this.state.client;
-    if (!c?.zoneTalismansStream || !(this.state.party || []).length || !this.upVal("zone") || this.state.devRunning) return;
+  // 2026-12-07 (operator): "Queue this search" for the talismans too, as every other Optimize tool has (QUEUE-7):
+  // `instant: false` files it at the end of the queue, onto the baseline picked beside it, to run in its turn.
+  queueTalismans({ instant = true } = {}) {
+    if (this.talQueueOff() || (instant && this.state.devRunning)) return;
     const body = this.devBody(), zone = (this.state.zones || []).find(z => z.hrid === body.zone);
     globalThis.dispatchEvent?.(new CustomEvent("zone-queue-search", { detail: { run: "talWeights", body, tool: Component.OPT_MODE_LABEL.talWeights,
-      where: zone ? `${Component.t(zone.name)} T${body.difficultyTier ?? 0}` : "", who: body.player || "", instant: true } }));
+      where: zone ? `${Component.t(zone.name)} T${body.difficultyTier ?? 0}` : "", who: body.player || "", instant } }));
+  }
+  /** Whether the talisman search cannot be queued as set up: no party, no zone, no line left to measure. */
+  talQueueOff() {
+    const s = this.state, off = this.devOff(), mods = s.devChoices?.modifiers || [];
+    return !s.client?.zoneTalismansStream || !(s.party || []).length || !this.upVal("zone") || (mods.length > 0 && !mods.some(m => !off[m.hrid]));
   }
   async devRun(q = null) {
     const c = this.state.client;
@@ -3643,6 +3677,7 @@ class Component extends DCLogic {
       beltNote: belt ? Component.tf("{slots} talismans, up to {lines} lines", { slots: belt.slots, lines: belt.slots * ch.info.maxModifierCount }) + (Number.isFinite(power) ? ` \u00b7 ${Component.tf("Talisman Power {p}%", { p: (100 * power).toFixed(1) })}` : "") : "",
       running: !!s.devRunning, runDisabled: !!s.devRunning || onCount === 0 || !names.length || !this.upVal("zone") || !s.client?.zoneTalismansStream,
       run: () => this.devRun(), stop: () => this.devStop(), stage, error: s.devError || "",
+      queueSearch: () => this.queueTalismans({ instant: false }), queueDisabled: this.talQueueOff(),
       // Progress bar (2026-11-28): the runs the search planned (baseline, every line alone, the build's checks).
       pct: `${((Component.planShare(head) ?? 0) * 100).toFixed(1)}%`, sims: Component.simsText(head?.jobsDone, head?.plannedJobs, head?.elapsedMs),
       hasSet: !!(done && (done.talismans || []).length) && !simSet,
@@ -3726,7 +3761,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=8e05f8d5c8f7");
+      const i18n = await import("./i18n.js?v=0454383691a2");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -3751,7 +3786,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=8e05f8d5c8f7");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=0454383691a2");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4122,7 +4157,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=8e05f8d5c8f7");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=0454383691a2");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -4143,7 +4178,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=8e05f8d5c8f7");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=0454383691a2");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4196,7 +4231,7 @@ class Component extends DCLogic {
   static TOUR = [
     { id: "welcome", tab: "setup", title: "Welcome", body: "This simulator fights your party through a planet or dungeon with the game's own combat rules, in your browser. The guide follows a first run from start to finish: bring a party in, check it, pick zones, start it and read the result. Then it shows Compare and the Optimize tools." },
     { id: "import", tab: "setup", title: "Bring your party in", body: "Install the Metz Combat Sim Helper script. On the game's My Party screen it puts Profile and Loadout buttons under each member: press both for everyone, then Copy in its panel and paste here, or use the script's Import button. Levels, gear, abilities, triggers, food and buffs come across, each teammate in their group combat loadout, and whoever is in your party now is seated." },
-    { id: "sections", tab: "setup", place: "below", title: "Setup, top to bottom", body: "Setup is a stack of sections, in the order a run is put together: Character exports, Party, Zones and Queue, then Pricing, Community buffs and Advanced. Each opens and closes with its button, and the line beside a closed one sums up what is inside. They start closed, and the site remembers the ones you open. This guide opens each as it gets there." },
+    { id: "sections", tab: "setup", place: "below", title: "Setup, top to bottom", body: "Setup is a stack of sections, in the order a run is put together: Character exports, Zones and Queue, Party, then Pricing, Community buffs and Advanced. Each opens and closes with its button, and the line beside a closed one sums up what is inside. They start closed, and the site remembers the ones you open. This guide opens each as it gets there." },
     { id: "party", tab: "setup", open: ["party"], title: "The party", body: "Seated members fight; untick one to bench them. The card marked editing is the one the loadout editor shows — click any card to switch. A card with saved loadouts has its own Loadout picker. Add player adds an empty seat: fill it with Copy loadout from, and two builds of one character can run side by side." },
     { id: "editor", tab: "setup", open: ["party"], title: "The loadout editor", body: "Change gear, abilities, triggers, food and drinks, levels, house rooms, shrines, achievements and scrolls. Cards are marked when edited, and “Reset player” restores the import. Save loadout keeps the set under a name in this browser; Send to game hands it to the helper script, which walks you through setting it up in the game." },
     { id: "derived", tab: "setup", open: ["party","derived"], title: "Derived stats", body: "Under the party: every stat the fight actually uses — hit rate, damage, speed, mana and more — worked out from the loadouts, with what each one came from. The Offset column tests what more of a stat would do: 1 on Critical rate adds 1%, so 25% becomes 26%, in every run and every optimizer." },
@@ -6299,7 +6334,25 @@ class Component extends DCLogic {
       canRun: !!c.waiting || !d.running, runOff: !!d.runDisabled, run: d.run, runLabel: d.runLabel, running: !!d.running, stop: d.stop,
       runTip: c.waiting ? Component.t("Start every waiting entry") : Component.t("Simulate the party as it stands on Setup, on the zones selected there"),
       progressPct: d.progressPct, progressStyle: d.progressStyle, progressLabel: d.progressLabel, simRunning: !!d.simRunning, search,
-      hasNote: !!note, note };
+      hasNote: !!note, note, add: this.dockAddVals(up, q) };
+  }
+  // 2026-12-07 (operator): one "add to queue" on the panel that queues what the page is showing -- on Optimize the tool
+  // that is open (its "Queue this search"), anywhere else the Setup party ("Queue this party") -- with the same
+  // baseline picker as the button it stands for. The talisman crafting view has nothing to queue, so none there.
+  dockAddVals(up, q) {
+    const s = this.state, mode = s.upMode || "upgrades";
+    const opt = s.tab === "optimize", tal = opt && s.development && mode === "talWeights", craft = opt && s.development && mode === "talCraft";
+    const search = opt && (tal || Component.QUEUE_MODES.includes(mode));
+    if (craft || !q || (opt && !search)) return { show: false, hasRoots: false, items: [] };
+    const roots = q.roots || [];
+    if (search) return { show: true, label: Component.t("Queue this search"),
+      tip: Component.tf("Queue the {tool} search as it is set up on Optimize now", { tool: Component.t(Component.OPT_MODE_LABEL[mode] || "") }),
+      off: tal ? this.talQueueOff() : !!up?.queueDisabled, go: () => (tal ? this.queueTalismans({ instant: false }) : this.queueSearch()),
+      hasRoots: roots.length > 0, into: up?.queueInto || "", items: up?.queueIntoItems || [], pick: up?.pickQueueInto, pickTip: up?.queueIntoTip || "" };
+    return { show: true, label: Component.t("Queue this party"),
+      tip: Component.t("Freeze the party as it is set up now, with the selected zones, as one queue entry. Keep editing and queue again to test another change."),
+      off: !!q.addDisabled, go: () => q.add?.(),
+      hasRoots: roots.length > 0, into: q.into || "", items: q.intoItems || [], pick: v => q.pickInto?.(v), pickTip: q.intoTip || "" };
   }
 
   renderVals() {

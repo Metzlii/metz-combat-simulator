@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=8e05f8d5c8f7"></script>
+<script src="./support.js?v=0454383691a2"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=8e05f8d5c8f7">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0454383691a2">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=8e05f8d5c8f7">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=8e05f8d5c8f7"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=0454383691a2">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0454383691a2"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -128,6 +128,228 @@
           </sc-if>
         </div>
       </sc-if>
+    </div>
+  </div>
+
+  <!-- QUEUE-1 (operator, 2026-12-03), moved above Party 2026-12-07 (operator: scrolling past the party to queue it
+       each time was annoying): import, pick zones and queue, with the party editor under them. The queue on the right takes one party setup at a time. -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--space-8);align-items:start;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
+    <div style="display:flex;flex-direction:column;gap:var(--space-3);min-width:0">
+      <!-- The section folds to one line naming what is selected, like Party under it (operator, 2026-12-03). -->
+      <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+        <button class="btn btn-primary" style="padding:3px 12px;font-size:13.5px;flex:none" title="Show or hide the zone picker and the selected zones" data-tour="sec-zones" onClick="{{ zone.toggleZonesOpen }}">Zones {{ zone.zonesCaret }}</button>
+        <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.zonesSummary }}</span>
+      </div>
+      <sc-if value="{{ zone.zonesOpen }}" hint-placeholder-val="{{ true }}">
+      <!-- QUEUE-1 (operator, 2026-12-03): the zones are a SELECTION that stays set, not the queue. Zone, tier, hours,
+           Add zone; the selected list under it. "Queue this party" on the right freezes the party with them. -->
+      <div data-tour="zones" style="display:grid;grid-template-columns:minmax(0,300px) 104px auto;gap:8px;align-items:end;justify-content:start">
+        <div class="field"><label>Zone</label>
+          <dc-import name="IconPick" value="{{ zone.pickZone }}" groups="{{ zone.zoneGroups }}" on-pick="{{ zone.setZone }}"
+            placeholder="Pick a zone" height="{{ 31 }}" font-size="{{ 13 }}" fallback-glyph="ph-planet" hint-size="100%,31px"></dc-import>
+        </div>
+        <div class="field"><label>Tier</label>
+          <select class="input" value="{{ zone.pickTier }}" onChange="{{ zone.setTier }}">
+            <sc-for list="{{ zone.tierOpts }}" as="t" hint-placeholder-count="3"><option value="{{ t.value }}">{{ t.label }}</option></sc-for>
+          </select>
+        </div>
+        <!-- Hours moved up from the foot of the page (operator, 2026-09-21): it is set with the queue, not with
+             the advanced settings it used to sit beside. -->
+        <div class="field" style="margin:0;width:104px;flex:none"><label>Hours</label>
+          <input class="input" type="number" min="1" max="8760" step="1" style="font-variant-numeric:tabular-nums" value="{{ zone.hours }}" onInput="{{ zone.setHours }}">
+        </div>
+        <button class="btn btn-primary" style="padding:0 20px;min-height:30px;font-size:14px;font-weight:600;letter-spacing:0.02em;flex:none" disabled="{{ zone.addDisabled }}" onClick="{{ zone.add }}">Add zone</button>
+        <!-- Beside Add zone rather than at the foot of the column (operator, 2026-09-21: "we have the space,
+             so let's use less lines"). -->
+        <div style="display:flex;gap:6px;align-items:center;font-size:12.5px;grid-column:2 / -1;align-self:center" class="text-muted" title="Solo encounters are hidden by default — a party never sims them">
+          <input type="checkbox" style="cursor:pointer;flex:none" checked="{{ zone.showSingles }}" onChange="{{ zone.toggleSingles }}"><span>{{ zone.singlesLabel }}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <sc-if value="{{ zone.addNote }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="font-size:13px">{{ zone.addNote }}</span></sc-if>
+        <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.queueLine }}</span>
+      </div>
+      <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.hoursNote }}</div>
+      <sc-if value="{{ zone.hasListError }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.listError }}</div>
+      </sc-if>
+      <sc-if value="{{ zone.zoneWarn }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.zoneWarn }}</div>
+      </sc-if>
+      <!-- the selected zones -->
+    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <!-- Clear belongs to the queue it empties (operator, 2026-09-21: "not stranded in the page"), on the
+           heading's right, where the ✕ of each row already is. -->
+      <div style="display:flex;gap:8px;align-items:baseline">
+        <div class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Selected zones</div>
+        <sc-if value="{{ zone.hasCands }}" hint-placeholder-val="{{ false }}">
+          <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;flex:none;margin-left:auto" title="Clear the selected zones; queued parties keep the zones they were queued with" onClick="{{ zone.clearCands }}">{{ zone.clearCandsLabel }}</button>
+        </sc-if>
+      </div>
+      <sc-if value="{{ zone.hasCands }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:2px;max-height:140px;overflow-y:auto;padding-right:2px">
+          <sc-for list="{{ zone.cands }}" as="c" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:3px 8px;border-radius:var(--radius-sm);background:var(--color-bg)">
+              <span style="width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)" title="{{ c.icon.title }}">
+                <sc-if value="{{ c.icon.has }}" hint-placeholder-val="{{ false }}">{{ c.icon.mark }}</sc-if>
+                <sc-if value="{{ c.icon.glyph }}" hint-placeholder-val="{{ true }}"><i class="{{ c.icon.glyph }}" style="font-size:13px;line-height:1" aria-hidden="true"></i></sc-if>
+              </span>
+              <span style="font-size:13.5px;min-width:0">{{ c.label }}</span>
+              <span class="text-muted" style="font-size:12.5px;white-space:nowrap">{{ c.note }}</span>
+              <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" onClick="{{ c.remove }}">✕</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+      </sc-if>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-4);min-width:0">
+      <!-- QUEUE-1: the queue. Each entry is the whole party as it stood when queued, with the zones selected then; it
+           stays here until its run is on Results (operator, 2026-12-03), so a Stop leaves the queue to resume. -->
+      <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+        <!-- QUEUE-12: the section folds to one line, like Party and Zones beside it. -->
+        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+          <button class="btn btn-primary" style="padding:3px 12px;font-size:13.5px;flex:none" title="Show or hide the queue's controls" data-tour="sec-queue" onClick="{{ zone.toggleQueueSec }}">Queue {{ zone.queueSecCaret }}</button>
+          <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.queueSecSummary }}</span>
+          <sc-if value="{{ zone.queueSecShut }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ zone.runHere }}" hint-placeholder-val="{{ true }}">
+            <button class="btn" style="padding:2px 14px;font-size:13px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" disabled="{{ zone.runDisabled }}" onClick="{{ zone.run }}">{{ zone.runLabel }}</button>
+            </sc-if>
+            <sc-if value="{{ zone.running }}" hint-placeholder-val="{{ false }}">
+              <button class="btn btn-ghost" style="padding:2px 10px;font-size:13px;flex:none" title="Stops every running party; they go back to waiting in the queue, and Simulate resumes them" onClick="{{ zone.stop }}">Stop</button>
+            </sc-if>
+          </sc-if>
+          <!-- QUEUE-15: with the docked panel, clearing the queue is the panel's (operator, 2026-12-03). -->
+          <sc-if value="{{ zone.q.clearHere }}" hint-placeholder-val="{{ false }}">
+            <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;flex:none;margin-left:auto" title="Remove every party that is waiting; running ones carry on" onClick="{{ zone.q.clear }}">{{ zone.q.clearLabel }}</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{ zone.queueSecOpen }}" hint-placeholder-val="{{ true }}">
+        <div data-tour="queue-add" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-primary" style="padding:3px 14px;font-size:13.5px;flex:none" disabled="{{ zone.q.addDisabled }}" title="Freeze the party as it is set up now, with the selected zones, as one queue entry. Keep editing and queue again to test another change." onClick="{{ zone.q.add }}">Queue this party</button>
+          <sc-if value="{{ zone.q.hasRoots }}" hint-placeholder-val="{{ false }}">
+            <div style="width:240px;max-width:100%;flex:0 1 auto;min-width:0">
+              <dc-import name="IconPick" value="{{ zone.q.into }}" options="{{ zone.q.intoItems }}" on-pick="{{ zone.q.pickInto }}"
+                title="{{ zone.q.intoTip }}" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="240px,27px"></dc-import>
+            </div>
+          </sc-if>
+          <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.q.note }}</span>
+        </div>
+        <sc-if value="{{ zone.q.showList }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:2px;max-height:320px;overflow-y:auto;padding-right:2px">
+            <sc-if value="{{ zone.q.dragging }}" hint-placeholder-val="{{ false }}">
+              <div class="text-muted" style="font-size:12.5px;padding:5px 8px;border:1px dashed var(--color-divider);border-radius:var(--radius-sm);text-align:center" onDragOver="{{ zone.q.soloOver }}" onDrop="{{ zone.q.soloDrop }}">Drop here to make it an entry of its own</div>
+            </sc-if>
+            <sc-for list="{{ zone.q.items }}" as="q" hint-placeholder-count="2">
+              <div draggable="{{ q.canDrag }}" title="{{ q.dragTip }}" onDragStart="{{ q.dragStart }}" onDragOver="{{ q.dragOver }}" onDrop="{{ q.drop }}" onDragEnd="{{ q.dragEnd }}" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 8px;border-radius:var(--radius-sm);background:var(--color-bg);{{ q.rowStyle }}">
+                <sc-if value="{{ q.editing }}" hint-placeholder-val="{{ false }}">
+                  <input class="input" id="{{ q.nameId }}" style="min-height:25px;padding:1px 6px;font-size:13px;flex:1 1 190px;min-width:0;box-sizing:border-box" maxlength="80" title="Name this entry. Leave it empty for the automatic name. Enter keeps it, Esc cancels." placeholder="{{ q.autoLabel }}" value="{{ q.nameDraft }}" onInput="{{ q.nameInput }}" onKeyDown="{{ q.nameKey }}" onBlur="{{ q.nameCommit }}">
+                </sc-if>
+                <sc-if value="{{ q.notEditing }}" hint-placeholder-val="{{ true }}">
+                  <button class="btn btn-ghost" style="display:flex;flex-direction:column;align-items:flex-start;flex:1 1 190px;min-width:0;padding:0;border-color:transparent;text-align:left" title="Show every change in this party" onClick="{{ q.toggle }}">
+                    <span style="font-size:13.5px;text-wrap:pretty">{{ q.caret }} {{ q.label }}</span>
+                    <span class="text-muted" style="font-size:12px;text-wrap:pretty;font-weight:400">{{ q.sub }}</span>
+                  </button>
+                </sc-if>
+                <span style="display:flex;gap:4px 8px;align-items:center;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:100%;margin-left:auto">
+                  <sc-if value="{{ q.isBase }}" hint-placeholder-val="{{ false }}">
+                    <span style="padding:0 7px;font-size:12px;border:1px solid var(--color-accent-500);border-radius:var(--radius-sm);color:var(--color-accent-200);background:color-mix(in srgb, var(--color-accent-700) 35%, transparent)" title="{{ q.baseTip }}">Baseline</span>
+                  </sc-if>
+                  <sc-if value="{{ q.canStep }}" hint-placeholder-val="{{ false }}">
+                    <span style="display:inline-flex;gap:2px;flex:none">
+                      <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry up" disabled="{{ q.upOff }}" onClick="{{ q.stepUp }}">↑</button>
+                      <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry down" disabled="{{ q.downOff }}" onClick="{{ q.stepDown }}">↓</button>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{ q.canMove }}" hint-placeholder-val="{{ false }}">
+                    <div style="width:118px;flex:none">
+                      <dc-import name="IconPick" value="" options="{{ q.moveItems }}" on-pick="{{ q.movePick }}" fixed="{{ true }}"
+                        placeholder="{{ q.movePlaceholder }}" title="{{ q.moveTip }}" height="{{ 24 }}" font-size="{{ 12 }}" fallback-glyph="ph-arrows-out-cardinal" hint-size="118px,24px"></dc-import>
+                    </div>
+                  </sc-if>
+                  <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this entry" onClick="{{ q.rename }}">✎</button>
+                  <span style="font-size:12.5px;white-space:nowrap;{{ q.statusStyle }}" title="{{ q.statusTip }}">{{ q.status }}</span>
+                  <span style="width:24px;flex:none;display:inline-flex;justify-content:center">
+                  <sc-if value="{{ q.canRemove }}" hint-placeholder-val="{{ true }}">
+                    <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" title="Remove this party from the queue" onClick="{{ q.remove }}">✕</button>
+                  </sc-if>
+                  </span>
+                </span>
+                <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex:1 1 100%;display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 14px;font-size:12.5px">
+                    <span class="text-muted">{{ q.changesHead }}</span>
+                    <sc-for list="{{ q.changes }}" as="c" hint-placeholder-count="2">
+                      <span style="text-wrap:pretty">· {{ c.text }}</span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        </sc-if>
+      </div>
+      <!-- The Run button sits right under Add to Queue (operator, 2026-09-21: "some people have been getting
+           confused about how to start a sim"). It used to live at the foot of the page beside Account buffs, a
+           long way from where the queue is built, and its gold alone was not finding it for everyone. -->
+    <sc-if value="{{ zone.queueSecOpen }}" hint-placeholder-val="{{ true }}">
+    <div data-tour="run" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <!-- ZONE-75: people were not finding how to start a run, so the button wears the brand's gold
+             (accent-2, the colour of the mark in the header) instead of sharing the accent every other control
+             uses. Nothing else on the page is this colour. -->
+        <sc-if value="{{ zone.runHere }}" hint-placeholder-val="{{ true }}">
+        <button class="btn" style="padding:5px 18px;font-size:14px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" disabled="{{ zone.runDisabled }}" onClick="{{ zone.run }}">{{ zone.runLabel }}</button>
+        </sc-if>
+        <sc-if value="{{ zone.stopHere }}" hint-placeholder-val="{{ false }}">
+          <button class="btn btn-ghost" style="padding:3px 10px;font-size:13px;flex:none" title="Stops every running party; they go back to waiting in the queue, and Simulate resumes them" onClick="{{ zone.stop }}">Stop</button>
+        </sc-if>
+        <!-- QUEUE-1: a party queued while others run starts at once by default; unticked, it waits for Simulate. -->
+        <label class="text-muted" style="display:flex;gap:6px;align-items:center;font-size:12.5px;cursor:pointer;margin:0" title="On: a party queued while a simulation is running starts at once. Off: it waits until you press Simulate again.">
+          <input type="checkbox" style="cursor:pointer;flex:none" checked="{{ zone.q.auto }}" onChange="{{ zone.q.toggleAuto }}"><span>Start queued parties right away</span>
+        </label>
+      </div>
+      <!-- Progress, asked for by players (2026-09-21): a run is silent between the click and its first row. The
+           bar moves on the estimate while the current candidates run and lands on each row as it arrives, so it
+           climbs steadily and never goes back. With the docked queue panel it is drawn there instead. -->
+      <sc-if value="{{ zone.runningHere }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:10px;align-items:center;align-self:stretch;max-width:520px">
+          <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ zone.progressPct }}" style="flex:1;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--color-accent-2-500) 16%, transparent)">
+            <div style="{{ zone.progressStyle }}"></div>
+          </div>
+          <span style="font-size:12.5px;font-variant-numeric:tabular-nums;flex:none;min-width:3.5ch;text-align:right;color:var(--color-accent-2-200)">{{ zone.progressLabel }}</span>
+        </div>
+        <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.runNote }}</div>
+      </sc-if>
+      <sc-if value="{{ zone.pinned }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-300)">
+          <span style="text-wrap:pretty">{{ zone.pinNote }}</span>
+          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Run on the Seed in the field instead — the run will not be directly comparable to the baseline" onClick="{{ zone.unpin }}">Use my own seed</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ zone.pinMiss }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-2-300)">
+          <span style="text-wrap:pretty">{{ zone.pinMissNote }}</span>
+          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Set every queued row to the hours the baseline ran it for, so the next run is pinned to it" onClick="{{ zone.matchBaselineHours }}">Match the baseline's hours</button>
+        </div>
+      </sc-if>
+      <!-- A run of an edited party is not a baseline, and until now nothing said so: the pin line simply never
+           appeared (operator, 2026-09-21, "the baseline text doesn't seem to be showing anymore"). -->
+      <sc-if value="{{ zone.noBase }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px" class="text-muted">
+          <span style="text-wrap:pretty">{{ zone.noBaseNote }}</span>
+          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Load that run's party as the import and pin its seed, so the next run is compared against it" onClick="{{ zone.useLastAsBaseline }}">Use it as the baseline</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ zone.stopped }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.stoppedNote }}</div>
+      </sc-if>
+      <sc-if value="{{ zone.hasRunError }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.runError }}</div>
+      </sc-if>
+    </div>
+    </sc-if>
     </div>
   </div>
 
@@ -676,228 +898,6 @@
     </sc-if>
   </div>
   </sc-if>
-
-  <!-- QUEUE-1 (operator, 2026-12-03): import, set the party up, pick zones, Simulate -- in that order down the page.
-       The zones sit between the party and the run options; the queue on the right takes one party setup at a time. -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--space-8);align-items:start;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
-    <div style="display:flex;flex-direction:column;gap:var(--space-3);min-width:0">
-      <!-- The section folds to one line naming what is selected, like Party above it (operator, 2026-12-03). -->
-      <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
-        <button class="btn btn-primary" style="padding:3px 12px;font-size:13.5px;flex:none" title="Show or hide the zone picker and the selected zones" data-tour="sec-zones" onClick="{{ zone.toggleZonesOpen }}">Zones {{ zone.zonesCaret }}</button>
-        <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.zonesSummary }}</span>
-      </div>
-      <sc-if value="{{ zone.zonesOpen }}" hint-placeholder-val="{{ true }}">
-      <!-- QUEUE-1 (operator, 2026-12-03): the zones are a SELECTION that stays set, not the queue. Zone, tier, hours,
-           Add zone; the selected list under it. "Queue this party" on the right freezes the party with them. -->
-      <div data-tour="zones" style="display:grid;grid-template-columns:minmax(0,300px) 104px auto;gap:8px;align-items:end;justify-content:start">
-        <div class="field"><label>Zone</label>
-          <dc-import name="IconPick" value="{{ zone.pickZone }}" groups="{{ zone.zoneGroups }}" on-pick="{{ zone.setZone }}"
-            placeholder="Pick a zone" height="{{ 31 }}" font-size="{{ 13 }}" fallback-glyph="ph-planet" hint-size="100%,31px"></dc-import>
-        </div>
-        <div class="field"><label>Tier</label>
-          <select class="input" value="{{ zone.pickTier }}" onChange="{{ zone.setTier }}">
-            <sc-for list="{{ zone.tierOpts }}" as="t" hint-placeholder-count="3"><option value="{{ t.value }}">{{ t.label }}</option></sc-for>
-          </select>
-        </div>
-        <!-- Hours moved up from the foot of the page (operator, 2026-09-21): it is set with the queue, not with
-             the advanced settings it used to sit beside. -->
-        <div class="field" style="margin:0;width:104px;flex:none"><label>Hours</label>
-          <input class="input" type="number" min="1" max="8760" step="1" style="font-variant-numeric:tabular-nums" value="{{ zone.hours }}" onInput="{{ zone.setHours }}">
-        </div>
-        <button class="btn btn-primary" style="padding:0 20px;min-height:30px;font-size:14px;font-weight:600;letter-spacing:0.02em;flex:none" disabled="{{ zone.addDisabled }}" onClick="{{ zone.add }}">Add zone</button>
-        <!-- Beside Add zone rather than at the foot of the column (operator, 2026-09-21: "we have the space,
-             so let's use less lines"). -->
-        <div style="display:flex;gap:6px;align-items:center;font-size:12.5px;grid-column:2 / -1;align-self:center" class="text-muted" title="Solo encounters are hidden by default — a party never sims them">
-          <input type="checkbox" style="cursor:pointer;flex:none" checked="{{ zone.showSingles }}" onChange="{{ zone.toggleSingles }}"><span>{{ zone.singlesLabel }}</span>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <sc-if value="{{ zone.addNote }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="font-size:13px">{{ zone.addNote }}</span></sc-if>
-        <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.queueLine }}</span>
-      </div>
-      <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.hoursNote }}</div>
-      <sc-if value="{{ zone.hasListError }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.listError }}</div>
-      </sc-if>
-      <sc-if value="{{ zone.zoneWarn }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:13px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.zoneWarn }}</div>
-      </sc-if>
-      <!-- the selected zones -->
-    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
-      <!-- Clear belongs to the queue it empties (operator, 2026-09-21: "not stranded in the page"), on the
-           heading's right, where the ✕ of each row already is. -->
-      <div style="display:flex;gap:8px;align-items:baseline">
-        <div class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Selected zones</div>
-        <sc-if value="{{ zone.hasCands }}" hint-placeholder-val="{{ false }}">
-          <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;flex:none;margin-left:auto" title="Clear the selected zones; queued parties keep the zones they were queued with" onClick="{{ zone.clearCands }}">{{ zone.clearCandsLabel }}</button>
-        </sc-if>
-      </div>
-      <sc-if value="{{ zone.hasCands }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:2px;max-height:140px;overflow-y:auto;padding-right:2px">
-          <sc-for list="{{ zone.cands }}" as="c" hint-placeholder-count="3">
-            <div style="display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:3px 8px;border-radius:var(--radius-sm);background:var(--color-bg)">
-              <span style="width:18px;height:18px;display:grid;place-items:center;flex:none;color:var(--color-accent-300)" title="{{ c.icon.title }}">
-                <sc-if value="{{ c.icon.has }}" hint-placeholder-val="{{ false }}">{{ c.icon.mark }}</sc-if>
-                <sc-if value="{{ c.icon.glyph }}" hint-placeholder-val="{{ true }}"><i class="{{ c.icon.glyph }}" style="font-size:13px;line-height:1" aria-hidden="true"></i></sc-if>
-              </span>
-              <span style="font-size:13.5px;min-width:0">{{ c.label }}</span>
-              <span class="text-muted" style="font-size:12.5px;white-space:nowrap">{{ c.note }}</span>
-              <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" onClick="{{ c.remove }}">✕</button>
-            </div>
-          </sc-for>
-        </div>
-      </sc-if>
-    </div>
-      </sc-if>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:var(--space-4);min-width:0">
-      <!-- QUEUE-1: the queue. Each entry is the whole party as it stood when queued, with the zones selected then; it
-           stays here until its run is on Results (operator, 2026-12-03), so a Stop leaves the queue to resume. -->
-      <div style="display:flex;flex-direction:column;gap:var(--space-3)">
-        <!-- QUEUE-12: the section folds to one line, like Party and Zones beside it. -->
-        <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
-          <button class="btn btn-primary" style="padding:3px 12px;font-size:13.5px;flex:none" title="Show or hide the queue's controls" data-tour="sec-queue" onClick="{{ zone.toggleQueueSec }}">Queue {{ zone.queueSecCaret }}</button>
-          <span class="text-muted" style="font-size:13px;text-wrap:pretty">{{ zone.queueSecSummary }}</span>
-          <sc-if value="{{ zone.queueSecShut }}" hint-placeholder-val="{{ false }}">
-            <sc-if value="{{ zone.runHere }}" hint-placeholder-val="{{ true }}">
-            <button class="btn" style="padding:2px 14px;font-size:13px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" disabled="{{ zone.runDisabled }}" onClick="{{ zone.run }}">{{ zone.runLabel }}</button>
-            </sc-if>
-            <sc-if value="{{ zone.running }}" hint-placeholder-val="{{ false }}">
-              <button class="btn btn-ghost" style="padding:2px 10px;font-size:13px;flex:none" title="Stops every running party; they go back to waiting in the queue, and Simulate resumes them" onClick="{{ zone.stop }}">Stop</button>
-            </sc-if>
-          </sc-if>
-          <!-- QUEUE-15: with the docked panel, clearing the queue is the panel's (operator, 2026-12-03). -->
-          <sc-if value="{{ zone.q.clearHere }}" hint-placeholder-val="{{ false }}">
-            <button class="btn btn-ghost" style="padding:1px 8px;font-size:12.5px;flex:none;margin-left:auto" title="Remove every party that is waiting; running ones carry on" onClick="{{ zone.q.clear }}">{{ zone.q.clearLabel }}</button>
-          </sc-if>
-        </div>
-        <sc-if value="{{ zone.queueSecOpen }}" hint-placeholder-val="{{ true }}">
-        <div data-tour="queue-add" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <button class="btn btn-primary" style="padding:3px 14px;font-size:13.5px;flex:none" disabled="{{ zone.q.addDisabled }}" title="Freeze the party as it is set up now, with the selected zones, as one queue entry. Keep editing and queue again to test another change." onClick="{{ zone.q.add }}">Queue this party</button>
-          <sc-if value="{{ zone.q.hasRoots }}" hint-placeholder-val="{{ false }}">
-            <div style="width:240px;max-width:100%;flex:0 1 auto;min-width:0">
-              <dc-import name="IconPick" value="{{ zone.q.into }}" options="{{ zone.q.intoItems }}" on-pick="{{ zone.q.pickInto }}"
-                title="{{ zone.q.intoTip }}" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="240px,27px"></dc-import>
-            </div>
-          </sc-if>
-          <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.q.note }}</span>
-        </div>
-        <sc-if value="{{ zone.q.showList }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;flex-direction:column;gap:2px;max-height:320px;overflow-y:auto;padding-right:2px">
-            <sc-if value="{{ zone.q.dragging }}" hint-placeholder-val="{{ false }}">
-              <div class="text-muted" style="font-size:12.5px;padding:5px 8px;border:1px dashed var(--color-divider);border-radius:var(--radius-sm);text-align:center" onDragOver="{{ zone.q.soloOver }}" onDrop="{{ zone.q.soloDrop }}">Drop here to make it an entry of its own</div>
-            </sc-if>
-            <sc-for list="{{ zone.q.items }}" as="q" hint-placeholder-count="2">
-              <div draggable="{{ q.canDrag }}" title="{{ q.dragTip }}" onDragStart="{{ q.dragStart }}" onDragOver="{{ q.dragOver }}" onDrop="{{ q.drop }}" onDragEnd="{{ q.dragEnd }}" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 8px;border-radius:var(--radius-sm);background:var(--color-bg);{{ q.rowStyle }}">
-                <sc-if value="{{ q.editing }}" hint-placeholder-val="{{ false }}">
-                  <input class="input" id="{{ q.nameId }}" style="min-height:25px;padding:1px 6px;font-size:13px;flex:1 1 190px;min-width:0;box-sizing:border-box" maxlength="80" title="Name this entry. Leave it empty for the automatic name. Enter keeps it, Esc cancels." placeholder="{{ q.autoLabel }}" value="{{ q.nameDraft }}" onInput="{{ q.nameInput }}" onKeyDown="{{ q.nameKey }}" onBlur="{{ q.nameCommit }}">
-                </sc-if>
-                <sc-if value="{{ q.notEditing }}" hint-placeholder-val="{{ true }}">
-                  <button class="btn btn-ghost" style="display:flex;flex-direction:column;align-items:flex-start;flex:1 1 190px;min-width:0;padding:0;border-color:transparent;text-align:left" title="Show every change in this party" onClick="{{ q.toggle }}">
-                    <span style="font-size:13.5px;text-wrap:pretty">{{ q.caret }} {{ q.label }}</span>
-                    <span class="text-muted" style="font-size:12px;text-wrap:pretty;font-weight:400">{{ q.sub }}</span>
-                  </button>
-                </sc-if>
-                <span style="display:flex;gap:4px 8px;align-items:center;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:100%;margin-left:auto">
-                  <sc-if value="{{ q.isBase }}" hint-placeholder-val="{{ false }}">
-                    <span style="padding:0 7px;font-size:12px;border:1px solid var(--color-accent-500);border-radius:var(--radius-sm);color:var(--color-accent-200);background:color-mix(in srgb, var(--color-accent-700) 35%, transparent)" title="{{ q.baseTip }}">Baseline</span>
-                  </sc-if>
-                  <sc-if value="{{ q.canStep }}" hint-placeholder-val="{{ false }}">
-                    <span style="display:inline-flex;gap:2px;flex:none">
-                      <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry up" disabled="{{ q.upOff }}" onClick="{{ q.stepUp }}">↑</button>
-                      <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Move this entry down" disabled="{{ q.downOff }}" onClick="{{ q.stepDown }}">↓</button>
-                    </span>
-                  </sc-if>
-                  <sc-if value="{{ q.canMove }}" hint-placeholder-val="{{ false }}">
-                    <div style="width:118px;flex:none">
-                      <dc-import name="IconPick" value="" options="{{ q.moveItems }}" on-pick="{{ q.movePick }}" fixed="{{ true }}"
-                        placeholder="{{ q.movePlaceholder }}" title="{{ q.moveTip }}" height="{{ 24 }}" font-size="{{ 12 }}" fallback-glyph="ph-arrows-out-cardinal" hint-size="118px,24px"></dc-import>
-                    </div>
-                  </sc-if>
-                  <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this entry" onClick="{{ q.rename }}">✎</button>
-                  <span style="font-size:12.5px;white-space:nowrap;{{ q.statusStyle }}" title="{{ q.statusTip }}">{{ q.status }}</span>
-                  <span style="width:24px;flex:none;display:inline-flex;justify-content:center">
-                  <sc-if value="{{ q.canRemove }}" hint-placeholder-val="{{ true }}">
-                    <button class="btn btn-ghost" style="padding:0 6px;font-size:12.5px;flex:none" title="Remove this party from the queue" onClick="{{ q.remove }}">✕</button>
-                  </sc-if>
-                  </span>
-                </span>
-                <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
-                  <div style="flex:1 1 100%;display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 14px;font-size:12.5px">
-                    <span class="text-muted">{{ q.changesHead }}</span>
-                    <sc-for list="{{ q.changes }}" as="c" hint-placeholder-count="2">
-                      <span style="text-wrap:pretty">· {{ c.text }}</span>
-                    </sc-for>
-                  </div>
-                </sc-if>
-              </div>
-            </sc-for>
-          </div>
-        </sc-if>
-        </sc-if>
-      </div>
-      <!-- The Run button sits right under Add to Queue (operator, 2026-09-21: "some people have been getting
-           confused about how to start a sim"). It used to live at the foot of the page beside Account buffs, a
-           long way from where the queue is built, and its gold alone was not finding it for everyone. -->
-    <sc-if value="{{ zone.queueSecOpen }}" hint-placeholder-val="{{ true }}">
-    <div data-tour="run" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <!-- ZONE-75: people were not finding how to start a run, so the button wears the brand's gold
-             (accent-2, the colour of the mark in the header) instead of sharing the accent every other control
-             uses. Nothing else on the page is this colour. -->
-        <sc-if value="{{ zone.runHere }}" hint-placeholder-val="{{ true }}">
-        <button class="btn" style="padding:5px 18px;font-size:14px;font-weight:600;flex:none;color:var(--color-accent-2-200);border-color:color-mix(in srgb, var(--color-accent-2-500) 65%, transparent);background:color-mix(in srgb, var(--color-accent-2-700) 30%, transparent)" style-hover="background:color-mix(in srgb, var(--color-accent-2-600) 42%, transparent);color:var(--color-accent-2-100)" disabled="{{ zone.runDisabled }}" onClick="{{ zone.run }}">{{ zone.runLabel }}</button>
-        </sc-if>
-        <sc-if value="{{ zone.stopHere }}" hint-placeholder-val="{{ false }}">
-          <button class="btn btn-ghost" style="padding:3px 10px;font-size:13px;flex:none" title="Stops every running party; they go back to waiting in the queue, and Simulate resumes them" onClick="{{ zone.stop }}">Stop</button>
-        </sc-if>
-        <!-- QUEUE-1: a party queued while others run starts at once by default; unticked, it waits for Simulate. -->
-        <label class="text-muted" style="display:flex;gap:6px;align-items:center;font-size:12.5px;cursor:pointer;margin:0" title="On: a party queued while a simulation is running starts at once. Off: it waits until you press Simulate again.">
-          <input type="checkbox" style="cursor:pointer;flex:none" checked="{{ zone.q.auto }}" onChange="{{ zone.q.toggleAuto }}"><span>Start queued parties right away</span>
-        </label>
-      </div>
-      <!-- Progress, asked for by players (2026-09-21): a run is silent between the click and its first row. The
-           bar moves on the estimate while the current candidates run and lands on each row as it arrives, so it
-           climbs steadily and never goes back. With the docked queue panel it is drawn there instead. -->
-      <sc-if value="{{ zone.runningHere }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:10px;align-items:center;align-self:stretch;max-width:520px">
-          <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ zone.progressPct }}" style="flex:1;height:7px;border-radius:99px;overflow:hidden;background:color-mix(in srgb, var(--color-accent-2-500) 16%, transparent)">
-            <div style="{{ zone.progressStyle }}"></div>
-          </div>
-          <span style="font-size:12.5px;font-variant-numeric:tabular-nums;flex:none;min-width:3.5ch;text-align:right;color:var(--color-accent-2-200)">{{ zone.progressLabel }}</span>
-        </div>
-        <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ zone.runNote }}</div>
-      </sc-if>
-      <sc-if value="{{ zone.pinned }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-300)">
-          <span style="text-wrap:pretty">{{ zone.pinNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Run on the Seed in the field instead — the run will not be directly comparable to the baseline" onClick="{{ zone.unpin }}">Use my own seed</button>
-        </div>
-      </sc-if>
-      <sc-if value="{{ zone.pinMiss }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--color-accent-2-300)">
-          <span style="text-wrap:pretty">{{ zone.pinMissNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Set every queued row to the hours the baseline ran it for, so the next run is pinned to it" onClick="{{ zone.matchBaselineHours }}">Match the baseline's hours</button>
-        </div>
-      </sc-if>
-      <!-- A run of an edited party is not a baseline, and until now nothing said so: the pin line simply never
-           appeared (operator, 2026-09-21, "the baseline text doesn't seem to be showing anymore"). -->
-      <sc-if value="{{ zone.noBase }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px" class="text-muted">
-          <span style="text-wrap:pretty">{{ zone.noBaseNote }}</span>
-          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Load that run's party as the import and pin its seed, so the next run is compared against it" onClick="{{ zone.useLastAsBaseline }}">Use it as the baseline</button>
-        </div>
-      </sc-if>
-      <sc-if value="{{ zone.stopped }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:12.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.stoppedNote }}</div>
-      </sc-if>
-      <sc-if value="{{ zone.hasRunError }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:13.5px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.runError }}</div>
-      </sc-if>
-    </div>
-    </sc-if>
-    </div>
-  </div>
 
   <!-- run options -->
   <div data-tour="pricing" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:var(--space-4) var(--space-6);align-items:start;padding-top:var(--space-2);border-top:1px solid var(--color-divider)">
@@ -1793,7 +1793,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=8e05f8d5c8f7").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=0454383691a2").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1920,7 +1920,7 @@ class Component extends DCLogic {
       if (this.props.onQueue) {
         const z = out.zone, Q = s.zoneQueue || [];
         if (Q !== this._dockQ) { this._dockQ = Q; this._dockN = (this._dockN || 0) + 1; }
-        const sig = [this._dockN, s.zoneQDrag, s.zoneQOver, JSON.stringify(s.zoneQueueOpen || {}), JSON.stringify(s.zoneQueueEdit || 0), z.q.into, z.q.clearLabel, z.runLabel, z.runDisabled, z.running,
+        const sig = [this._dockN, s.zoneQDrag, s.zoneQOver, JSON.stringify(s.zoneQueueOpen || {}), JSON.stringify(s.zoneQueueEdit || 0), z.q.into, z.q.addDisabled, (z.q.roots || []).length, z.q.clearLabel, z.runLabel, z.runDisabled, z.running,
           z.progressPct, z.runNote, z.stopped, Component.zoneSimRunning(s), globalThis.document?.documentElement?.lang || "",
           // what the rows say: names arrive with the catalogue, after a restored queue was first reported
           (z.q.items || []).map(x => `${x.label}~${x.sub}~${x.status}`).join("^")].join("|");
@@ -3317,7 +3317,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=8e05f8d5c8f7").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=0454383691a2").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
