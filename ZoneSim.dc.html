@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=9c3dff5fa4f4"></script>
+<script src="./support.js?v=5164386ab8b4"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=9c3dff5fa4f4">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=5164386ab8b4">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=9c3dff5fa4f4">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=9c3dff5fa4f4"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=5164386ab8b4">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=5164386ab8b4"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -984,13 +984,6 @@
             <div style="font-size:12.5px;margin-top:3px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.waveError }}</div>
           </sc-if>
         </div>
-        <!-- Respawn (operator, 2026-12-06): only with the Development option on, so it cannot be left on by mistake. -->
-        <sc-if value="{{ zone.devOn }}" hint-placeholder-val="{{ false }}">
-        <div class="field" style="margin:0"><label>Respawn</label>
-          <label style="display:flex;gap:6px;align-items:center;cursor:pointer;font-size:13px"><input type="checkbox" id="zone-test-respawn" style="cursor:pointer;flex:none;margin:0" checked="{{ zone.testRespawn }}" onChange="{{ zone.toggleTestRespawn }}"><span>15 s, as on the test server</span></label>
-          <div class="text-muted" style="font-size:12.5px;margin-top:4px;text-wrap:pretty">A player who dies on a planet comes back at full HP and MP after 150 s in the live game and after 15 s on the test server. Tick this to match a run you made on the test server. Dungeons are not affected.</div>
-        </div>
-        </sc-if>
         <!-- ZONE-85: a visitor who loaded the site before the storage fixes is carrying their old copies, and the
              page cannot reach into them from a later release. This is the button for that, and for everyone who
              has been told to "hard refresh" and does not know the shortcut. -->
@@ -1610,6 +1603,9 @@ class Component extends DCLogic {
   // DEV-1: the Development opt-in (the About tab's option, kept in this browser). The belt and talismans are edited
   // and fought with only while it is on.
   static zoneDevOn() { try { return localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } }
+  // The test server's 15 s planet respawn (measured 2026-12-06): an option under About › Development tools, set by
+  // Zones.dc.html and read when a run starts, and only while the Development option is on.
+  static zoneTestRespawnOn() { try { return Component.zoneDevOn() && localStorage.getItem("gts.zone.respawn.v1") === "1"; } catch { return false; } }
   // PERF-Z12: the low-health counter (Below ½ HP), an option under About's Development tools, kept in this browser.
   // Off by default: it costs about 3% of a run and was built to check the kernel against the game.
   static zoneLowHpOn() { try { return localStorage.getItem("gts.zone.lowhp.v1") === "1"; } catch { return false; } }
@@ -1650,7 +1646,7 @@ class Component extends DCLogic {
     zoneShowSingles: false,
     // ZONE-46: an optional fitted per-action delay that models server load. Empty (not 0) is "off" so the
     // field can be blank; it is only sent when above 0, and the suggested value is read from /zone-sim/limits.
-    zoneHours: 1000, zoneSeed: 1, zoneWaveMs: "", zoneTestRespawn: false, zoneAdv: false, zonePriceOpen: false, zoneBuffsOpen: false, zonePricing: {}, zoneConcOverride: false,
+    zoneHours: 1000, zoneSeed: 1, zoneWaveMs: "", zoneAdv: false, zonePriceOpen: false, zoneBuffsOpen: false, zonePricing: {}, zoneConcOverride: false,
     // Both community buffs default to level 20 — 0.2 + 0.005 × 19 = 0.295 each, which is what the live
     // websocket capture shows for drop quantity too. Local storage overrides these once the operator edits them.
     zoneBuffs: { communityExperience: 0.295, communityDropQuantity: 0.295, personalWisdom: false, personalDamage: false, personalAttackSpeed: false, personalCastSpeed: false, personalCriticalRate: false, personalCombatDrop: false, personalRareFind: false, mooPass: true, _v: 2 },
@@ -1797,7 +1793,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=9c3dff5fa4f4").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=5164386ab8b4").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1812,8 +1808,7 @@ class Component extends DCLogic {
     // DEV-2: the Development option changed (About tab). The zone list and the catalog are read again, since the
     // test server's zones, drinks and trigger conditions are in them only while it is on; derived stats follow.
     globalThis.addEventListener?.("zone-development", this._onDevelopment = () => { if (!this.client) return;
-      this.loadZones(); this.loadZoneCatalog(); this.setState({ zoneDerived: null });
-      if (!Component.zoneDevOn() && this.state.zoneTestRespawn) this.setZonePrefs({ zoneTestRespawn: false }); });
+      this.loadZones(); this.loadZoneCatalog(); this.setState({ zoneDerived: null }); });
     // The walkthrough's demo party goes when the guide closes (Zones.dc.html asks through this event).
     globalThis.addEventListener?.("zone-demo-clear", this._onDemoClear = () => this.clearZoneParty());
     // GUIDE-2: the walkthrough names the sections its step points into; they are shown open while it does, whatever
@@ -1895,7 +1890,7 @@ class Component extends DCLogic {
   // describe how this visitor measures, not what they are measuring, so they outlive a refresh. Only these keys
   // are read back: an unknown key in storage from an older build is ignored rather than restored into state.
   static ZONE_PREFS_KEY = "gts.zone.prefs.v1";
-  static ZONE_PREFS_FIELDS = ["zoneHours", "zoneSeed", "zoneWaveMs", "zoneTestRespawn", "zoneAdv",
+  static ZONE_PREFS_FIELDS = ["zoneHours", "zoneSeed", "zoneWaveMs", "zoneAdv",
     "zonePricing", "zoneConcOverride", "zonePriceOpen", "zoneBuffsOpen", "zoneAutoStart", "zonePartyOpen", "zoneZonesOpen", "zoneQueueSecOpen"];
   loadZonePrefs() {
     try { const p = JSON.parse(localStorage.getItem(Component.ZONE_PREFS_KEY) || "null");
@@ -1953,7 +1948,7 @@ class Component extends DCLogic {
         // loot with the valuer's own defaults read coin differently from the Results tab for the same party.
         const pricing = { ...Component.ZONE_PRICE_DEFAULTS, ...(s.zonePricing || {}) };
         if (!s.zoneConcOverride) delete pricing.drinkConcentration;
-        const measure = { ...(waveRaw !== "" && Number.isFinite(waveMs) ? { waveTransitionDelayMs: waveMs } : {}), ...(s.zoneTestRespawn && Component.zoneDevOn() ? { testServerRespawn: true } : {}), pricing };
+        const measure = { ...(waveRaw !== "" && Number.isFinite(waveMs) ? { waveTransitionDelayMs: waveMs } : {}), ...(Component.zoneTestRespawnOn() ? { testServerRespawn: true } : {}), pricing };
         const sig = JSON.stringify([seated, buffs, measure]);
         // The account buffs travel with the party: the upgrade search prepares its runs the way zoneRun does, so
         // it measures the party as Setup runs it only if it is sent the same buffs.
@@ -2603,7 +2598,7 @@ class Component extends DCLogic {
       seed: Math.floor(Number(s.zoneSeed) || 1) || 1, pricing, accountBuffs: item.buffs || s.zoneBuffs };
     if (Component.zoneLowHpOn()) body.lowHp = true;   // PERF-Z12: only when the reader ticked it
     if (Component.zoneMeterOn()) body.meter = true;   // PERF-Z14: the same for the detailed meter
-    if (s.zoneTestRespawn && Component.zoneDevOn()) body.testServerRespawn = true;   // Setup › Advanced, Development only
+    if (Component.zoneTestRespawnOn()) body.testServerRespawn = true;   // About › Development tools
     // Pinned: a tree's entries use their root's seed (and wave delay); a root or a lone entry uses its board's
     // baseline, so a change is read against the same dice.
     const sig = this.zoneBoardSig(all, body.hours), sameBoard = pin.board === sig;
@@ -3322,7 +3317,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=9c3dff5fa4f4").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=5164386ab8b4").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3509,7 +3504,6 @@ class Component extends DCLogic {
       zoneHours: this.zoneRunHours(src) || s.zoneHours,
       zoneSeed: src.seed ?? s.zoneSeed,
       zoneWaveMs: Number(src.waveTransitionDelayMs) > 0 ? String(src.waveTransitionDelayMs) : "",
-      zoneTestRespawn: src.testServerRespawn === true,
       zonePricing: clone(src.pricing) || s.zonePricing,
       zoneResult: null, zoneStale: false, zoneDerived: null,
       // Pinned to the run just loaded, whether or not it was itself marked a baseline: it is the thing the next
@@ -5584,9 +5578,6 @@ class Component extends DCLogic {
       // that player's own connection reports, and the operator reads it from another tool. The placeholder is the
       // served measured mean rather than 0, because 0 is not a sensible value here and empty is not "no delay".
       waveMs: s.zoneWaveMs ?? "", setWaveMs: e => this.setZonePrefs({ zoneWaveMs: e.target.value }),
-      // The test server's respawn (measured 2026-12-06): its own tick, offered only while the Development option is on
-      // (operator: so nobody leaves it on by mistake); turning Development off unticks it.
-      devOn: Component.zoneDevOn(), testRespawn: !!s.zoneTestRespawn && Component.zoneDevOn(), toggleTestRespawn: () => this.setZonePrefs({ zoneTestRespawn: !this.state.zoneTestRespawn }),
       waveMin: String(wMin), waveMax: String(wMax),
       wavePlaceholder: Number.isFinite(wMean) && wMean > 0 ? String(Math.round(wMean)) : "ms",
       waveClear: () => this.setZonePrefs({ zoneWaveMs: "" }), waveIsSet: wRaw !== "", waveIsEmpty: wRaw === "",
