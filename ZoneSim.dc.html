@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=aa017356abf4"></script>
+<script src="./support.js?v=0e38c178f2b3"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=aa017356abf4">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0e38c178f2b3">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=aa017356abf4">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=aa017356abf4"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=0e38c178f2b3">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0e38c178f2b3"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1027,7 +1027,10 @@
           <button class="btn btn-ghost" style="padding:0 7px;font-size:12px;flex:none" title="Discard every run in this list that was never saved. Saved runs stay." onClick="{{ zone.clearUnsaved }}">{{ zone.clearUnsavedLabel }}</button>
         </sc-if>
       </div>
-      <div style="display:flex;flex-direction:column;gap:3px;max-height:160px;overflow-y:auto;padding:2px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);background:var(--color-surface)">
+      <sc-if value="{{ zone.saveError }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.saveError }}</div>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:3px;height:{{ zone.runsHeight }};min-height:40px;resize:vertical;overflow-y:auto;padding:2px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);background:var(--color-surface)">
         <sc-for list="{{ zone.runs }}" as="r" hint-placeholder-count="3">
           <div style="display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;padding-right:6px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);flex:none;{{ r.style }}">
             <sc-if value="{{ r.editing }}" hint-placeholder-val="{{ false }}">
@@ -1098,7 +1101,7 @@
         </div>
         <!-- ZONE-66: the rows scroll, the header does not. A board of every zone at every tier is 66 rows, and
              rendered at full height it pushed the detail card and the refusal list off the bottom of the page. -->
-        <div style="display:flex;flex-direction:column;gap:2px;max-height:160px;overflow-y:auto;padding-right:2px">
+        <div style="display:flex;flex-direction:column;gap:2px;height:{{ zone.listHeight }};min-height:40px;resize:vertical;overflow-y:auto;padding-right:2px">
         <sc-for list="{{ zone.rows }}" as="r" hint-placeholder-count="3">
           <button onClick="{{ r.select }}" class="btn" style="display:grid;grid-template-columns:175px 90px 78px minmax(0,1fr) minmax(0,1fr) 112px;gap:12px;align-items:center;text-align:left;padding:5px 8px;width:100%;min-width:0;box-sizing:border-box;border-radius:var(--radius-sm);border-color:transparent;background:{{ r.openBg }};white-space:nowrap" style-hover="background:color-mix(in srgb, var(--color-text) 6%, transparent)">
             <span style="font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis" title="{{ r.zoneTip }}">{{ r.zone }}</span>
@@ -1813,7 +1816,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=aa017356abf4").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=0e38c178f2b3").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -3341,7 +3344,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=aa017356abf4").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=0e38c178f2b3").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3483,9 +3486,12 @@ class Component extends DCLogic {
       return out;
     }) };
   }
+  // 2026-12-07 (operator): a run that does not fit in storage says so, as an optimizer answer does, and is not shown as saved.
   writeZoneSaves(list) {
-    this.setState({ zoneSaves: list });
-    try { localStorage.setItem(Component.ZONE_SAVE_KEY, JSON.stringify(list.map(x => this.zoneSlimRun(x)))); } catch {}
+    try { localStorage.setItem(Component.ZONE_SAVE_KEY, JSON.stringify(list.map(x => this.zoneSlimRun(x)))); }
+    catch { this.setState({ zoneSaveError: Component.t("Could not save: this browser's storage is full. Delete a saved result or a saved run first.") }); return false; }
+    this.setState({ zoneSaves: list, zoneSaveError: "" });
+    return true;
   }
   saveZoneRun() {
     const s = this.state, R = s.zoneResult;
@@ -3678,6 +3684,8 @@ class Component extends DCLogic {
         ? { id: entry.id, board, seed: entry.seed, hours: entry.hours,
             lag: Number(entry.serverLagMs) || 0, wave: Number(entry.waveTransitionDelayMs) || 0 }
         : st.zoneBaseline }));
+    // 2026-12-07 (operator): every run is saved without being asked.
+    this.saveLoggedRun(entry.id);
     return entry;
   }
   // ZONE-57: a dungeon's clear speed reads as the time one run takes, the way it is timed in game -- 14:03, not
@@ -3993,8 +4001,9 @@ class Component extends DCLogic {
       // RESULTS-3 (operator, 2026-12-03): the Saved tab is gone, so a saved run is renamed and forgotten here. ✕ on a
       // saved run forgets the save: a run of this session goes back to unsaved, an older one leaves the list.
       unsaved: e.session && !e.saved,
-      canRemove: (e.session && !e.saved) || !!e.saveId, remove: () => (e.saveId ? this.deleteZoneSave(e.saveId) : this.removeLoggedRun(e.id)),
-      removeTip: e.saveId ? Component.t("Forget this saved run. A run of this session goes back to unsaved; an older one leaves the list.") : Component.t("Discard this run — it was never saved, so nothing is kept of it"),
+      canRemove: (e.session && !e.saved) || !!e.saveId,
+      remove: () => { if (e.saveId) this.deleteZoneSave(e.saveId); if (e.session) this.removeLoggedRun(e.id); },
+      removeTip: e.saveId ? Component.t("Forget this saved run") : Component.t("Discard this run — it was never saved, so nothing is kept of it"),
       // RESULTS-8 (operator, 2026-12-03): any run is renamed here, saved or not. An unsaved run keeps the name on its
       // log entry, and takes it along when it is saved.
       canRename: true, editing: edit?.id === e.id, notEditing: edit?.id !== e.id, nameId: `zone-run-name-${e.id}`,
@@ -5859,6 +5868,8 @@ class Component extends DCLogic {
         ? Component.tf("Nothing in this board ran. {refused}, for the reasons below — a party of {n} is the usual cause, since a planet takes at most three.", { refused: refused.length === 1 ? Component.t("The one candidate was refused") : Component.tf("All {n} candidates were refused", { n: refused.length }), n: (s.zoneParty || []).filter(p => p && p.seated !== false).length || (s.zoneParty || []).length })
         : "",
       empty: !R && !s.zoneRunning && !runs.length,
+      // Five runs before it scrolls; the corner drags it taller, as the results list below does (2026-12-07).
+      runsHeight: runs.length > 5 ? "160px" : "auto", saveError: s.zoneSaveError || "",
       runs, hasRuns: runs.length > 0, pickerNote: (runs.length === 1 ? Component.t("1 run to look at") : Component.tf("{n} runs to look at", { n: runs.length })),
       // ZONE-58: the whole pile of unsaved runs in one go, which is what a cluttered list actually needs.
       unsavedRuns: runs.filter(r => r.unsaved).length,
@@ -5869,6 +5880,8 @@ class Component extends DCLogic {
       // The sort value stays the pace either way (higher is faster), so a mixed board ranks in one direction even
       // though the dungeon rows print a clock, where the smaller number is the better one.
       sorts: [sortBtn("queued", Component.t("Queued")), sortBtn("rate", rateLabel), sortBtn("xp", "XP"), sortBtn("profit", Component.t("Profit"))],
+      // The box holds five rows before it scrolls; its corner drags it taller (2026-12-07, a player's request).
+      listHeight: rows.length > 5 ? "160px" : "auto",
       detail, hasDetail: !!detail,
     };
   }
