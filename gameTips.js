@@ -13,7 +13,7 @@
 //
 // The card carries `sc-interp`, the runtime's marker for data, so i18n.js never re-translates what is already in
 // the visitor's language.
-import { current, t as uiT } from "./i18n.js?v=0e38c178f2b3";
+import { current, t as uiT } from "./i18n.js?v=58319050963c";
 
 let data = null;
 const text = { en: null };

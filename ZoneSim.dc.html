@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=0e38c178f2b3"></script>
+<script src="./support.js?v=58319050963c"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0e38c178f2b3">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=58319050963c">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=0e38c178f2b3">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0e38c178f2b3"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=58319050963c">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=58319050963c"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1816,7 +1816,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=0e38c178f2b3").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=58319050963c").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1857,11 +1857,19 @@ class Component extends DCLogic {
   // on every successful restore, so a session that keeps being opened never ages out at all.
   static ZONE_SESSION_TTL = 3 * 24 * 3600 * 1000;
   static ZONE_SESSION_RUNS = 5;   // full results are megabytes; the newest few fit, the rest keep their headline
+  // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
+  // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
+    import("./zone-web/zoneStore.js?v=58319050963c").then(async m => {
+      this._sessionStore = m;
+      let raw = null;
+      try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
+      if (raw) this.applyZoneSession(JSON.parse(await m.unpackText(raw)), m);
+    }).catch(e => console.warn("zone session not read:", e?.message || e))
+      .finally(() => { this._sessionLoaded = true; });
+  }
+  applyZoneSession(p, m) {
     try {
-      const raw = localStorage.getItem(Component.ZONE_SESSION_KEY);
-      if (!raw) return;
-      const p = JSON.parse(raw);
       if (!p || typeof p !== "object") return;
       if (!p.at || Date.now() - p.at > Component.ZONE_SESSION_TTL) { localStorage.removeItem(Component.ZONE_SESSION_KEY); return; }
       const patch = { zoneRestoredAt: p.at };
@@ -1875,11 +1883,12 @@ class Component extends DCLogic {
       if (Array.isArray(p.queue)) patch.zoneQueue = Component.zoneQueuePrune(p.queue.filter(q => q && Array.isArray(q.seated)).map(q => ({ ...q, status: q.status === "done" ? "done" : "waiting", done: 0 })));
       if (typeof p.queueInto === "string") patch.zoneQueueInto = p.queueInto;
       if (p.tasks) patch.zoneTasks = p.tasks;
-      if (Array.isArray(p.runLog)) patch.zoneRunLog = p.runLog;
+      // A saved run kept by its headline is filled from its save; the saves may have been read first (STORE-3).
+      if (Array.isArray(p.runLog)) patch.zoneRunLog = this.zoneRunsFromSaves(p.runLog, this.state.zoneSaves);
       if (p.baseline) patch.zoneBaseline = p.baseline;
       this.setState(patch);
       // Touch the stamp in place: the full write below can fail on quota and leave the old stamp standing.
-      try { localStorage.setItem(Component.ZONE_SESSION_KEY, JSON.stringify({ ...p, at: Date.now() })); } catch {}
+      m.packText(JSON.stringify({ ...p, at: Date.now() })).then(text => { try { localStorage.setItem(Component.ZONE_SESSION_KEY, text); } catch {} });
     } catch {}
   }
   queueZoneSession() {
@@ -1887,19 +1896,27 @@ class Component extends DCLogic {
     this._sessionT = setTimeout(() => this.writeZoneSession(), 1200);
   }
   writeZoneSession() {
-    const s = this.state;
+    const s = this.state, m = this._sessionStore;
+    // Not before the stored session was read (it would be written over with an empty one), nor without the store.
+    if (!this._sessionLoaded || !m) return;
     if (!(s.zoneParty || []).length && !(s.zoneRunLog || []).length) return;
     // Older runs keep their headline and drop their candidates: the list still reads, and the storage ceiling
     // is a few megabytes.
-    const log = (s.zoneRunLog || []).map((r, i) => i < Component.ZONE_SESSION_RUNS ? this.zoneSlimRun(r)
+    // A saved run is kept by its headline alone (STORE-2): its save holds the results, and they come back from it.
+    const savedIds = new Set((s.zoneSaves || []).map(x => x.fromRun).filter(Boolean));
+    const log = (s.zoneRunLog || []).map((r, i) => r.savedRef || savedIds.has(r.id) ? { ...r, candidates: [], derived: null, players: null, savedRef: true }
+      : i < Component.ZONE_SESSION_RUNS ? this.zoneSlimRun(r)
       : { ...r, candidates: [], derived: null, players: null, trimmed: true });
-    const snap = { at: Date.now(), party: s.zoneParty || [], base: s.zoneBase || null,
+    const party = s.zoneParty || [], sameBase = s.zoneBase && JSON.stringify(s.zoneBase) === JSON.stringify(party);
+    const snap = { at: Date.now(), party, base: sameBase ? null : s.zoneBase || null,
       active: s.zoneActive || null, format: s.zoneFormat || null,
       cands: s.zoneCands || [], queue: (s.zoneQueue || []).map(q => ({ ...q, status: q.status === "done" ? "done" : "waiting", done: 0 })), queueInto: s.zoneQueueInto || "", tasks: s.zoneTasks || {}, runLog: log, baseline: s.zoneBaseline || null };
-    const put = payload => localStorage.setItem(Component.ZONE_SESSION_KEY, JSON.stringify(payload));
-    try { put(snap); }
-    catch { try { put({ ...snap, runLog: log.slice(0, 1).map(r => ({ ...r, derived: null })), queue: snap.queue.map(q => ({ ...q, derived: null })) }); }
-      catch { try { put({ ...snap, runLog: [] }); } catch (e) { console.warn("zone session not stored:", e?.message || e); } } }
+    const put = async payload => localStorage.setItem(Component.ZONE_SESSION_KEY, await m.packText(JSON.stringify(payload)));
+    (async () => {
+      try { await put(snap); }
+      catch { try { await put({ ...snap, runLog: log.slice(0, 1).map(r => ({ ...r, derived: null })), queue: snap.queue.map(q => ({ ...q, derived: null })) }); }
+        catch { try { await put({ ...snap, runLog: [] }); } catch (e) { console.warn("zone session not stored:", e?.message || e); } } }
+    })();
   }
   componentDidUpdate() { this.queueZoneSession(); }
   componentWillUnmount() {
@@ -3344,7 +3361,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=0e38c178f2b3").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=58319050963c").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3468,9 +3485,30 @@ class Component extends DCLogic {
   // ——— LOAD-3: saved runs and the compare view ———
   static ZONE_SAVE_KEY = "gts.zone.saves.v1";
 
+  // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
+  // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
+  zoneStore() {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=58319050963c").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+      // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
+      const run = this.zoneSlimRun(x);
+      return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
+    })));
+  }
   loadZoneSaves() {
-    try { const raw = localStorage.getItem(Component.ZONE_SAVE_KEY);
-      if (raw) this.setState({ zoneSaves: JSON.parse(raw) || [] }); } catch {}
+    this.zoneStore().then(store => store.load()).then(list => {
+      const early = this.state.zoneSaves || [], ids = new Set(early.map(x => x.id));
+      const all = [...early, ...list.filter(x => !ids.has(x.id))];
+      this._zoneSavesOk = list; this._zoneSavesLoaded = true;
+      this.setState({ zoneSaves: all, zoneRunLog: this.zoneRunsFromSaves(this.state.zoneRunLog, all) });
+      if (early.length) this.writeZoneSaves(all);
+    }).catch(e => { this._zoneSavesLoaded = true; console.warn("saved runs not read:", e?.message || e); });
+  }
+  // A run of this session that is saved is kept in the session snapshot as its headline alone (STORE-2); its results
+  // come back from its save.
+  zoneRunsFromSaves(log, saves) {
+    if (!(log || []).some(r => r.savedRef)) return log;
+    return log.map(r => { if (!r.savedRef) return r; const sv = (saves || []).find(x => x.fromRun === r.id);
+      return sv ? { ...r, candidates: sv.candidates || [], derived: sv.derived || null, players: sv.players || null, savedRef: false } : r; });
   }
   // ZONE-67: what a STORED run does not need. `encounterSeconds` and `encounterCasts` are capture-comparison
   // diagnostics kept for reading the kernel against recorded play -- nothing on this page touches them -- and on
@@ -3487,11 +3525,16 @@ class Component extends DCLogic {
     }) };
   }
   // 2026-12-07 (operator): a run that does not fit in storage says so, as an optimizer answer does, and is not shown as saved.
+  // The list shows at once; it is stored in the background, in order. When the browser refuses it, the list goes back to
+  // the last one that was stored and the message says why.
   writeZoneSaves(list) {
-    try { localStorage.setItem(Component.ZONE_SAVE_KEY, JSON.stringify(list.map(x => this.zoneSlimRun(x)))); }
-    catch { this.setState({ zoneSaveError: Component.t("Could not save: this browser's storage is full. Delete a saved result or a saved run first.") }); return false; }
-    this.setState({ zoneSaves: list, zoneSaveError: "" });
-    return true;
+    this.setState({ zoneSaves: list });
+    if (!this._zoneSavesLoaded) return;   // loadZoneSaves stores it with what was already kept
+    this.zoneStore().then(store => store.write(list)).then(ok => {
+      if (ok) { this._zoneSavesOk = list; if (this.state.zoneSaveError) this.setState({ zoneSaveError: "" }); return; }
+      if (this.state.zoneSaves === list) this.setState({ zoneSaves: this._zoneSavesOk || [] });
+      this.setState({ zoneSaveError: Component.t("Could not save: this browser's storage is full. Delete a saved result or a saved run first.") });
+    });
   }
   saveZoneRun() {
     const s = this.state, R = s.zoneResult;
