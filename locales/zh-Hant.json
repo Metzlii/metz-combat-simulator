@@ -2329,6 +2329,7 @@
  "Finds the upgrades that give you the most for your coin budget: enhancing an item higher, a better item for a slot, refining, ability levels, house rooms and shrines.\nChoose whose upgrades to look at, the zone and tier, your budget, which slots and levels to test, and the Top Item Count.\nEach round cuts the weakest options and tests the rest harder, then the best few are tried together.\nEvery row shows its gain per coin and the full plan for getting there.": "找出在你的金幣預算內回報最高的升級：提高物品強化等級、給欄位換更好的物品、精煉、技能等級、房屋房間和神殿。\n選擇看誰的升級、區域和難度、預算、要測試的欄位和等級，以及最佳升級數。\n每一輪淘汰最弱的選項，對剩下的測得更充分，最後把最好的幾個組合起來測試。\n每一列都顯示每金幣收益以及實現它的完整方案。",
  "Finished runs stay here for three days. Click one to open it. Tags show which run is the baseline and which runs are measured against it. Save keeps a run forever, ✎ renames it and ✕ deletes it.": "跑完的模擬會在這裡保留三天。點擊即可打開。標籤會標出哪個是基準、哪些是對照它測量的。儲存會永久保留，✎ 重新命名，✕ 刪除。",
  "Finished since you last looked": "上次查看後新完成",
+ "Finisher": "終結",
  "Fire Amplify": "火系增幅",
  "Fire Resistance": "火系抗性",
  "Fire resistance": "火焰抗性",

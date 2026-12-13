@@ -2327,6 +2327,7 @@
  "Finds the upgrades that give you the most for your coin budget: enhancing an item higher, a better item for a slot, refining, ability levels, house rooms and shrines.\nChoose whose upgrades to look at, the zone and tier, your budget, which slots and levels to test, and the Top Item Count.\nEach round cuts the weakest options and tests the rest harder, then the best few are tried together.\nEvery row shows its gain per coin and the full plan for getting there.": "コイン予算に対していちばん効果の大きいアップグレードを探します：アイテムの強化値上げ、スロットにより良いアイテム、精錬、アビリティレベル、ハウスの部屋、祠。\n誰のアップグレードを見るか、ゾーンとティア、予算、試すスロットとレベル、上位アップグレード数を選びます。\n各ラウンドで弱い候補を落として残りをより念入りに試し、最後に上位のいくつかを組み合わせて試します。\n各行にコインあたりの効果と、そこに至る完全なプランが表示されます。",
  "Finished runs stay here for three days. Click one to open it. Tags show which run is the baseline and which runs are measured against it. Save keeps a run forever, ✎ renames it and ✕ deletes it.": "終わった実行はここに3日間残ります。クリックすると開きます。タグでどれが基準で、どれがそれと比べたものかがわかります。保存でずっと残し、✎ で名前を変え、✕ で削除します。",
  "Finished since you last looked": "前回見てから完了したもの",
+ "Finisher": "フィニッシャー",
  "Fire Amplify": "火増幅",
  "Fire Resistance": "火耐性",
  "Fire resistance": "火耐性",

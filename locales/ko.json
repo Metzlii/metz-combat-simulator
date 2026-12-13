@@ -2327,6 +2327,7 @@
  "Finds the upgrades that give you the most for your coin budget: enhancing an item higher, a better item for a slot, refining, ability levels, house rooms and shrines.\nChoose whose upgrades to look at, the zone and tier, your budget, which slots and levels to test, and the Top Item Count.\nEach round cuts the weakest options and tests the rest harder, then the best few are tried together.\nEvery row shows its gain per coin and the full plan for getting there.": "코인 예산 대비 가장 효과가 큰 업그레이드를 찾습니다: 아이템 강화 수치 올리기, 슬롯에 더 좋은 아이템, 정제, 스킬 레벨, 하우스 방, 신전.\n누구의 업그레이드를 볼지, 구역과 티어, 예산, 시험할 슬롯과 레벨, 상위 업그레이드 수를 고르세요.\n매 라운드 약한 후보를 떨어뜨리고 나머지를 더 꼼꼼히 시험한 뒤, 상위 몇 개를 함께 시험합니다.\n각 행에는 코인당 이득과 거기까지 가는 전체 계획이 나옵니다.",
  "Finished runs stay here for three days. Click one to open it. Tags show which run is the baseline and which runs are measured against it. Save keeps a run forever, ✎ renames it and ✕ deletes it.": "끝난 실행은 여기 3일 동안 남습니다. 클릭하면 열립니다. 태그로 어느 실행이 기준이고 어느 실행이 그것과 비교된 건지 알 수 있습니다. 저장하면 계속 남고, ✎ 는 이름을 바꾸고, ✕ 는 삭제합니다.",
  "Finished since you last looked": "마지막으로 본 뒤 완료된 것",
+ "Finisher": "마무리",
  "Fire Amplify": "불 속성 증폭",
  "Fire Resistance": "불 속성 저항",
  "Fire resistance": "화염 저항",

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=adb3038ebca1"></script>
+<script src="./support.js?v=a4b05234ee0a"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=adb3038ebca1">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=a4b05234ee0a">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=adb3038ebca1">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=adb3038ebca1"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=a4b05234ee0a">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=a4b05234ee0a"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -278,7 +278,7 @@
             <sc-for list="{{ zone.q.items }}" as="q" hint-placeholder-count="2">
               <div draggable="{{ q.canDrag }}" title="{{ q.dragTip }}" onDragStart="{{ q.dragStart }}" onDragOver="{{ q.dragOver }}" onDrop="{{ q.drop }}" onDragEnd="{{ q.dragEnd }}" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 8px;border-radius:var(--radius-sm);background:var(--color-bg);{{ q.rowStyle }}">
                 <sc-if value="{{ q.editing }}" hint-placeholder-val="{{ false }}">
-                  <input class="input" id="{{ q.nameId }}" style="min-height:25px;padding:1px 6px;font-size:13px;flex:1 1 190px;min-width:0;box-sizing:border-box" maxlength="80" title="Name this entry. Leave it empty for the automatic name. Enter keeps it, Esc cancels." placeholder="{{ q.autoLabel }}" onInput="{{ q.nameInput }}" onKeyDown="{{ q.nameKey }}" onBlur="{{ q.nameCommit }}">
+                  <input class="input" id="{{ q.nameId }}" style="min-height:25px;padding:1px 6px;font-size:13px;flex:1 1 190px;min-width:0;box-sizing:border-box" maxlength="200" title="Name this entry. Leave it empty for the automatic name. Enter keeps it, Esc cancels." placeholder="{{ q.autoLabel }}" onInput="{{ q.nameInput }}" onKeyDown="{{ q.nameKey }}" onBlur="{{ q.nameCommit }}">
                 </sc-if>
                 <sc-if value="{{ q.notEditing }}" hint-placeholder-val="{{ true }}">
                   <button class="btn btn-ghost" style="display:flex;flex-direction:column;align-items:flex-start;flex:1 1 190px;min-width:0;padding:0;border-color:transparent;text-align:left" title="Show every change in this party" onClick="{{ q.toggle }}">
@@ -1034,7 +1034,7 @@
         <sc-for list="{{ zone.runs }}" as="r" hint-placeholder-count="3">
           <div style="display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;padding-right:6px;border:1px solid var(--color-divider);border-radius:var(--radius-sm);flex:none;{{ r.style }}">
             <sc-if value="{{ r.editing }}" hint-placeholder-val="{{ false }}">
-              <input class="input" id="{{ r.nameId }}" style="min-height:27px;margin:2px 4px;padding:1px 6px;font-size:13.5px;min-width:0;box-sizing:border-box;flex:1 1 220px" maxlength="80" title="Name this saved run. Enter keeps it, Esc cancels." placeholder="{{ r.autoLabel }}" value="{{ r.nameDraft }}" onInput="{{ r.nameInput }}" onKeyDown="{{ r.nameKey }}" onBlur="{{ r.nameCommit }}">
+              <input class="input" id="{{ r.nameId }}" style="min-height:27px;margin:2px 4px;padding:1px 6px;font-size:13.5px;min-width:0;box-sizing:border-box;flex:1 1 220px" maxlength="200" title="Name this saved run. Enter keeps it, Esc cancels." placeholder="{{ r.autoLabel }}" value="{{ r.nameDraft }}" onInput="{{ r.nameInput }}" onKeyDown="{{ r.nameKey }}" onBlur="{{ r.nameCommit }}">
             </sc-if>
             <sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ false }}">
               <button class="btn btn-ghost" style="padding:0 0 0 8px;border-color:transparent;font-size:13px;flex:none" title="Show every change in this party" onClick="{{ r.toggle }}">{{ r.caret }}</button>
@@ -1816,7 +1816,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=adb3038ebca1").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=a4b05234ee0a").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1860,7 +1860,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=adb3038ebca1").then(async m => {
+    import("./zone-web/zoneStore.js?v=a4b05234ee0a").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -2390,7 +2390,7 @@ class Component extends DCLogic {
   zoneRenameItem(id, text) {
     const Q = this.state.zoneQueue || [], x = Q.find(q => q.id === id);
     if (!x) return this.setState({ zoneQueueEdit: null });
-    const auto = this.zoneItemLabel({ ...x, name: null }, Q), name = String(text || "").trim().slice(0, 80);
+    const auto = this.zoneItemLabel({ ...x, name: null }, Q), name = String(text || "").trim().slice(0, 200);
     this.setState(st => ({ zoneQueueEdit: null, zoneQueue: (st.zoneQueue || []).map(q => (q.id === id ? { ...q, name: name && name !== auto ? name : null } : q)) }));
   }
   // The baseline the "into" picker names, if it is still in the queue (a search is never a baseline).
@@ -3368,7 +3368,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=adb3038ebca1").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=a4b05234ee0a").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3495,7 +3495,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=adb3038ebca1").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=a4b05234ee0a").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -4113,7 +4113,7 @@ class Component extends DCLogic {
   // A row's new name: a saved run's goes on its save; an unsaved run's on its log entry (empty = the automatic name).
   renameZoneRun(e, text) {
     if (e.saveId) return this.renameZoneSave(e.saveId, text);
-    const name = String(text || "").trim().slice(0, 80);
+    const name = String(text || "").trim().slice(0, 200);
     this.setState(st => ({ zoneRunLog: (st.zoneRunLog || []).map(r => { if (r.id !== e.id) return r;
       const { name: _was, ...rest } = r; return name && name !== Component.runTitle(r.title || r.label) ? { ...rest, name } : rest; }) }));
   }
@@ -5149,6 +5149,8 @@ class Component extends DCLogic {
       if (k === "/echo") return Component.t("Echo");
       if (k === "/overkill") return Component.t("Overkill");
       if (k === "/smite") return Component.t("Smite");
+      // Finisher (the Taurus Slasher, test server 2026-12-13): what it added to each hit on an enemy below half its HP.
+      if (k === "/finisher") return Component.t("Finisher");
       if (k === "/hp_regen") return Component.t("HP regen");
       if (k === "/mp_regen") return Component.t("Mana regen");
       if (k === "/mana_leech") return Component.t("Mana leech");
