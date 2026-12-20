@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="a4b05234ee0a"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="25d8eca1c2b9"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=a4b05234ee0a"></script>
+<script src="./support.js?v=25d8eca1c2b9"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=a4b05234ee0a">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=25d8eca1c2b9">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=a4b05234ee0a">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=a4b05234ee0a"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=25d8eca1c2b9">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=25d8eca1c2b9"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -335,6 +335,9 @@
                       </div>
                     </sc-if>
                     <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this entry" onClick="{{ q.rename }}">✎</button>
+                    <sc-if value="{{ q.canPause }}" hint-placeholder-val="{{ false }}">
+                      <button class="btn btn-ghost" style="padding:0 7px;font-size:12.5px;flex:none" title="{{ q.pauseTip }}" onClick="{{ q.pause }}">Pause</button>
+                    </sc-if>
                     <span style="font-size:12.5px;white-space:nowrap;{{ q.statusStyle }}" title="{{ q.statusTip }}">{{ q.status }}</span>
                     <span style="width:24px;flex:none;display:inline-flex;justify-content:center">
                     <sc-if value="{{ q.canRemove }}" hint-placeholder-val="{{ true }}">
@@ -466,6 +469,10 @@
             <sc-if value="{{ res.canExportCsv }}" hint-placeholder-val="{{ false }}">
               <button class="btn btn-ghost" style="padding:3px 12px;font-size:13px" title="One file: the ranked table and every curve point, for a spreadsheet or to send to someone" onClick="{{ res.exportCsv }}">Export CSV</button>
             </sc-if>
+            <sc-if value="{{ res.reprice.on }}" hint-placeholder-val="{{ false }}">
+              <label data-reprice-sim style="display:inline-flex;gap:6px;align-items:center;font-size:12.5px" title="Off: only the runs this answer already has are used, and an upgrade that would need more is marked. On: those runs are simulated too, reusing everything already run."><input type="checkbox" id="reprice-sim" checked="{{ res.reprice.sim }}" onChange="{{ res.reprice.toggleSim }}"><span class="text-muted">Simulate what the new prices bring in</span></label>
+              <button class="btn btn-secondary" data-reprice style="padding:3px 12px;font-size:13px" title="{{ res.reprice.tip }}" onClick="{{ res.reprice.go }}">Reprice</button>
+            </sc-if>
             <button class="btn btn-ghost" style="padding:3px 12px;font-size:13px" title="Go to this tool on the Optimize tab, to change the search or run it again" onClick="{{ res.goTool }}">Open the tool</button>
           </span>
         </div>
@@ -476,6 +483,12 @@
         </sc-if>
         <sc-if value="{{ ans.hasSaveError }}" hint-placeholder-val="{{ false }}">
           <span style="font-size:12px;color:var(--color-accent-2-300);text-wrap:pretty">{{ ans.saveError }}</span>
+        </sc-if>
+        <sc-if value="{{ res.reprice.hasNote }}" hint-placeholder-val="{{ false }}">
+          <span data-reprice-note style="font-size:12.5px;color:var(--color-accent-300);text-wrap:pretty">{{ res.reprice.note }}</span>
+        </sc-if>
+        <sc-if value="{{ res.reprice.gone }}" hint-placeholder-val="{{ false }}">
+          <span class="text-muted" style="font-size:12px;text-wrap:pretty">This answer's runs are no longer kept in this browser, so it cannot be repriced. Run the search again for current prices.</span>
         </sc-if>
           <div style="display:flex;flex-direction:column;gap:var(--space-3)">
             <sc-if value="{{ res.isLoadouts }}" hint-placeholder-val="{{ false }}">
@@ -1112,6 +1125,12 @@
               <div style="display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 9px;align-items:center;font-size:13px">
                 <span class="text-muted" style="font-size:12.5px">Ability levels</span>
                 <input class="input" type="number" min="0" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.abilityLevels }}" onChange="{{ up.setAbilityLevels }}">
+                <span class="text-muted" style="font-size:12.5px" title="Splits the ability levels into equal steps and tests each one. 20 levels in 4 steps tests +5, +10, +15 and +20; 1 step tests +20 alone.">Ability steps</span>
+                <input class="input" type="number" min="1" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.abilitySteps }}" onChange="{{ up.setAbilitySteps }}">
+                <span class="text-muted" style="grid-column:1 / -1;font-size:12px;font-variant-numeric:tabular-nums;text-wrap:pretty">{{ up.abilityStepsNote }}</span>
+                <sc-if value="{{ up.abilityStepsWarn }}" hint-placeholder-val="{{ false }}">
+                  <span style="grid-column:1 / -1;font-size:12px;color:var(--color-accent-2-300);text-wrap:pretty">{{ up.abilityStepsWarn }}</span>
+                </sc-if>
                 <span class="text-muted" style="font-size:12.5px" title="How many single upgrades the search narrows down to and measures longest; every cut is compared with the last of them">Top Item Count</span>
                 <input class="input" type="number" min="1" max="10" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.finalists }}" onChange="{{ up.setFinalists }}">
                 <span class="text-muted" style="font-size:12.5px" title="How many of the best single upgrades are tried together: every set of them you could hold at once within the coin budget, each measured on one long run (2000 h, 5 seeds). 0 turns it off">Item Combinations Count</span>
@@ -1988,6 +2007,18 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-20</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.123</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Pause and resume.</b> Every queue entry that's running has a <b>Pause</b> button. It stops just that entry, keeps what it had simulated, and puts it back in line marked "paused" with how far it got. You can move other entries ahead of it, and Start picks it up where it left off. Stop does the same for everything at once. Kept progress survives closing the browser.</li>
+                <li><b>Reprice an Upgrades answer.</b> A finished Upgrades answer on Results has a <b>Reprice</b> button. It works the answer out again at current prices (costs, profit and the ranking) without simulating anything. Tick <b>Simulate what the new prices bring in</b> to also run whatever the new prices add, reusing every run the answer already has. Works on answers made from this version on, while their runs are still kept in your browser (the newest few).</li>
+                <li><b>Ability steps</b> in the Upgrades options. Splits your Ability levels into equal steps and tests each one: 20 levels in 4 steps tests +5, +10, +15 and +20. It tells you how many upgrades that adds when the count gets large.</li>
+                <li>An Optimize search now shows on Results while it runs, at the top of its tool's list, with the ranking filling in as it goes.</li>
+                <li>Queue this party can now go <b>against a finished run</b>. The dropdown next to the button lists your finished runs; pick one and the new party runs on that run's zones with the same seed, and is shown against it.</li>
+                <li>Guide: the run list step now explains <b>Use as Baseline</b>, and the queue steps cover Pause, finished runs in the dropdown and Reprice.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-13</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.122</b></div>
@@ -3209,7 +3240,7 @@ class Component extends DCLogic {
     trigForm: {}, trigRunning: false, trigRows: [], trigSteps: [], trigHead: null, trigDone: null, trigError: "",
     skillForm: {}, skillMetric: "xp", skillPerOpen: false, skillRunning: false, skillRows: [], skillHead: null, skillDone: null, skillError: "",
     foodForm: {}, foodRunning: false, foodRows: [], foodHead: null, foodDone: null, foodError: "",
-    upRunning: false, upRows: [], upHead: null, upDone: null, upError: "" };
+    upRunning: false, upRows: [], upHead: null, upDone: null, upKept: null, upError: "" };
   /**
    * Translate one string a view model built.
    *
@@ -3950,7 +3981,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=a4b05234ee0a");
+      const i18n = await import("./i18n.js?v=25d8eca1c2b9");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -3975,7 +4006,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=a4b05234ee0a");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=25d8eca1c2b9");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4008,7 +4039,7 @@ class Component extends DCLogic {
     // The board the operator reaches for first; any served zoneLimits().upgrades value replaces it.
     zone: "/actions/combat/pirate_cove", tier: 2, market: false,
     // 2026-10-02 (operator): 3 seeds and no time limit -- the settings size the search. 1500 h since 2026-10-05.
-    budgetMinutes: "", hours: 1500, seeds: 3, steps: 1, abilityLevels: 5, finalists: 5, comboPool: 5,
+    budgetMinutes: "", hours: 1500, seeds: 3, steps: 1, abilityLevels: 5, abilitySteps: 1, finalists: 5, comboPool: 5,
     includePouch: false, includeCharms: false, bookPremium: 0.2,
     // The operator's baseline. zoneLimits().upgrades carries the served version and replaces every field here.
     enhancer: { level: 145, tool: { hrid: "/items/celestial_enhancer", level: 18 }, tea: "ultra", blessed: true, champion: true, pouchLevel: 14, observatory: 8,
@@ -4127,7 +4158,8 @@ class Component extends DCLogic {
   // Clear results (operator, 2026-09-19): drop one tool's answer, so a stale or failed search does not sit on the
   // page until it expires. The storage write that follows keeps the other tools' answers.
   static OPT_CLEAR = {
-    upgrades: { upRows: [], upHead: null, upDone: null, upError: "" },
+    // `upKept` (RESUME-1): the id this answer's runs are kept under, and -- for a repriced answer -- what it came from.
+    upgrades: { upRows: [], upHead: null, upDone: null, upKept: null, upError: "" },
     triggers: { trigRows: [], trigSteps: [], trigHead: null, trigDone: null, trigError: "" },
     skills: { skillRows: [], skillHead: null, skillDone: null, skillError: "" },
     food: { foodRows: [], foodHead: null, foodDone: null, foodError: "" },
@@ -4147,7 +4179,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=a4b05234ee0a").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=25d8eca1c2b9").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -4357,6 +4389,8 @@ class Component extends DCLogic {
     const s = this.state;
     const done = mode === "upgrades" ? s.upDone : mode === "triggers" ? s.trigDone : mode === "food" ? s.foodDone : mode === "loadouts" ? s.ldDone : mode === "talWeights" ? s.devDone : s.skillDone;
     if (!done) return;
+    // RESUME-1: a search paused or stopped part way, still in the queue to be picked up, is not an answer yet.
+    if (done.stopped && this._pausedRuns?.[mode] && (s.queueDock?.runsIds || []).includes(this._pausedRuns[mode])) return;
     const rows = mode === "upgrades" ? (s.upRows || []) : mode === "triggers" ? (s.trigSteps || []) : mode === "food" ? (s.foodRows || []) : mode === "talWeights" ? (s.devRows || []) : (s.skillRows || []);
     const hasAnswer = rows.length || (done.ranked || []).length || (done.changes || []).length || (done.curves || []).length;
     if (!hasAnswer) return;
@@ -4387,7 +4421,7 @@ class Component extends DCLogic {
     // A stat weighting opened again is offered to Talisman Crafting too.
     if (sv?.mode === "talWeights" && sv.data?.devDone?.ranked?.length) this.saveWeighting(sv.data.devDone);
   }
-  deleteOptSave(id) { this.writeOptSaves((this.state.optSaves || []).filter(x => x.id !== id)); }
+  deleteOptSave(id) { this.writeOptSaves((this.state.optSaves || []).filter(x => x.id !== id)); this.pruneRuns(); }
   // ZONE-84: an answer as a file. It leaves this browser, which is the point -- a spreadsheet, a teammate, or
   // simply somewhere that is not a storage quota. The module is loaded on demand: nobody who never presses these
   // pays for it.
@@ -4396,7 +4430,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=a4b05234ee0a");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=25d8eca1c2b9");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -4417,7 +4451,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=a4b05234ee0a");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=25d8eca1c2b9");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4477,15 +4511,15 @@ class Component extends DCLogic {
     { id: "derived", tab: "setup", open: ["party","derived"], title: "Derived stats", body: "Below the party you'll find every stat the selected player uses in combat (hit chance, damage, attack speed, mana and so on), worked out from the loadouts, with a breakdown of where each number comes from. Want to see what a little more of a stat would do? Put it in the Offset column: 1 on Critical rate takes 25% to 26%, and it applies to every run and every optimizer." },
     { id: "share", tab: "setup", title: "Share a setup", body: "Copy setup and Save setup package up your whole party exactly as it is, including edits, offsets and loadout picks. Whoever you send it to can paste it into Character exports or load the file with Open a file…, and they'll see your changes marked just like you do. Their own queue, prices and results aren't touched." },
     { id: "pricing", tab: "setup", place: "above", title: "Pricing, buffs and advanced", body: "Pricing controls how loot, keys and capes are valued. Community buffs is where you set the community XP and drop buffs that are active in game. Advanced has the seed (starting point for RNG), wave transition delay and number of workers, and most people never need to touch it." },
-    { id: "queue-add", tab: "setup", open: ["queue"], fixed: true, title: "Queue this party", body: "Want to compare setups? Queue them up.\nQueue this party, at the top of the Queue panel, queues the party as it is right now with your selected zones. On the Optimize tab, that same button queues whichever search you have open, using the party configuration on the Setup tab.\nMake changes you want to compare in the loadout editor and press queue again. Use the dropdown next to the button to put the new one under the first.\nThe first becomes the baseline. The new one gets named after what you changed, and its results are shown against the baseline's.\nNothing starts until you tell it to, which is the next step." },
-    { id: "dock", tab: "setup", open: ["queue"], fixed: true, title: "The Queue panel", body: "This panel follows you to every tab, and it's where you start and stop everything. The gold button runs everything that's waiting. If nothing is queued, it just simulates your party as it is on Setup, on the zones you picked. That's the fastest way to get a first result. While things are running you can watch the progress here, and Stop puts anything unfinished back in line." },
+    { id: "queue-add", tab: "setup", open: ["queue"], fixed: true, title: "Queue this party", body: "Want to compare setups? Queue them up.\nQueue this party, at the top of the Queue panel, queues the party as it is right now with your selected zones. On the Optimize tab, that same button queues whichever search you have open, using the party configuration on the Setup tab.\nMake changes you want to compare in the loadout editor and press queue again. Use the dropdown next to the button to put the new one under the first.\nThe first becomes the baseline. The new one gets named after what you changed, and its results are shown against the baseline's.\nThe dropdown also lists runs you've already finished. Pick one and the new party runs on that run's zones with the same seed, so you can compare against a result you already have.\nNothing starts until you tell it to, which is the next step." },
+    { id: "dock", tab: "setup", open: ["queue"], fixed: true, title: "The Queue panel", body: "This panel follows you to every tab, and it's where you start and stop everything. The gold button runs everything that's waiting. If nothing is queued, it just simulates your party as it is on Setup, on the zones you picked. That's the fastest way to get a first result. While things are running you can watch the progress here.\nPause on an entry stops just that one, and Stop stops everything. Either way nothing is lost: what was already simulated is kept, even if you close the browser, and Start picks it up where it left off. A paused entry goes back in line, so you can move shorter ones ahead of it first." },
     { id: "queue-manage", tab: "setup", open: ["queue"], fixed: true, title: "Working the queue", body: "Click an entry to see everything that changed in it.\n✎ renames it.\n↑ and ↓ (or dragging) change the order.\nDropping one entry onto another, or using its Move menu, puts it under that one as its baseline.\n✕ removes an entry, and Clear empties everything still waiting.\nYou can fold the panel with its Queue button and resize it from the top and left edges." },
-    { id: "results", tab: "results", title: "Results", body: "Everything that finishes shows up on this tab. A dot on the tab means there's something new. The bar at the top splits results by type: Simulations first, then one for each Optimize tool, each with a count." },
-    { id: "results-runs", tab: "results", place: "below", fallback: "content", title: "The run list", body: "Finished runs stay here for three days. Click one to open it. Tags show which run is the baseline and which runs are measured against it. Save keeps a run forever, ✎ renames it and ✕ deletes it." },
+    { id: "results", tab: "results", title: "Results", body: "Everything that finishes shows up on this tab. An Optimize search shows up as soon as it starts, at the top of its tool's list, with its ranking filling in as it runs. A dot on the tab means there's something new. The bar at the top splits results by type: Simulations first, then one for each Optimize tool, each with a count." },
+    { id: "results-runs", tab: "results", place: "below", fallback: "content", title: "The run list", body: "Finished runs stay here for three days. Click one to open it. Tags show which run is the baseline and which runs are measured against it. Save keeps a run forever, ✎ renames it and ✕ deletes it.\nUse as Baseline puts that run's party, zones and settings back on Setup, with the same seed. Change one thing, run it again, and the new run is measured against the old one." },
     { id: "results-read", tab: "results", anchor: "content", title: "Reading a run", body: "Each run starts with its speed (run time for a dungeon, EPH for a planet) plus XP and profit per hour.\nDungeon runs also get a Dungeon card with clears per day, fail rate, and the fastest and slowest clears.\nThe Party table lines up everyone's damage dealt, damage taken, healing and deaths. Click a player to see their abilities and what hit them.\nFurther down, each player's card has their loot, consumables, casts and mana.\nEvery section can be folded, and it stays the way you leave it." },
     { id: "compare", tab: "compare", anchor: "content", title: "Compare", body: "Put two runs side by side and go through them stat by stat, per player or by damage source. Use it for a baseline against a change you queued under it, or a saved run against today's." },
     { id: "optimize", tab: "optimize", mode: "upgrades", title: "Optimize: how a search runs", body: "There are five tools that search for improvements; pick one from the bar at the top.\nFill in its settings, then press the main button to start right away, or Queue to have it wait its turn.\nIf you queue it under a baseline, it uses that baseline's party instead of whatever is on Setup.\nOnly one search runs at a time. You can follow it in the Queue panel.\nThe result shows up on Results under the tool's name, where you can save or rename it." },
-    { id: "optimize-upgrades", tab: "optimize", mode: "upgrades", anchor: "content", title: "Optimize: Upgrades", body: "Finds the upgrades that give you the most for your coin budget: enhancing an item higher, a better item for a slot, refining, ability levels, house rooms and shrines.\nChoose whose upgrades to look at, the zone and tier, your budget, which slots and levels to test, and the Top Item Count.\nEach round cuts the weakest options and tests the rest harder, then the best few are tried together.\nEvery row shows its gain per coin and the full plan for getting there." },
+    { id: "optimize-upgrades", tab: "optimize", mode: "upgrades", anchor: "content", title: "Optimize: Upgrades", body: "Finds the upgrades that give you the most for your coin budget: enhancing an item higher, a better item for a slot, refining, ability levels, house rooms and shrines.\nChoose whose upgrades to look at, the zone and tier, your budget, which slots and levels to test, and the Top Item Count.\nEach round cuts the weakest options and tests the rest harder, then the best few are tried together.\nEvery row shows its gain per coin and the full plan for getting there.\nPrices moved since you ran it? Reprice, on the finished answer on Results, works it out again at current prices without simulating anything. Tick the box next to it to also simulate whatever the new prices bring in." },
     { id: "optimize-triggers", tab: "optimize", mode: "triggers", anchor: "content", title: "Optimize: Trigger values", body: "Tunes your party's triggers: the enemy-HP triggers on abilities, or the HP and MP thresholds on food (choose under What to tune).\nIt starts by working out which triggers matter most.\nThen it tries new values one at a time and only keeps one if it beats the current value, judged on XP / h by default.\nApply to Setup copies the winners into your party on Setup." },
     { id: "optimize-skills", tab: "optimize", mode: "skills", anchor: "content", title: "Optimize: Skill levelling", body: "Shows what each charm would get you over time. Tick the skills you want to compare, pick a charm for each, and set how many days ahead to look.\nEach charm's gain is drawn as a curve over those days (as run time, XP / h or Profit / day), counting every level you'd pick up along the way, so the charm worth wearing stands out.\nIt keeps simulating until every point is accurate enough." },
     { id: "optimize-food", tab: "optimize", mode: "food", anchor: "content", title: "Optimize: Food & drinks", body: "Pick a goal.\nCheapest mana finds the cheapest gummy and yogurt setup that never leaves you without mana for a cast.\nSurvival tunes your healing food's triggers for the fastest clears.\nBest swap tries adding, swapping or removing one food or drink at a time and ranks the results.\nAnything on the Never test list gets left out." },
@@ -4762,6 +4796,8 @@ class Component extends DCLogic {
       // A cap only (2026-10-02): blank or 0 sends none, and the rounds are sized by the seeds and the candidates.
       budgetMinutes: this.upCap() || null, hours: num("hours", 1500), seeds: num("seeds", 3),
       steps: num("steps", 1), abilityLevels: String(this.upVal("abilityLevels") ?? "").trim() === "" ? 5 : num("abilityLevels", 5), finalists: num("finalists", 5),
+      // ABIL-1: the ability levels are tested in this many equal steps (1: the top level alone).
+      abilitySteps: Math.max(1, Math.floor(num("abilitySteps", 1)) || 1),
       comboPool: String(this.upVal("comboPool") ?? "").trim() === "" ? 5 : Math.max(0, Math.min(10, Math.floor(num("comboPool", 5)))),
       bookPremium: num("bookPremium", 0.2),
       // 2026-09-25: the coin budget (blank: none), the gear slots (null: all), the rooms with their cap, refining.
@@ -5059,14 +5095,16 @@ class Component extends DCLogic {
     // `extra`: what the caller pins on the request -- the Survival goal's healing-food walk judged on run time.
     // `q` (QUEUE-7): a queued search -- the request as it was frozen, its lane priority, and the queue's stop handle.
     const body = q ? q.body : { ...this.modeBody(mode), ...(extra || {}) };
+    this._runBody = { ...(this._runBody || {}), [mode]: body };
     this._optParty = { ...(this._optParty || {}), [mode]: q ? body.players : null };
     this._upT0 = Date.now();
     clearInterval(this._upTick);
     this._upTick = setInterval(() => this.forceUpdate(), 1000);
     this.setState({ [K.running]: true, [K.error]: "", [K.rows]: [], [K.head]: null, [K.done]: null,
       ...(K.extra ? { [K.extra]: [] } : {}), ...this.resOnStart(mode, q) });
-    const finish = patch => { clearInterval(this._upTick); this._upTick = null; this.setState(st => { const nx = { ...st, ...patch }, got = !!(nx[K.error] || nx[K.head] || (nx[K.rows] || []).length || (K.extra && (nx[K.extra] || []).length));
-      return { [K.running]: false, ...patch, ...this.resFinishPatch(st, mode, got) }; }); this.keepFinished(mode); };
+    const finish = (patch, keep = true) => { clearInterval(this._upTick); this._upTick = null; this.setState(st => { const nx = { ...st, ...patch }, got = !!(nx[K.error] || nx[K.head] || (nx[K.rows] || []).length || (K.extra && (nx[K.extra] || []).length));
+      return { [K.running]: false, ...patch, ...this.resFinishPatch(st, mode, got) }; }); this._pausedRuns = { ...(this._pausedRuns || {}), [mode]: keep ? null : q?.runs || null };
+      if (keep) this.keepFinished(mode); };
     const fail = e => { const msg = `${e?.message || e}`.replace(/^\d{3}\s*\{.*?"error"\s*:\s*"([^"]*)".*\}$/, "$1").replace(/^\d{3}\s*/, ""); finish({ [K.error]: msg }); return { error: msg }; };
     if (!streamed) { try { finish({ [K.done]: await one(body) }); return { stopped: false }; } catch (e) { return fail(e); } }
     const handlers = {
@@ -5081,10 +5119,13 @@ class Component extends DCLogic {
     // A trigger decision is the line the operator reads: one per (pass, trigger), kept in order.
     if (mode === "triggers") handlers.onStep = st => this.setState(s => ({ trigSteps: [...(s.trigSteps || []), st] }));
     if (q) handlers.priority = q.priority;
+    // RESUME-1: a queued search keeps its finished runs, so a Pause or a Stop picks up from them.
+    if (q?.runs) handlers.runs = q.runs;
     const stream = streamed(body, handlers);
     this._upStream = stream;
-    if (q?.ctl) q.ctl.abort = () => stream.abort();
-    try { const r = await stream.done; finish({ [K.done]: r }); return { stopped: !!r?.stopped }; } catch (e) { return fail(e); }
+    if (q?.ctl) { q.ctl.abort = () => stream.abort(); q.ctl.pause = () => (stream.pause || stream.abort)(); }
+    try { const r = await stream.done; const h = this.state[K.head]; finish({ [K.done]: r }, !(r?.stopped && q?.runs)); if (q?.runs) this.pruneRuns();
+      return { stopped: !!r?.stopped, kept: { done: Number(h?.jobsDone) || 0, total: Number(h?.plannedJobs) || 0 } }; } catch (e) { return fail(e); }
   }
   // ZONE-146: the food optimizer is the same search with `mode: "food"` and its own state keys, so one handler
   // serves both; `K` is the key set the mode writes to.
@@ -5094,13 +5135,21 @@ class Component extends DCLogic {
       : { running: "upRunning", error: "upError", rows: "upRows", head: "upHead", done: "upDone" };
     if (!c || !(q ? q.body.players || [] : this.state.party || []).length || (!q && !this.upVal("zone")) || this.state[K.running]) return null;
     const body = q ? q.body : this.upBodyFor(mode);
+    // RESUME-1 (operator, 2026-12-20): a queued search keeps every run it finishes under `runs`, with the request
+    // beside them. Started again (after a Pause, a Stop, or a closed browser) it replays those and simulates on from
+    // there; `simulate: false` is a reprice of a finished answer, which replays and simulates nothing.
+    const runs = q?.runs || null, reprice = q?.reprice ? { reprice: q.simulate === false ? "prices" : "search", from: q.reprice } : null;
+    if (runs && !reprice) c.zoneRuns?.note?.(runs, { mode, body });
+    this._runBody = { ...(this._runBody || {}), [mode]: body };
     this._optParty = { ...(this._optParty || {}), [mode]: q ? body.players : null };
     this._upT0 = Date.now();
     clearInterval(this._upTick);
     this._upTick = setInterval(() => this.forceUpdate(), 1000);   // the bar moves between rounds, not only at one
-    this.setState({ [K.running]: true, [K.error]: "", [K.rows]: [], [K.head]: null, [K.done]: null, ...this.resOnStart(mode, q) });
-    const finish = patch => { clearInterval(this._upTick); this._upTick = null; this.setState(st => { const nx = { ...st, ...patch }, got = !!(nx[K.error] || nx[K.head] || (nx[K.rows] || []).length || (K.extra && (nx[K.extra] || []).length));
-      return { [K.running]: false, ...patch, ...this.resFinishPatch(st, mode, got) }; }); this.keepFinished(mode); };
+    this.setState({ [K.running]: true, [K.error]: "", [K.rows]: [], [K.head]: null, [K.done]: null, ...(mode === "upgrades" ? { upKept: runs ? { id: runs, ...reprice } : null } : {}), ...this.resOnStart(mode, q) });
+    // `keep`: a search stopped part way that will pick up again is not kept as an answer of its own.
+    const finish = (patch, keep = true) => { clearInterval(this._upTick); this._upTick = null; this.setState(st => { const nx = { ...st, ...patch }, got = !!(nx[K.error] || nx[K.head] || (nx[K.rows] || []).length || (K.extra && (nx[K.extra] || []).length));
+      return { [K.running]: false, ...patch, ...this.resFinishPatch(st, mode, got) }; }); this._pausedRuns = { ...(this._pausedRuns || {}), [mode]: keep ? null : runs };
+      if (keep) this.keepFinished(mode); if (runs) { this._keptInfo?.delete(runs); this.pruneRuns(); } };
     // A refused request arrives as `400 {"error":"…"}`; the visitor can only act on the sentence inside it.
     const fail = e => { const msg = `${e?.message || e}`.replace(/^\d{3}\s*\{.*?"error"\s*:\s*"([^"]*)".*\}$/, "$1").replace(/^\d{3}\s*/, ""); finish({ [K.error]: msg }); return { error: msg }; };
     if (!c.zoneUpgradesStream) {   // an older build: one request, and nothing to watch until it returns
@@ -5112,7 +5161,7 @@ class Component extends DCLogic {
     }
     // A candidate's row arrives again every round it survives, with more seeds and a tighter deltaSE: the latest
     // row of each index is the one that counts, so rows are kept by index rather than appended.
-    const stream = c.zoneUpgradesStream(body, { priority: q ? q.priority : null,
+    const stream = c.zoneUpgradesStream(body, { priority: q ? q.priority : null, runs, simulate: q?.simulate !== false, elapsedBeforeMs: Number(q?.elapsedBeforeMs) || 0,
       onHead: h => this.setState({ [K.head]: h }),
       onRow: r => this.setState(s => {
         const rows = (s[K.rows] || []).slice(), row = { ...r.upgrade, index: r.index, stage: r.stage };
@@ -5124,8 +5173,13 @@ class Component extends DCLogic {
       }),
     });
     this._upStream = stream;
-    if (q?.ctl) q.ctl.abort = () => stream.abort();
-    try { const r = await stream.done; finish({ [K.done]: r }); return { stopped: !!r?.stopped }; } catch (e) { return fail(e); }
+    if (q?.ctl) { q.ctl.abort = () => stream.abort(); q.ctl.pause = () => (stream.pause || stream.abort)(); }
+    try {
+      const r = await stream.done, h = this.state[K.head];
+      finish({ [K.done]: r }, !(r?.stopped && runs));
+      // How far it had got, for the queue row of a search that was paused or stopped.
+      return { stopped: !!r?.stopped, kept: { done: Number(h?.jobsDone) || 0, total: Number(h?.plannedJobs) || 0 } };
+    } catch (e) { return fail(e); }
   }
   /**
    * Why a row left the search (2026-12-02, operator: say what was cut and how close it came). The line is the last
@@ -5135,6 +5189,7 @@ class Component extends DCLogic {
   cutLine(r) {
     const c = r.cut;
     const muted = "font-size:12px", loud = "font-size:12.5px;color:var(--color-accent-300)";
+    if (r.needsRuns) return { cutText: Component.tf("At these prices the search would have kept this one, but it was only measured on {seeds} seeds. Tick the box beside Reprice to simulate the rest.", { seeds: Number(r.seeds) || 0 }), cutStyle: loud, cutClass: "" };
     if (!c) return { cutText: "", cutStyle: muted, cutClass: "text-muted" };
     const when = Number(c.round) > 0 ? Component.tf("round {n}", { n: c.round }) : Component.t("the screen");
     const fin = Number(c.finalists) || 5;
@@ -5290,12 +5345,12 @@ class Component extends DCLogic {
     globalThis.dispatchEvent?.(new CustomEvent("zone-queue-search", { detail: { run, body, tool: Component.OPT_MODE_LABEL[mode] || "", where,
       who: body.player || (names.length === 1 ? names[0] : ""), instant } }));
   }
-  async runQueuedSearch({ run, body, priority, ctl, done, name }) {
+  async runQueuedSearch({ run, body, priority, ctl, done, name, runs = null, simulate = true, reprice = "", elapsedBeforeMs = 0 }) {
     const K = run === "food" ? "foodRunning" : run === "upgrades" ? "upRunning" : run === "talWeights" ? "devRunning" : this.modeState(run).running;
     // The tool may be busy with a search started from its own button: the queued one waits for it.
     while (this.state[K]) { if (ctl.stopped()) return done({ stopped: true }); await new Promise(r => setTimeout(r, 400)); }
     if (ctl.stopped()) return done({ stopped: true });
-    const q = { body, priority, ctl, name: name || "" };
+    const q = { body, priority, ctl, name: name || "", runs, simulate, reprice, elapsedBeforeMs };
     let out = null;
     try { out = run === "upgrades" || run === "food" ? await this.findUpgrades(run, q) : run === "talWeights" ? await this.devRun(q) : await this.runMode(run, null, q); }
     catch (e) { out = { error: `${e?.message || e}` }; }
@@ -6098,6 +6153,15 @@ class Component extends DCLogic {
       steps: String(v("steps")), setSteps: e => set({ steps: Number(e.target.value) || 1 }),
       stepOpts: [{ value: "1", label: Component.t("+1 only") }, { value: "2", label: Component.t("+1 and +2") }, { value: "3", label: Component.t("+1, +2 and +3") }],
       abilityLevels: String(v("abilityLevels")), setAbilityLevels: e => set({ abilityLevels: e.target.value }),
+      // ABIL-1 (operator, 2026-12-20): the levels in equal steps, said as the levels they come to, with a warning once
+      // the steps are many (each step of each ability is a candidate of its own).
+      abilitySteps: String(v("abilitySteps") ?? 1), setAbilitySteps: e => set({ abilitySteps: e.target.value }),
+      ...(() => { const L = Math.max(0, Math.floor(Number(v("abilityLevels")) || 0)), S = Math.max(1, Math.min(Math.max(1, L), Math.floor(Number(v("abilitySteps")) || 1)));
+        const list = [...new Set(Array.from({ length: S }, (_, k) => Math.round(L * (k + 1) / S)))].filter(x => x > 0).map(x => `+${x}`);
+        const abilities = (s.party || []).reduce((a, p) => a + (p?.loadout?.abilities || []).filter(x => x && (x.hrid || x.abilityHrid)).length, 0);
+        const count = Number(s.upCount?.byKind?.ability) || S * abilities;
+        return { abilityStepsNote: L < 1 ? "" : Component.tf("tests {list}", { list: list.join(", ") }),
+          abilityStepsWarn: S >= 5 ? Component.tf("{steps} steps is {n} ability upgrades to simulate, each one a candidate of its own. The search takes that much longer.", { steps: nf(S), n: nf(count) }) : "" }; })(),
       finalists: String(v("finalists") ?? 5), setFinalists: e => set({ finalists: Math.max(1, Math.min(10, Math.floor(Number(e.target.value) || 5))) }),
       comboPool: String(v("comboPool") ?? 5), setComboPool: e => set({ comboPool: (x => (Number.isFinite(x) ? Math.max(0, Math.min(10, Math.floor(x))) : 5))(e.target.value === "" ? NaN : Number(e.target.value)) }),
       pouch: !!v("includePouch"), togglePouch: () => set({ includePouch: !v("includePouch") }),
@@ -6159,7 +6223,7 @@ class Component extends DCLogic {
           ["rank", metric === "profit" ? Component.t("Profit / h") : metric === "eph" ? (upDungeon ? Component.t("Run time") : Component.t("Encounters / h")) : Component.t("XP / h")],
           ["budget", (() => { const cap = modeCap, est = onTrig ? trigEst : onSkill ? null : upEst;
             return `${cap ? Component.tf("{n} min", { n: cap }) : Component.t("no limit")}${est != null ? ` \u00b7 ${Component.tf("about {t}", { t: Component.durText(est) })}` : ""}`; })()],
-          ["tries", `${Component.parseCoins(v("budget")) > 0 ? Component.tf("budget {coins}", { coins: nf(Component.parseCoins(v("budget"))) }) : Component.t("no budget")}${(v("rooms") || []).length ? Component.tf(" \u00b7 {n} rooms", { n: (v("rooms") || []).length }) : ""}${(v("shrines") || []).length ? Component.tf(" \u00b7 {n} shrines", { n: (v("shrines") || []).length }) : ""}${v("refine") ? Component.t(" \u00b7 refining") : ""}${String(v("skipLevels") || "").trim() ? Component.tf(" \u00b7 skip +{levels}", { levels: String(v("skipLevels")).split(/[^0-9]+/).filter(Boolean).join(", +") }) : ""}${Component.tf(" \u00b7 abilities +{n}", { n: v("abilityLevels") })}${Component.tf(" \u00b7 top {n}", { n: v("finalists") ?? 5 })}${Number(v("comboPool") ?? 5) > 0 ? Component.tf(" \u00b7 combinations of {n}", { n: v("comboPool") ?? 5 }) : Component.t(" \u00b7 no combinations")}${v("includeCharms") ? Component.t(" \u00b7 charms") : ""}${v("includePouch") ? Component.t(" \u00b7 pouch") : ""}`],
+          ["tries", `${Component.parseCoins(v("budget")) > 0 ? Component.tf("budget {coins}", { coins: nf(Component.parseCoins(v("budget"))) }) : Component.t("no budget")}${(v("rooms") || []).length ? Component.tf(" \u00b7 {n} rooms", { n: (v("rooms") || []).length }) : ""}${(v("shrines") || []).length ? Component.tf(" \u00b7 {n} shrines", { n: (v("shrines") || []).length }) : ""}${v("refine") ? Component.t(" \u00b7 refining") : ""}${String(v("skipLevels") || "").trim() ? Component.tf(" \u00b7 skip +{levels}", { levels: String(v("skipLevels")).split(/[^0-9]+/).filter(Boolean).join(", +") }) : ""}${Component.tf(" \u00b7 abilities +{n}", { n: v("abilityLevels") })}${Number(v("abilitySteps")) > 1 ? Component.tf(" in {n} steps", { n: Math.floor(Number(v("abilitySteps"))) }) : ""}${Component.tf(" \u00b7 top {n}", { n: v("finalists") ?? 5 })}${Number(v("comboPool") ?? 5) > 0 ? Component.tf(" \u00b7 combinations of {n}", { n: v("comboPool") ?? 5 }) : Component.t(" \u00b7 no combinations")}${v("includeCharms") ? Component.t(" \u00b7 charms") : ""}${v("includePouch") ? Component.t(" \u00b7 pouch") : ""}`],
           ["measure", Component.tf("{h} h \u00b7 {seeds} seeds", { h: nf(hsVal("hours")), seeds: nf(hsVal("seeds")) })],
           ["enh", v("market") ? Component.t("market only") : Component.tf("level {level} \u00b7 {tool} +{toolLevel}", { level: enh.level, tool: itemName(enh.tool.hrid), toolLevel: enh.tool.level })],
           // Skill levelling only: how far ahead the curves look, and how many points each gets.
@@ -6399,7 +6463,10 @@ class Component extends DCLogic {
     // goes on showing it, from its record.
     const s = this.state, sig = this.resSig(mode);
     const cur = sig && !this.resViewRec(mode) ? (s.optSaves || []).find(x => x.mode === mode && x.sig === sig) : null;
-    const view = cur ? { resView: { ...(s.resView || {}), [mode]: cur.id } } : {};
+    // RUN-ROW (2026-12-20): only for a reader who is looking at that answer now. From anywhere else Results opens on
+    // the search in flight, and the kept answer is one row down.
+    const reading = s.tab === "results" && this.resType() === mode;
+    const view = cur && reading ? { resView: { ...(s.resView || {}), [mode]: cur.id } } : !reading && (s.resView || {})[mode] ? { resView: { ...s.resView, [mode]: null } } : {};
     this._optName = { ...(this._optName || {}), [mode]: q?.name || "" };
     return view;
   }
@@ -6417,7 +6484,11 @@ class Component extends DCLogic {
     const plain = { saved: false, canSave: false, save: none, canRemove: false, remove: none, removeTip: "", canRename: false, rename: none,
       editing: false, notEditing: true, nameId: "", nameDraft: "", autoLabel: "", nameInput: none, nameKey: none, nameCommit: none };
     this._resAt = this._resAt || {};
-    // RESULTS-4: a search in flight is the queue panel's to show; it is listed here once it has finished.
+    // RUN-ROW (operator, 2026-12-20: "The running entry on optimize sims is fine. I'd still prefer it to live in
+    // results"): the search in flight has a row of its own, first in its tool's list. Picked, the page shows its bar
+    // and its ranking as the rows come in; it becomes an answer like any other when it finishes.
+    if (live[K.running]) rows.push({ ...plain, at: Number.MAX_SAFE_INTEGER, label: this.resLabel(mode, live[K.head] || this.runningHead(mode), this._optName?.[mode], true),
+      sub: Component.t("in progress \u2014 the ranking updates as it runs"), mark: Component.t("running"), current: !over, pick: show });
     if (!live[K.running] && this.resHas(mode, live) && !(liveSig && saves.some(x => x.sig === liveSig))) {
       // An answer the tool holds that no record carries: a failed search, one with nothing to keep, a loadout sweep.
       const key = `${mode}|${liveSig}`; this._resAt[key] = this._resAt[key] || Date.now();
@@ -6487,7 +6558,8 @@ class Component extends DCLogic {
   }
   resVals() {
     const s = this.state, on = s.tab === "results", type = this.resType(), mode = type === "sim" ? null : type, K = mode ? this.resKeys(mode) : null;
-    const busy = !!(K && s[K.running]), has = !!mode && !busy && this.resHas(mode), rows = mode ? this.resRows(mode) : [];
+    // RUN-ROW: a tool that is searching shows the search itself, unless a kept answer is being read in its place.
+    const has = !!mode && this.resHas(mode), rows = mode ? this.resRows(mode) : [];
     const over = this._resOver && this._resOver.mode === mode ? this._resOver : null;
     const cur = over ? (s.optSaves || []).find(x => x.id === over.id) : mode && !s[K.running] ? (s.optSaves || []).find(x => x.mode === mode && x.sig && x.sig === this.resSig(mode)) : null;
     const name = t => (t === "sim" ? Component.t("Simulations") : Component.t(Component.OPT_MODE_LABEL[t] || ""));
@@ -6501,14 +6573,72 @@ class Component extends DCLogic {
       rows: rows.map(r => ({ ...r, style: r.current ? "border-color:var(--color-accent);background:color-mix(in srgb, var(--color-accent) 12%, transparent)" : "border-color:var(--color-divider);background:transparent" })),
       hasRows: rows.length > 0, listNote: rows.length === 1 ? Component.t("1 answer to look at") : Component.tf("{n} answers to look at", { n: rows.length }),
       empty: on && !!mode && !rows.length,
-      emptyNote: mode ? Component.tf("No {tool} answer yet. Run a search from the Optimize tab; its answer shows here when it finishes.", { tool: name(mode) }) : "",
+      emptyNote: mode ? Component.tf("No {tool} answer yet. Run a search from the Optimize tab; it shows here while it runs and stays when it finishes.", { tool: name(mode) }) : "",
       pickOne: on && !!mode && rows.length > 0 && !has,
       isUpgrades: mode === "upgrades", isTriggers: mode === "triggers", isSkills: mode === "skills", isFood: mode === "food", isLoadouts: mode === "loadouts",
       title: mode ? this.resLabel(mode, s[K.head], cur ? cur.custom : this._optName?.[mode]) : "",
       party: cur ? this.optSaveParty(cur) : "", hasParty: !!(cur && (cur.party || []).length),
       running: !!(K && s[K.running]), stop: () => this.stopUpgrades(),
+      reprice: this.repriceVals(mode, cur),
       canExportCsv: mode === "skills" && !s.skillRunning && !!s.skillDone, exportCsv: () => this.exportSkillCsv(s),
       goTool: () => this.setState({ tab: "optimize", ...(mode ? { upMode: mode } : {}) }) };
+  }
+  // The zone and player a search is about before its first report arrives, so its row on Results is named at once.
+  runningHead(mode) { const b = this._runBody?.[mode]; return b ? { zone: b.zone, difficultyTier: b.difficultyTier, player: b.player || "" } : null; }
+  // REPRICE-1 (MekaPyon, operator 2026-12-20): an Upgrades answer worked out again at the prices of now. Every run the
+  // search made is kept in this browser (RESUME-1) and prices never reach the kernel, so the costs, the profit and the
+  // ranking are all rebuilt from those runs. With the box unticked nothing is simulated: an upgrade the new prices
+  // would have kept in the search for longer stays on the seeds it has and is marked. Ticked, the same search goes
+  // through the queue with its runs in hand and simulates only what is missing.
+  keptInfo(id) {
+    this._keptInfo = this._keptInfo || new Map();
+    if (this._keptInfo.has(id)) return this._keptInfo.get(id);
+    this._keptInfo.set(id, undefined);
+    const store = this.state.client?.zoneRuns;
+    Promise.resolve(store?.info ? store.info(id) : null).catch(() => null).then(info => { this._keptInfo.set(id, info ? { runs: info.runs, has: !!info.note?.body } : null); this.forceUpdate(); });
+    return undefined;
+  }
+  repriceVals(mode, cur) {
+    const s = this.state, none = { on: false, gone: false, hasNote: false, note: "" };
+    if (mode !== "upgrades" || s.upRunning || !s.upDone) return none;
+    const kept = s.upKept, d = s.upDone, nf = n => new Intl.NumberFormat("en-US").format(Math.round(Number(n) || 0));
+    // What a repriced answer says about itself.
+    const note = !kept?.reprice ? "" : kept.reprice === "prices"
+      ? [Component.tf("Repriced from \u201c{name}\u201d at current prices. Nothing was simulated again.", { name: kept.from || "" }),
+          Number(d.needsRuns) > 0 ? Component.tf(Number(d.needsRuns) === 1 ? "1 upgrade would need more runs at these prices." : "{n} upgrades would need more runs at these prices.", { n: nf(d.needsRuns) }) : "",
+          (d.pending || []).length ? Component.tf("Never simulated, because the old prices left them out: {list}.", { list: (d.pending || []).slice(0, 6).map(p => `${Component.t(p.name)} ${p.from ?? ""}\u2192${p.to ?? ""}`).join(", ") + ((d.pending || []).length > 6 ? " \u2026" : "") }) : "",
+          Number(d.comboMissing) > 0 ? Component.t("Some combinations were left out: their long runs were never made.") : ""].filter(Boolean).join(" ")
+      : Component.tf("Searched again from \u201c{name}\u201d at current prices: {kept} of {jobs} runs were reused.", { name: kept.from || "", kept: nf(d.kept || 0), jobs: nf(d.jobs || 0) });
+    if (!kept?.id || d.stopped) return { ...none, hasNote: !!note, note };
+    const info = this.keptInfo(kept.id);
+    if (info === undefined) return { ...none, hasNote: !!note, note };
+    if (!info || !info.has) return { ...none, gone: true, hasNote: !!note, note };
+    // A repriced answer repriced again is still named after the search it all came from.
+    const sim = !!s.repriceSim, id = kept.id, name = (kept.reprice && kept.from) || cur?.custom || this.resLabel("upgrades", s.upHead, this._resOver ? "" : this._optName?.upgrades, true);
+    return { on: true, gone: false, hasNote: !!note, note, sim, toggleSim: () => this.setState(st => ({ repriceSim: !st.repriceSim })),
+      go: () => this.repriceUpgrades(id, name, sim),
+      tip: sim ? Component.t("Search again at current prices. Every run this answer already has is reused, and only what the new prices bring in is simulated. It goes through the queue like any search.")
+        : Component.t("Work this answer out again at current prices: costs, profit and the ranking. Nothing is simulated, so it takes seconds.") };
+  }
+  async repriceUpgrades(id, name, sim) {
+    const s = this.state, info = await s.client?.zoneRuns?.info?.(id), body = info?.note?.body;
+    if (!body) { this._keptInfo?.delete(id); return this.forceUpdate(); }
+    const zone = (s.zones || []).find(z => z.hrid === body.zone), names = (body.players || []).map(p => p?.record?.name).filter(Boolean);
+    globalThis.dispatchEvent?.(new CustomEvent("zone-queue-search", { detail: { run: "upgrades", body, tool: Component.OPT_MODE_LABEL.upgrades || "",
+      where: zone ? `${Component.t(zone.name)} T${body.difficultyTier ?? 0}` : "", who: body.player || (names.length === 1 ? names[0] : ""), instant: true,
+      runs: id, simulate: !!sim, reprice: name, name: Component.tf("{name} \u00b7 repriced", { name }) } }));
+  }
+  // The kept runs nobody needs any more are cleared out: a queue entry's stay while it is in the queue, an answer's
+  // while it is among the newest few. Never before the queue and the kept answers have both been read.
+  pruneRuns() {
+    clearTimeout(this._pruneT);
+    this._pruneT = setTimeout(async () => {
+      const s = this.state, d = s.queueDock, store = s.client?.zoneRuns;
+      if (!store?.prune || !d?.loaded || !this._optSavesLoaded) return;
+      const wanted = [s.upKept?.id, ...[...(s.optSaves || [])].sort((a, b) => (b.at || 0) - (a.at || 0)).map(x => x.data?.upKept?.id)].filter(Boolean);
+      const gone = await store.prune({ pinned: d.runsIds || [], wanted }).catch(() => []);
+      if (gone.length) { for (const id of gone) this._keptInfo?.delete(id); this.forceUpdate(); }
+    }, 5000);
   }
   static DOCK_KEY = "gts.zone.dock.v1";
   // QUEUE-10 (operator, 2026-12-03): the docked queue can be resized, and the size is remembered. The drag writes
@@ -6694,7 +6824,7 @@ class Component extends DCLogic {
     return { show: true, label: Component.t("Queue this party"),
       tip: Component.t("Freeze the party as it is set up now, with the selected zones, as one queue entry. Keep editing and queue again to test another change."),
       off: !!q.addDisabled, go: () => q.add?.(),
-      hasRoots: roots.length > 0, into: q.into || "", items: q.intoItems || [], pick: v => q.pickInto?.(v), pickTip: q.intoTip || "" };
+      hasRoots: !!q.hasRoots, into: q.into || "", items: q.intoItems || [], pick: v => q.pickInto?.(v), pickTip: q.intoTip || "" };
   }
 
   renderVals() {
@@ -6747,7 +6877,7 @@ class Component extends DCLogic {
       simWrap: onSim && !(s.tab === "results" && this.resType() !== "sim") ? "display:block" : "display:none",
       noteResults: () => this.noteResults(),
       noteParty: p => this.noteParty(p),
-      noteQueue: v => this.setState({ queueDock: v }),
+      noteQueue: v => { this.setState({ queueDock: v }); this.pruneRuns(); },
       dock: this.dockVals(up),
       res, ans,
       noteSimRuns: v => { const a = this.state.simRuns || {}; if (a.count !== v?.count || !!a.running !== !!v?.running) this.setState({ simRuns: { count: v?.count || 0, running: !!v?.running } }); },
