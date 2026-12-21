@@ -70,6 +70,10 @@
           <sc-if value="{{ zone.noParty }}" hint-placeholder-val="{{ true }}">
             <label style="margin:0">Character exports</label>
           </sc-if>
+          <button class="btn btn-secondary" style="padding:4px 10px;font-size:13px" disabled="{{ zone.inventoryBusy }}" title="Replace the Setup party with your latest local standard character" onClick="{{ zone.scanInventory }}">{{ zone.scanLabel }}</button>
+          <sc-if value="{{ zone.hasInventory }}" hint-placeholder-val="{{ false }}">
+            <button class="btn btn-primary" style="padding:4px 10px;font-size:13px" disabled="{{ zone.inventoryBusy }}" onClick="{{ zone.inventorySearch }}">Inventory loadouts</button>
+          </sc-if>
           <!-- ZONE-75: no Import button. A paste imports itself, and a second click over no decision was part of
                why the page read as having two things to press and no obvious one. -->
           <sc-if value="{{ zone.importing }}" hint-placeholder-val="{{ false }}">
@@ -1824,6 +1828,7 @@ class Component extends DCLogic {
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
     this.loadZoneSession();
+    globalThis.addEventListener("zone-inventory", this._onInventory = e => this.openInventory(e.detail));
     // ZONE-95: the Optimize tab hands tuned trigger values back. It is the ONE thing that writes into the party
     // from outside -- an upgrade or a levelling plan is an errand in the game, but a trigger value is a number
     // this page owns, and retyping twelve of them by hand is how they get mistyped.
@@ -1923,6 +1928,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate() { this.queueZoneSession(); }
   componentWillUnmount() {
+    globalThis.removeEventListener("zone-inventory", this._onInventory);
     if (this._onApplyTriggers) globalThis.removeEventListener?.("zone-apply-triggers", this._onApplyTriggers);
     if (this._onQueueSearch) globalThis.removeEventListener?.("zone-queue-search", this._onQueueSearch);
     if (this._onApplyTalismans) globalThis.removeEventListener?.("zone-apply-talismans", this._onApplyTalismans);
@@ -2287,9 +2293,66 @@ class Component extends DCLogic {
         zoneResult: null, zoneRunError: null }));
     } catch (e) { this.setState({ zoneImporting: false, zoneImportError: `${e.message || e}`.replace(/^\d{3}\s*/, "") }); }
   }
-  async importZoneParty() {
+  async scanInventory() {
+    if (this.state.zoneImporting || !this.client) return;
+    clearTimeout(this._zoneAutoT);
     this.setState({ zoneImporting: true, zoneImportError: null });
-    const { payload, count, split } = this.zoneParsePaste(this.state.zoneText);
+    try {
+      const { readLocalCharacter } = await import("./inventory/snapshot.mjs");
+      await this.importZoneParty(await readLocalCharacter());
+    } catch (error) {
+      this.setState({ zoneImporting: false, zoneExportOpen: true,
+        zoneImportError: "Could not read Market Books on localhost:3001. Check character sync or open a snapshot file. " + error.message });
+    }
+  }
+  async openInventory(goSetup) {
+    try {
+      const { showInventory } = await import("./inventory/dialog.mjs");
+      const s = this.state;
+      const players = this.zoneActiveParty(s).map(p => ({ ...p, record: { ...p.record, taskMonsterHrid: s.zoneTasks?.[p.record.name] || null } }));
+      const pricing = { ...Component.ZONE_PRICE_DEFAULTS, ...s.zonePricing };
+      if (!s.zoneConcOverride) delete pricing.drinkConcentration;
+      await showInventory({
+        client: this.client, players, zones: s.zoneList || await this.client.zones(), development: Component.zoneDevOn(),
+        zone: s.zoneCands.length === 1 ? s.zoneCands[0].zone : s.zonePick,
+        tier: s.zoneCands.length === 1 ? s.zoneCands[0].difficultyTier : s.zoneTier,
+        seed: Math.max(1, Math.floor(Number(s.zoneSeed) || 1)),
+        settings: { accountBuffs: s.zoneBuffs, pricing, waveTransitionDelayMs: s.zoneWaveMs,
+          testServerRespawn: Component.zoneTestRespawnOn() },
+        goSetup,
+        apply: (name, loadout, zone, tier) => {
+          const i = this.state.zoneParty.findIndex(p => p.record.name === name);
+          if (i < 0) throw new Error("Player no longer in Setup.");
+          this.patchPlayer(i, p => { p.loadout = structuredClone(loadout); });
+          this.setState(st => ({ zoneSel: i, zonePartyOpen: true, zoneLoadoutPick: { ...st.zoneLoadoutPick, [name]: "" },
+            zonePick: zone.hrid, zoneTier: tier, zoneShowSingles: st.zoneShowSingles || zone.maxPartySize === 1,
+            zoneCands: st.zoneCands.length ? st.zoneCands : [{ zone: zone.hrid, difficultyTier: tier, hours: Number(st.zoneHours) || 1000 }] }));
+          this.zoneSetupNote("Inventory loadout applied to " + name);
+          setTimeout(() => this.writeZoneSession(), 0);
+          goSetup?.();
+        },
+        save: (name, entries) => {
+          const mine = this.zoneSiteLoadoutStore()[name] || [];
+          const used = new Set(mine.map(l => l.name));
+          for (const entry of entries) {
+            const label = entry.name;
+            for (let n = 2; used.has(entry.name); n++) entry.name = label + " (" + n + ")";
+          }
+          if (!this.zoneSiteLoadoutPut(name, [...mine, ...entries])) throw new Error("Browser storage is full or blocked.");
+          this.setState(st => ({ zoneParty: this.zoneWithSiteLoadouts(st.zoneParty), zoneBase: this.zoneWithSiteLoadouts(st.zoneBase) }));
+          // Save is explicit. Keep the session in sync even on a reload before the usual edit debounce.
+          setTimeout(() => this.writeZoneSession(), 0);
+        },
+      });
+    } catch (error) {
+      goSetup?.();
+      this.setState({zoneImportError: error.message, zoneExportOpen: true});
+    }
+  }
+  async importZoneParty(snapshot) {
+    this.setState({ zoneImporting: true, zoneImportError: null });
+    const { payload, count, split } = snapshot ? { payload: snapshot } : this.zoneParsePaste(this.state.zoneText);
+    if (payload?.type === "init_character_data") this.setState({zoneText: "", zoneExportOpen: true});
     // ZONE-179: a setup another player exported from this page restores as it was, not as a fresh import.
     if (payload && typeof payload === "object" && !Array.isArray(payload) && payload.metzSetup) return this.importZoneSetup(payload);
     this._zoneSplit = split ? (count === 1 ? Component.tf("read {n} export from the paste", { n: count }) : Component.tf("read {n} exports from the paste", { n: count })) : "";
@@ -5605,6 +5668,11 @@ class Component extends DCLogic {
       intro: Component.t("One to five characters, pasted from their combat-simulator exports, run through every zone and tier you queue. Rates come from a full combat simulation of the imported party; XP per hour is within a few percent of in-game tracking for a five-player dungeon party."),
       text: s.zoneText, setText: e => { set({ zoneText: e.target.value, zoneImportError: null, zoneNotExport: false }); this.queueZoneAutoImport(); },
       importing: !!s.zoneImporting,
+      scanLabel: party.length ? "Load solo from Market Books" : "Scan Market Books",
+      inventoryBusy: !this.client || !!s.zoneImporting,
+      scanInventory: () => this.scanInventory(),
+      inventorySearch: () => this.openInventory(),
+      hasInventory: seated.some(p => p.record?.owned?.equipment?.length),
       importNote: party.length
         ? (party.length === 1 ? Component.t("1 character") : Component.tf("{n} characters", { n: party.length })) + (party.length > seated.length ? Component.tf(" · {n} in the party", { n: seated.length }) : "") + (s.zoneFormat ? ` · ${Component.FORMAT_LABEL[s.zoneFormat] || Component.tf("{format} export", { format: s.zoneFormat })}` : "") + (this._zoneSplit ? ` · ${this._zoneSplit}` : "")
         : "",

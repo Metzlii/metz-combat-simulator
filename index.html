@@ -6,6 +6,7 @@
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
+<link rel="stylesheet" href="./inventory/dialog.css">
 <script src="./support.js?v=78ad72123716"></script>
 </head>
 <body>
@@ -994,6 +995,7 @@
           <button class="seg-opt" data-tour="mode-triggers" style="font-size:13px;{{ up.modeTriggers.style }}" onClick="{{ up.modeTriggers.go }}">Trigger values</button>
           <button class="seg-opt" data-tour="mode-skills" style="font-size:13px;{{ up.modeSkills.style }}" onClick="{{ up.modeSkills.go }}">Skill levelling</button>
           <button class="seg-opt" data-tour="mode-food" data-t="Optimizer tab: Food & drinks" style="font-size:13px;{{ up.modeFood.style }}" onClick="{{ up.modeFood.go }}">Food &amp; drinks</button>
+          <button class="seg-opt" style="font-size:13px;color:var(--color-accent-300)" disabled="{{ booting }}" onClick="{{ inventorySearch }}">Inventory loadouts</button>
           <button class="seg-opt" data-tour="mode-loadouts" style="font-size:13px;{{ up.modeLoadouts.style }}" onClick="{{ up.modeLoadouts.go }}">Loadouts × planets</button>
           <sc-if value="{{ development }}" hint-placeholder-val="{{ false }}">
             <button class="seg-opt" style="font-size:13px;{{ up.modeTalWeights.style }}" onClick="{{ up.modeTalWeights.go }}">Talisman Stat Weighting</button>
@@ -6890,6 +6892,7 @@ class Component extends DCLogic {
       simWrap: onSim && !(s.tab === "results" && this.resType() !== "sim") ? "display:block" : "display:none",
       noteResults: () => this.noteResults(),
       noteParty: p => this.noteParty(p),
+      inventorySearch: () => globalThis.dispatchEvent(new CustomEvent("zone-inventory", { detail: () => this.pick("setup") })),
       noteQueue: v => { this.setState({ queueDock: v }); this.pruneRuns(); },
       dock: this.dockVals(up),
       res, ans,

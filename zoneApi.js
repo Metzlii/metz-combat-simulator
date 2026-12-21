@@ -39,7 +39,17 @@ export async function connectZoneOnly() {
     },
     subscribe() { return () => {}; },
     zones: () => zone.zones({ development: devOn() }),
-    zoneImport: payload => zone.zoneImport(payload, { development: devOn() }),
+    async zoneImport(payload) {
+      if (payload?.type === "init_character_data") {
+        const { importSnapshot, loadData } = await import("./inventory/snapshot.mjs");
+        return importSnapshot(payload, await loadData());
+      }
+      const result = await zone.zoneImport(payload, { development: devOn() });
+      if (!result.players.some(p => p.record.owned)) return result;
+      const { restoreInventory, includeWorn } = await import("./inventory/snapshot.mjs");
+      if (result.format === "party-export" || result.format === "toolasha") return includeWorn(result);
+      return restoreInventory(result, Array.isArray(payload) ? payload : [payload]);
+    },
     zoneCatalog: () => zone.zoneCatalog({ development: devOn() }),
     zoneTipData: () => zone.zoneTipData({ development: devOn() }),
     zoneDerive: body => zone.zoneDerive(withDev(body)),
