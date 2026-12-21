@@ -26,9 +26,12 @@ From this checkout, run `python3 -m http.server 9088 --bind 127.0.0.1` and open
    summary to check eligible gear. With a Combat Sim Helper party export, only players with inventory are selectable.
    The other seats stay fixed. Helper exports have no bag counts for food and drinks, so only the current supplies
    are available. A full Market Books scan includes every stocked combat consumable.
-3. Click **Find all three loadouts**. Select any winning row to inspect equipment, ability order, food and drinks.
+3. Click **Find all three loadouts**. Results start on **All weapons**. Pick a weapon to see its own three winners
+   without running another search. The starting set stays fixed for comparison. Select any winning row to inspect
+   equipment, ability order, food and drinks.
    **Use in Setup** changes that player's simulator loadout and adds the chosen zone if the zone list was empty.
-   **Save winners to loadouts** keeps the results in the browser's loadout picker. Neither action equips anything in-game.
+   **Save winners to loadouts** saves the displayed winners in the browser's loadout picker. Neither action equips
+   anything in-game.
 
 The search checks level requirements before retaining the highest item tier in each family. Weapons are grouped by
 hand use, combat style and damage element, so bows compete with bows and crossbows compete with crossbows. Other
@@ -37,7 +40,9 @@ For each item, a wearable refined copy always beats its base version, even at +0
 same variant the highest enhancement wins. The same filters apply to saved presets and the starting set.
 
 The optimizer starts with your imported set, saved sets and builds for each shortlisted weapon. It simulates swaps
-through the site's WebAssembly engine, retaining leaders for total combat XP/h, net coins/h and encounters started/h.
+through the site's WebAssembly engine. Each weapon keeps its own leaders for total combat XP/h, net coins/h and
+encounters started/h at every step. Off-hands compete within the same main weapon. Every weapon gets its own
+finalists, and the overall winners are chosen after confirmation. More eligible weapons increase search time.
 XP and profit are personal. The party shares its encounter rate. Setup buffs, pricing, tasks and wave delay apply.
 Known triggers follow their saved sets and new choices use the simulator defaults. Consumables are assumed to be
 restocked. Without prices the standard profit result is unavailable. Unpriced expenses disqualify a build from

@@ -185,6 +185,9 @@ test("shared screen, fresh confirmation, independent goals, negative profit and 
     { workers: 3, seed: 42, preset: presets.quick },
   );
   assert.equal(result.builds, 4);
+  assert.equal(result.byWeapon.length, 1);
+  assert.equal(result.byWeapon[0].weaponHrid, null);
+  assert.deepEqual(result.byWeapon[0].winners, result.winners);
   assert.deepEqual(
     Object.values(result.winners).map((r) => r.loadout.n),
     [1, 2, 3],
@@ -199,6 +202,87 @@ test("shared screen, fresh confirmation, independent goals, negative profit and 
         [24, 44],
       ],
     );
+});
+
+test("a weapon's profit candidate survives into the reverse pass even when its XP leader is different", async () => {
+  const pool = {
+    starts: () => [
+      { equipment: [gear("griffin_bulwark", 7, "two_hand")] },
+      { equipment: [gear("rippling_trident", 7, "main_hand")] },
+    ],
+    steps: [
+      { name: "Armor", choices: (b) => [{ ...b, plate: true }] },
+      { name: "Drinks", choices: (b) => [{ ...b, coffee: true }] },
+    ],
+    materialize: (b) => b,
+  };
+  const result = await optimize(
+    pool,
+    async ({ equipment, plate, coffee }) => {
+      if (equipment[0].itemHrid === "/items/griffin_bulwark") return { xp: 100, profit: 100, encounters: 10, deaths: 0 };
+      // Plate alone loses every goal. Coffee only survives on the trident's profit score.
+      const profit = coffee ? (plate ? 120 : 50) : plate ? 10 : 20;
+      return { xp: coffee || plate ? 30 : 60, profit, encounters: 5, deaths: 0 };
+    },
+    { preset: { ...presets.quick, passes: 2 } },
+  );
+  assert.equal(result.winners.profit.profit, 120);
+  assert.equal(result.winners.xp.xp, 100);
+});
+
+test("each weapon keeps its own candidates through swaps and fresh-seed confirmation", async () => {
+  const s = character();
+  s.characterItems = [
+    gear("griffin_bulwark", 7, "two_hand"),
+    gear("blooming_trident", 7),
+    gear("blazing_trident", 7),
+    gear("rippling_trident", 7),
+    gear("bishops_codex", 7),
+    gear("anchorbound_plate_legs", 7),
+    gear("royal_nature_robe_bottoms", 7),
+    gear("royal_nature_robe_top", 7),
+    gear("anchorbound_plate_body", 7),
+  ];
+  s.characterLoadoutMap = {};
+  s.characterAbilities.push({ abilityHrid: "/abilities/invincible", level: 45, slotNumber: 0 });
+  const pool = inventoryPool(player(s), data);
+  const seen = new Set();
+  const weapon = (l) => l.equipment.find((x) => /\/(main_hand|two_hand)$/.test(x.itemLocationHrid)).itemHrid;
+  const result = await optimize(
+    pool,
+    async (l, hours, seed) => {
+      const has = (item) => l.equipment.some((x) => x.itemHrid === "/items/" + item);
+      const key = JSON.stringify([l, hours, seed]);
+      assert.ok(!seen.has(key), "a loadout shared across goals should only run once per seed");
+      seen.add(key);
+      // The Bulwark dominates the starts. Blooming needs both swaps before it can win.
+      const hybrid = has("royal_nature_robe_top") && has("anchorbound_plate_legs");
+      const codex = has("bishops_codex");
+      const invincible = l.abilities.some((x) => x.hrid === "/abilities/invincible");
+      const bulwark = has("griffin_bulwark");
+      const xp = bulwark ? 100 : (hybrid ? 10 : 0) + (codex ? 1 : 0);
+      return {
+        xp: has("blooming_trident") && hybrid && codex && invincible ? 120 : xp,
+        profit: has("blazing_trident") ? null : -1,
+        // Rippling is outside the global shortlist until the fresh seeds.
+        encounters: has("rippling_trident") && seed !== 1 ? 30 : bulwark ? 20 : 10,
+        deaths: 0,
+      };
+    },
+    { preset: { ...presets.quick, finalists: 1 }, workers: 3 },
+  );
+  assert.equal(weapon(result.baseline.loadout), "/items/griffin_bulwark");
+  assert.equal(weapon(result.winners.xp.loadout), "/items/blooming_trident");
+  assert.equal(weapon(result.winners.encounters.loadout), "/items/rippling_trident");
+  assert.equal(result.runs, seen.size);
+  assert.equal(result.runs, result.builds + result.finalists * presets.quick.seeds);
+  assert.equal(result.byWeapon.length, 4);
+  for (const { weaponHrid, winners } of result.byWeapon) {
+    assert.equal(weapon(winners.xp.loadout), weaponHrid);
+    assert.equal(weapon(winners.encounters.loadout), weaponHrid);
+    if (weaponHrid === "/items/blazing_trident") assert.equal(winners.profit, null);
+    else assert.equal(weapon(winners.profit.loadout), weaponHrid);
+  }
 });
 
 test("stop ends a search and missing prices never count as free supplies", async () => {

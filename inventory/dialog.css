@@ -15,6 +15,8 @@ dialog.inventory {
 .inventory fieldset { display:grid; grid-template-columns: 1.3fr 2fr .75fr 1.2fr; gap:12px; padding: 0; margin: 16px 0; border: none; }
 .inventory label { min-width: 0; }
 .inventory select { display:block; margin-top:4px; }
+.inventory .inv-weapon:not([hidden]) { display:flex; align-items:center; gap:10px; margin:10px 0; }
+.inventory .inv-weapon select { margin:0; width:auto; min-width:0; max-width:100%; }
 .inventory summary { cursor:pointer; color:var(--color-accent-300); }
 .inventory details { margin-bottom:6px; }
 .inventory .inv-filter { max-height: 230px; overflow:auto; margin-top:6px; }
@@ -28,6 +30,7 @@ dialog.inventory {
 .inventory th, .inventory td { text-align:right; padding:4px 10px; font-weight:400; }
 .inventory th { color:var(--color-neutral-300); }
 .inventory th:first-child { text-align:left; padding-left:6px; }
+.inventory tr > :nth-child(2) { text-align:left; }
 .inventory .inv-actions { margin-top: 12px; }
 .inventory tbody tr:has(button:enabled) { cursor: pointer; }
 .inventory tbody tr:has(button:enabled):hover { background: var(--color-surface); }

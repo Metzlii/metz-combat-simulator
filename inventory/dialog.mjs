@@ -2,7 +2,7 @@ import { COMBAT_ACTION } from "../server/zoneImport.mjs";
 import { withTestServer } from "../server/testServer.mjs";
 import { inventoryPool } from "./pool.mjs";
 import { loadData } from "./snapshot.mjs";
-import { optimize, presets, simulator } from "./search.mjs";
+import { optimize, presets, simulator, weaponOf } from "./search.mjs";
 
 const labels = { xp: "XP / h", profit: "Profit / h", encounters: "Encounters / h" };
 const num = (n, digits = 0) => (n == null ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: digits }));
@@ -23,12 +23,17 @@ function describeGear(data, rows) {
 }
 
 function displayResults(root, data, result, { name, zone, tier, preset, apply, save }) {
-  const { winners, baseline } = result;
+  const { baseline, byWeapon } = result;
+  const weaponName = (hrid) => (hrid ? data.itemDetailMap[hrid].name : "Unarmed");
+  const groups = byWeapon.map(({ weaponHrid, winners }) => ({ name: weaponName(weaponHrid), winners }));
+  groups.sort((a, b) => a.name.localeCompare(b.name));
+  groups.unshift({ name: "", winners: result.winners });
   const title = zone.name + " T" + tier;
   root.innerHTML = `
     <div class="inv-row"><strong></strong><span class="inv-meta"></span></div>
+    <label class="inv-weapon">Weapon <select class="input"></select></label>
     <div class="inv-scroll"><table>
-      <thead><tr><th>Loadout</th><th>XP / h</th><th>Profit / h</th><th>Encounters / h</th><th>Deaths / h</th></tr></thead>
+      <thead><tr><th>Loadout</th><th>Weapon</th><th>XP / h</th><th>Profit / h</th><th>Encounters / h</th><th>Deaths / h</th></tr></thead>
       <tbody></tbody></table></div>
     <div class="inv-notes"></div>
     <div class="inv-row inv-actions">
@@ -45,9 +50,14 @@ function displayResults(root, data, result, { name, zone, tier, preset, apply, s
   const status = root.querySelector('[role="status"]');
   const use = root.querySelector(".btn-primary"),
     saveAll = root.querySelector(".btn-secondary");
+  const picker = root.querySelector(".inv-weapon select");
+  for (const group of groups) picker.add(new Option(group.name || "All weapons"));
+  picker.parentElement.hidden = byWeapon.length < 2;
   const buttons = new Map();
+  let selectedGoal = "xp";
   function show(goal) {
-    const { loadout } = winners[goal];
+    selectedGoal = goal;
+    const { loadout } = groups[picker.selectedIndex].winners[goal];
     for (const [key, button] of buttons) button.setAttribute("aria-pressed", key === goal);
     use.textContent = "Use " + labels[goal] + " in Setup";
     use.onclick = () => {
@@ -73,57 +83,69 @@ function displayResults(root, data, result, { name, zone, tier, preset, apply, s
     }
     details.replaceChildren(gear, bar);
   }
-  const entries = [];
-  for (const [key, row] of Object.entries({ baseline, ...winners })) {
-    const tr = element("tr", "");
-    const first = element("th", "");
-    if (key === "baseline") first.textContent = "Starting set";
-    else {
-      const button = element("button", "Best " + labels[key]);
-      button.disabled = !row;
-      button.onclick = () => show(key);
-      buttons.set(key, button);
-      first.append(button);
-      if (row)
-        tr.onclick = (event) => {
-          if (event.target !== button) show(key);
-        };
-      if (row) entries.push({ name: title + " · " + labels[key], loadout: row.loadout });
+  function renderGroup() {
+    const group = groups[picker.selectedIndex];
+    const { winners } = group;
+    root.querySelector("tbody").replaceChildren();
+    buttons.clear();
+    notes.replaceChildren();
+    saveAll.disabled = !!group.saved;
+    status.textContent = group.saved || "";
+    const entries = [];
+    for (const [key, row] of Object.entries({ baseline, ...winners })) {
+      const tr = element("tr", "");
+      const first = element("th", "");
+      if (key === "baseline") first.textContent = "Starting set";
+      else {
+        const button = element("button", "Best " + labels[key]);
+        button.disabled = !row;
+        button.onclick = () => show(key);
+        buttons.set(key, button);
+        first.append(button);
+        if (row)
+          tr.onclick = (event) => {
+            if (event.target !== button) show(key);
+          };
+        if (row) entries.push({ name: [title, group.name, labels[key]].filter(Boolean).join(" · "), loadout: row.loadout });
+      }
+      tr.append(first, element("td", row ? weaponName(weaponOf(row.loadout)) : "—"));
+      for (const column of ["xp", "profit", "encounters", "deaths"]) {
+        const td = element("td", num(row?.[column], column === "deaths" ? 2 : column === "encounters" ? 1 : 0));
+        if (column === key) td.className = "inv-best";
+        tr.append(td);
+      }
+      root.querySelector("tbody").append(tr);
     }
-    tr.append(first);
-    for (const column of ["xp", "profit", "encounters", "deaths"]) {
-      const td = element("td", num(row?.[column], column === "deaths" ? 2 : column === "encounters" ? 1 : 0));
-      if (column === key) td.className = "inv-best";
-      tr.append(td);
+    show(winners[selectedGoal] ? selectedGoal : "xp");
+    if (!winners.profit)
+      notes.append(element("p", "Profit unavailable. Check the market feed and consumable prices in Setup."));
+    if (winners.profit && [baseline, ...Object.values(winners)].some((r) => r?.incomplete)) {
+      notes.append(element("p", "Some drops have no price and contribute zero to the profit estimate."));
     }
-    root.querySelector("tbody").append(tr);
+    notes.append(
+      element(
+        "div",
+        "Starting set uses the same tier and ownership filters. " +
+          (baseline.market ? "Market prices from " + when(baseline.market) + "." : ""),
+      ),
+    );
+    saveAll.onclick = () => {
+      const stamp = Date.now();
+      try {
+        save(
+          name,
+          entries.map((e, i) => ({ ...structuredClone(e), site: true, id: "inventory-" + stamp + "-" + i })),
+        );
+        group.saved = "Saved " + entries.length + " sets in this browser.";
+        status.textContent = group.saved;
+        saveAll.disabled = true;
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    };
   }
-  show("xp");
-  if (!winners.profit)
-    notes.append(element("p", "Profit unavailable. Check the market feed and consumable prices in Setup."));
-  if (winners.profit && [baseline, ...Object.values(winners)].some((r) => r?.incomplete)) {
-    notes.append(element("p", "Some drops have no price and contribute zero to the profit estimate."));
-  }
-  notes.append(
-    element(
-      "div",
-      "Starting set uses the same tier and ownership filters. " +
-        (baseline.market ? "Market prices from " + when(baseline.market) + "." : ""),
-    ),
-  );
-  saveAll.onclick = () => {
-    const stamp = Date.now();
-    try {
-      save(
-        name,
-        entries.map((e, i) => ({ ...structuredClone(e), site: true, id: "inventory-" + stamp + "-" + i })),
-      );
-      saveAll.disabled = true;
-      status.textContent = "Saved " + entries.length + " sets in this browser.";
-    } catch (error) {
-      status.textContent = error.message;
-    }
-  };
+  picker.onchange = renderGroup;
+  renderGroup();
 }
 
 export async function showInventory({
@@ -224,6 +246,7 @@ export async function showInventory({
       if (!selectedZone()) throw new Error("No eligible zone. Check party size and zone data.");
       pool = inventoryPool(current(), data);
       const { gear, abilities, supplies, saved, hasBag } = pool;
+      const weaponCount = gear.bySlot.main_hand.length + gear.bySlot.two_hand.length;
       const date = current().record.owned.capturedAt;
       get("summary").textContent =
         `${gear.kept} of ${gear.scanned} gear stacks · ${abilities.size} abilities · ${supplies.food.length + supplies.drinks.length} consumables · ${saved.length} saved sets`;
@@ -241,6 +264,7 @@ export async function showInventory({
         !hasBag ? "No bag counts in this export. Only Setup food and drinks are available." : "",
         players.length > 1 ? "Other seated players stay fixed." : "",
         "Uses Setup buffs and prices. Assumes you restock consumables.",
+        weaponCount > 1 ? `Searches all ${weaponCount} weapons separately. More weapons take longer.` : "",
         `Simulates ${p.hours} h per build and rechecks finalists on ${p.seeds} fresh seeds of ${p.confirmHours} h. Estimates can vary, especially for close results.`,
       ]
         .filter(Boolean)

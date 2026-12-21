@@ -40,11 +40,37 @@ function ranked(rows, goal) {
     .filter((r) => Number.isFinite(r[goal]))
     .sort((a, b) => b[goal] - a[goal] || a.deaths - b.deaths || b.xp - a.xp || b.encounters - a.encounters);
 }
-function leaders(rows, width) {
-  return [...new Set(goals.flatMap((goal) => ranked(rows, goal).slice(0, width)))];
+// Off-hands compete within the same weapon's group. A starting set without
+// a weapon can still be evaluated.
+export function weaponOf(loadout) {
+  const weapon = loadout.equipment?.find(
+    (x) => x.itemLocationHrid === "/item_locations/main_hand" || x.itemLocationHrid === "/item_locations/two_hand",
+  );
+  return weapon?.itemHrid ?? null;
+}
+function groupByWeapon(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    const key = weaponOf(row.loadout);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  return groups;
+}
+function leadersByWeapon(rows, width) {
+  const leaders = new Set();
+  for (const group of groupByWeapon(rows).values()) {
+    for (const goal of goals) {
+      for (const row of ranked(group, goal).slice(0, width)) leaders.add(row);
+    }
+  }
+  return [...leaders];
+}
+function winnersFor(rows) {
+  return Object.fromEntries(goals.map((goal) => [goal, ranked(rows, goal)[0] || null]));
 }
 
-// A beam for each goal shares its simulations with the other two. The cache
+// Each weapon and goal keeps its own leaders. All share simulations. The cache
 // includes cast order and triggers. Worker completion order never breaks ties.
 export async function optimize(
   pool,
@@ -99,20 +125,25 @@ export async function optimize(
     return [...entries];
   }
   const starts = await screen("Starting sets", pool.starts());
-  let beam = leaders(starts, preset.width);
+  let beam = leadersByWeapon(starts, preset.width);
   for (let pass = 0; pass < preset.passes; pass++) {
     // Reverse the walk on alternate passes so later choices can change the
     // best earlier slots. Keep an incumbent even if all swaps are worse.
     const steps = pass % 2 ? [...pool.steps].reverse() : pool.steps;
     for (const step of steps) {
-      const builds = beam.flatMap((x) => [x.build, ...step.choices(x.build)]);
-      beam = leaders(await screen(`Pass ${pass + 1} · ${step.name}`, builds), preset.width);
+      // Offer every incumbent first so an equal-scoring swap from another
+      // weapon cannot displace a weapon's own starting setup on a tie.
+      const builds = beam.map((x) => x.build);
+      for (const { build } of beam) builds.push(...step.choices(build));
+      beam = leadersByWeapon(await screen(`Pass ${pass + 1} · ${step.name}`, builds), preset.width);
     }
   }
 
   // Re-check every leader on identical fresh seeds, plus the tier-filtered
   // starting set and the best starting alternatives to guard against noise.
-  const finalists = [...new Set([starts[0], ...leaders(starts, 1), ...leaders([...cache.values()], preset.finalists)])];
+  const finalists = [
+    ...new Set([starts[0], ...leadersByWeapon(starts, 1), ...leadersByWeapon(cache.values(), preset.finalists)]),
+  ];
   const jobs = finalists.map((x) =>
     Array.from({ length: preset.seeds }, (_, i) => ({ loadout: x.loadout, seed: seed + 1 + i })),
   );
@@ -131,6 +162,9 @@ export async function optimize(
       market: results[0].market,
     };
   });
-  const winners = Object.fromEntries(goals.map((goal) => [goal, ranked(rows, goal)[0] || null]));
-  return { winners, baseline: rows[0], builds: cache.size, finalists: rows.length, runs };
+  const byWeapon = Array.from(groupByWeapon(rows), ([weaponHrid, group]) => ({
+    weaponHrid,
+    winners: winnersFor(group),
+  }));
+  return { winners: winnersFor(rows), byWeapon, baseline: rows[0], builds: cache.size, finalists: rows.length, runs };
 }
