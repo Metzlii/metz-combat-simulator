@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="2fbe79288226"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="270e18d61fb1"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=2fbe79288226"></script>
+<script src="./support.js?v=270e18d61fb1"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=2fbe79288226">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=270e18d61fb1">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=2fbe79288226">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=2fbe79288226"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=270e18d61fb1">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=270e18d61fb1"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -542,13 +542,18 @@
                   <button class="btn btn-ghost" style="display:flex;align-items:baseline;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm);flex:none" title="Show or hide this section" onClick="{{ res.sec.invRows.toggle }}"><h4 style="margin:0;font-size:15px">{{ res.sec.invRows.caret }} {{ ans.inv.rowsTitle }}</h4></button>
                   <sc-if value="{{ res.sec.invRows.open }}" hint-placeholder-val="{{ true }}">
                   <div style="display:grid;grid-template-columns:28px minmax(0,1.5fr) 150px 130px 110px 70px 104px 112px;gap:10px;padding:0 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
-                    <span>#</span><span>Loadout</span><span>{{ ans.inv.xpUnit }}</span><span>Profit / h</span><span>{{ ans.inv.paceLabel }}</span><span title="Deaths an hour">Deaths / h</span><span style="text-align:right">Measured</span><span></span>
+                    <span>#</span><span>Loadout</span>
+                    <button data-inv-sort="xp" style="padding:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer;{{ ans.inv.sortXp.style }}" style-hover="color:var(--color-text)" title="{{ ans.inv.sortTitle }}" onClick="{{ ans.inv.sortXp.go }}">{{ ans.inv.sortXp.label }}</button>
+                    <button data-inv-sort="profit" style="padding:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer;{{ ans.inv.sortProfit.style }}" style-hover="color:var(--color-text)" title="{{ ans.inv.sortTitle }}" onClick="{{ ans.inv.sortProfit.go }}">{{ ans.inv.sortProfit.label }}</button>
+                    <button data-inv-sort="eph" style="padding:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer;{{ ans.inv.sortPace.style }}" style-hover="color:var(--color-text)" title="{{ ans.inv.sortTitle }}" onClick="{{ ans.inv.sortPace.go }}">{{ ans.inv.sortPace.label }}</button>
+                    <button data-inv-sort="deaths" style="padding:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer;{{ ans.inv.sortDeaths.style }}" style-hover="color:var(--color-text)" title="{{ ans.inv.sortTitle }}" onClick="{{ ans.inv.sortDeaths.go }}">{{ ans.inv.sortDeaths.label }}</button>
+                    <span style="text-align:right">Measured</span><span></span>
                   </div>
                   <sc-for list="{{ ans.inv.rows }}" as="r" hint-placeholder-count="5">
                     <div style="display:flex;flex-direction:column;gap:3px;padding:6px 10px;border-radius:var(--radius-sm);background:var(--color-surface);{{ r.rowStyle }}">
                       <div style="display:grid;grid-template-columns:28px minmax(0,1.5fr) 150px 130px 110px 70px 104px 112px;gap:10px;align-items:baseline">
                         <span class="text-muted" style="font-variant-numeric:tabular-nums">{{ r.rank }}</span>
-                        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ r.name }}">{{ r.name }} <span style="font-size:11.5px;color:var(--color-accent-300)">{{ r.tag }}</span></span>
+                        <span style="min-width:0;text-wrap:pretty;overflow-wrap:anywhere">{{ r.name }} <span style="font-size:11.5px;color:var(--color-accent-300)">{{ r.tag }}</span></span>
                         <span style="font-variant-numeric:tabular-nums">{{ r.xp }} <span class="text-muted" style="font-size:11.5px">{{ r.xpD }}</span></span>
                         <span style="font-variant-numeric:tabular-nums">{{ r.profit }} <span class="text-muted" style="font-size:11.5px">{{ r.profitD }}</span></span>
                         <span style="font-variant-numeric:tabular-nums">{{ r.eph }} <span class="text-muted" style="font-size:11.5px">{{ r.ephD }}</span></span>
@@ -568,6 +573,9 @@
                   <div class="text-muted" style="font-size:12px;text-wrap:pretty">Each loadout was run on the same fresh seeds. The small figure is the change from the loadout as set up, and the lines under a loadout are what to change to get it.</div>
                   <sc-if value="{{ ans.inv.tiered }}" hint-placeholder-val="{{ false }}">
                     <div class="text-muted" style="font-size:12px;text-wrap:pretty">The loadout as set up is measured at the tier it does best at, shown on its row.</div>
+                  </sc-if>
+                  <sc-if value="{{ ans.inv.hasTierLine }}" hint-placeholder-val="{{ false }}">
+                    <div data-inv-tiers style="font-size:12.5px;text-wrap:pretty">{{ ans.inv.tierLine }}</div>
                   </sc-if>
                   </sc-if>
                 </div>
@@ -691,7 +699,7 @@
                   <div class="seg" style="flex:none">
                     <button class="seg-opt" style="font-size:12.5px;border:0;{{ ans.xpStyle }}" onClick="{{ ans.pickXp }}">XP / h</button>
                     <button class="seg-opt" style="font-size:12.5px;border:0;{{ ans.profitStyle }}" onClick="{{ ans.pickProfit }}">Profit / h</button>
-                    <button class="seg-opt" style="font-size:12.5px;border:0;{{ ans.paceStyle }}" onClick="{{ ans.pickPace }}">{{ ans.paceLabel }}</button>
+                    <sc-if value="{{ ans.hasPace }}" hint-placeholder-val="{{ false }}"><button class="seg-opt" style="font-size:12.5px;border:0;{{ ans.paceStyle }}" onClick="{{ ans.pickPace }}">{{ ans.paceLabel }}</button></sc-if>
                   </div>
                   <span class="text-muted" style="font-size:12.5px;text-wrap:pretty;min-width:0">{{ ans.rankNote }}</span>
                 </div>
@@ -1244,7 +1252,7 @@
               <div class="seg" style="align-self:flex-start">
                 <button class="seg-opt" style="font-size:12.5px;border:0;{{ up.xpStyle }}" onClick="{{ up.pickXp }}">XP / h</button>
                 <button class="seg-opt" style="font-size:12.5px;border:0;{{ up.profitStyle }}" onClick="{{ up.pickProfit }}">Profit / h</button>
-                <button class="seg-opt" style="font-size:12.5px;border:0;{{ up.paceStyle }}" onClick="{{ up.pickPace }}">{{ up.paceLabel }}</button>
+                <sc-if value="{{ up.rankHasPace }}" hint-placeholder-val="{{ false }}"><button class="seg-opt" style="font-size:12.5px;border:0;{{ up.paceStyle }}" onClick="{{ up.pickPace }}">{{ up.paceLabel }}</button></sc-if>
               </div>
               <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">What the search keeps upgrades on: each round measures the leaders on this again on more seeds. Profit / h is the loot less what food and drinks cost; an upgrade's price shows beside its gain either way. The results can be re-sorted by the others afterwards.</div>
               </sc-if>
@@ -1760,6 +1768,33 @@
                         <div style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ a.style }}" title="{{ a.title }}"><input type="checkbox" checked="{{ a.on }}" disabled="{{ a.locked }}" onChange="{{ a.toggle }}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ a.name }}</span><span class="text-muted" style="flex:none;font-size:11.5px">{{ a.yours }}</span><input class="input" type="number" min="1" max="200" step="1" style="min-height:24px;padding:0 5px;font-size:12px;width:58px;flex:none" dc-attr-value="{{ a.level }}" onChange="{{ a.setLevel }}"></div>
                       </sc-for>
                     </div>
+                    <sc-if value="{{ up.inv.canAdd }}" hint-placeholder-val="{{ false }}">
+                      <div data-inv-add style="display:flex;flex-direction:column;gap:6px;padding-top:8px">
+                        <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ up.inv.addNote }}</span>
+                        <div style="display:flex;gap:6px;align-items:center">
+                          <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ up.inv.addGear }}" groups="{{ up.inv.addGearGroups }}" on-pick="{{ up.inv.pickAddGear }}" placeholder="{{ up.inv.addGearHint }}" fallback-glyph="ph-sword" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="100%,27px"></dc-import></div>
+                          <span class="text-muted" style="flex:none;font-size:12px">+</span>
+                          <input id="inv-add-gear-level" class="input" type="number" min="0" max="20" step="1" title="{{ up.inv.enhTitle }}" style="min-height:27px;padding:0 5px;font-size:12px;width:52px;flex:none" dc-attr-value="{{ up.inv.addGearLevel }}" onChange="{{ up.inv.setAddGearLevel }}">
+                          <button data-inv-add-gear class="btn btn-secondary" style="padding:2px 10px;font-size:12px;flex:none" disabled="{{ up.inv.addGearOff }}" onClick="{{ up.inv.doAddGear }}">Add</button>
+                        </div>
+                        <sc-if value="{{ up.inv.hasAbilityAdd }}" hint-placeholder-val="{{ true }}">
+                        <div style="display:flex;gap:6px;align-items:center">
+                          <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ up.inv.addAbility }}" options="{{ up.inv.addAbilityItems }}" on-pick="{{ up.inv.pickAddAbility }}" placeholder="{{ up.inv.addAbilityHint }}" fallback-glyph="ph-book-open" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="100%,27px"></dc-import></div>
+                          <span class="text-muted" style="flex:none;font-size:12px">Level</span>
+                          <input id="inv-add-ability-level" class="input" type="number" min="1" max="200" step="1" title="{{ up.inv.abilityLevelTitle }}" style="min-height:27px;padding:0 5px;font-size:12px;width:58px;flex:none" dc-attr-value="{{ up.inv.addAbilityLevel }}" onChange="{{ up.inv.setAddAbilityLevel }}">
+                          <button data-inv-add-ability class="btn btn-secondary" style="padding:2px 10px;font-size:12px;flex:none" disabled="{{ up.inv.addAbilityOff }}" onClick="{{ up.inv.doAddAbility }}">Add</button>
+                        </div>
+                        </sc-if>
+                        <sc-if value="{{ up.inv.hasAdded }}" hint-placeholder-val="{{ false }}">
+                          <div data-inv-added style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                            <span class="text-muted" style="font-size:12.5px">Added by you:</span>
+                            <sc-for list="{{ up.inv.addedChips }}" as="c" hint-placeholder-count="2">
+                              <span style="display:inline-flex;gap:3px;align-items:center;font-size:12.5px;padding:1px 2px 1px 8px;border:1px solid var(--color-divider);border-radius:var(--radius-sm)">{{ c.text }}<button class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent" title="{{ up.inv.dropTitle }}" onClick="{{ c.drop }}">✕</button></span>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-if>
                   </div>
                 </sc-if>
                 <sc-if value="{{ up.inv.hasLeftOut }}" hint-placeholder-val="{{ false }}">
@@ -2223,6 +2258,17 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.129</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Upgrades no longer ranks by Encounters / h on planets.</b> On a planet it ranks upgrades the way profit does, so Rank by and the buttons above the ranked list offer XP / h and Profit / h there. If you had Encounters / h picked on a planet, it ranks by XP / h now. Dungeons keep Run time.</li>
+                <li><b>Loadout builder: click a column heading to sort the loadouts.</b> XP / h, Profit / h, Encounters / h (Run time in a dungeon) and Deaths / h each sort the list, best first; click again to turn the order round. The # stays each loadout's place by the first measure judged, so the Best by lines still point at the right row.</li>
+                <li><b>Loadout builder: add what a party member owns.</b> The game only shows you what a teammate is wearing and casting, so their spare gear and unslotted abilities never reach the import. Pick them under Whose loadout, open What you own, and add the gear (with its enhancement level) and abilities (with their level) you know they have. The search then tries them like anything else owned. What you add is kept in this browser for that character, and a piece still has to meet its level requirement.</li>
+                <li><b>Loadout builder: the finalists are different loadouts, named by what is in them.</b> Three versions of one loadout that only swapped a food used to fill the list. Now loadouts that differ only in food, cast order or tier count as one, and its best version is the one confirmed, so the next places go to other gear, abilities or drinks. A row is named by what it has that Setup does not, like "Critical Aura 40 · Wisdom Coffee", in place of "New, from" a saved loadout.</li>
+                <li><b>Loadout builder shows how every tier did.</b> Under the list, one line gives the best loadout found at each tier. A tier that never made the list shows the figure it was dropped on and the hours behind it, so you can see how far behind it was.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.128</b></div>
@@ -3504,7 +3550,8 @@ class Component extends DCLogic {
     devRoll: (() => { try { return JSON.parse(localStorage.getItem("mwi.zone.talismanRoll") || "{}") || {}; } catch { return {}; } })(), devRollRunning: false, devRollDone: null, devRollError: "",
     devForm: {}, devChoices: null, devRunning: false, devRows: [], devSteps: [], devHead: null, devDone: null, devError: "",
     trigForm: {}, trigRunning: false, trigRows: [], trigSteps: [], trigHead: null, trigDone: null, trigError: "",
-    invForm: {}, invRunning: false, invRows: [], invHead: null, invDone: null, invError: "", invCount: null, invApplied: null, invLeftOpen: false, invPart: null, setupZones: [],
+    invForm: {}, invRunning: false, invRows: [], invHead: null, invDone: null, invError: "", invCount: null, invApplied: null, invLeftOpen: false, invPart: null, invSort: null, setupZones: [], invCat: null, invAddDraft: {},
+    invAdded: (() => { try { const v = JSON.parse(localStorage.getItem("mwi.zone.invAdded") || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; } })(),
     skillForm: {}, skillMetric: "xp", skillPerOpen: false, skillRunning: false, skillRows: [], skillHead: null, skillDone: null, skillError: "",
     foodForm: {}, foodRunning: false, foodRows: [], foodHead: null, foodDone: null, foodError: "",
     upRunning: false, upRows: [], upHead: null, upDone: null, upKept: null, upError: "" };
@@ -4261,7 +4308,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=2fbe79288226");
+      const i18n = await import("./i18n.js?v=270e18d61fb1");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4289,7 +4336,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=2fbe79288226");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=270e18d61fb1");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4463,7 +4510,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=2fbe79288226").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=270e18d61fb1").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -4718,7 +4765,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=2fbe79288226");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=270e18d61fb1");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -4739,7 +4786,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=2fbe79288226");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=270e18d61fb1");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4758,7 +4805,7 @@ class Component extends DCLogic {
     // (2026-09-25). The runtime calls this hook without the previous state, so the last-seen party is kept here.
     // The tab is part of the mark (2026-11-04): the count is only taken while Optimize is on screen (below), so opening
     // the tab has to count what a Setup edit left uncounted.
-    const mark = `${this.state.tab === "optimize" ? 1 : 0}|${this.state.upMode}|${this.state.client ? 1 : 0}|${this.state.upMode === "food" ? JSON.stringify(this.state.foodForm || {}) : ""}${this.state.upMode === "inventory" ? JSON.stringify([this.state.invForm?.exclude, this.state.invForm?.levels, this.state.invForm?.tierMode, this.state.setupZones]) : ""}`;
+    const mark = `${this.state.tab === "optimize" ? 1 : 0}|${this.state.upMode}|${this.state.client ? 1 : 0}|${this.state.upMode === "food" ? JSON.stringify(this.state.foodForm || {}) : ""}${this.state.upMode === "inventory" ? JSON.stringify([this.state.invForm?.exclude, this.state.invForm?.levels, this.state.invForm?.tierMode, this.state.setupZones, this.state.invAdded]) : ""}`;
     if (this._countParty !== this.state.party || this._countMark !== mark) { this._countParty = this.state.party; this._countMark = mark; this.scheduleUpCount(); this.scheduleInvCount(); }
   }
   componentWillUnmount() { clearTimeout(this._optT); clearInterval(this._upTick); if (this._countEsc) globalThis.removeEventListener?.("keydown", this._countEsc); }
@@ -5074,7 +5121,9 @@ class Component extends DCLogic {
   upNames() { return (this.state.party || []).map((p, i) => p?.record?.name || Component.tf("Player {n}", { n: i + 1 })); }
   upBody() {
     const num = (k, fb) => { const n = Number(this.upVal(k)); return Number.isFinite(n) ? n : fb; };
-    const metric = this.upVal("metric"), player = this.upVal("player"), measure = this.upVal("measure");
+    // INV-5: no pace ranking outside a dungeon (it ranks upgrades as profit does there); XP stands in.
+    const metricSet = this.upVal("metric"), player = this.upVal("player"), measure = this.upVal("measure");
+    const metric = metricSet === "eph" && !(this.state.zones || []).find(z => z.hrid === this.upVal("zone"))?.isDungeon ? "xp" : metricSet;
     // Total combat XP only: the per-skill goal that once sat as a dropdown beside the ranking buttons was a
     // search-time setting that re-ranked nothing on screen, and the rows showed total XP beside a per-skill
     // order (operator, 2026-09-21: dropped; Skill levelling answers per-skill questions).
@@ -5311,6 +5360,7 @@ class Component extends DCLogic {
       const who = body.player || (body.players || []).find(p => p?.record?.owned?.equipment?.length || p?.record?.loadouts?.length)?.record?.name || "", ed = this.invEdits(who);
       if (ed.gear.length || ed.abilities.length) body.exclude = { gear: ed.gear, abilities: ed.abilities };
       if (Object.keys(ed.levels).length) body.abilityLevels = ed.levels;
+      const typed = this.invAddedOf(who); if (typed.gear.length || typed.abilities.length) body.extra = typed;
       body.goals = this.invJudged(); body.skill = Component.UP_SKILLS.includes(f("skill")) ? f("skill") : null;
       body.maxDeathsPerHour = num(f("maxDeathsPerHour"), 0); body.width = num(f("width"), 2); body.passes = num(f("passes"), 2); body.finalists = num(f("finalists"), 3);
       body.budgetMinutes = this.invCap() || null;
@@ -5836,6 +5886,13 @@ class Component extends DCLogic {
   invEdits(name) { const f = this.state.invForm || {}, ex = f.exclude?.[name] || {}; return { gear: Array.isArray(ex.gear) ? ex.gear : [], abilities: Array.isArray(ex.abilities) ? ex.abilities : [], levels: f.levels?.[name] || {} }; }
   setInvEdits(name, fn) { this.setState(s => { const f = s.invForm || {}, now = this.invEdits(name), next = fn({ gear: [...now.gear], abilities: [...now.abilities], levels: { ...now.levels } });
     return { invForm: { ...f, exclude: { ...(f.exclude || {}), [name]: { gear: next.gear, abilities: next.abilities } }, levels: { ...(f.levels || {}), [name]: next.levels } } }; }); }
+  // INV-8 (operator, 2026-12-23): gear and abilities typed in as owned, for a party member whose spares no import
+  // carries. Kept per character name in this browser, since typing a teammate's bag in twice is nobody's idea of fun.
+  invAddedOf(name) { const a = (this.state.invAdded || {})[name] || {}; return { gear: Array.isArray(a.gear) ? a.gear : [], abilities: Array.isArray(a.abilities) ? a.abilities : [] }; }
+  setInvAdded(name, fn) { if (!name) return; this.setState(s => { const now = this.invAddedOf(name), next = fn({ gear: [...now.gear], abilities: [...now.abilities] }), all = { ...(s.invAdded || {}) };
+    if (next.gear.length || next.abilities.length) all[name] = next; else delete all[name];
+    try { localStorage.setItem("mwi.zone.invAdded", JSON.stringify(all)); } catch {}
+    return { invAdded: all }; }); }
   invCap() { const m = Number(this.modeVal("inventory", "budgetMinutes")); return Number.isFinite(m) && m > 0 ? m : 0; }
   // INV-3: with the tier searched the lowest tier always has the most encounters (the fastest runs), so pace is judged
   // only when it is the one thing ticked. Every loadout still shows its pace.
@@ -5851,9 +5908,10 @@ class Component extends DCLogic {
     this._invCountTimer = setTimeout(async () => {
       const c = this.state.client;
       if (this.state.tab !== "optimize" || this.state.upMode !== "inventory" || !c?.zoneInventoryCount || !(this.state.party || []).length) return;
+      if (!this._invCatP && c.zoneCatalog) this._invCatP = c.zoneCatalog().then(cat => this.setState({ invCat: cat })).catch(() => { this._invCatP = null; });
       if (!this.invZones().length) { this._invCountSig = ""; if (this.state.invCount) this.setState({ invCount: null }); return; }
       const body = this.modeBody("inventory");
-      const sig = JSON.stringify([body.player || "", body.zones, body.exclude || null, body.abilityLevels || null, (body.players || []).map(p => [p?.record?.name, p?.loadout, p?.record?.owned, (p?.record?.loadouts || []).length])]);
+      const sig = JSON.stringify([body.player || "", body.zones, body.exclude || null, body.abilityLevels || null, body.extra || null, (body.players || []).map(p => [p?.record?.name, p?.loadout, p?.record?.owned, (p?.record?.loadouts || []).length])]);
       if (sig === this._invCountSig) return;
       this._invCountSig = sig;
       try { const count = await c.zoneInventoryCount(body); if (this._invCountSig === sig) this.setState({ invCount: count }); }
@@ -5905,6 +5963,24 @@ class Component extends DCLogic {
       toggle: () => this.setInvEdits(who, e => ({ ...e, abilities: a.excluded ? e.abilities.filter(h => h !== a.hrid) : [...new Set([...e.abilities, a.hrid])] })),
       setLevel: ev => { const v = Math.floor(Number(ev.target.value)); this.setInvEdits(who, e => { const levels = { ...e.levels }; if (v >= 1 && v !== a.own) levels[a.hrid] = Math.min(200, v); else delete levels[a.hrid]; return { ...e, levels }; }); } }));
     const edits = ed.gear.length + ed.abilities.length + Object.keys(ed.levels).length;
+    // ---- what the import does not list, typed in (INV-8) ----
+    const cat = s.invCat, typed = this.invAddedOf(who), draft = s.invAddDraft || {}, setDraft = p => this.setState(st => ({ invAddDraft: { ...(st.invAddDraft || {}), ...p } }));
+    const COMBAT_REQ = ["stamina", "intelligence", "attack", "melee", "defense", "ranged", "magic", "total_level"];
+    const catItems = !cat ? [] : (cat.slots || []).flatMap(sl => (sl.items || []).map(it => ({ ...it, slot: String(sl.hrid || "").split("/").pop() })));
+    const catItem = h => catItems.find(it => it.itemHrid === h), catAbility = h => (cat?.abilities || []).find(a => a.abilityHrid === h);
+    const addGearGroups = !cat ? [] : (cat.slots || []).map(sl => ({ label: slotText(String(sl.hrid || "").split("/").pop()),
+      items: (sl.items || []).filter(it => (it.levelRequirements || []).every(r => COMBAT_REQ.includes(String(r.skillHrid || "").split("/").pop())))
+        .map(it => ({ value: it.itemHrid, label: nm({ hrid: it.itemHrid, name: it.name }), iconId: it.iconId })) })).filter(g => g.items.length);
+    const ownedAbility = new Set((count?.abilityList || []).map(a => a.hrid));
+    const addAbilityItems = !cat ? [] : (cat.abilities || []).filter(a => !ownedAbility.has(a.abilityHrid)).map(a => ({ value: a.abilityHrid, label: nm({ hrid: a.abilityHrid, name: a.name }), iconId: a.iconId }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+    const lvl = (v, lo, hi, fb) => { const x = Math.floor(Number(v)); return Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : fb; };
+    const gearLevel = lvl(draft.gearLevel, 0, 20, 0), abilityLevel = lvl(draft.abilityLevel, 1, 200, 1);
+    const addedChips = [
+      ...typed.gear.map(g => ({ text: `${nm({ hrid: g.itemHrid, name: catItem(g.itemHrid)?.name })} +${g.enhancementLevel}`,
+        drop: () => this.setInvAdded(who, a => ({ ...a, gear: a.gear.filter(x => !(x.itemHrid === g.itemHrid && x.enhancementLevel === g.enhancementLevel)) })) })),
+      ...typed.abilities.map(b => ({ text: `${nm({ hrid: b.abilityHrid, name: catAbility(b.abilityHrid)?.name })} ${b.level}`,
+        drop: () => this.setInvAdded(who, a => ({ ...a, abilities: a.abilities.filter(x => x.abilityHrid !== b.abilityHrid) })) }))];
     // ---- one line a zone (INV-3) ----
     const tierOf = d => (d?.bestTier != null ? d.bestTier : d?.difficultyTier), firstGoal = d => (d?.goals || [])[0] || "xp";
     const zoneRows = !parts ? [] : parts.map((d, i) => { if (!d) return null;
@@ -5927,8 +6003,18 @@ class Component extends DCLogic {
     const delta = (v, b) => { if (v == null || b == null || !(Number(b) > 0)) return ""; const d = (Number(v) / Number(b) - 1) * 100; return Math.abs(d) < 0.005 ? "" : `${d > 0 ? "+" : "\u2212"}${Math.abs(d).toFixed(Math.abs(d) < 10 ? 2 : 1)}%`; };
     const sortGoal = (done?.goals || [])[0] || "xp", winners = done?.winners || {};
     const many = new Set(all.map(r => r.weapon)).size > 1, tiered = (done?.tiers || []).length > 1;
+    // INV-9 (operator, 2026-12-23): a loadout the search built is named by what is in it that Setup does not have --
+    // the weapon first, then gear, abilities, drinks, food -- three things at most. It used to be named after the
+    // start the walk reached it from ("New, from ..."), which was the same on every row and said nothing.
+    const headOf = r => { const ch = r.changes || [], hand = c => /_hand$/.test(c.slot || ""), gear = ch.filter(c => c.kind === "gear"), parts = [];
+      const say = (c, to) => (c.to ? to : Component.tf("no {name}", { name: nm(c.from) }));
+      for (const c of [...gear.filter(hand), ...gear.filter(c => !hand(c))]) parts.push(say(c, c.to && `${nm(c.to)} +${c.to.level}`));
+      for (const c of ch.filter(c => c.kind === "ability")) parts.push(say(c, c.to && `${nm(c.to)} ${c.to.level}`));
+      for (const k of ["drinks", "food"]) for (const c of ch.filter(c => c.kind === k)) parts.push(say(c, nm(c.to)));
+      if (ch.some(c => c.kind === "order")) parts.push(Component.t("new cast order"));
+      return parts.length > 3 ? `${parts.slice(0, 3).join(" \u00b7 ")} ${Component.tf("+ {n} more", { n: parts.length - 3 })}` : parts.join(" \u00b7 "); };
     const nameOf = r => { const w = (many ? ` \u00b7 ${nm({ hrid: r.weapon, name: r.weaponName })}` : "") + (tiered && r.tier != null ? ` \u00b7 T${r.tier}` : "");
-      return (r.baseline ? Component.t("As set up") : r.start ? Component.invLabel(r.label, r.weapon) : Component.tf("New, from {name}", { name: Component.invLabel(r.label, r.weapon) })) + w; };
+      return (r.baseline ? Component.t("As set up") : r.start ? Component.invLabel(r.label, r.weapon) : headOf(r) || Component.tf("New, from {name}", { name: Component.invLabel(r.label, r.weapon) })) + w; };
     const swap = (a, b) => (a && b ? `${a} \u2192 ${b}` : b ? Component.tf("add {name}", { name: b }) : Component.tf("drop {name}", { name: a }));
     const trigNote = c => (c.trigger === "default" ? Component.t("on the game's default trigger") : c.trigger === "whenever" ? Component.t("cast whenever ready") : Component.t("on the trigger you saved for it"));
     const linesOf = r => { const by = k => (r.changes || []).filter(c => c.kind === k), out = [], join = l => l.join(" \u00b7 ");
@@ -5943,7 +6029,18 @@ class Component extends DCLogic {
       s.invApplied?.applied && s.invApplied.key === `${done?.ms}|${r.index}` ? Component.t("on Setup now") : ""].filter(Boolean).join(" \u00b7 ");
     const seated = party.some(p => (p?.record?.name || "") === done?.player);
     const sorted = all.slice().sort((a, b) => (Number(b[sortGoal]) || 0) - (Number(a[sortGoal]) || 0)), rankOf = r => sorted.indexOf(r) + 1;
-    const rows = sorted.map((r, i) => ({ rank: String(i + 1), name: nameOf(r), tag: tagOf(r),
+    // INV-6 (operator, 2026-12-23): a click on a column heading sorts the list by it, best first (fewest deaths
+    // first); a second click turns it round. The # stays the place by the first measure judged, which is what the
+    // "Best by" lines above the list name. A figure that is missing goes last either way.
+    const SORT_KEYS = { xp: "xp", profit: "profit", eph: "eph", deaths: "deathsPerHour" };
+    const sortNow = s.invSort && SORT_KEYS[s.invSort.key] ? s.invSort : { key: sortGoal, up: false };
+    const sortVal = r => { const v = r[SORT_KEYS[sortNow.key]]; return v == null || !Number.isFinite(Number(v)) ? null : Number(v); };
+    const shown = sorted.slice().sort((a, b) => { const x = sortVal(a), y = sortVal(b);
+      return x == null || y == null ? (x == null ? 1 : 0) - (y == null ? 1 : 0) : (sortNow.up ? x - y : y - x); });
+    const sortHead = (key, label) => { const on = sortNow.key === key, firstUp = key === "deaths";
+      return { label: `${label}${on ? (sortNow.up ? " \u25b4" : " \u25be") : ""}`, style: on ? "color:var(--color-accent-300)" : "",
+        go: () => this.setState({ invSort: { key, up: on ? !sortNow.up : firstUp } }) }; };
+    const rows = shown.map(r => ({ rank: String(rankOf(r)), name: nameOf(r), tag: tagOf(r),
       xp: fmt(r.xp), xpD: r.baseline ? (r.xpSE != null ? `\u00b1 ${fmt(r.xpSE)}` : "") : delta(r.xp, base?.xp),
       profit: r.profit == null ? "\u2014" : fmt(r.profit), profitD: r.baseline || r.profit == null ? "" : delta(r.profit, base?.profit),
       eph: pace(r.eph), ephD: r.baseline ? "" : delta(r.eph, base?.eph), deaths: (Number(r.deathsPerHour) || 0).toFixed(2),
@@ -5970,10 +6067,26 @@ class Component extends DCLogic {
       width: f("width"), setWidth: e => set({ width: e.target.value }), passes: f("passes"), setPasses: e => set({ passes: e.target.value }), finalists: f("finalists"), setFinalists: e => set({ finalists: e.target.value }),
       hasPace, formPace: Component.t("Run time"),
       hasPaceNote: hasPace && bestTier && goals.includes("eph") && goals.some(k => k !== "eph"), tiered,
+      // INV-7: how far each tier got, by the first measure judged. A tier with no confirmed loadout shows the
+      // screen's figure and the hours behind it, so "T1 is not in the list" comes with how far behind it was.
+      ...(() => { const list = tiered && Array.isArray(done?.byTier) ? done.byTier.filter(t => t && t.hours > 0) : [];
+        const text = t => `T${t.tier} ${valueOf(t, sortGoal)}` + (() => { const notes = [t.confirmed ? "" : Component.tf("screen \u00b7 {h} h", { h: nf(Math.round(t.hours)) }), t.overCap ? Component.t("over the deaths cap") : ""].filter(Boolean); return notes.length ? ` (${notes.join(", ")})` : ""; })();
+        return { hasTierLine: list.length > 1, tierLine: Component.tf("Best found at each tier, by {measure}: {list}.", { measure: measureOf(sortGoal), list: list.map(text).join(" \u00b7 ") }) }; })(),
       paceNote: Component.tf("{pace} is not judged while the tier is searched: the lowest tier always wins it. Every loadout still shows its figure.", { pace: Component.t("Run time") }),
       judgeSummary: [judged.map(g => (g === "xp" ? (skillNow ? Component.tf("{skill} XP / h", { skill: skillName(skillNow) }) : "XP / h") : g === "profit" ? Component.t("Profit / h") : Component.t("Run time"))).join(" + "),
         Number(f("maxDeathsPerHour")) > 0 ? Component.tf("up to {n} deaths an hour", { n: f("maxDeathsPerHour") }) : ""].filter(Boolean).join(" \u00b7 "),
-      ownSummary: !s.invCount ? "" : s.invCount.error ? Component.t("nothing to search") : Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(s.invCount.gear.kept), a: nf(s.invCount.abilities), w: nf(s.invCount.weapons) }) + (edits ? ` \u00b7 ${Component.tf("{n} changed by you", { n: nf(edits) })}` : ""),
+      ownSummary: !s.invCount ? "" : s.invCount.error ? Component.t("nothing to search") : Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(s.invCount.gear.kept), a: nf(s.invCount.abilities), w: nf(s.invCount.weapons) }) + (edits ? ` \u00b7 ${Component.tf("{n} changed by you", { n: nf(edits) })}` : "")
+        + (addedChips.length ? ` \u00b7 ${Component.tf("{n} added by you", { n: nf(addedChips.length) })}` : ""),
+      canAdd: !!cat && !!who, addNote: Component.tf("Add gear or an ability the import does not list for {name}, like a party member's spare pieces or an ability they have not slotted. What you add is kept in this browser for that character.", { name: who }),
+      addGear: draft.gear || "", addGearGroups, addGearHint: Component.t("Gear to add"), pickAddGear: v => setDraft({ gear: v || "" }),
+      addGearLevel: String(gearLevel), setAddGearLevel: e => setDraft({ gearLevel: e.target.value }), addGearOff: !draft.gear,
+      doAddGear: () => { const h = draft.gear; if (!h) return;
+        this.setInvAdded(who, a => ({ ...a, gear: [...a.gear.filter(x => !(x.itemHrid === h && x.enhancementLevel === gearLevel)), { itemHrid: h, enhancementLevel: gearLevel }] })); setDraft({ gear: "" }); },
+      addAbility: draft.ability || "", addAbilityItems, hasAbilityAdd: addAbilityItems.length > 0, addAbilityHint: Component.t("Ability to add"), pickAddAbility: v => setDraft({ ability: v || "" }),
+      addAbilityLevel: String(abilityLevel), setAddAbilityLevel: e => setDraft({ abilityLevel: e.target.value }), addAbilityOff: !draft.ability,
+      doAddAbility: () => { const h = draft.ability; if (!h) return;
+        this.setInvAdded(who, a => ({ ...a, abilities: [...a.abilities.filter(x => x.abilityHrid !== h), { abilityHrid: h, level: abilityLevel }] })); setDraft({ ability: "" }); },
+      hasAdded: addedChips.length > 0, addedChips, enhTitle: Component.t("Enhancement level"), abilityLevelTitle: Component.t("Ability level"), dropTitle: Component.t("Take it off the list"),
       // INV-3: the zones, from Setup.
       zonesSummary: !setupZones.length ? Component.t("none selected on Setup") : `${setupZones.length === 1 ? zoneText(setupZones[0].zone) : Component.tf("{n} zones", { n: nf(setupZones.length) })} \u00b7 ${bestTier ? Component.t("best tier") : Component.t("tiers as on Setup")}`,
       hasZones: setupZones.length > 0, zoneLines: setupZones.map(z => ({ text: `${zoneText(z.zone)}${z.difficultyTier === "best" ? "" : ` \u00b7 T${z.difficultyTier}`}` })),
@@ -5991,6 +6104,8 @@ class Component extends DCLogic {
       pct: `${(share * 100).toFixed(1)}%`,
       sims: head ? Component.tf("{n} loadouts tried \u00b7 {done} sims", { n: nf(head.builds || 0), done: nf(head.jobsDone || 0) }) + (left != null ? Component.tf(" \u00b7 about {t} left", { t: Component.durText(left) }) : "") : "",
       heads, xpUnit, hasRows: rows.length > 0, rows,
+      sortXp: sortHead("xp", xpUnit), sortProfit: sortHead("profit", Component.t("Profit / h")), sortPace: sortHead("eph", paceLabel), sortDeaths: sortHead("deaths", Component.t("Deaths / h")),
+      sortTitle: Component.t("Sort the loadouts by this column. Click again to turn the order round"),
       rowsTitle: all.some(r => r.confirmed) ? Component.t("Finalists, confirmed") : Component.t("Leading so far (screen)"),
       hasPool: !!done?.pool, poolLines: [...used.lines, ...((whole?.multi ? whole : done) ? [{ text: Component.tf("{b} loadouts tried in {j} sims, {h} simulated hours.", { b: nf((whole?.multi ? whole : done).builds || 0), j: nf((whole?.multi ? whole : done).jobs || 0), h: nf(Math.round((whole?.multi ? whole : done).simHours || 0)) }) }] : []), ...used.leftOut],
       poolCount: done ? Component.tf("{n} loadouts tried", { n: nf((whole?.multi ? whole : done).builds || 0) }) : "",
@@ -6371,7 +6486,6 @@ class Component extends DCLogic {
       const base = baseHrid.replace(/^\/[a-z_]+\//, "").replace(/_/g, " ").replace(/\b\w/g, ch => ch.toUpperCase());
       return Component.t(base) + (refined ? " \u2605" : "");
     };
-    const metric = v("metric");
     // ZONE-91: a third goal, the party's own pace. In a dungeon that is said as seconds off the average run,
     // the unit this site uses everywhere else; on a planet it stays encounters an hour, which is the figure
     // people there actually use. `upBase` is the party's own clear rate, which the conversion needs.
@@ -6382,8 +6496,12 @@ class Component extends DCLogic {
     // An ANSWER on screen says what it was measured on and wins; before there is one, the zone picked in
     // this panel does, so the toggle is labelled correctly the moment a dungeon is chosen rather than
     // after the first search.
-    const upDungeon = !!(s.upDone?.baseline?.dungeon ?? s.upHead?.dungeon
-      ?? (s.zones || []).find(z => z.hrid === v("zone"))?.isDungeon);
+    const formDungeon = !!(s.zones || []).find(z => z.hrid === v("zone"))?.isDungeon;
+    const upDungeon = !!(s.upDone?.baseline?.dungeon ?? s.upHead?.dungeon ?? formDungeon);
+    // INV-5 (operator, 2026-12-23): outside a dungeon the pace is not offered, since encounters an hour ranks
+    // upgrades as profit does there. A pick left over from a dungeon reads as XP on a planet.
+    const metric = v("metric") === "eph" && !upDungeon ? "xp" : v("metric");
+    const formMetric = v("metric") === "eph" && !formDungeon ? "xp" : v("metric");
     const paceAsTime = metric === "eph" && upDungeon && Number(upBase?.clearsPerHour) > 0;
     const unit = metric === "profit" ? "coins/h"
       : metric === "eph" ? (paceAsTime ? "s a run" : upDungeon ? "clears/h" : "EPH")
@@ -6607,8 +6725,8 @@ class Component extends DCLogic {
       xpStyle: metric === "xp" ? "background:color-mix(in srgb, var(--color-accent-700) 34%, transparent);color:var(--color-text)" : "background:transparent;color:var(--color-neutral-300)",
       profitStyle: metric === "profit" ? "background:color-mix(in srgb, var(--color-accent-700) 34%, transparent);color:var(--color-text)" : "background:transparent;color:var(--color-neutral-300)",
       pickXp: () => set({ metric: "xp" }), pickProfit: () => set({ metric: "profit" }),
-      pickPace: () => set({ metric: "eph" }),
-      paceLabel: upDungeon ? Component.t("Run time") : Component.t("Encounters / h"),
+      pickPace: () => set({ metric: "eph" }), hasPace: upDungeon, rankHasPace: formDungeon,
+      paceLabel: Component.t("Run time"),
       paceStyle: metric === "eph" ? "background:color-mix(in srgb, var(--color-accent-700) 34%, transparent);color:var(--color-text)" : "background:transparent;color:var(--color-neutral-300)",
       zone: v("zone") || "", setZone: e => set({ zone: e.target.value, tier: 0 }),
       zoneOpts: [{ value: "", label: zones.length ? Component.t("Pick a zone") : Component.t("loading the zone list\u2026") }, ...zones.map(z => ({ value: z.hrid, label: Component.t(z.name) }))],
@@ -6699,7 +6817,7 @@ class Component extends DCLogic {
           ["scope", v("player") ? `${v("player")}${v("measure") ? Component.tf(" \u00b7 {name}'s share", { name: v("measure") }) : ""}` : Component.tf("the whole party ({n})", { n: names.length })],
           ["where", zone ? `${Component.t(zone.name)} \u00b7 T${tier}` : "no zone picked"],
           // Upgrades only: what the search refines on (2026-09-29).
-          ["rank", metric === "profit" ? Component.t("Profit / h") : metric === "eph" ? (upDungeon ? Component.t("Run time") : Component.t("Encounters / h")) : Component.t("XP / h")],
+          ["rank", formMetric === "profit" ? Component.t("Profit / h") : formMetric === "eph" ? Component.t("Run time") : Component.t("XP / h")],
           ["budget", (() => { const cap = modeCap, est = onTrig ? trigEst : onSkill || onInv ? null : upEst;
             return `${cap ? Component.tf("{n} min", { n: cap }) : Component.t("no limit")}${est != null ? ` \u00b7 ${Component.tf("about {t}", { t: Component.durText(est) })}` : ""}`; })()],
           ["tries", `${Component.parseCoins(v("budget")) > 0 ? Component.tf("budget {coins}", { coins: nf(Component.parseCoins(v("budget"))) }) : Component.t("no budget")}${(v("rooms") || []).length ? Component.tf(" \u00b7 {n} rooms", { n: (v("rooms") || []).length }) : ""}${(v("shrines") || []).length ? Component.tf(" \u00b7 {n} shrines", { n: (v("shrines") || []).length }) : ""}${v("refine") ? Component.t(" \u00b7 refining") : ""}${String(v("skipLevels") || "").trim() ? Component.tf(" \u00b7 skip +{levels}", { levels: String(v("skipLevels")).split(/[^0-9]+/).filter(Boolean).join(", +") }) : ""}${Component.tf(" \u00b7 abilities +{n}", { n: v("abilityLevels") })}${Number(v("abilitySteps")) > 1 ? Component.tf(" in {n} steps", { n: Math.floor(Number(v("abilitySteps"))) }) : ""}${Component.tf(" \u00b7 top {n}", { n: v("finalists") ?? 5 })}${Number(v("comboPool") ?? 5) > 0 ? Component.tf(" \u00b7 combinations of {n}", { n: v("comboPool") ?? 5 }) : Component.t(" \u00b7 no combinations")}${v("includeCharms") ? Component.t(" \u00b7 charms") : ""}${v("includePouch") ? Component.t(" \u00b7 pouch") : ""}`],
