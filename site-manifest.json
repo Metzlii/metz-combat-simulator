@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-23T04:44:36.379Z",
- "commit": "2041d06",
+ "builtAt": "2026-12-23T17:28:34.831Z",
+ "commit": "67358e4",
  "page": "9bac88b6af5dc696655418cc7ab07d30c44b63a02873a157dcf3bfb8da3f67c9",
  "firstLoad": {
   "files": [
@@ -13,8 +13,8 @@
  },
  "site": {
   "files": 73,
-  "bytes": 22075795,
-  "gzip": 4157536
+  "bytes": 22093877,
+  "gzip": 4163517
  },
  "files": {
   "assets/actions_sprite.svg": {
@@ -79,7 +79,7 @@
   },
   "gameTips.js": {
    "bytes": 19187,
-   "gzip": 6624
+   "gzip": 6623
   },
   "i18n.js": {
    "bytes": 9466,
@@ -87,11 +87,11 @@
   },
   "IconPick.dc.html": {
    "bytes": 13238,
-   "gzip": 4476
+   "gzip": 4474
   },
   "index.html": {
-   "bytes": 783588,
-   "gzip": 193995
+   "bytes": 784855,
+   "gzip": 194313
   },
   "init_client_data.json": {
    "bytes": 2751077,
@@ -99,47 +99,47 @@
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm.js": {
    "bytes": 3666,
-   "gzip": 1480
+   "gzip": 1477
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm_bg.wasm": {
    "bytes": 4439887,
    "gzip": 532404
   },
   "locales/en.json": {
-   "bytes": 200169,
-   "gzip": 41549
+   "bytes": 201833,
+   "gzip": 41873
   },
   "locales/es.json": {
-   "bytes": 355741,
-   "gzip": 103083
+   "bytes": 357512,
+   "gzip": 103746
   },
   "locales/fr.json": {
-   "bytes": 357951,
-   "gzip": 103937
+   "bytes": 359784,
+   "gzip": 104629
   },
   "locales/ja.json": {
-   "bytes": 379051,
-   "gzip": 116567
+   "bytes": 381026,
+   "gzip": 117234
   },
   "locales/ko.json": {
-   "bytes": 357234,
-   "gzip": 112670
+   "bytes": 359102,
+   "gzip": 113334
   },
   "locales/pt.json": {
-   "bytes": 352325,
-   "gzip": 102380
+   "bytes": 354065,
+   "gzip": 102983
   },
   "locales/ru.json": {
-   "bytes": 466305,
-   "gzip": 125544
+   "bytes": 468710,
+   "gzip": 126260
   },
   "locales/zh-Hant.json": {
-   "bytes": 324915,
-   "gzip": 112639
+   "bytes": 326567,
+   "gzip": 113292
   },
   "locales/zh.json": {
-   "bytes": 365325,
-   "gzip": 129655
+   "bytes": 366977,
+   "gzip": 130268
   },
   "server/abilities.mjs": {
    "bytes": 6802,
@@ -159,7 +159,7 @@
   },
   "server/lootValue.mjs": {
    "bytes": 8098,
-   "gzip": 3342
+   "gzip": 3340
   },
   "server/marketCore.mjs": {
    "bytes": 1903,
@@ -171,15 +171,15 @@
   },
   "server/testServer.mjs": {
    "bytes": 1302,
-   "gzip": 634
+   "gzip": 632
   },
   "server/zoneApi.mjs": {
    "bytes": 8573,
-   "gzip": 2675
+   "gzip": 2673
   },
   "server/zoneCatalog.mjs": {
    "bytes": 9564,
-   "gzip": 3424
+   "gzip": 3422
   },
   "server/zoneCsv.mjs": {
    "bytes": 3123,
@@ -187,15 +187,15 @@
   },
   "server/zoneDerive.mjs": {
    "bytes": 12033,
-   "gzip": 4520
+   "gzip": 4518
   },
   "server/zoneImport.mjs": {
    "bytes": 16424,
-   "gzip": 5852
+   "gzip": 5850
   },
   "server/zoneInventory.mjs": {
-   "bytes": 22254,
-   "gzip": 8937
+   "bytes": 22509,
+   "gzip": 9043
   },
   "server/zoneMemo.mjs": {
    "bytes": 1606,
@@ -203,11 +203,11 @@
   },
   "server/zoneOptimize.mjs": {
    "bytes": 49653,
-   "gzip": 17901
+   "gzip": 17899
   },
   "server/zoneSim.mjs": {
    "bytes": 20366,
-   "gzip": 7319
+   "gzip": 7318
   },
   "server/zoneTalismanData.mjs": {
    "bytes": 10336,
@@ -215,11 +215,11 @@
   },
   "server/zoneTalismanRolls.mjs": {
    "bytes": 13443,
-   "gzip": 5463
+   "gzip": 5462
   },
   "server/zoneTalismans.mjs": {
    "bytes": 11982,
-   "gzip": 4926
+   "gzip": 4925
   },
   "server/zoneTestServerData.mjs": {
    "bytes": 150351,
@@ -231,7 +231,7 @@
   },
   "server/zoneUpgrades.mjs": {
    "bytes": 55718,
-   "gzip": 19788
+   "gzip": 19787
   },
   "spira-theme.css": {
    "bytes": 3113,
@@ -263,11 +263,11 @@
   },
   "zone-web/zoneClient.js": {
    "bytes": 10998,
-   "gzip": 4096
+   "gzip": 4094
   },
   "zone-web/zoneCountWorker.js": {
    "bytes": 923,
-   "gzip": 548
+   "gzip": 546
   },
   "zone-web/zoneProbe.js": {
    "bytes": 1320,
@@ -279,7 +279,7 @@
   },
   "zone-web/zoneRollsWorker.js": {
    "bytes": 380,
-   "gzip": 275
+   "gzip": 273
   },
   "zone-web/zoneRuns.js": {
    "bytes": 4168,
@@ -291,15 +291,15 @@
   },
   "zone-web/zoneWorker.js": {
    "bytes": 273,
-   "gzip": 218
+   "gzip": 216
   },
   "zoneApi.js": {
    "bytes": 7151,
-   "gzip": 2653
+   "gzip": 2650
   },
   "ZoneSim.dc.html": {
    "bytes": 545765,
-   "gzip": 140865
+   "gzip": 140862
   },
   "_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css": {
    "bytes": 13029,
