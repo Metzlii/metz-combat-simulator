@@ -13,11 +13,16 @@
 //
 // The card carries `sc-interp`, the runtime's marker for data, so i18n.js never re-translates what is already in
 // the visitor's language.
-import { current, t as uiT } from "./i18n.js?v=270e18d61fb1";
+import { current, t as uiT } from "./i18n.js?v=c509f93038a6";
 
 let data = null;
-const text = { en: null };
+// TIP-2: two sets of the game's wording, by folder. The test server's is read while the data is the test server's
+// (its new stats have no sentence in the live game's files until the patch is released).
+const sets = { "game-text": {}, "game-text-test": {} };
+const dirOf = () => (data?.testServer ? "game-text-test" : "game-text");
+let text = sets["game-text"];
 let lang = "en";
+let syncing = 0;
 let card = null, anchor = null;
 
 /**
@@ -28,20 +33,26 @@ const providers = {};
 export function setTipProvider(kind, fn) { providers[kind] = fn; if (anchor) show(anchor); }
 
 /** The game data slice from the client (zoneTipData); a new one replaces the old (the Development switch). */
-export function setTipData(d) { data = d || null; if (anchor) show(anchor); }
+export function setTipData(d) { const was = dirOf(); data = d || null; if (dirOf() !== was) syncLanguage(); else if (anchor) show(anchor); }
 
-async function loadText(code) {
-  if (text[code]) return text[code];
+async function loadText(dir, code) {
+  const set = sets[dir];
+  if (set[code]) return set[code];
+  let got = null;
   try {
     const v = globalThis.__siteVersion;
-    const res = await fetch(`game-text/${code}.json${v ? `?v=${v}` : ""}`);
-    text[code] = res.ok ? await res.json() : {};
-  } catch { text[code] = {}; }
-  return text[code];
+    const res = await fetch(`${dir}/${code}.json${v ? `?v=${v}` : ""}`);
+    if (res.ok) got = await res.json();
+  } catch { got = null; }
+  // A language the test server's set lacks reads the live game's.
+  set[code] = got || (dir === "game-text" ? {} : await loadText("game-text", code));
+  return set[code];
 }
 async function syncLanguage() {
-  const code = current() || "en";
-  await Promise.all([loadText("en"), loadText(code)]);
+  const dir = dirOf(), code = current() || "en", mine = ++syncing;
+  await Promise.all([loadText(dir, "en"), loadText(dir, code)]);
+  if (mine !== syncing) return;
+  text = sets[dir];
   lang = code;
   if (anchor) show(anchor);
 }
@@ -68,8 +79,12 @@ const pct = (v, sign = false, dec = 2) => `${sign && v >= 0 ? "+" : ""}${fmt(100
 const secs = ns => `${fmt((ns || 0) / 1e9)}s`;
 
 // formatStatValue: the stats written as a sentence of their own, then the percentage and plain-number sets.
-const UNIQUE = new Set(["weaken", "fury", "parry", "mayhem", "curse", "pierce", "ripple", "bloom", "blaze", "smite",
+const UNIQUE = new Set(["weaken", "fury", "parry", "mayhem", "curse", "pierce", "ripple", "bloom", "blaze", "finisher", "smite",
   "shatter", "overkill", "echo", "fortify", "consistency"]);
+// The game's getUniqueStatDescriptionValues: the fixed numbers a sentence carries besides the stat's own value.
+const UNIQUE_VALUES = { smite: () => ({ maxHitpoints: num(1e4) }), finisher: () => ({ hitpointsThreshold: pct(0.5) }),
+  parry: () => ({ healHitpoints: num(100) }), mayhem: () => ({ lastTargetDamage: pct(0.05) }),
+  pierce: () => ({ lastTargetArmorPenetration: pct(0.1) }) };
 const PCT_PLAIN = new Set(["criticalRate", "criticalDamage", "hpRegenPer10", "mpRegenPer10", "lifeSteal", "physicalAmplify",
   "waterAmplify", "natureAmplify", "fireAmplify", "healingAmplify", "armorPenetration", "waterPenetration",
   "naturePenetration", "firePenetration"]);
@@ -78,7 +93,7 @@ const NUM_PLAIN = new Set(["abilityHaste", "maxHitpoints", "maxManapoints", "arm
 const NUM_SIGNED = new Set(["foodSlots", "drinkSlots", "talismanSlots"]);
 
 function statLine(key, v) {
-  if (UNIQUE.has(key)) return { sentence: g(`equipmentStatsText.${key}`, { value: pct(v), ...(key === "smite" ? { maxHitpoints: num(1e4) } : {}) }) };
+  if (UNIQUE.has(key)) return { sentence: g(`equipmentStatsText.${key}`, { value: pct(v), ...(UNIQUE_VALUES[key]?.() || {}) }) };
   let value;
   if (key === "primaryTraining" || key === "focusTraining") value = noun("skillNames", v, data?.skills?.[v]);
   else if (key === "combatStyleHrids") value = (v || []).map(h => noun("combatStyleNames", h, data?.combatStyles?.[h])).join(", ");

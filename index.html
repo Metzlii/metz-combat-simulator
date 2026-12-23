@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="270e18d61fb1"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="c509f93038a6"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=270e18d61fb1"></script>
+<script src="./support.js?v=c509f93038a6"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=270e18d61fb1">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c509f93038a6">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=270e18d61fb1">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=270e18d61fb1"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=c509f93038a6">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c509f93038a6"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -126,6 +126,15 @@
        the steps that point at something move to the corner, out of the way of what they point at. */
     .tour-card.tour-center { right: auto; bottom: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100vw - 36px)); padding: 20px 22px; font-size: 14px; }
     .tour-backdrop { position: fixed; inset: 0; z-index: 59; background: rgba(0, 0, 0, .55); }
+    /* INV-11: What you own, a native modal dialog. The browser gives it the focus trap, Esc and the inert page.
+       `display` only while open, or the closed dialog would show. No transform: the pickers inside position against it. */
+    dialog.own-pop { width: min(1040px, calc(100vw - 36px)); min-height: min(560px, 88vh); max-height: min(88vh, 900px); padding: 16px 18px;
+      border-radius: var(--radius-md, 10px); border: 1px solid var(--color-accent-700); color: var(--color-text, inherit);
+      background: color-mix(in srgb, var(--color-surface) 92%, var(--color-accent-900, #000));
+      box-shadow: 0 14px 40px rgba(0,0,0,.45), 0 0 0 1px color-mix(in srgb, var(--color-accent) 25%, transparent); font-size: 13px; }
+    dialog.own-pop[open] { display: flex; flex-direction: column; gap: 10px; }
+    dialog.own-pop:modal { overscroll-behavior: contain; }
+    dialog.own-pop::backdrop { background: rgba(0, 0, 0, .55); overflow: hidden; overscroll-behavior: contain; }
     /* Placed beside its target, in page coordinates, so it scrolls with what it points at. */
     .tour-card.tour-placed { position: absolute; right: auto; bottom: auto; animation: tourIn .16s ease-out; }
     /* A step that points at the queue panel, which is fixed to the window: its card is fixed beside it. */
@@ -201,6 +210,86 @@
       </div>
       <sc-if value="{{ up.countMore }}" hint-placeholder-val="{{ false }}"><div class="text-muted" style="font-size:12px">{{ up.countMore }}</div></sc-if>
     </div>
+  </sc-if>
+  <!-- INV-11: What you own, for one party member at a time. Opened with showModal() in componentDidUpdate. -->
+  <sc-if value="{{ up.inv.ownPop }}" hint-placeholder-val="{{ false }}">
+    <dialog id="inv-own-dialog" class="own-pop" closedby="any" aria-label="{{ up.inv.popLabel }}">
+      <div style="display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap">
+        <sc-if value="{{ up.inv.hasMemberPick }}" hint-placeholder-val="{{ false }}">
+          <div data-inv-member style="width:260px;max-width:100%;flex:none"><dc-import name="IconPick" value="{{ up.inv.member }}" options="{{ up.inv.memberItems }}" on-pick="{{ up.inv.pickMember }}" placeholder="{{ up.inv.memberHint }}" fallback-glyph="ph-user" height="{{ 32 }}" font-size="{{ 14.5 }}" hint-size="260px,32px"></dc-import></div>
+        </sc-if>
+        <sc-if value="{{ up.inv.soloTitle }}" hint-placeholder-val="{{ true }}">
+          <h1 style="margin:0;font-size:15.5px;line-height:1.3;flex:none">{{ up.inv.who }}</h1>
+        </sc-if>
+        <span class="text-muted" style="font-size:12.5px;flex:1;min-width:0;text-align:right;font-variant-numeric:tabular-nums">{{ up.inv.popSummary }}</span>
+        <button data-inv-own-done class="btn btn-secondary" style="padding:3px 14px;font-size:12.5px;flex:none" onClick="{{ up.inv.ownPopClose }}">Done</button>
+      </div>
+      <sc-if value="{{ up.inv.popNoList }}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{ up.inv.ownLines }}" as="x" hint-placeholder-count="1">
+          <div style="font-size:12.5px;text-wrap:pretty">{{ x.text }}</div>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{ up.inv.canAdd }}" hint-placeholder-val="{{ true }}">
+        <div data-inv-add style="display:flex;flex-direction:column;gap:7px">
+          <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ up.inv.addNote }}</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:7px 22px">
+            <div style="display:flex;gap:6px;align-items:center;min-width:0">
+              <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ up.inv.addGear }}" groups="{{ up.inv.addGearGroups }}" on-pick="{{ up.inv.pickAddGear }}" placeholder="{{ up.inv.addGearHint }}" fallback-glyph="ph-sword" height="{{ 28 }}" font-size="{{ 13 }}" hint-size="100%,28px"></dc-import></div>
+              <span class="text-muted" style="flex:none;font-size:12.5px">+</span>
+              <input id="inv-add-gear-level" class="input" type="number" min="0" max="20" step="1" title="{{ up.inv.enhTitle }}" aria-label="{{ up.inv.enhTitle }}" style="min-height:28px;padding:0 5px;font-size:12.5px;width:54px;flex:none" dc-attr-value="{{ up.inv.addGearLevel }}" onChange="{{ up.inv.setAddGearLevel }}">
+              <button data-inv-add-gear class="btn btn-secondary" style="padding:3px 12px;font-size:12.5px;flex:none" disabled="{{ up.inv.addGearOff }}" onClick="{{ up.inv.doAddGear }}">Add</button>
+            </div>
+            <sc-if value="{{ up.inv.hasAbilityAdd }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;gap:6px;align-items:center;min-width:0">
+              <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ up.inv.addAbility }}" options="{{ up.inv.addAbilityItems }}" on-pick="{{ up.inv.pickAddAbility }}" placeholder="{{ up.inv.addAbilityHint }}" fallback-glyph="ph-book-open" height="{{ 28 }}" font-size="{{ 13 }}" hint-size="100%,28px"></dc-import></div>
+              <span class="text-muted" style="flex:none;font-size:12.5px">Level</span>
+              <input id="inv-add-ability-level" class="input" type="number" min="1" max="200" step="1" title="{{ up.inv.abilityLevelTitle }}" aria-label="{{ up.inv.abilityLevelTitle }}" style="min-height:28px;padding:0 5px;font-size:12.5px;width:60px;flex:none" dc-attr-value="{{ up.inv.addAbilityLevel }}" onChange="{{ up.inv.setAddAbilityLevel }}">
+              <button data-inv-add-ability class="btn btn-secondary" style="padding:3px 12px;font-size:12.5px;flex:none" disabled="{{ up.inv.addAbilityOff }}" onClick="{{ up.inv.doAddAbility }}">Add</button>
+            </div>
+            </sc-if>
+            <sc-if value="{{ up.inv.noAbilityAdd }}" hint-placeholder-val="{{ false }}"><span data-inv-no-ability class="text-muted" style="font-size:12.5px;align-self:center">{{ up.inv.noAbilityNote }}</span></sc-if>
+          </div>
+          <sc-if value="{{ up.inv.hasAdded }}" hint-placeholder-val="{{ false }}">
+            <div data-inv-added style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <span class="text-muted" style="font-size:12.5px">Added by you:</span>
+              <sc-for list="{{ up.inv.addedChips }}" as="c" hint-placeholder-count="2">
+                <span style="display:inline-flex;gap:5px;align-items:center;font-size:12.5px;padding:1px 2px 1px 8px;border:1px solid var(--color-divider);border-radius:var(--radius-sm)">{{ c.name }}<span class="text-muted" style="font-size:12px">{{ c.mark }}</span><input class="input" type="number" dc-attr-min="{{ c.min }}" dc-attr-max="{{ c.max }}" step="1" title="{{ c.levelTitle }}" aria-label="{{ c.levelTitle }}" style="min-height:22px;padding:0 4px;font-size:12px;width:50px" dc-attr-value="{{ c.level }}" onChange="{{ c.setLevel }}"><button class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent" title="{{ up.inv.dropTitle }}" aria-label="{{ up.inv.dropTitle }}" onClick="{{ c.drop }}">✕</button></span>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ up.inv.hasOwnEdit }}" hint-placeholder-val="{{ true }}">
+        <div data-inv-own style="overflow-y:auto;min-height:0;flex:1;border-top:1px solid var(--color-divider);padding:9px 4px 2px 0;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+            <span class="text-muted" style="font-size:12.5px;text-wrap:pretty;flex:1;min-width:0">Untick what the search should leave alone, and type an ability's level to try it at another one.</span>
+            <sc-if value="{{ up.inv.hasEdits }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="padding:1px 8px;font-size:12px;flex:none" onClick="{{ up.inv.clearEdits }}">Use everything as owned</button></sc-if>
+          </div>
+          <div style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-300);padding-top:2px">Gear</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:3px 18px">
+            <sc-for list="{{ up.inv.gearRows }}" as="g" hint-placeholder-count="8">
+              <label style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ g.style }}" title="{{ g.title }}"><input type="checkbox" checked="{{ g.on }}" disabled="{{ g.locked }}" onChange="{{ g.toggle }}"><span class="text-muted" style="flex:none;font-size:11.5px">{{ g.slot }}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</span></label>
+            </sc-for>
+          </div>
+          <div style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-300);padding-top:6px">Abilities</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(212px,100%),1fr));gap:3px 18px">
+            <sc-for list="{{ up.inv.abilityRows }}" as="a" hint-placeholder-count="12">
+              <div style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ a.style }}" title="{{ a.title }}"><input type="checkbox" checked="{{ a.on }}" disabled="{{ a.locked }}" onChange="{{ a.toggle }}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ a.name }}</span><span class="text-muted" style="flex:none;font-size:11.5px">{{ a.yours }}</span><input class="input" type="number" min="1" max="200" step="1" style="min-height:24px;padding:0 5px;font-size:12px;width:58px;flex:none" dc-attr-value="{{ a.level }}" onChange="{{ a.setLevel }}"></div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ up.inv.hasLeftOut }}" hint-placeholder-val="{{ false }}">
+            <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;align-self:flex-start;padding:1px 6px;margin:4px 0 0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" onClick="{{ up.inv.toggleLeftOut }}">
+              <span class="text-muted" style="font-size:12.5px">{{ up.inv.leftOutCaret }} {{ up.inv.leftOutTitle }}</span>
+            </button>
+            <sc-if value="{{ up.inv.leftOutOpen }}" hint-placeholder-val="{{ false }}">
+              <sc-for list="{{ up.inv.leftOut }}" as="x" hint-placeholder-count="3">
+                <div class="text-muted" style="font-size:12.5px;padding-left:10px;text-wrap:pretty">{{ x.text }}</div>
+              </sc-for>
+            </sc-if>
+          </sc-if>
+        </div>
+      </sc-if>
+    </dialog>
   </sc-if>
   <sc-if value="{{ tour.open }}" hint-placeholder-val="{{ false }}">
     <sc-if value="{{ tour.centered }}" hint-placeholder-val="{{ false }}">
@@ -1197,6 +1286,21 @@
 
         <div style="display:grid;grid-template-columns:minmax(290px,356px) minmax(0,1fr);gap:var(--space-6);align-items:start">
           <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+            <sc-if value="{{ up.onInventory }}" hint-placeholder-val="{{ false }}">
+              <div data-inv-whose style="display:flex;flex-direction:column;gap:7px">
+                <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:3px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" style-hover="background:color-mix(in srgb, var(--color-accent) 10%, transparent)" onClick="{{ up.sec.invOwn.toggle }}">
+                  <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;flex:none;color:var(--color-accent-300)">{{ up.sec.invOwn.caret }} Whose loadout</span>
+                  <span class="text-muted" style="font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto">{{ up.sec.invOwn.summary }}</span>
+                </button>
+                <sc-if value="{{ up.sec.invOwn.open }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ up.inv.ownLines }}" as="x" hint-placeholder-count="2">
+                  <div style="font-size:12.5px;text-wrap:pretty">{{ x.text }}</div>
+                </sc-for>
+                <button data-inv-own-open class="btn btn-secondary" style="align-self:flex-start;padding:3px 12px;font-size:12.5px" onClick="{{ up.inv.ownPopOpen }}">Edit gear and abilities</button>
+                <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">For the character the import was made from, it lists their spare gear, every ability they have learned and what their loadouts saved in the game wear. For everyone else it only has what they are wearing and casting, so add the rest under Edit gear and abilities. A piece is left out only when the same one is owned at a higher level, or another is at least as good on every stat. Food and drinks are not limited to the bag: the same candidates as the Food &amp; drinks tool, with the three-strength coffees tried at Ultra only.</div>
+                </sc-if>
+              </div>
+            </sc-if>
             <sc-if value="{{ up.hasScope }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;flex-direction:column;gap:7px">
               <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:3px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" style-hover="background:color-mix(in srgb, var(--color-accent) 10%, transparent)" onClick="{{ up.sec.scope.toggle }}">
@@ -1744,73 +1848,6 @@
                 </sc-if>
               </div>
               <div style="display:flex;flex-direction:column;gap:7px;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
-                <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:3px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" style-hover="background:color-mix(in srgb, var(--color-accent) 10%, transparent)" onClick="{{ up.sec.invOwn.toggle }}">
-                  <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;flex:none;color:var(--color-accent-300)">{{ up.sec.invOwn.caret }} What you own</span>
-                  <span class="text-muted" style="font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto">{{ up.sec.invOwn.summary }}</span>
-                </button>
-                <sc-if value="{{ up.sec.invOwn.open }}" hint-placeholder-val="{{ false }}">
-                <sc-for list="{{ up.inv.ownLines }}" as="x" hint-placeholder-count="2">
-                  <div style="font-size:12.5px;text-wrap:pretty">{{ x.text }}</div>
-                </sc-for>
-                <sc-if value="{{ up.inv.hasOwnEdit }}" hint-placeholder-val="{{ false }}">
-                  <div data-inv-own style="display:flex;flex-direction:column;gap:5px">
-                    <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
-                      <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">Untick what the search should leave alone, and type an ability's level to try it at another one.</span>
-                      <sc-if value="{{ up.inv.hasEdits }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="padding:1px 8px;font-size:12px" onClick="{{ up.inv.clearEdits }}">Use everything as owned</button></sc-if>
-                    </div>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 14px">
-                      <sc-for list="{{ up.inv.gearRows }}" as="g" hint-placeholder-count="6">
-                        <label style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ g.style }}" title="{{ g.title }}"><input type="checkbox" checked="{{ g.on }}" disabled="{{ g.locked }}" onChange="{{ g.toggle }}"><span class="text-muted" style="flex:none;font-size:11.5px">{{ g.slot }}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</span></label>
-                      </sc-for>
-                    </div>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 14px;padding-top:4px">
-                      <sc-for list="{{ up.inv.abilityRows }}" as="a" hint-placeholder-count="6">
-                        <div style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ a.style }}" title="{{ a.title }}"><input type="checkbox" checked="{{ a.on }}" disabled="{{ a.locked }}" onChange="{{ a.toggle }}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ a.name }}</span><span class="text-muted" style="flex:none;font-size:11.5px">{{ a.yours }}</span><input class="input" type="number" min="1" max="200" step="1" style="min-height:24px;padding:0 5px;font-size:12px;width:58px;flex:none" dc-attr-value="{{ a.level }}" onChange="{{ a.setLevel }}"></div>
-                      </sc-for>
-                    </div>
-                    <sc-if value="{{ up.inv.canAdd }}" hint-placeholder-val="{{ false }}">
-                      <div data-inv-add style="display:flex;flex-direction:column;gap:6px;padding-top:8px">
-                        <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ up.inv.addNote }}</span>
-                        <div style="display:flex;gap:6px;align-items:center">
-                          <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ up.inv.addGear }}" groups="{{ up.inv.addGearGroups }}" on-pick="{{ up.inv.pickAddGear }}" placeholder="{{ up.inv.addGearHint }}" fallback-glyph="ph-sword" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="100%,27px"></dc-import></div>
-                          <span class="text-muted" style="flex:none;font-size:12px">+</span>
-                          <input id="inv-add-gear-level" class="input" type="number" min="0" max="20" step="1" title="{{ up.inv.enhTitle }}" style="min-height:27px;padding:0 5px;font-size:12px;width:52px;flex:none" dc-attr-value="{{ up.inv.addGearLevel }}" onChange="{{ up.inv.setAddGearLevel }}">
-                          <button data-inv-add-gear class="btn btn-secondary" style="padding:2px 10px;font-size:12px;flex:none" disabled="{{ up.inv.addGearOff }}" onClick="{{ up.inv.doAddGear }}">Add</button>
-                        </div>
-                        <sc-if value="{{ up.inv.hasAbilityAdd }}" hint-placeholder-val="{{ true }}">
-                        <div style="display:flex;gap:6px;align-items:center">
-                          <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ up.inv.addAbility }}" options="{{ up.inv.addAbilityItems }}" on-pick="{{ up.inv.pickAddAbility }}" placeholder="{{ up.inv.addAbilityHint }}" fallback-glyph="ph-book-open" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="100%,27px"></dc-import></div>
-                          <span class="text-muted" style="flex:none;font-size:12px">Level</span>
-                          <input id="inv-add-ability-level" class="input" type="number" min="1" max="200" step="1" title="{{ up.inv.abilityLevelTitle }}" style="min-height:27px;padding:0 5px;font-size:12px;width:58px;flex:none" dc-attr-value="{{ up.inv.addAbilityLevel }}" onChange="{{ up.inv.setAddAbilityLevel }}">
-                          <button data-inv-add-ability class="btn btn-secondary" style="padding:2px 10px;font-size:12px;flex:none" disabled="{{ up.inv.addAbilityOff }}" onClick="{{ up.inv.doAddAbility }}">Add</button>
-                        </div>
-                        </sc-if>
-                        <sc-if value="{{ up.inv.hasAdded }}" hint-placeholder-val="{{ false }}">
-                          <div data-inv-added style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-                            <span class="text-muted" style="font-size:12.5px">Added by you:</span>
-                            <sc-for list="{{ up.inv.addedChips }}" as="c" hint-placeholder-count="2">
-                              <span style="display:inline-flex;gap:3px;align-items:center;font-size:12.5px;padding:1px 2px 1px 8px;border:1px solid var(--color-divider);border-radius:var(--radius-sm)">{{ c.text }}<button class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent" title="{{ up.inv.dropTitle }}" onClick="{{ c.drop }}">✕</button></span>
-                            </sc-for>
-                          </div>
-                        </sc-if>
-                      </div>
-                    </sc-if>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ up.inv.hasLeftOut }}" hint-placeholder-val="{{ false }}">
-                  <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" onClick="{{ up.inv.toggleLeftOut }}">
-                    <span class="text-muted" style="font-size:12.5px">{{ up.inv.leftOutCaret }} {{ up.inv.leftOutTitle }}</span>
-                  </button>
-                  <sc-if value="{{ up.inv.leftOutOpen }}" hint-placeholder-val="{{ false }}">
-                    <sc-for list="{{ up.inv.leftOut }}" as="x" hint-placeholder-count="3">
-                      <div class="text-muted" style="font-size:12.5px;padding-left:10px;text-wrap:pretty">{{ x.text }}</div>
-                    </sc-for>
-                  </sc-if>
-                </sc-if>
-                <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">Read from the Metz Combat Sim Helper's export of your own character: the spare gear and every ability it lists, what your loadouts saved in the game wear, and whatever is on Setup now. A piece is left out only when you own the same one at a higher level, or another that is at least as good on every stat. Food and drinks are not limited to your bag: the same candidates as the Food &amp; drinks tool, with the three-strength coffees tried at Ultra only.</div>
-                </sc-if>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:7px;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
                 <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:3px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" style-hover="background:color-mix(in srgb, var(--color-accent) 10%, transparent)" onClick="{{ up.sec.invScreen.toggle }}">
                   <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;flex:none;color:var(--color-accent-300)">{{ up.sec.invScreen.caret }} Screening</span>
                   <span class="text-muted" style="font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto">{{ up.sec.invScreen.summary }}</span>
@@ -1890,7 +1927,7 @@
                 <div class="card" style="max-width:66ch;gap:7px">
                   <div class="card-kicker">The best of what you own</div>
                   <div style="font-size:13px;text-wrap:pretty">Builds the best loadout for each zone you selected on Setup, at the tier it does best at, out of everything you own: weapon, off-hand, every armour and jewellery slot, the special and each ability slot, the cast order, food and drinks. It starts from the loadout on Setup, your saved loadouts, and a starter set around each weapon none of them uses, then changes one slot at a time and keeps the best few for each weapon. Nothing is ruled out by combat style, so a ranged piece or an off-style ability is tried on its merits.</div>
-                  <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">It needs your own character's export from the Metz Combat Sim Helper, which lists your spare gear and every ability you have learned. The other players in the party stay as they are set up. Triggers are not tuned here: a new ability takes the trigger you saved for it, or casts whenever ready when the one it replaces did. Run Trigger values on the winner afterwards.</div>
+                  <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">It builds for one party member at a time, picked under Edit gear and abilities. The Metz Combat Sim Helper's export lists the spare gear and every learned ability of the character it was made from; for anyone else, add what they own there. The other players in the party stay as they are set up. Triggers are not tuned here: a new ability takes the trigger saved for it, or casts whenever ready when the one it replaces did. Run Trigger values on the winner afterwards.</div>
                   <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">The search is gragatrim's inventory optimizer, with longer screening runs added before a loadout is confirmed.</div>
                 </div>
             </sc-if>
@@ -2257,6 +2294,16 @@
 
         <details class="about-fold">
           <summary>Changelog</summary>
+          <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.130</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Loadout builder: gear and abilities are edited in a popup, one party member at a time.</b> Whose loadout now shows who the search builds for and what they own, with an Edit gear and abilities button. The popup has the one party member picker: pick anyone in the party, add their spare gear with its enhancement level and their abilities with their level, untick what the search should leave alone, and change a level in place. Whoever is showing when you close it is the one the search builds a loadout for. Every member works the same way; the import just says less about anyone but the character it was made from.</li>
+                <li><b>Tooltips for the patch's gear match the game.</b> With Follow the test server on, a weapon's tooltip uses the test server's wording: Finisher, Smite, Shatter, Overkill, Echo, Fortify and Consistency each get their line, Parry shows its heal, and Mayhem and Pierce show their bonus against the last enemy.</li>
+              </ul>
+            </div>
+          </div>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
             <div>
@@ -4308,7 +4355,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=270e18d61fb1");
+      const i18n = await import("./i18n.js?v=c509f93038a6");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4336,7 +4383,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=270e18d61fb1");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=c509f93038a6");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4510,7 +4557,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=270e18d61fb1").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=c509f93038a6").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -4765,7 +4812,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=270e18d61fb1");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=c509f93038a6");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -4786,7 +4833,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=270e18d61fb1");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=c509f93038a6");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4801,6 +4848,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate() {
     this.queueOptimize();
+    if (this.state.invOwnPop) this.showOwnPop();
     // The count under the Upgrades options follows the party, the mode and the client as well as the options
     // (2026-09-25). The runtime calls this hook without the previous state, so the last-seen party is kept here.
     // The tab is part of the mark (2026-11-04): the count is only taken while Optimize is on screen (below), so opening
@@ -5357,7 +5405,7 @@ class Component extends DCLogic {
       const f = k => this.modeVal("inventory", k);
       body.hours = num(f("hours"), 1000); body.seeds = num(f("seeds"), 2);
       delete body.zone; delete body.difficultyTier; body.zones = this.invZones();
-      const who = body.player || (body.players || []).find(p => p?.record?.owned?.equipment?.length || p?.record?.loadouts?.length)?.record?.name || "", ed = this.invEdits(who);
+      const who = body.player || (body.players || []).find(p => p?.record?.owned?.equipment?.length || p?.record?.loadouts?.length)?.record?.name || (body.players || [])[0]?.record?.name || "", ed = this.invEdits(who);
       if (ed.gear.length || ed.abilities.length) body.exclude = { gear: ed.gear, abilities: ed.abilities };
       if (Object.keys(ed.levels).length) body.abilityLevels = ed.levels;
       const typed = this.invAddedOf(who); if (typed.gear.length || typed.abilities.length) body.extra = typed;
@@ -5888,6 +5936,21 @@ class Component extends DCLogic {
     return { invForm: { ...f, exclude: { ...(f.exclude || {}), [name]: { gear: next.gear, abilities: next.abilities } }, levels: { ...(f.levels || {}), [name]: next.levels } } }; }); }
   // INV-8 (operator, 2026-12-23): gear and abilities typed in as owned, for a party member whose spares no import
   // carries. Kept per character name in this browser, since typing a teammate's bag in twice is nobody's idea of fun.
+  showOwnPop() {
+    const d = typeof document !== "undefined" ? document.getElementById("inv-own-dialog") : null;
+    if (!d || d.open || typeof d.showModal !== "function") return;
+    d.showModal();
+    d.addEventListener("close", () => this.setState({ invOwnPop: false }), { once: true });
+    // `closedby="any"` closes on a click outside where the browser knows it; this does the same where it does not.
+    // The pointer position is tested, not the target (the dialog is the target for its own padding too), and both the
+    // press and the release must be outside, so a text selection dragged out of the box does not close it.
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = e => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+      let pressedOutside = false;
+      d.addEventListener("pointerdown", e => { pressedOutside = e.target === d && outside(e); });
+      d.addEventListener("pointerup", e => { if (pressedOutside && e.target === d && outside(e)) d.close(); pressedOutside = false; });
+    }
+  }
   invAddedOf(name) { const a = (this.state.invAdded || {})[name] || {}; return { gear: Array.isArray(a.gear) ? a.gear : [], abilities: Array.isArray(a.abilities) ? a.abilities : [] }; }
   setInvAdded(name, fn) { if (!name) return; this.setState(s => { const now = this.invAddedOf(name), next = fn({ gear: [...now.gear], abilities: [...now.abilities] }), all = { ...(s.invAdded || {}) };
     if (next.gear.length || next.abilities.length) all[name] = next; else delete all[name];
@@ -5964,6 +6027,7 @@ class Component extends DCLogic {
       setLevel: ev => { const v = Math.floor(Number(ev.target.value)); this.setInvEdits(who, e => { const levels = { ...e.levels }; if (v >= 1 && v !== a.own) levels[a.hrid] = Math.min(200, v); else delete levels[a.hrid]; return { ...e, levels }; }); } }));
     const edits = ed.gear.length + ed.abilities.length + Object.keys(ed.levels).length;
     // ---- what the import does not list, typed in (INV-8) ----
+    const memberNames = (s.party || []).map(p => p?.record?.name).filter(Boolean);
     const cat = s.invCat, typed = this.invAddedOf(who), draft = s.invAddDraft || {}, setDraft = p => this.setState(st => ({ invAddDraft: { ...(st.invAddDraft || {}), ...p } }));
     const COMBAT_REQ = ["stamina", "intelligence", "attack", "melee", "defense", "ranged", "magic", "total_level"];
     const catItems = !cat ? [] : (cat.slots || []).flatMap(sl => (sl.items || []).map(it => ({ ...it, slot: String(sl.hrid || "").split("/").pop() })));
@@ -5978,8 +6042,14 @@ class Component extends DCLogic {
     const gearLevel = lvl(draft.gearLevel, 0, 20, 0), abilityLevel = lvl(draft.abilityLevel, 1, 200, 1);
     const addedChips = [
       ...typed.gear.map(g => ({ text: `${nm({ hrid: g.itemHrid, name: catItem(g.itemHrid)?.name })} +${g.enhancementLevel}`,
+        name: nm({ hrid: g.itemHrid, name: catItem(g.itemHrid)?.name }), mark: "+", level: String(g.enhancementLevel), min: 0, max: 20, levelTitle: Component.t("Enhancement level"),
+        setLevel: ev => { const v = ev.target.value === "" ? null : lvl(ev.target.value, 0, 20, null); if (v == null || v === g.enhancementLevel) return;
+          this.setInvAdded(who, a => ({ ...a, gear: [...a.gear.filter(x => x.itemHrid !== g.itemHrid || (x.enhancementLevel !== g.enhancementLevel && x.enhancementLevel !== v)), { itemHrid: g.itemHrid, enhancementLevel: v }] })); },
         drop: () => this.setInvAdded(who, a => ({ ...a, gear: a.gear.filter(x => !(x.itemHrid === g.itemHrid && x.enhancementLevel === g.enhancementLevel)) })) })),
       ...typed.abilities.map(b => ({ text: `${nm({ hrid: b.abilityHrid, name: catAbility(b.abilityHrid)?.name })} ${b.level}`,
+        name: nm({ hrid: b.abilityHrid, name: catAbility(b.abilityHrid)?.name }), mark: "", level: String(b.level), min: 1, max: 200, levelTitle: Component.t("Ability level"),
+        setLevel: ev => { const v = ev.target.value === "" ? null : lvl(ev.target.value, 1, 200, null); if (v == null || v === b.level) return;
+          this.setInvAdded(who, a => ({ ...a, abilities: a.abilities.map(x => (x.abilityHrid === b.abilityHrid ? { ...x, level: v } : x)) })); },
         drop: () => this.setInvAdded(who, a => ({ ...a, abilities: a.abilities.filter(x => x.abilityHrid !== b.abilityHrid) })) }))];
     // ---- one line a zone (INV-3) ----
     const tierOf = d => (d?.bestTier != null ? d.bestTier : d?.difficultyTier), firstGoal = d => (d?.goals || [])[0] || "xp";
@@ -6075,9 +6145,15 @@ class Component extends DCLogic {
       paceNote: Component.tf("{pace} is not judged while the tier is searched: the lowest tier always wins it. Every loadout still shows its figure.", { pace: Component.t("Run time") }),
       judgeSummary: [judged.map(g => (g === "xp" ? (skillNow ? Component.tf("{skill} XP / h", { skill: skillName(skillNow) }) : "XP / h") : g === "profit" ? Component.t("Profit / h") : Component.t("Run time"))).join(" + "),
         Number(f("maxDeathsPerHour")) > 0 ? Component.tf("up to {n} deaths an hour", { n: f("maxDeathsPerHour") }) : ""].filter(Boolean).join(" \u00b7 "),
-      ownSummary: !s.invCount ? "" : s.invCount.error ? Component.t("nothing to search") : Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(s.invCount.gear.kept), a: nf(s.invCount.abilities), w: nf(s.invCount.weapons) }) + (edits ? ` \u00b7 ${Component.tf("{n} changed by you", { n: nf(edits) })}` : "")
+      ownSummary: !s.invCount ? "" : s.invCount.error ? Component.t("nothing to search") : (who ? `${who} \u00b7 ` : "") + Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(s.invCount.gear.kept), a: nf(s.invCount.abilities), w: nf(s.invCount.weapons) }) + (edits ? ` \u00b7 ${Component.tf("{n} changed by you", { n: nf(edits) })}` : "")
         + (addedChips.length ? ` \u00b7 ${Component.tf("{n} added by you", { n: nf(addedChips.length) })}` : ""),
-      canAdd: !!cat && !!who, addNote: Component.tf("Add gear or an ability the import does not list for {name}, like a party member's spare pieces or an ability they have not slotted. What you add is kept in this browser for that character.", { name: who }),
+      ownPop: !!s.invOwnPop, popNoList: !who, who, popLabel: Component.t("Edit gear and abilities"), soloTitle: memberNames.length <= 1,
+      popSummary: !count ? "" : Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(count.gear.kept), a: nf(count.abilities), w: nf(count.weapons) }), ownPopOpen: () => { if (!who && !this.upVal("player") && memberNames[0]) this.setUp({ player: memberNames[0], measure: "" }); this.setState({ invOwnPop: true }); },
+      ownPopClose: () => { const d = document.getElementById("inv-own-dialog"); if (d && d.open) d.close(); else this.setState({ invOwnPop: false }); },
+      hasMemberPick: memberNames.length > 1, memberHint: Component.t("Party member"), member: this.upVal("player") || who, pickMember: v => { if (v) this.setUp({ player: v, measure: "" }); },
+      memberItems: memberNames.map(n => ({ value: n, label: n })),
+      noAbilityAdd: !!cat && !!who && addAbilityItems.length === 0, noAbilityNote: Component.tf("{name} already has every ability.", { name: who }),
+      canAdd: !!cat && !!who, addNote: Component.tf("Add gear and abilities {name} has that the import does not list. They are kept in this browser for {name}.", { name: who }),
       addGear: draft.gear || "", addGearGroups, addGearHint: Component.t("Gear to add"), pickAddGear: v => setDraft({ gear: v || "" }),
       addGearLevel: String(gearLevel), setAddGearLevel: e => setDraft({ gearLevel: e.target.value }), addGearOff: !draft.gear,
       doAddGear: () => { const h = draft.gear; if (!h) return;
@@ -6698,7 +6774,7 @@ class Component extends DCLogic {
       onInventory: onInv, inv: this.invVals(s, { nf }),
       invRunDisabled: !(s.party || []).length || !has || !this.invZones().length || !!s.invRunning || !!s.invCount?.error,
       // ZONE-173: the sweep picks its own zones and runs on the whole party, so the zone picker and the scope are not shown for it.
-      onLoadouts: onLd, hasZonePick: !onLd && !onInv, hasScope: !onLd, ld: this.ldVals(s, { nf }),
+      onLoadouts: onLd, hasZonePick: !onLd && !onInv, hasScope: !onLd && !onInv, ld: this.ldVals(s, { nf }),
       ldRunDisabled: !(s.party || []).length || !has || !!s.ldRunning,
       food: this.foodModel(s, { pick, nf, unit, names, itemName, gainNum, metric, coin }),
       // Each mode names the party section for what it searches, so "the whole party" reads right in all three.
