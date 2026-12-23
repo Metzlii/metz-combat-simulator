@@ -16,11 +16,25 @@ const savedWorkers = () => { try { const v = Number(localStorage.getItem(WORKERS
 // `development: true` and the imported belt and talismans fight; without it they are dropped before the kernel.
 // DEV-2: with it every request follows the test server: its rules in the kernel, and its zones, monsters, drinks
 // and trigger conditions in the zone list, the catalog and an import. Without it nothing of the test server is read.
-const devOn = () => { try { return localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } };
+// PATCH-1 (operator, 2026-12-23): once the game's patch is live, every visitor follows it, option or not. The page
+// learns it from the market feed (server/testServer.mjs patchLiveIn: the feed lists the test server's new items), or
+// from the Metz Combat Sim Helper, which sees talismans in a live login and sets the same key. The key holds when it
+// was first seen; "off" holds the switch back by hand and is never overwritten.
+const PATCH_KEY = "mwi.zone.patchLive";
+const patchValue = () => { try { return localStorage.getItem(PATCH_KEY) || ""; } catch { return ""; } };
+const patchLive = () => { const v = patchValue(); return !!v && v !== "off"; };
+const devOn = () => { try { return patchLive() || localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } };
 const withDev = body => (devOn() && body && typeof body === "object" ? { ...body, development: true } : body);
 
+const announcePatch = () => globalThis.dispatchEvent?.(new CustomEvent("zone-patch-live"));
+/** A market answer that shows the patch live sets the switch, once; the answer is passed on as it came. */
+const seePatch = m => {
+  if (m?.patchLive && !patchValue()) { try { localStorage.setItem(PATCH_KEY, new Date().toISOString()); } catch { /* this visit only */ } announcePatch(); }
+  return m;
+};
+
 export async function connectZoneOnly() {
-  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=7a7da7455ea2");
+  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=0c130da20ae9");
   let cores = Math.max(1, globalThis.navigator?.hardwareConcurrency || 2);
   const zone = await createBrowserZoneClient({ workers: Math.min(cores, savedWorkers() || Math.max(1, cores - 1)), maxWorkers: cores });
   // The visitor's own lane count (every core but one) stands in for the server's worker pool.
@@ -45,8 +59,8 @@ export async function connectZoneOnly() {
     zoneDerive: body => zone.zoneDerive(withDev(body)),
     zoneRun: body => zone.zoneRun(withDev(body)),
     zoneLimits: () => zone.zoneLimits(),
-    zoneMarket: () => zone.zoneMarket(),
-    zoneMarketRefresh: () => zone.zoneMarketRefresh(),
+    zoneMarket: async () => seePatch(await zone.zoneMarket()),
+    zoneMarketRefresh: async () => seePatch(await zone.zoneMarketRefresh()),
     zoneRunStream: (body, handlers) => zone.zoneRunStream(withDev(body), handlers),
     // ZONE-53 (1): the upgrade finder, passed through exactly as the rest are. Streamed is the form the page
     // uses — a search runs for minutes to hours, and the ranking fills in as rows land.
@@ -75,6 +89,23 @@ export async function connectZoneOnly() {
     close: () => zone.close(),
   };
 
+  // PATCH-1: watch for the patch until it is seen. The copy of the feed the page already has is read first; the feed
+  // itself is fetched again only when that copy is more than half an hour old (the game publishes it about hourly),
+  // and the check repeats every twenty minutes while the page is open. Seen once, it is kept and never asked again.
+  // Any reading of the feed can be the one that shows it, the page's own Refresh prices included.
+  const watchPatch = async () => {
+    if (patchValue()) return;
+    try {
+      let m = seePatch(await zone.zoneMarket());
+      if (!m?.patchLive && (m?.ageMs == null || m.ageMs > 30 * 60e3)) m = seePatch(await zone.zoneMarketRefresh());
+      if (m?.patchLive) return;
+    } catch (e) { console.warn("patch check unavailable", e); }
+    setTimeout(watchPatch, 20 * 60e3);
+  };
+  watchPatch();
+  // The Helper script set the key while the page was open.
+  globalThis.document?.addEventListener?.("metz-patch-live", () => { if (patchLive()) announcePatch(); });
+
   // Firefox's fingerprinting protection under-reports navigator.hardwareConcurrency (4 on a 16-core machine,
   // bug 1630089), and Chrome can too; no API gives a page its machine's real core count. zoneProbe measures it
   // (from Star, 2026-09-19): how many lanes run the same CPU burn in parallel without slowing down, floored at
@@ -83,7 +114,7 @@ export async function connectZoneOnly() {
   // follow, with the header's lane count updated through the same event the Workers setting uses.
   (async () => {
     try {
-      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=7a7da7455ea2");
+      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=0c130da20ae9");
       const measured = Math.max(1, await probeLanes());
       if (measured <= cores) return;
       cores = measured;

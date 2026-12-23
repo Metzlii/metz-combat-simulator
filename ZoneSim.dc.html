@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=7a7da7455ea2"></script>
+<script src="./support.js?v=0c130da20ae9"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=7a7da7455ea2">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0c130da20ae9">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=7a7da7455ea2">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=7a7da7455ea2"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=0c130da20ae9">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0c130da20ae9"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -604,7 +604,7 @@
         <div style="display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--color-divider);padding-top:6px">
           <button class="btn btn-ghost" style="padding:1px 0;border-color:transparent;justify-content:flex-start;display:flex;gap:7px;align-items:center;width:100%" onClick="{{ zone.editor.sec.talismans.toggle }}">
             <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.editor.sec.talismans.caret }} Belt and talismans</span>
-            <span style="font-size:11px;padding:0 5px;border:1px solid var(--color-accent-700);border-radius:var(--radius-sm);color:var(--color-accent-300)">Development</span>
+            <sc-if value="{{ zone.editor.tal.preview }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;padding:0 5px;border:1px solid var(--color-accent-700);border-radius:var(--radius-sm);color:var(--color-accent-300)">Development</span></sc-if>
             <sc-if value="{{ zone.editor.sec.talismans.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--color-accent-300)">{{ zone.editor.sec.talismans.badge }}</span></sc-if>
           </button>
           <sc-if value="{{ zone.editor.sec.talismans.open }}" hint-placeholder-val="{{ false }}">
@@ -647,7 +647,7 @@
                   </div>
                 </sc-for>
               </div>
-              <div class="text-muted" style="font-size:12px;text-wrap:pretty">✦ marks the six special modifiers. Turn the Development option off (About tab) and these are left out of every run.</div>
+              <div class="text-muted" style="font-size:12px;text-wrap:pretty">{{ zone.editor.tal.specialNote }}</div>
             </div>
           </sc-if>
         </div>
@@ -1628,10 +1628,12 @@ class Component extends DCLogic {
   }
   // DEV-1: the Development opt-in (the About tab's option, kept in this browser). The belt and talismans are edited
   // and fought with only while it is on.
-  static zoneDevOn() { try { return localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } }
+  // PATCH-1: or the game's patch is live (the key zoneApi.js sets when the market feed shows it).
+  static zonePatchLive() { try { const v = localStorage.getItem("mwi.zone.patchLive"); return !!v && v !== "off"; } catch { return false; } }
+  static zoneDevOn() { try { return Component.zonePatchLive() || localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } }
   // The test server's 15 s planet respawn (measured 2026-12-06): an option under About › Development tools, set by
   // Zones.dc.html and read when a run starts, and only while the Development option is on.
-  static zoneTestRespawnOn() { try { return Component.zoneDevOn() && localStorage.getItem("gts.zone.respawn.v1") === "1"; } catch { return false; } }
+  static zoneTestRespawnOn() { try { return localStorage.getItem("mwi.zone.development") === "1" && localStorage.getItem("gts.zone.respawn.v1") === "1"; } catch { return false; } }
   // PERF-Z12: the low-health counter (Below ½ HP), an option under About's Development tools, kept in this browser.
   // Off by default: it costs about 3% of a run and was built to check the kernel against the game.
   static zoneLowHpOn() { try { return localStorage.getItem("gts.zone.lowhp.v1") === "1"; } catch { return false; } }
@@ -1819,7 +1821,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=7a7da7455ea2").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=0c130da20ae9").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1836,6 +1838,8 @@ class Component extends DCLogic {
     // test server's zones, drinks and trigger conditions are in them only while it is on; derived stats follow.
     globalThis.addEventListener?.("zone-development", this._onDevelopment = () => { if (!this.client) return;
       this.loadZones(); this.loadZoneCatalog(); this.setState({ zoneDerived: null }); });
+    // PATCH-1: the game's patch was seen live while the page was open: the same reload, for every visitor.
+    globalThis.addEventListener?.("zone-patch-live", this._onPatchLive = () => this._onDevelopment());
     // The walkthrough's demo party goes when the guide closes (Zones.dc.html asks through this event).
     globalThis.addEventListener?.("zone-demo-clear", this._onDemoClear = () => this.clearZoneParty());
     // GUIDE-2: the walkthrough names the sections its step points into; they are shown open while it does, whatever
@@ -1864,7 +1868,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=7a7da7455ea2").then(async m => {
+    import("./zone-web/zoneStore.js?v=0c130da20ae9").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -1938,6 +1942,7 @@ class Component extends DCLogic {
     if (this._onApplyLoadout) globalThis.removeEventListener?.("zone-apply-loadout", this._onApplyLoadout);
     if (this._onDemoClear) globalThis.removeEventListener?.("zone-demo-clear", this._onDemoClear);
     if (this._onDevelopment) globalThis.removeEventListener?.("zone-development", this._onDevelopment);
+    if (this._onPatchLive) globalThis.removeEventListener?.("zone-patch-live", this._onPatchLive);
     if (this._onTourOpen) globalThis.removeEventListener?.("zone-tour-open", this._onTourOpen); clearTimeout(this._sessionT); clearTimeout(this._zoneAutoT); clearInterval(this._zoneTicker); this.writeZoneSession(); }
   // The run settings — hours, seed, server lag, wave delay, the pricing block and whether Advanced is open —
   // describe how this visitor measures, not what they are measuring, so they outlive a refresh. Only these keys
@@ -3496,7 +3501,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=7a7da7455ea2").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=0c130da20ae9").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3623,7 +3628,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=7a7da7455ea2").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=0c130da20ae9").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -4874,7 +4879,7 @@ class Component extends DCLogic {
       doCopy: e => { const k = Number(e.target.value); if (!Number.isNaN(k)) this.zoneCopyLoadout(i, k); },
       tal: (() => {
         const on = Component.zoneDevOn();
-        if (!on) return { on: false, slots: [], beltOpts: [] };
+        if (!on) return { on: false, preview: false, specialNote: "", slots: [], beltOpts: [] };
         this.zoneLoadTalChoices();
         const ch = s.zoneTalChoices || { belts: [], modifiers: [], info: { maxGrade: 6, maxModifierCount: 4 } };
         const l = p.loadout || {}, belt = ch.belts.find(x => x.hrid === l.belt?.itemHrid) || null, lv = Number(l.belt?.enhancementLevel) || 0;
@@ -4886,7 +4891,9 @@ class Component extends DCLogic {
         const specials = new Set(ch.modifiers.filter(m => m.group === "special").map(m => m.hrid));
         const byName = ch.modifiers.slice().sort((a, b) => modName(a.hrid).localeCompare(modName(b.hrid)));
         const talismans = l.talismans || [];
-        return { on: true, ready: !!s.zoneTalChoices,
+        // PATCH-1: with the patch live these are the game's own, so the Development tag and its sentence go.
+        const preview = !Component.zonePatchLive();
+        return { on: true, preview, specialNote: Component.t(preview ? "✦ marks the six special modifiers. Turn the Development option off (About tab) and these are left out of every run." : "✦ marks the six special modifiers."), ready: !!s.zoneTalChoices,
           belt: l.belt?.itemHrid || "", level: String(lv),
           beltOpts: [{ value: "", label: Component.t("No belt") }, ...ch.belts.map(x => ({ value: x.hrid, label: `${Component.t(x.name)} (${x.slots})` }))],
           setBelt: e => edit(x => { const h = e.target.value; x.belt = h ? { itemHrid: h, enhancementLevel: Number(x.belt?.enhancementLevel) || 0 } : null; }),
