@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-23T20:22:22.446Z",
- "commit": "8086963",
+ "builtAt": "2026-12-23T21:15:10.524Z",
+ "commit": "8ed2165",
  "page": "9bac88b6af5dc696655418cc7ab07d30c44b63a02873a157dcf3bfb8da3f67c9",
  "firstLoad": {
   "files": [
@@ -13,8 +13,8 @@
  },
  "site": {
   "files": 82,
-  "bytes": 22608906,
-  "gzip": 4298579
+  "bytes": 22689847,
+  "gzip": 4319416
  },
  "files": {
   "assets/actions_sprite.svg": {
@@ -126,8 +126,8 @@
    "gzip": 4475
   },
   "index.html": {
-   "bytes": 834137,
-   "gzip": 206312
+   "bytes": 842122,
+   "gzip": 208185
   },
   "init_client_data.json": {
    "bytes": 2751077,
@@ -135,47 +135,47 @@
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm.js": {
    "bytes": 3666,
-   "gzip": 1480
+   "gzip": 1476
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm_bg.wasm": {
    "bytes": 4439887,
    "gzip": 532404
   },
   "locales/en.json": {
-   "bytes": 219291,
-   "gzip": 45038
+   "bytes": 225117,
+   "gzip": 45956
   },
   "locales/es.json": {
-   "bytes": 376619,
-   "gzip": 109913
+   "bytes": 383109,
+   "gzip": 111565
   },
   "locales/fr.json": {
-   "bytes": 379638,
-   "gzip": 110909
+   "bytes": 386375,
+   "gzip": 112700
   },
   "locales/ja.json": {
-   "bytes": 402823,
-   "gzip": 123782
+   "bytes": 410062,
+   "gzip": 125534
   },
   "locales/ko.json": {
-   "bytes": 379178,
-   "gzip": 119624
+   "bytes": 385926,
+   "gzip": 121314
   },
   "locales/pt.json": {
-   "bytes": 373084,
-   "gzip": 109050
+   "bytes": 379446,
+   "gzip": 110688
   },
   "locales/ru.json": {
-   "bytes": 494763,
-   "gzip": 133334
+   "bytes": 503433,
+   "gzip": 135273
   },
   "locales/zh-Hant.json": {
-   "bytes": 344340,
-   "gzip": 119437
+   "bytes": 350294,
+   "gzip": 121198
   },
   "locales/zh.json": {
-   "bytes": 384735,
-   "gzip": 136220
+   "bytes": 390686,
+   "gzip": 138029
   },
   "server/abilities.mjs": {
    "bytes": 6802,
@@ -191,11 +191,11 @@
   },
   "server/enhanceCost.mjs": {
    "bytes": 11039,
-   "gzip": 4501
+   "gzip": 4502
   },
   "server/lootValue.mjs": {
    "bytes": 8098,
-   "gzip": 3342
+   "gzip": 3340
   },
   "server/marketCore.mjs": {
    "bytes": 1903,
@@ -207,15 +207,15 @@
   },
   "server/testServer.mjs": {
    "bytes": 1652,
-   "gzip": 806
+   "gzip": 804
   },
   "server/zoneApi.mjs": {
    "bytes": 8614,
-   "gzip": 2697
+   "gzip": 2696
   },
   "server/zoneCatalog.mjs": {
    "bytes": 9564,
-   "gzip": 3423
+   "gzip": 3422
   },
   "server/zoneCsv.mjs": {
    "bytes": 3123,
@@ -227,11 +227,11 @@
   },
   "server/zoneImport.mjs": {
    "bytes": 16424,
-   "gzip": 5852
+   "gzip": 5851
   },
   "server/zoneInventory.mjs": {
-   "bytes": 27899,
-   "gzip": 10856
+   "bytes": 40878,
+   "gzip": 14891
   },
   "server/zoneMemo.mjs": {
    "bytes": 1606,
@@ -239,11 +239,11 @@
   },
   "server/zoneOptimize.mjs": {
    "bytes": 49653,
-   "gzip": 17900
+   "gzip": 17899
   },
   "server/zoneSim.mjs": {
    "bytes": 20366,
-   "gzip": 7319
+   "gzip": 7318
   },
   "server/zoneTalismanData.mjs": {
    "bytes": 10336,
@@ -255,7 +255,7 @@
   },
   "server/zoneTalismans.mjs": {
    "bytes": 11982,
-   "gzip": 4927
+   "gzip": 4925
   },
   "server/zoneTestServerData.mjs": {
    "bytes": 150351,
@@ -299,23 +299,23 @@
   },
   "zone-web/zoneClient.js": {
    "bytes": 11123,
-   "gzip": 4144
+   "gzip": 4143
   },
   "zone-web/zoneCountWorker.js": {
    "bytes": 923,
-   "gzip": 547
+   "gzip": 546
   },
   "zone-web/zoneProbe.js": {
    "bytes": 1320,
-   "gzip": 742
+   "gzip": 743
   },
   "zone-web/zoneProbeWorker.js": {
    "bytes": 162,
-   "gzip": 147
+   "gzip": 146
   },
   "zone-web/zoneRollsWorker.js": {
    "bytes": 380,
-   "gzip": 275
+   "gzip": 274
   },
   "zone-web/zoneRuns.js": {
    "bytes": 4168,
@@ -327,15 +327,15 @@
   },
   "zone-web/zoneWorker.js": {
    "bytes": 273,
-   "gzip": 218
+   "gzip": 217
   },
   "zoneApi.js": {
    "bytes": 9311,
-   "gzip": 3435
+   "gzip": 3434
   },
   "ZoneSim.dc.html": {
    "bytes": 547043,
-   "gzip": 141243
+   "gzip": 141241
   },
   "_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css": {
    "bytes": 13029,
