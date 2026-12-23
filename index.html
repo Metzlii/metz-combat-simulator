@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="0c130da20ae9"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="2fbe79288226"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=0c130da20ae9"></script>
+<script src="./support.js?v=2fbe79288226"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0c130da20ae9">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=2fbe79288226">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=0c130da20ae9">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0c130da20ae9"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=2fbe79288226">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=2fbe79288226"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -506,6 +506,28 @@
               <sc-if value="{{ ans.inv.error }}" hint-placeholder-val="{{ false }}">
                 <div style="padding:7px 11px;border:1px solid var(--color-accent-800);border-radius:var(--radius-sm);font-size:13px;text-wrap:pretty">{{ ans.inv.error }}</div>
               </sc-if>
+              <sc-if value="{{ ans.inv.hasZoneRows }}" hint-placeholder-val="{{ false }}">
+                <div data-inv-zones style="display:flex;flex-direction:column;gap:4px">
+                  <h4 style="margin:0;font-size:15px">Best loadout for each zone</h4>
+                  <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 50px 130px 90px 80px minmax(0,1fr);gap:10px;padding:0 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
+                    <span>Zone</span><span>Tier</span><span>{{ ans.inv.zoneValueHead }}</span><span title="Against the loadout as set up, at the tier it does best at">Gain</span><span title="Deaths an hour">Deaths / h</span><span></span>
+                  </div>
+                  <sc-for list="{{ ans.inv.zoneRows }}" as="z" hint-placeholder-count="3">
+                    <button class="btn btn-ghost" style="display:grid;grid-template-columns:minmax(0,1.3fr) 50px 130px 90px 80px minmax(0,1fr);gap:10px;align-items:baseline;width:100%;padding:6px 10px;border:0;text-align:left;border-radius:var(--radius-sm);background:var(--color-surface);font-size:13.5px;{{ z.style }}" title="Show this zone's loadouts below" onClick="{{ z.pick }}">
+                      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ z.name }}</span>
+                      <span style="font-variant-numeric:tabular-nums">{{ z.tier }}</span>
+                      <span style="font-variant-numeric:tabular-nums">{{ z.value }}</span>
+                      <span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300)">{{ z.gain }}</span>
+                      <span style="font-variant-numeric:tabular-nums">{{ z.deaths }}</span>
+                      <span class="text-muted" style="font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ z.note }}</span>
+                    </button>
+                  </sc-for>
+                  <div class="text-muted" style="font-size:12px;text-wrap:pretty">One line a zone: its best loadout and the tier it does best at. Click a zone to see its loadouts and what to change.</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ ans.inv.hasZoneTitle }}" hint-placeholder-val="{{ false }}">
+                <h4 style="margin:0;font-size:15px">{{ ans.inv.zoneTitle }}</h4>
+              </sc-if>
               <sc-for list="{{ ans.inv.heads }}" as="h" hint-placeholder-count="2">
                 <div style="padding:9px 12px;border:1px solid var(--color-accent-700);border-radius:var(--radius-sm);background:color-mix(in srgb, var(--color-accent-700) 16%, transparent);font-size:13.5px;text-wrap:pretty">{{ h.text }}</div>
               </sc-for>
@@ -544,6 +566,9 @@
                     </div>
                   </sc-for>
                   <div class="text-muted" style="font-size:12px;text-wrap:pretty">Each loadout was run on the same fresh seeds. The small figure is the change from the loadout as set up, and the lines under a loadout are what to change to get it.</div>
+                  <sc-if value="{{ ans.inv.tiered }}" hint-placeholder-val="{{ false }}">
+                    <div class="text-muted" style="font-size:12px;text-wrap:pretty">The loadout as set up is measured at the tier it does best at, shown on its row.</div>
+                  </sc-if>
                   </sc-if>
                 </div>
               </sc-if>
@@ -1664,6 +1689,25 @@
 
             <sc-if value="{{ up.onInventory }}" hint-placeholder-val="{{ false }}">
               <!-- INV-1 (2026-12-22): the best loadout out of what one player owns, for one zone. Ported from gragatrim's inventory optimizer. -->
+              <!-- INV-3 (2026-12-23): the zones are Setup's, each searched at its best tier unless the tiers picked there are asked for. -->
+              <div style="display:flex;flex-direction:column;gap:7px;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
+                <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:3px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" style-hover="background:color-mix(in srgb, var(--color-accent) 10%, transparent)" onClick="{{ up.sec.invZones.toggle }}">
+                  <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;flex:none;color:var(--color-accent-300)">{{ up.sec.invZones.caret }} Zones</span>
+                  <span class="text-muted" style="font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto">{{ up.sec.invZones.summary }}</span>
+                </button>
+                <sc-if value="{{ up.sec.invZones.open }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 9px;align-items:center;font-size:13px">
+                  <span class="text-muted" style="font-size:12.5px" title="Best tier: each zone is searched once, and the tier is part of the search. The tiers selected on Setup: each zone selected there is searched at the tier it has there">Tier</span>
+                  <div style="width:230px;max-width:100%">
+                    <dc-import name="IconPick" value="{{ up.inv.tierMode }}" options="{{ up.inv.tierItems }}" on-pick="{{ up.inv.pickTierMode }}" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="230px,27px"></dc-import>
+                  </div>
+                </div>
+                <sc-for list="{{ up.inv.zoneLines }}" as="x" hint-placeholder-count="2">
+                  <div style="font-size:12.5px;text-wrap:pretty">{{ x.text }}</div>
+                </sc-for>
+                <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">The zones come from Setup › Zones: add or remove them there. Each zone is its own search, one after the other, and each gets its own line on Results.</div>
+                </sc-if>
+              </div>
               <div style="display:flex;flex-direction:column;gap:7px;padding-top:var(--space-3);border-top:1px solid var(--color-divider)">
                 <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:3px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" style-hover="background:color-mix(in srgb, var(--color-accent) 10%, transparent)" onClick="{{ up.sec.invJudge.toggle }}">
                   <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;flex:none;color:var(--color-accent-300)">{{ up.sec.invJudge.caret }} Judge by</span>
@@ -1673,8 +1717,13 @@
                 <div style="display:flex;gap:5px 14px;flex-wrap:wrap">
                   <label style="display:flex;gap:7px;align-items:center;font-size:13px"><input type="checkbox" checked="{{ up.inv.goalXp.on }}" onChange="{{ up.inv.goalXp.toggle }}">XP / h</label>
                   <label style="display:flex;gap:7px;align-items:center;font-size:13px"><input type="checkbox" checked="{{ up.inv.goalProfit.on }}" onChange="{{ up.inv.goalProfit.toggle }}">Profit / h</label>
-                  <label style="display:flex;gap:7px;align-items:center;font-size:13px"><input type="checkbox" checked="{{ up.inv.goalEph.on }}" onChange="{{ up.inv.goalEph.toggle }}">{{ up.inv.paceLabel }}</label>
+                  <sc-if value="{{ up.inv.hasPace }}" hint-placeholder-val="{{ false }}">
+                    <label style="display:flex;gap:7px;align-items:center;font-size:13px" title="For the dungeons among your zones. On a planet encounters an hour ranks loadouts the way profit does, so planets are judged by XP and profit"><input type="checkbox" checked="{{ up.inv.goalEph.on }}" onChange="{{ up.inv.goalEph.toggle }}">{{ up.inv.formPace }}</label>
+                  </sc-if>
                 </div>
+                <sc-if value="{{ up.inv.hasPaceNote }}" hint-placeholder-val="{{ false }}">
+                  <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ up.inv.paceNote }}</div>
+                </sc-if>
                 <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 9px;align-items:center;font-size:13px">
                   <span class="text-muted" style="font-size:12.5px" title="Which skill's XP counts. A charm only moves XP between skills, so with All skills the search picks whichever charm adds the most in total">XP counted in</span>
                   <div style="width:190px;max-width:100%">
@@ -1695,6 +1744,24 @@
                 <sc-for list="{{ up.inv.ownLines }}" as="x" hint-placeholder-count="2">
                   <div style="font-size:12.5px;text-wrap:pretty">{{ x.text }}</div>
                 </sc-for>
+                <sc-if value="{{ up.inv.hasOwnEdit }}" hint-placeholder-val="{{ false }}">
+                  <div data-inv-own style="display:flex;flex-direction:column;gap:5px">
+                    <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+                      <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">Untick what the search should leave alone, and type an ability's level to try it at another one.</span>
+                      <sc-if value="{{ up.inv.hasEdits }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="padding:1px 8px;font-size:12px" onClick="{{ up.inv.clearEdits }}">Use everything as owned</button></sc-if>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 14px">
+                      <sc-for list="{{ up.inv.gearRows }}" as="g" hint-placeholder-count="6">
+                        <label style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ g.style }}" title="{{ g.title }}"><input type="checkbox" checked="{{ g.on }}" disabled="{{ g.locked }}" onChange="{{ g.toggle }}"><span class="text-muted" style="flex:none;font-size:11.5px">{{ g.slot }}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</span></label>
+                      </sc-for>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 14px;padding-top:4px">
+                      <sc-for list="{{ up.inv.abilityRows }}" as="a" hint-placeholder-count="6">
+                        <div style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ a.style }}" title="{{ a.title }}"><input type="checkbox" checked="{{ a.on }}" disabled="{{ a.locked }}" onChange="{{ a.toggle }}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ a.name }}</span><span class="text-muted" style="flex:none;font-size:11.5px">{{ a.yours }}</span><input class="input" type="number" min="1" max="200" step="1" style="min-height:24px;padding:0 5px;font-size:12px;width:58px;flex:none" dc-attr-value="{{ a.level }}" onChange="{{ a.setLevel }}"></div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
                 <sc-if value="{{ up.inv.hasLeftOut }}" hint-placeholder-val="{{ false }}">
                   <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:1px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" onClick="{{ up.inv.toggleLeftOut }}">
                     <span class="text-muted" style="font-size:12.5px">{{ up.inv.leftOutCaret }} {{ up.inv.leftOutTitle }}</span>
@@ -1787,7 +1854,7 @@
             <sc-if value="{{ up.onInventory }}" hint-placeholder-val="{{ false }}">
                 <div class="card" style="max-width:66ch;gap:7px">
                   <div class="card-kicker">The best of what you own</div>
-                  <div style="font-size:13px;text-wrap:pretty">Builds a loadout for one zone out of everything you own: weapon, off-hand, every armour and jewellery slot, the special and each ability slot, the cast order, food and drinks. It starts from the loadout on Setup, your saved loadouts, and a starter set around each weapon none of them uses, then changes one slot at a time and keeps the best few for each weapon. Nothing is ruled out by combat style, so a ranged piece or an off-style ability is tried on its merits.</div>
+                  <div style="font-size:13px;text-wrap:pretty">Builds the best loadout for each zone you selected on Setup, at the tier it does best at, out of everything you own: weapon, off-hand, every armour and jewellery slot, the special and each ability slot, the cast order, food and drinks. It starts from the loadout on Setup, your saved loadouts, and a starter set around each weapon none of them uses, then changes one slot at a time and keeps the best few for each weapon. Nothing is ruled out by combat style, so a ranged piece or an off-style ability is tried on its merits.</div>
                   <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">It needs your own character's export from the Metz Combat Sim Helper, which lists your spare gear and every ability you have learned. The other players in the party stay as they are set up. Triggers are not tuned here: a new ability takes the trigger you saved for it, or casts whenever ready when the one it replaces did. Run Trigger values on the winner afterwards.</div>
                   <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">The search is gragatrim's inventory optimizer, with longer screening runs added before a loadout is confirmed.</div>
                 </div>
@@ -2156,6 +2223,15 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.128</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Loadout builder uses the zones on Setup and finds the best tier.</b> It had its own zone and tier picker and gave three finalists for that one spot. Now it searches every zone you selected on Setup › Zones, one after the other, and finds the tier each loadout does best at: every start is tried at every tier, and what the search finds is tried a tier up and a tier down. Results has one line a zone with its best loadout, its tier, the gain on the loadout as set up and deaths an hour; click a zone for its loadouts and what to change. On the two planets measured it landed on the same tier and the same XP an hour as searching each tier by itself, and took 12% to 28% longer than searching that one tier alone. Zones › Tier has The tiers selected on Setup if you want a tier held.</li>
+                <li><b>What you own can be edited.</b> Untick a piece of gear or an ability and the search leaves it alone. Type a level next to an ability to try it at that level, to see what levelling it would buy before you pay for it. What Setup wears or casts now is always tried; change that on Setup.</li>
+                <li><b>Encounters / h is no longer a measure on planets.</b> On a planet it ranks loadouts the way profit does, so planets are judged by XP and profit and every loadout still shows its encounters an hour. Dungeons keep Run time, with one limit: while the tier is searched the lowest tier always has the fastest runs, so with XP or profit ticked it is shown and does not pick a winner. Tick it alone, or hold the tiers, to judge by it.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.127</b></div>
@@ -3428,7 +3504,7 @@ class Component extends DCLogic {
     devRoll: (() => { try { return JSON.parse(localStorage.getItem("mwi.zone.talismanRoll") || "{}") || {}; } catch { return {}; } })(), devRollRunning: false, devRollDone: null, devRollError: "",
     devForm: {}, devChoices: null, devRunning: false, devRows: [], devSteps: [], devHead: null, devDone: null, devError: "",
     trigForm: {}, trigRunning: false, trigRows: [], trigSteps: [], trigHead: null, trigDone: null, trigError: "",
-    invForm: {}, invRunning: false, invRows: [], invHead: null, invDone: null, invError: "", invCount: null, invApplied: null, invLeftOpen: false,
+    invForm: {}, invRunning: false, invRows: [], invHead: null, invDone: null, invError: "", invCount: null, invApplied: null, invLeftOpen: false, invPart: null, setupZones: [],
     skillForm: {}, skillMetric: "xp", skillPerOpen: false, skillRunning: false, skillRows: [], skillHead: null, skillDone: null, skillError: "",
     foodForm: {}, foodRunning: false, foodRows: [], foodHead: null, foodDone: null, foodError: "",
     upRunning: false, upRows: [], upHead: null, upDone: null, upKept: null, upError: "" };
@@ -4185,7 +4261,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=0c130da20ae9");
+      const i18n = await import("./i18n.js?v=2fbe79288226");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4213,7 +4289,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=0c130da20ae9");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=2fbe79288226");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4387,7 +4463,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=0c130da20ae9").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=2fbe79288226").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -4545,11 +4621,17 @@ class Component extends DCLogic {
     return Component.tf(list.length === 1 ? "Solo: {members}" : "Party of {n}: {members}", { n: list.length,
       members: list.map(m => (m.style ? `${m.name} (${Component.t(STY[m.style] || m.style)})` : m.name)).join(" \u00b7 ") });
   }
+  // Where a search ran, from its progress head. INV-3: a Loadout builder search covers several zones, or one zone with
+  // the tier searched, and neither has one tier to name.
+  headWhere(head, tr = true) {
+    if (Number(head?.parts) > 1) return tr ? Component.tf("{n} zones", { n: head.parts }) : `${head.parts} zones`;
+    const zone = (this.state.zones || []).find(z => z.hrid === head?.zone);
+    return zone ? `${tr ? Component.t(zone.name) : zone.name}${(head.tiers || []).length > 1 ? "" : ` T${head.difficultyTier ?? 0}`}` : "";
+  }
   optSaveLabel(x) {
     const d = x?.data || {}, head = d.upHead || d.trigHead || d.skillHead || d.ldHead || d.invHead || d.devHead || null;
     if (!head) return x?.name || "";
-    const zone = (this.state.zones || []).find(z => z.hrid === head.zone);
-    const where = zone ? `${Component.t(zone.name)} T${head.difficultyTier ?? 0}` : "";
+    const where = this.headWhere(head);
     const who = (x.mode === "talWeights" && d.devDone?.player) || head.player || Component.t("whole party");
     // A talisman answer with the set built line by line says so (operator, 2026-11-28).
     const lineByLine = x.mode === "talWeights" && (d.devDone?.talismans || []).length > 0;
@@ -4561,8 +4643,7 @@ class Component extends DCLogic {
     const data = Component.trimOpt(Object.fromEntries(fields.map(k => [k, s[k]])));
     const head = mode === "upgrades" ? s.upHead : mode === "triggers" ? s.trigHead : mode === "food" ? s.foodHead : mode === "loadouts" ? s.ldHead : mode === "inventory" ? s.invHead : mode === "talWeights" ? s.devHead : s.skillHead;
     const done = mode === "upgrades" ? s.upDone : mode === "triggers" ? s.trigDone : mode === "food" ? s.foodDone : mode === "loadouts" ? s.ldDone : mode === "inventory" ? s.invDone : mode === "talWeights" ? s.devDone : s.skillDone;
-    const zone = (s.zones || []).find(z => z.hrid === head?.zone);
-    const where = zone ? `${zone.name} T${head?.difficultyTier ?? 0}` : "";
+    const where = this.headWhere(head, false);
     const who = head?.player || "whole party";
     const name = [Component.OPT_MODE_LABEL[mode], mode === "talWeights" && (done?.talismans || []).length ? "set simulated line by line" : "", where, who].filter(Boolean).join(" \u00b7 ");
     // What makes two records the same ANSWER rather than two runs of it. `ms` is the search's own duration, so
@@ -4606,7 +4687,7 @@ class Component extends DCLogic {
     // RESUME-1: a search paused or stopped part way, still in the queue to be picked up, is not an answer yet.
     if (done.stopped && this._pausedRuns?.[mode] && (s.queueDock?.runsIds || []).includes(this._pausedRuns[mode])) return;
     const rows = mode === "upgrades" ? (s.upRows || []) : mode === "triggers" ? (s.trigSteps || []) : mode === "food" ? (s.foodRows || []) : mode === "talWeights" ? (s.devRows || []) : mode === "inventory" ? [] : (s.skillRows || []);
-    const hasAnswer = rows.length || (done.ranked || []).length || (done.changes || []).length || (done.curves || []).length || (mode === "inventory" && (done.rows || []).length);
+    const hasAnswer = rows.length || (done.ranked || []).length || (done.changes || []).length || (done.curves || []).length || (mode === "inventory" && ((done.rows || []).length || (done.parts || []).some(p => (p?.rows || []).length)));
     if (!hasAnswer) return;
     // 2026-12-07 (operator): every result is saved without being asked, as a pressed Save keeps it, so none is pruned.
     const rec = this.optSaveRecord(mode, false);
@@ -4637,7 +4718,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=0c130da20ae9");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=2fbe79288226");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -4658,7 +4739,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=0c130da20ae9");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=2fbe79288226");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4677,7 +4758,7 @@ class Component extends DCLogic {
     // (2026-09-25). The runtime calls this hook without the previous state, so the last-seen party is kept here.
     // The tab is part of the mark (2026-11-04): the count is only taken while Optimize is on screen (below), so opening
     // the tab has to count what a Setup edit left uncounted.
-    const mark = `${this.state.tab === "optimize" ? 1 : 0}|${this.state.upMode}|${this.state.client ? 1 : 0}|${this.state.upMode === "food" ? JSON.stringify(this.state.foodForm || {}) : ""}`;
+    const mark = `${this.state.tab === "optimize" ? 1 : 0}|${this.state.upMode}|${this.state.client ? 1 : 0}|${this.state.upMode === "food" ? JSON.stringify(this.state.foodForm || {}) : ""}${this.state.upMode === "inventory" ? JSON.stringify([this.state.invForm?.exclude, this.state.invForm?.levels, this.state.invForm?.tierMode, this.state.setupZones]) : ""}`;
     if (this._countParty !== this.state.party || this._countMark !== mark) { this._countParty = this.state.party; this._countMark = mark; this.scheduleUpCount(); this.scheduleInvCount(); }
   }
   componentWillUnmount() { clearTimeout(this._optT); clearInterval(this._upTick); if (this._countEsc) globalThis.removeEventListener?.("keydown", this._countEsc); }
@@ -4685,7 +4766,7 @@ class Component extends DCLogic {
     // One object from the component (2026-10-29, ZONE-174); the three-argument form is still read for an older component.
     const players = Array.isArray(note) ? note : note?.players;
     if (!Array.isArray(note) && note && typeof note === "object") { buffs = note.buffs; measure = note.measure; }
-    this.setState({ party: Array.isArray(players) ? players : [], buffs: buffs || null, measure: measure || {} });
+    this.setState({ party: Array.isArray(players) ? players : [], buffs: buffs || null, measure: measure || {}, setupZones: Array.isArray(note?.zones) ? note.zones : [] });
     if (!this.state.partyScriptSeen && Component.fromPartyScript(players)) {
       this.setState({ partyScriptSeen: true });
       try { localStorage.setItem(Component.PARTY_SCRIPT_KEY, "1"); } catch {}
@@ -5225,8 +5306,12 @@ class Component extends DCLogic {
     else if (mode === "inventory") {
       // INV-1: one player's owned gear and abilities, the zone and tier of the shared picker.
       const f = k => this.modeVal("inventory", k);
-      body.hours = num(f("hours"), 1000); body.seeds = num(f("seeds"), 3);
-      body.goals = this.invGoals(); body.skill = Component.UP_SKILLS.includes(f("skill")) ? f("skill") : null;
+      body.hours = num(f("hours"), 1000); body.seeds = num(f("seeds"), 2);
+      delete body.zone; delete body.difficultyTier; body.zones = this.invZones();
+      const who = body.player || (body.players || []).find(p => p?.record?.owned?.equipment?.length || p?.record?.loadouts?.length)?.record?.name || "", ed = this.invEdits(who);
+      if (ed.gear.length || ed.abilities.length) body.exclude = { gear: ed.gear, abilities: ed.abilities };
+      if (Object.keys(ed.levels).length) body.abilityLevels = ed.levels;
+      body.goals = this.invJudged(); body.skill = Component.UP_SKILLS.includes(f("skill")) ? f("skill") : null;
       body.maxDeathsPerHour = num(f("maxDeathsPerHour"), 0); body.width = num(f("width"), 2); body.passes = num(f("passes"), 2); body.finalists = num(f("finalists"), 3);
       body.budgetMinutes = this.invCap() || null;
     }
@@ -5309,7 +5394,7 @@ class Component extends DCLogic {
     const one = mode === "triggers" ? c?.zoneTriggers : mode === "loadouts" ? c?.zoneLoadouts : mode === "inventory" ? null : c?.zoneSkills;
     const streamed = mode === "triggers" ? c?.zoneTriggersStream : mode === "loadouts" ? c?.zoneLoadoutsStream : mode === "inventory" ? c?.zoneInventoryStream : c?.zoneSkillsStream;
     // The loadout sweep picks its own zones, so it needs no zone chosen (ZONE-173).
-    if (!c || !(q ? q.body.players || [] : this.state.party || []).length || (!q && mode !== "loadouts" && !this.upVal("zone")) || this.state[K.running] || !(one || streamed)) return null;
+    if (!c || !(q ? q.body.players || [] : this.state.party || []).length || (!q && (mode === "inventory" ? !this.invZones().length : mode !== "loadouts" && !this.upVal("zone"))) || this.state[K.running] || !(one || streamed)) return null;
     // `extra`: what the caller pins on the request -- the Survival goal's healing-food walk judged on run time.
     // `q` (QUEUE-7): a queued search -- the request as it was frozen, its lane priority, and the queue's stop handle.
     const body = q ? q.body : { ...this.modeBody(mode), ...(extra || {}) };
@@ -5319,7 +5404,7 @@ class Component extends DCLogic {
     clearInterval(this._upTick);
     this._upTick = setInterval(() => this.forceUpdate(), 1000);
     this.setState({ [K.running]: true, [K.error]: "", [K.rows]: [], [K.head]: null, [K.done]: null,
-      ...(K.extra ? { [K.extra]: [] } : {}), ...(mode === "inventory" ? { invApplied: null } : {}), ...this.resOnStart(mode, q) });
+      ...(K.extra ? { [K.extra]: [] } : {}), ...(mode === "inventory" ? { invApplied: null, invPart: null } : {}), ...this.resOnStart(mode, q) });
     const finish = (patch, keep = true) => { clearInterval(this._upTick); this._upTick = null; this.setState(st => { const nx = { ...st, ...patch }, got = !!(nx[K.error] || nx[K.head] || (nx[K.rows] || []).length || (K.extra && (nx[K.extra] || []).length));
       return { [K.running]: false, ...patch, ...this.resFinishPatch(st, mode, got) }; }); this._pausedRuns = { ...(this._pausedRuns || {}), [mode]: keep ? null : q?.runs || null };
       if (keep) this.keepFinished(mode); };
@@ -5550,14 +5635,16 @@ class Component extends DCLogic {
   // QUEUE-14: `instant` is the tool's own Run button -- the same entry, at the top of the queue and started now.
   queueSearch({ instant = false } = {}) {
     const s = this.state, mode = s.upMode || "upgrades";
-    if (!Component.QUEUE_MODES.includes(mode) || !(s.party || []).length || (mode !== "loadouts" && !this.upVal("zone"))) return;
+    if (!Component.QUEUE_MODES.includes(mode) || !(s.party || []).length || (mode === "inventory" ? !this.invZones().length : mode !== "loadouts" && !this.upVal("zone"))) return;
     const survival = this.foodSurvival();
     // The Survival goal of Food & drinks is the trigger walk on healing food, as its own button runs it.
     const run = mode === "food" && survival ? "triggers" : mode;
     const body = run === "upgrades" || run === "food" ? this.upBodyFor(run)
       : { ...this.modeBody(run), ...(survival ? { scope: "food", foodRestore: "hp", goal: { metric: "eph" }, budgetMinutes: this.foodCap() || null } : {}) };
     const zone = (s.zones || []).find(z => z.hrid === body.zone);
-    const where = mode === "loadouts" || !zone ? "" : `${Component.t(zone.name)} T${body.difficultyTier ?? 0}`;
+    const invZ = mode === "inventory" ? body.zones || [] : null, invOne = invZ && invZ.length === 1 ? (s.zones || []).find(z => z.hrid === invZ[0].zone) : null;
+    const where = invZ ? (invOne ? `${Component.t(invOne.name)}${invZ[0].difficultyTier === "best" ? "" : ` T${invZ[0].difficultyTier}`}` : Component.tf("{n} zones", { n: invZ.length }))
+      : mode === "loadouts" || !zone ? "" : `${Component.t(zone.name)} T${body.difficultyTier ?? 0}`;
     // Named as a saved answer is (operator, 2026-12-03): the tool, the zone, and the one player it is about or the party.
     const names = (body.players || []).map(p => p?.record?.name).filter(Boolean);
     globalThis.dispatchEvent?.(new CustomEvent("zone-queue-search", { detail: { run, body, tool: Component.OPT_MODE_LABEL[mode] || "", where,
@@ -5736,18 +5823,37 @@ class Component extends DCLogic {
   // ZONE-173: the loadout sweep's options and answer.
   // INV-1 (2026-12-22): the Loadout builder -- the best gear, abilities, food and drinks out of what one player owns,
   // for one zone. Ported from gragatrim's inventory optimizer (pull request 2 on the public repository).
-  static INV_DEFAULTS = { hours: 1000, seeds: 2, goals: ["xp", "profit", "eph"], skill: "", maxDeathsPerHour: 0, width: 2, passes: 2, finalists: 3, budgetMinutes: "" };
+  static INV_DEFAULTS = { tierMode: "best", hours: 1000, seeds: 2, goals: ["xp", "profit", "eph"], skill: "", maxDeathsPerHour: 0, width: 2, passes: 2, finalists: 3, budgetMinutes: "" };
   static INV_GOALS = ["xp", "profit", "eph"];
+  // INV-3 (operator, 2026-12-23): the zones are Setup's rows. With "best" each zone is searched once and the tier is
+  // part of the search; with "setup" each row is searched at the tier it names.
+  invZones() {
+    const rows = (this.state.setupZones || []).filter(r => r?.zone), best = this.modeVal("inventory", "tierMode") !== "setup", seen = new Set(), out = [];
+    for (const r of rows) { const key = best ? r.zone : `${r.zone}@${r.difficultyTier}`; if (seen.has(key)) continue; seen.add(key); out.push({ zone: r.zone, difficultyTier: best ? "best" : Number(r.difficultyTier) || 0 }); }
+    return out;
+  }
+  // What the player took out of the search and the ability levels typed in, kept per character name.
+  invEdits(name) { const f = this.state.invForm || {}, ex = f.exclude?.[name] || {}; return { gear: Array.isArray(ex.gear) ? ex.gear : [], abilities: Array.isArray(ex.abilities) ? ex.abilities : [], levels: f.levels?.[name] || {} }; }
+  setInvEdits(name, fn) { this.setState(s => { const f = s.invForm || {}, now = this.invEdits(name), next = fn({ gear: [...now.gear], abilities: [...now.abilities], levels: { ...now.levels } });
+    return { invForm: { ...f, exclude: { ...(f.exclude || {}), [name]: { gear: next.gear, abilities: next.abilities } }, levels: { ...(f.levels || {}), [name]: next.levels } } }; }); }
   invCap() { const m = Number(this.modeVal("inventory", "budgetMinutes")); return Number.isFinite(m) && m > 0 ? m : 0; }
+  // INV-3: with the tier searched the lowest tier always has the most encounters (the fastest runs), so pace is judged
+  // only when it is the one thing ticked. Every loadout still shows its pace.
+  // INV-4 (operator, 2026-12-23): on a planet encounters an hour ranks loadouts as profit does, so the pace is a
+  // measure only when a dungeon is among Setup's zones (its run time). The search drops it for each planet itself.
+  invHasDungeon() { const zones = this.state.zones || []; return this.invZones().some(r => zones.find(z => z.hrid === r.zone)?.isDungeon); }
+  invJudged() { const all = this.invGoals(), g = this.invHasDungeon() ? all : all.filter(k => k !== "eph"), rest = g.length ? g : ["xp"];
+    return this.modeVal("inventory", "tierMode") !== "setup" && rest.some(k => k !== "eph") ? rest.filter(k => k !== "eph") : rest; }
   invGoals() { const g = this.modeVal("inventory", "goals"); const on = Component.INV_GOALS.filter(k => Array.isArray(g) && g.includes(k)); return on.length ? on : [...Component.INV_GOALS]; }
   // What the export holds and where the search would start, asked when the tool is on screen and the party or the scope changes.
   scheduleInvCount() {
     clearTimeout(this._invCountTimer);
     this._invCountTimer = setTimeout(async () => {
       const c = this.state.client;
-      if (this.state.tab !== "optimize" || this.state.upMode !== "inventory" || !c?.zoneInventoryCount || !(this.state.party || []).length || !this.upVal("zone")) return;
+      if (this.state.tab !== "optimize" || this.state.upMode !== "inventory" || !c?.zoneInventoryCount || !(this.state.party || []).length) return;
+      if (!this.invZones().length) { this._invCountSig = ""; if (this.state.invCount) this.setState({ invCount: null }); return; }
       const body = this.modeBody("inventory");
-      const sig = JSON.stringify([body.player || "", body.zone, body.difficultyTier, (body.players || []).map(p => [p?.record?.name, p?.loadout, p?.record?.owned, (p?.record?.loadouts || []).length])]);
+      const sig = JSON.stringify([body.player || "", body.zones, body.exclude || null, body.abilityLevels || null, (body.players || []).map(p => [p?.record?.name, p?.loadout, p?.record?.owned, (p?.record?.loadouts || []).length])]);
       if (sig === this._invCountSig) return;
       this._invCountSig = sig;
       try { const count = await c.zoneInventoryCount(body); if (this._invCountSig === sig) this.setState({ invCount: count }); }
@@ -5756,9 +5862,18 @@ class Component extends DCLogic {
   }
   invVals(s, { nf }) {
     const f = k => this.modeVal("inventory", k), set = p => this.setMode("inventory", p);
-    const done = s.invDone || null, head = s.invHead || null, party = s.party || [];
-    const goals = this.invGoals(), zoneNow = (s.zones || []).find(z => z.hrid === this.upVal("zone"));
-    const toggle = g => ({ on: goals.includes(g), toggle: () => { const next = goals.includes(g) ? goals.filter(k => k !== g) : Component.INV_GOALS.filter(k => k === g || goals.includes(k)); if (next.length) set({ goals: next }); } });
+    // INV-3: an answer for several zones is one answer a zone (`parts`); the table below shows the one picked. While
+    // the search runs the finished zones arrive as rows, and the last `head` says which zone is being searched.
+    const whole = s.invDone || null, head = s.invHead || null, party = s.party || [];
+    const zoneOf = h => (s.zones || []).find(z => z.hrid === h), zoneText = h => { const z = zoneOf(h); return z ? Component.t(z.name) : String(h || "").split("/").pop().replace(/_/g, " "); };
+    const parts = whole?.multi ? (whole.parts || []) : head?.parts ? (s.invRows || []).slice().sort((a, b) => a.index - b.index).map(r => r.done).filter(Boolean) : null;
+    const partAt = parts ? (parts[s.invPart] && !parts[s.invPart].error ? s.invPart : parts.findIndex(p => p && !p.error)) : -1;
+    const done = parts ? (partAt >= 0 ? parts[partAt] : null) : whole;
+    const setupZones = this.invZones(), bestTier = f("tierMode") !== "setup";
+    const goals = this.invGoals(), zoneNow = zoneOf(done?.zone || head?.zone || setupZones[0]?.zone);
+    // INV-4: the pace tick is there only with a dungeon among Setup's zones; XP and profit show what is judged.
+    const hasPace = this.invHasDungeon(), judged = this.invJudged(), ticked = g => (g === "eph" ? goals.includes(g) : judged.includes(g) || (hasPace && goals.includes(g)));
+    const toggle = g => ({ on: ticked(g), toggle: () => { const next = ticked(g) ? goals.filter(k => k !== g) : Component.INV_GOALS.filter(k => k === g || goals.includes(k)); if (next.some(k => k !== "eph" || hasPace)) set({ goals: next }); } });
     const cap = k => k.charAt(0).toUpperCase() + k.slice(1), skillName = k => { const t = Component.t(`/skills/${k}`); return t !== `/skills/${k}` ? t : Component.t(cap(k)); };
     const nm = x => { if (!x) return ""; const t = Component.t(x.hrid); return t && t !== x.hrid ? t : x.name || String(x.hrid).split("/").pop(); };
     // ---- what the export holds (the form), and what a finished search used (Results): the same lines ----
@@ -5776,6 +5891,31 @@ class Component extends DCLogic {
       return { lines, leftOut };
     };
     const own = poolText(s.invCount), used = poolText(done?.pool);
+    // ---- what you own, to tick and to level (INV-3) ----
+    const count = s.invCount && !s.invCount.error ? s.invCount : null, who = count?.player || "", ed = this.invEdits(who);
+    const slotText = slot => { const t = Component.t(`/equipment_types/${slot}`); return t !== `/equipment_types/${slot}` ? t : slot.replace(/_/g, " "); };
+    const gearKey = x => `${x.itemHrid}|${x.enhancementLevel}`;
+    const gearRows = !count ? [] : [...Object.entries(count.gear.bySlot || {}).flatMap(([slot, list]) => list.map(x => ({ ...x, slot, on: true }))), ...(count.gear.excluded || []).map(x => ({ ...x, on: false }))]
+      .sort((a, b) => a.slot.localeCompare(b.slot) || nm({ hrid: a.itemHrid, name: a.name }).localeCompare(nm({ hrid: b.itemHrid, name: b.name })) || b.enhancementLevel - a.enhancementLevel)
+      .map(x => ({ on: x.on, locked: !!x.onSetup, slot: slotText(x.slot), name: `${nm({ hrid: x.itemHrid, name: x.name })} +${x.enhancementLevel}`, style: x.on ? "" : "opacity:0.6",
+        title: x.onSetup ? Component.t("Worn on Setup now, so it is always tried. Change it there.") : "",
+        toggle: () => this.setInvEdits(who, e => ({ ...e, gear: x.on ? [...new Set([...e.gear, gearKey(x)])] : e.gear.filter(k => k !== gearKey(x)) })) }));
+    const abilityRows = !count ? [] : (count.abilityList || []).map(a => ({ on: !a.excluded, locked: !!a.onSetup, name: nm({ hrid: a.hrid, name: a.name }), level: a.level, style: a.excluded ? "opacity:0.6" : "",
+      yours: a.level !== a.own ? Component.tf("yours is {n}", { n: a.own }) : "", title: a.onSetup ? Component.t("On Setup's bar now, so it is always tried. Change it there.") : "",
+      toggle: () => this.setInvEdits(who, e => ({ ...e, abilities: a.excluded ? e.abilities.filter(h => h !== a.hrid) : [...new Set([...e.abilities, a.hrid])] })),
+      setLevel: ev => { const v = Math.floor(Number(ev.target.value)); this.setInvEdits(who, e => { const levels = { ...e.levels }; if (v >= 1 && v !== a.own) levels[a.hrid] = Math.min(200, v); else delete levels[a.hrid]; return { ...e, levels }; }); } }));
+    const edits = ed.gear.length + ed.abilities.length + Object.keys(ed.levels).length;
+    // ---- one line a zone (INV-3) ----
+    const tierOf = d => (d?.bestTier != null ? d.bestTier : d?.difficultyTier), firstGoal = d => (d?.goals || [])[0] || "xp";
+    const zoneRows = !parts ? [] : parts.map((d, i) => { if (!d) return null;
+      if (d.error) return { name: zoneText(d.zone), tier: "", value: "", gain: "", deaths: "", note: Component.t(d.error), style: "opacity:0.7", pick: () => {} };
+      const g = firstGoal(d), rs = d.rows || [], w = rs.find(r => r.index === d.winners?.[g]), b = rs.find(r => r.baseline);
+      const dung = !!d.isDungeon, val = !w ? "\u2014" : g === "eph" ? (Number(w.eph) > 0 ? (dung ? `${Math.floor(Math.round(3600 / w.eph) / 60)}:${String(Math.round(3600 / w.eph) % 60).padStart(2, "0")}m` : Number(w.eph).toFixed(2)) : "\u2014") : nf(Math.round(Number(w[g]) || 0));
+      const pct = w && b && !w.baseline && Number(b[g]) > 0 ? (Number(w[g]) / Number(b[g]) - 1) * 100 : null;
+      return { name: zoneText(d.zone), tier: tierOf(d) == null ? "" : `T${tierOf(d)}`, value: val, gain: !w ? "" : w.baseline ? Component.t("as set up") : pct == null ? "" : `${pct >= 0 ? "+" : "\u2212"}${Math.abs(pct).toFixed(Math.abs(pct) < 10 ? 2 : 1)}%`,
+        deaths: w ? (Number(w.deathsPerHour) || 0).toFixed(2) : "", note: w && !w.baseline && b && b.tier != null && w.tier != null && b.tier !== w.tier ? Component.tf("as set up does best at T{n}", { n: b.tier }) : "",
+        style: i === partAt ? "outline:1px solid var(--color-accent-600)" : "", pick: () => this.setState({ invPart: i }) }; }).filter(Boolean);
+    const zoneValueHead = (() => { const g = firstGoal(parts?.find(p => p && !p.error)); return g === "xp" ? (whole?.skill || head?.skill ? Component.tf("{skill} XP / h", { skill: skillName(whole?.skill || head?.skill) }) : "XP / h") : g === "profit" ? Component.t("Profit / h") : (parts || []).filter(p => p && !p.error).every(p => p.isDungeon) ? Component.t("Run time") : Component.t("Encounters / h"); })();
     // ---- the answer ----
     const skill = done ? done.skill : head?.skill, isDungeon = head ? !!head.isDungeon : !!zoneNow?.isDungeon;
     const xpUnit = skill ? Component.tf("{skill} XP / h", { skill: skillName(skill) }) : "XP / h";
@@ -5786,8 +5926,8 @@ class Component extends DCLogic {
     const all = (done?.rows || []).filter(Boolean), base = all.find(r => r.baseline) || null;
     const delta = (v, b) => { if (v == null || b == null || !(Number(b) > 0)) return ""; const d = (Number(v) / Number(b) - 1) * 100; return Math.abs(d) < 0.005 ? "" : `${d > 0 ? "+" : "\u2212"}${Math.abs(d).toFixed(Math.abs(d) < 10 ? 2 : 1)}%`; };
     const sortGoal = (done?.goals || [])[0] || "xp", winners = done?.winners || {};
-    const many = new Set(all.map(r => r.weapon)).size > 1;
-    const nameOf = r => { const w = many ? ` \u00b7 ${nm({ hrid: r.weapon, name: r.weaponName })}` : "";
+    const many = new Set(all.map(r => r.weapon)).size > 1, tiered = (done?.tiers || []).length > 1;
+    const nameOf = r => { const w = (many ? ` \u00b7 ${nm({ hrid: r.weapon, name: r.weaponName })}` : "") + (tiered && r.tier != null ? ` \u00b7 T${r.tier}` : "");
       return (r.baseline ? Component.t("As set up") : r.start ? Component.invLabel(r.label, r.weapon) : Component.tf("New, from {name}", { name: Component.invLabel(r.label, r.weapon) })) + w; };
     const swap = (a, b) => (a && b ? `${a} \u2192 ${b}` : b ? Component.tf("add {name}", { name: b }) : Component.tf("drop {name}", { name: a }));
     const trigNote = c => (c.trigger === "default" ? Component.t("on the game's default trigger") : c.trigger === "whenever" ? Component.t("cast whenever ready") : Component.t("on the trigger you saved for it"));
@@ -5828,26 +5968,36 @@ class Component extends DCLogic {
       skillItems: [{ value: "", label: Component.t("All skills"), glyph: "ph-stack" }, ...Component.UP_SKILLS.map(k => ({ value: k, label: skillName(k), glyph: "ph-chart-line-up" }))],
       maxDeaths: f("maxDeathsPerHour"), setMaxDeaths: e => set({ maxDeathsPerHour: e.target.value }),
       width: f("width"), setWidth: e => set({ width: e.target.value }), passes: f("passes"), setPasses: e => set({ passes: e.target.value }), finalists: f("finalists"), setFinalists: e => set({ finalists: e.target.value }),
-      judgeSummary: [goals.map(g => (g === "xp" ? (skillNow ? Component.tf("{skill} XP / h", { skill: skillName(skillNow) }) : "XP / h") : g === "profit" ? Component.t("Profit / h") : paceLabel)).join(" + "),
+      hasPace, formPace: Component.t("Run time"),
+      hasPaceNote: hasPace && bestTier && goals.includes("eph") && goals.some(k => k !== "eph"), tiered,
+      paceNote: Component.tf("{pace} is not judged while the tier is searched: the lowest tier always wins it. Every loadout still shows its figure.", { pace: Component.t("Run time") }),
+      judgeSummary: [judged.map(g => (g === "xp" ? (skillNow ? Component.tf("{skill} XP / h", { skill: skillName(skillNow) }) : "XP / h") : g === "profit" ? Component.t("Profit / h") : Component.t("Run time"))).join(" + "),
         Number(f("maxDeathsPerHour")) > 0 ? Component.tf("up to {n} deaths an hour", { n: f("maxDeathsPerHour") }) : ""].filter(Boolean).join(" \u00b7 "),
-      ownSummary: !s.invCount ? "" : s.invCount.error ? Component.t("nothing to search") : Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(s.invCount.gear.kept), a: nf(s.invCount.abilities), w: nf(s.invCount.weapons) }),
+      ownSummary: !s.invCount ? "" : s.invCount.error ? Component.t("nothing to search") : Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(s.invCount.gear.kept), a: nf(s.invCount.abilities), w: nf(s.invCount.weapons) }) + (edits ? ` \u00b7 ${Component.tf("{n} changed by you", { n: nf(edits) })}` : ""),
+      // INV-3: the zones, from Setup.
+      zonesSummary: !setupZones.length ? Component.t("none selected on Setup") : `${setupZones.length === 1 ? zoneText(setupZones[0].zone) : Component.tf("{n} zones", { n: nf(setupZones.length) })} \u00b7 ${bestTier ? Component.t("best tier") : Component.t("tiers as on Setup")}`,
+      hasZones: setupZones.length > 0, zoneLines: setupZones.map(z => ({ text: `${zoneText(z.zone)}${z.difficultyTier === "best" ? "" : ` \u00b7 T${z.difficultyTier}`}` })),
+      tierMode: bestTier ? "best" : "setup", pickTierMode: v => set({ tierMode: v === "setup" ? "setup" : "best" }),
+      tierItems: [{ value: "best", label: Component.t("Best tier for each zone"), glyph: "ph-trend-up" }, { value: "setup", label: Component.t("The tiers selected on Setup"), glyph: "ph-list-checks" }],
+      hasOwnEdit: gearRows.length + abilityRows.length > 0, gearRows, abilityRows, hasEdits: edits > 0, clearEdits: () => this.setInvEdits(who, () => ({ gear: [], abilities: [], levels: {} })),
+      hasZoneRows: zoneRows.length > 0, zoneRows, zoneValueHead, zoneTitle: done && parts ? `${zoneText(done.zone)}${tierOf(done) == null ? "" : ` \u00b7 T${tierOf(done)}`}` : "", hasZoneTitle: !!(done && parts),
       screenSummary: Component.tf("2 h to 168 h \u00b7 {n} finalists", { n: f("finalists") }),
-      ownLines: own.lines.length ? own.lines : [{ text: Component.t("Pick a zone to see what the export holds.") }], countError: !!s.invCount?.error,
+      ownLines: own.lines.length ? own.lines : [{ text: Component.t("Add a zone on Setup to see what the export holds.") }], countError: !!s.invCount?.error,
       hasLeftOut: own.leftOut.length > 0, leftOut: own.leftOut, leftOutOpen: !!s.invLeftOpen, toggleLeftOut: () => this.setState({ invLeftOpen: !s.invLeftOpen }),
       leftOutCaret: s.invLeftOpen ? "\u25be" : "\u25b8", leftOutTitle: Component.tf("Left out ({n})", { n: nf(own.leftOut.length) }),
       run: () => this.queueSearch({ instant: true }), running: !!s.invRunning, error: s.invError || "",
-      stage: `${Component.stageText(String(head?.stage || "starting\u2026").split(" \u00b7 ").map(part => { const slot = Component.t(`/equipment_types/${part}`); if (/^[a-z_]+$/.test(part) && slot !== `/equipment_types/${part}`) return slot;
+      stage: `${head?.parts > 1 ? `${Component.tf("Zone {i} of {n}", { i: (Number(head.part) || 0) + 1, n: head.parts })} \u00b7 ${zoneText(head.zone)} \u00b7 ` : ""}${Component.stageText(String(head?.stage || "starting\u2026").split(" \u00b7 ").map(part => { const slot = Component.t(`/equipment_types/${part}`); if (/^[a-z_]+$/.test(part) && slot !== `/equipment_types/${part}`) return slot;
         const m = /^Ability (\d+)$/.exec(part); return m ? Component.tf("Ability {n}", { n: m[1] }) : part; }).join(" \u00b7 "))}${head?.live ? Component.tf(" \u00b7 {n} runs", { n: nf(head.live) }) : ""}${s.invRunning ? ` \u00b7 ${this.runClock()}` : ""}`,
       pct: `${(share * 100).toFixed(1)}%`,
       sims: head ? Component.tf("{n} loadouts tried \u00b7 {done} sims", { n: nf(head.builds || 0), done: nf(head.jobsDone || 0) }) + (left != null ? Component.tf(" \u00b7 about {t} left", { t: Component.durText(left) }) : "") : "",
       heads, xpUnit, hasRows: rows.length > 0, rows,
       rowsTitle: all.some(r => r.confirmed) ? Component.t("Finalists, confirmed") : Component.t("Leading so far (screen)"),
-      hasPool: !!done?.pool, poolLines: [...used.lines, ...(done ? [{ text: Component.tf("{b} loadouts tried in {j} sims, {h} simulated hours.", { b: nf(done.builds || 0), j: nf(done.jobs || 0), h: nf(Math.round(done.simHours || 0)) }) }] : []), ...used.leftOut],
-      poolCount: done ? Component.tf("{n} loadouts tried", { n: nf(done.builds || 0) }) : "",
+      hasPool: !!done?.pool, poolLines: [...used.lines, ...((whole?.multi ? whole : done) ? [{ text: Component.tf("{b} loadouts tried in {j} sims, {h} simulated hours.", { b: nf((whole?.multi ? whole : done).builds || 0), j: nf((whole?.multi ? whole : done).jobs || 0), h: nf(Math.round((whole?.multi ? whole : done).simHours || 0)) }) }] : []), ...used.leftOut],
+      poolCount: done ? Component.tf("{n} loadouts tried", { n: nf((whole?.multi ? whole : done).builds || 0) }) : "",
       hasApplyNote: !!s.invApplied && String(s.invApplied.key || "").startsWith(`${done?.ms}|`),
       applyNote: s.invApplied?.applied ? Component.tf("{name}'s loadout on Setup is now this one. Save loadout there keeps it.", { name: s.invApplied.player || "" })
         : Component.tf("{name} is not in the party on Setup any more.", { name: s.invApplied?.player || "" }),
-      hasStopNote: !!done?.stoppedBy, stopNote: done?.stoppedBy === "time limit" ? Component.t("The time limit ended the search before the finalists were confirmed; these are screening figures.") : done?.stoppedBy ? Component.t("Stopped before the end; what was measured is shown.") : "" };
+      hasStopNote: !!(whole?.stoppedBy || done?.stoppedBy), stopNote: (whole?.stoppedBy || done?.stoppedBy) === "time limit" ? Component.t("The time limit ended the search before the finalists were confirmed; these are screening figures.") : (whole?.stoppedBy || done?.stoppedBy) ? Component.t("Stopped before the end; what was measured is shown.") : "" };
   }
   ldVals(s, { nf }) {
     const f = k => this.modeVal("loadouts", k), set = p => this.setMode("loadouts", p);
@@ -6428,9 +6578,9 @@ class Component extends DCLogic {
       modeUpgrades: modeBtn("upgrades"), modeTriggers: modeBtn("triggers"), modeSkills: modeBtn("skills"), modeFood: modeBtn("food"), modeLoadouts: modeBtn("loadouts"), modeInventory: modeBtn("inventory"),
       // INV-1: one player in one zone, so the shared scope and zone pickers stay.
       onInventory: onInv, inv: this.invVals(s, { nf }),
-      invRunDisabled: !(s.party || []).length || !has || !v("zone") || !!s.invRunning || !!s.invCount?.error,
+      invRunDisabled: !(s.party || []).length || !has || !this.invZones().length || !!s.invRunning || !!s.invCount?.error,
       // ZONE-173: the sweep picks its own zones and runs on the whole party, so the zone picker and the scope are not shown for it.
-      onLoadouts: onLd, hasZonePick: !onLd, hasScope: !onLd, ld: this.ldVals(s, { nf }),
+      onLoadouts: onLd, hasZonePick: !onLd && !onInv, hasScope: !onLd, ld: this.ldVals(s, { nf }),
       ldRunDisabled: !(s.party || []).length || !has || !!s.ldRunning,
       food: this.foodModel(s, { pick, nf, unit, names, itemName, gainNum, metric, coin }),
       // Each mode names the party section for what it searches, so "the whole party" reads right in all three.
@@ -6568,7 +6718,7 @@ class Component extends DCLogic {
               ["ldJudge", lv("metric") === "profit" ? Component.t("Profit / h") : Component.t("XP / h")],
               ["ldScreen", Component.tf("{h} h \u00b7 {seeds} seeds \u00b7 keep {pct}% \u00b7 {d} \u00b7 confirm {c} + {alt}", { h: nf(Number(lv("screenHours")) || 0), seeds: nf(Number(lv("screenSeeds")) || 0), pct: Math.round((Number(lv("keepShare")) || 0) * 100), d: Number(lv("maxDeathsPerHour")) > 0 ? Component.tf("{n} deaths/h", { n: Number(lv("maxDeathsPerHour")) }) : Component.t("no death cap"), c: nf(Number(lv("confirm")) || 0), alt: nf(Number(lv("confirmAlt")) || 0) })],
             ]; })() : []),
-          ...(onInv ? (() => { const inv = this.invVals(s, { nf }); return [["invJudge", inv.judgeSummary], ["invOwn", inv.ownSummary], ["invScreen", inv.screenSummary]]; })() : []),
+          ...(onInv ? (() => { const inv = this.invVals(s, { nf }); return [["invZones", inv.zonesSummary], ["invJudge", inv.judgeSummary], ["invOwn", inv.ownSummary], ["invScreen", inv.screenSummary]]; })() : []),
         ];
         return Object.fromEntries(defs.map(([k, summary]) => [k, { summary, open: !!open[k],
           caret: open[k] ? "\u25be" : "\u25b8",
@@ -6626,14 +6776,14 @@ class Component extends DCLogic {
       // ZONE-62: the skills run additionally needs at least one skill ticked. The other two modes are unaffected,
       // which is why this is its own flag rather than a term in the shared one.
       skillsRunDisabled: !ready || !has || this.skillsOn().length === 0 || !!s.skillRunning,
-      runNote: onLd ? "" : onInv && v("zone") && (s.party || []).length ? [s.invCount?.player || v("player") || "", zone ? `${Component.t(zone.name)} T${tier}` : "", this.invCap() ? Component.tf("up to {n} min", { n: this.invCap() }) : ""].filter(Boolean).join(" \u00b7 ") : !has ? "" : !(s.party || []).length ? "" : !v("zone") ? Component.t("pick a zone first")
+      runNote: onLd ? "" : onInv && (s.party || []).length ? !this.invZones().length ? Component.t("add a zone on Setup first") : [s.invCount?.player || v("player") || "", (z => (z.length === 1 ? Component.t((s.zones || []).find(x => x.hrid === z[0].zone)?.name || "") + (z[0].difficultyTier === "best" ? "" : ` T${z[0].difficultyTier}`) : Component.tf("{n} zones", { n: z.length })))(this.invZones()), this.invCap() ? Component.tf("up to {n} min", { n: this.invCap() }) : ""].filter(Boolean).join(" \u00b7 ") : !has ? "" : !(s.party || []).length ? "" : !v("zone") ? Component.t("pick a zone first")
         : (names.length === 1 ? Component.tf("{n} player", { n: names.length }) : Component.tf("{n} players", { n: names.length })) + ` \u00b7 ${zone ? `${Component.t(zone.name)} T${tier}` : ""}`
         + (onSkill ? (skillCap ? Component.tf(" \u00b7 up to {n} min", { n: skillCap }) : "") : (() => { const est = onTrig ? trigEst : upEst, cap = onFood ? foodCap : onTrig ? trigCap : upCap;
           return est != null ? ` \u00b7 ${Component.tf("about {t}", { t: Component.durText(cap ? Math.min(est, cap * 60000) : est) })}` : cap ? Component.tf(" \u00b7 up to {n} min", { n: cap }) : ""; })()),
       run: () => this.queueSearch({ instant: true }), stop: () => this.stopUpgrades(),
       // QUEUE-7: the tool's request into the queue. The picker is the queue's own "into" choice, shared with Setup.
       canQueue: Component.QUEUE_MODES.includes(mode),
-      queueDisabled: !has || !(s.party || []).length || (onLd ? false : !v("zone")) || (onSkill && this.skillsOn().length === 0),
+      queueDisabled: !has || !(s.party || []).length || (onLd ? false : onInv ? !this.invZones().length : !v("zone")) || (onSkill && this.skillsOn().length === 0),
       queueSearch: () => this.queueSearch(),
       // 2026-12-07 (operator): the button names the search it queues.
       queueLabel: Component.queueLabel(mode),
@@ -6785,8 +6935,7 @@ class Component extends DCLogic {
   // typed on the queue entry, or on the row, wins. In its own tool's list (`short`) the tool is not repeated.
   resLabel(mode, head, custom, short = false) {
     if (custom) return custom;
-    const zone = (this.state.zones || []).find(z => z.hrid === head?.zone);
-    const where = zone ? `${Component.t(zone.name)} T${head.difficultyTier ?? 0}` : "";
+    const where = this.headWhere(head);
     const tool = Component.t(Component.OPT_MODE_LABEL[mode] || ""), who = head ? head.player || Component.t("whole party") : "";
     return (short ? [where, who].filter(Boolean).join(" · ") : "") || [Component.t("Optimizer"), tool, where, who].filter(Boolean).join(" · ");
   }
