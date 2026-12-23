@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="e7dcbb7267e8"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="f13ad145c92e"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=e7dcbb7267e8"></script>
+<script src="./support.js?v=f13ad145c92e"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=e7dcbb7267e8">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=f13ad145c92e">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=e7dcbb7267e8">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=e7dcbb7267e8"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=f13ad145c92e">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=f13ad145c92e"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -249,14 +249,6 @@
             </sc-if>
             <sc-if value="{{ up.inv.noAbilityAdd }}" hint-placeholder-val="{{ false }}"><span data-inv-no-ability class="text-muted" style="font-size:12.5px;align-self:center">{{ up.inv.noAbilityNote }}</span></sc-if>
           </div>
-          <sc-if value="{{ up.inv.hasAdded }}" hint-placeholder-val="{{ false }}">
-            <div data-inv-added style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-              <span class="text-muted" style="font-size:12.5px">Added by you:</span>
-              <sc-for list="{{ up.inv.addedChips }}" as="c" hint-placeholder-count="2">
-                <span style="display:inline-flex;gap:5px;align-items:center;font-size:12.5px;padding:1px 2px 1px 8px;border:1px solid var(--color-divider);border-radius:var(--radius-sm)">{{ c.name }}<span class="text-muted" style="font-size:12px">{{ c.mark }}</span><input class="input" type="number" dc-attr-min="{{ c.min }}" dc-attr-max="{{ c.max }}" step="1" title="{{ c.levelTitle }}" aria-label="{{ c.levelTitle }}" style="min-height:22px;padding:0 4px;font-size:12px;width:50px" dc-attr-value="{{ c.level }}" onChange="{{ c.setLevel }}"><button class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent" title="{{ up.inv.dropTitle }}" aria-label="{{ up.inv.dropTitle }}" onClick="{{ c.drop }}">✕</button></span>
-              </sc-for>
-            </div>
-          </sc-if>
         </div>
       </sc-if>
       <sc-if value="{{ up.inv.hasOwnEdit }}" hint-placeholder-val="{{ true }}">
@@ -268,13 +260,21 @@
           <div style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-300);padding-top:2px">Gear</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:3px 18px">
             <sc-for list="{{ up.inv.gearRows }}" as="g" hint-placeholder-count="8">
-              <label style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ g.style }}" title="{{ g.title }}"><input type="checkbox" checked="{{ g.on }}" disabled="{{ g.locked }}" onChange="{{ g.toggle }}"><span class="text-muted" style="flex:none;font-size:11.5px">{{ g.slot }}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</span></label>
+              <div style="display:flex;gap:5px;align-items:center;font-size:12.5px;min-width:0;{{ g.style }}" title="{{ g.title }}"><label style="display:flex;gap:7px;align-items:center;min-width:0;flex:1"><input type="checkbox" checked="{{ g.on }}" disabled="{{ g.locked }}" onChange="{{ g.toggle }}"><span class="text-muted" style="flex:none;font-size:11.5px">{{ g.slot }}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</span><sc-if value="{{ g.plain }}" hint-placeholder-val="{{ true }}"><span style="flex:none;margin-left:-3px">{{ g.lv }}</span></sc-if></label><sc-if value="{{ g.added }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="flex:none;font-size:12px">+</span><input class="input" type="number" min="0" max="20" step="1" title="{{ up.inv.enhTitle }}" aria-label="{{ up.inv.enhTitle }}" style="min-height:24px;padding:0 5px;font-size:12px;width:52px;flex:none" dc-attr-value="{{ g.level }}" onChange="{{ g.setLevel }}"><button data-inv-drop class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent;flex:none" title="{{ up.inv.dropTitle }}" aria-label="{{ up.inv.dropTitle }}" onClick="{{ g.drop }}">✕</button></sc-if></div>
             </sc-for>
           </div>
-          <div style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-300);padding-top:6px">Abilities</div>
+          <div style="display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap;padding-top:6px">
+            <span style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-300)">Abilities</span>
+            <sc-if value="{{ up.inv.hasTypeButtons }}" hint-placeholder-val="{{ false }}">
+              <span class="text-muted" style="font-size:12px;margin-left:10px">Untick a whole type:</span>
+              <sc-for list="{{ up.inv.typeButtons }}" as="t" hint-placeholder-count="4">
+                <button data-inv-type class="btn btn-secondary" style="padding:0 9px;min-height:22px;font-size:12px;{{ t.style }}" title="{{ t.title }}" aria-pressed="{{ t.off }}" disabled="{{ t.disabled }}" onClick="{{ t.go }}">{{ t.label }}</button>
+              </sc-for>
+            </sc-if>
+          </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(212px,100%),1fr));gap:3px 18px">
             <sc-for list="{{ up.inv.abilityRows }}" as="a" hint-placeholder-count="12">
-              <div style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ a.style }}" title="{{ a.title }}"><input type="checkbox" checked="{{ a.on }}" disabled="{{ a.locked }}" onChange="{{ a.toggle }}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ a.name }}</span><span class="text-muted" style="flex:none;font-size:11.5px">{{ a.yours }}</span><input class="input" type="number" min="1" max="200" step="1" style="min-height:24px;padding:0 5px;font-size:12px;width:58px;flex:none" dc-attr-value="{{ a.level }}" onChange="{{ a.setLevel }}"></div>
+              <div style="display:flex;gap:7px;align-items:center;font-size:12.5px;min-width:0;{{ a.style }}" title="{{ a.title }}"><input type="checkbox" aria-label="{{ a.name }}" checked="{{ a.on }}" disabled="{{ a.locked }}" onChange="{{ a.toggle }}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ a.name }}</span><span class="text-muted" style="flex:none;font-size:11.5px">{{ a.yours }}</span><input class="input" type="number" min="1" max="200" step="1" aria-label="{{ a.levelAria }}" style="min-height:24px;padding:0 5px;font-size:12px;width:58px;flex:none" dc-attr-value="{{ a.level }}" onChange="{{ a.setLevel }}"><sc-if value="{{ a.added }}" hint-placeholder-val="{{ false }}"><button data-inv-drop class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent;flex:none" title="{{ up.inv.dropTitle }}" aria-label="{{ up.inv.dropTitle }}" onClick="{{ a.drop }}">✕</button></sc-if></div>
             </sc-for>
           </div>
           <sc-if value="{{ up.inv.hasLeftOut }}" hint-placeholder-val="{{ false }}">
@@ -2313,6 +2313,17 @@
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
             <div>
+              <div style="text-wrap:pretty"><b>1.0.132</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Loadout builder: what you add for a party member shows up right away.</b> With a party, gear and abilities you added did not change the counts or the lists in the popup; they do now, and so does a Keep as set up tick. What you add is a row of the Gear and Abilities lists, with its level box and a ✕ to take it off, and no longer has a row of its own at the top.</li>
+                <li><b>Loadout builder: untick a whole type of ability.</b> The Abilities list in the popup has a button for each type the member has: Stab, Slash, Smash, Ranged, Water, Nature, Fire, Heal. It unticks every ability of that type, and ticks them back on a second click.</li>
+                <li><b>Loadout builder: unticks, tried levels and Keep as set up ticks come back after a reload.</b> They are kept in this browser by character name, like what you add. Clear cache and reload no longer removes either.</li>
+                <li><b>Loadout builder: long names in the popup.</b> Hover a row for its full name, and a piece's enhancement level is no longer cut off with the name.</li>
+                <li><b>Dropdowns keep their filter box.</b> Once a filter narrowed a list to nine or fewer, the box you were typing in disappeared. It stays now.</li>
+              </ul>
+            </div>
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
+            <div>
               <div style="text-wrap:pretty"><b>1.0.131</b></div>
               <ul class="about-list" style="margin-top:4px;font-size:13.5px">
                 <li><b>Loadout builder builds the whole party.</b> With two or more players on Setup it builds a loadout for every member, each from their own gear and abilities, and judges the party: XP and profit added up over everyone, run time in a dungeon. Each member is built in turn against the others' new loadouts, then each member's best three are tried in every combination and the best five parties are confirmed at full length. Party members lists everyone, with a Keep as set up tick for anyone you want left alone. A result is a whole party with what each member changes under it, and Apply to Setup puts all of it on Setup. With one player on Setup it works as before.</li>
@@ -3621,7 +3632,9 @@ class Component extends DCLogic {
     devRoll: (() => { try { return JSON.parse(localStorage.getItem("mwi.zone.talismanRoll") || "{}") || {}; } catch { return {}; } })(), devRollRunning: false, devRollDone: null, devRollError: "",
     devForm: {}, devChoices: null, devRunning: false, devRows: [], devSteps: [], devHead: null, devDone: null, devError: "",
     trigForm: {}, trigRunning: false, trigRows: [], trigSteps: [], trigHead: null, trigDone: null, trigError: "",
-    invForm: {}, invRunning: false, invRows: [], invHead: null, invDone: null, invError: "", invCount: null, invApplied: null, invLeftOpen: false, invPart: null, invSort: null, setupZones: [], invCat: null, invAddDraft: {},
+    // INV-15: each member's unticks, tried levels and Keep tick come back with the page, like what was added.
+    invForm: (() => { try { const v = JSON.parse(localStorage.getItem("mwi.zone.invEdits") || "null"), obj = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
+      return v && typeof v === "object" ? { exclude: obj(v.exclude), levels: obj(v.levels), keep: obj(v.keep) } : {}; } catch { return {}; } })(), invRunning: false, invRows: [], invHead: null, invDone: null, invError: "", invCount: null, invApplied: null, invLeftOpen: false, invPart: null, invSort: null, setupZones: [], invCat: null, invAddDraft: {},
     invAdded: (() => { try { const v = JSON.parse(localStorage.getItem("mwi.zone.invAdded") || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; } })(),
     skillForm: {}, skillMetric: "xp", skillPerOpen: false, skillRunning: false, skillRows: [], skillHead: null, skillDone: null, skillError: "",
     foodForm: {}, foodRunning: false, foodRows: [], foodHead: null, foodDone: null, foodError: "",
@@ -4379,7 +4392,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=e7dcbb7267e8");
+      const i18n = await import("./i18n.js?v=f13ad145c92e");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4407,7 +4420,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=e7dcbb7267e8");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=f13ad145c92e");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4581,7 +4594,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=e7dcbb7267e8").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=f13ad145c92e").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -4836,7 +4849,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=e7dcbb7267e8");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=f13ad145c92e");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -4857,7 +4870,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=e7dcbb7267e8");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=f13ad145c92e");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -4877,7 +4890,9 @@ class Component extends DCLogic {
     // (2026-09-25). The runtime calls this hook without the previous state, so the last-seen party is kept here.
     // The tab is part of the mark (2026-11-04): the count is only taken while Optimize is on screen (below), so opening
     // the tab has to count what a Setup edit left uncounted.
-    const mark = `${this.state.tab === "optimize" ? 1 : 0}|${this.state.upMode}|${this.state.client ? 1 : 0}|${this.state.upMode === "food" ? JSON.stringify(this.state.foodForm || {}) : ""}${this.state.upMode === "inventory" ? JSON.stringify([this.state.invForm?.exclude, this.state.invForm?.levels, this.state.invForm?.tierMode, this.state.setupZones, this.state.invAdded]) : ""}`;
+    const mark = `${this.state.tab === "optimize" ? 1 : 0}|${this.state.upMode}|${this.state.client ? 1 : 0}|${this.state.upMode === "food" ? JSON.stringify(this.state.foodForm || {}) : ""}${this.state.upMode === "inventory" ? JSON.stringify([this.state.invForm?.exclude, this.state.invForm?.levels, this.state.invForm?.tierMode, this.state.setupZones, this.state.invAdded, this.state.invForm?.keep]) : ""}`;
+    const invKept = JSON.stringify({ exclude: this.state.invForm?.exclude || {}, levels: this.state.invForm?.levels || {}, keep: this.state.invForm?.keep || {} });
+    if (this._invKept !== invKept) { if (this._invKept !== undefined) { try { localStorage.setItem("mwi.zone.invEdits", invKept); } catch {} } this._invKept = invKept; }
     if (this._countParty !== this.state.party || this._countMark !== mark) { this._countParty = this.state.party; this._countMark = mark; this.scheduleUpCount(); this.scheduleInvCount(); }
   }
   componentWillUnmount() { clearTimeout(this._optT); clearInterval(this._upTick); if (this._countEsc) globalThis.removeEventListener?.("keydown", this._countEsc); }
@@ -6006,7 +6021,7 @@ class Component extends DCLogic {
       if (!this._invCatP && c.zoneCatalog) this._invCatP = c.zoneCatalog().then(cat => this.setState({ invCat: cat })).catch(() => { this._invCatP = null; });
       if (!this.invZones().length) { this._invCountSig = ""; if (this.state.invCount) this.setState({ invCount: null }); return; }
       const body = this.modeBody("inventory");
-      const sig = JSON.stringify([body.player || "", body.zones, body.exclude || null, body.abilityLevels || null, body.extra || null, (body.players || []).map(p => [p?.record?.name, p?.loadout, p?.record?.owned, (p?.record?.loadouts || []).length])]);
+      const sig = JSON.stringify([body.player || "", body.zones, body.exclude || null, body.abilityLevels || null, body.extra || null, body.members || null, (body.players || []).map(p => [p?.record?.name, p?.loadout, p?.record?.owned, (p?.record?.loadouts || []).length])]);
       if (sig === this._invCountSig) return;
       this._invCountSig = sig;
       try { const count = await c.zoneInventoryCount(body); if (this._invCountSig === sig) this.setState({ invCount: count }); }
@@ -6050,15 +6065,7 @@ class Component extends DCLogic {
     const count = s.invCount && !s.invCount.error ? s.invCount : null, who = count?.player || "", ed = this.invEdits(who);
     const slotText = slot => { const t = Component.t(`/equipment_types/${slot}`); return t !== `/equipment_types/${slot}` ? t : slot.replace(/_/g, " "); };
     const gearKey = x => `${x.itemHrid}|${x.enhancementLevel}`;
-    const gearRows = !count ? [] : [...Object.entries(count.gear.bySlot || {}).flatMap(([slot, list]) => list.map(x => ({ ...x, slot, on: true }))), ...(count.gear.excluded || []).map(x => ({ ...x, on: false }))]
-      .sort((a, b) => a.slot.localeCompare(b.slot) || nm({ hrid: a.itemHrid, name: a.name }).localeCompare(nm({ hrid: b.itemHrid, name: b.name })) || b.enhancementLevel - a.enhancementLevel)
-      .map(x => ({ on: x.on, locked: !!x.onSetup, slot: slotText(x.slot), name: `${nm({ hrid: x.itemHrid, name: x.name })} +${x.enhancementLevel}`, style: x.on ? "" : "opacity:0.6",
-        title: x.onSetup ? Component.t("Worn on Setup now, so it is always tried. Change it there.") : "",
-        toggle: () => this.setInvEdits(who, e => ({ ...e, gear: x.on ? [...new Set([...e.gear, gearKey(x)])] : e.gear.filter(k => k !== gearKey(x)) })) }));
-    const abilityRows = !count ? [] : (count.abilityList || []).map(a => ({ on: !a.excluded, locked: !!a.onSetup, name: nm({ hrid: a.hrid, name: a.name }), level: a.level, style: a.excluded ? "opacity:0.6" : "",
-      yours: a.level !== a.own ? Component.tf("yours is {n}", { n: a.own }) : "", title: a.onSetup ? Component.t("On Setup's bar now, so it is always tried. Change it there.") : "",
-      toggle: () => this.setInvEdits(who, e => ({ ...e, abilities: a.excluded ? e.abilities.filter(h => h !== a.hrid) : [...new Set([...e.abilities, a.hrid])] })),
-      setLevel: ev => { const v = Math.floor(Number(ev.target.value)); this.setInvEdits(who, e => { const levels = { ...e.levels }; if (v >= 1 && v !== a.own) levels[a.hrid] = Math.min(200, v); else delete levels[a.hrid]; return { ...e, levels }; }); } }));
+    const gearListed = !count ? [] : [...Object.entries(count.gear.bySlot || {}).flatMap(([slot, list]) => list.map(x => ({ ...x, slot, on: true }))), ...(count.gear.excluded || []).map(x => ({ ...x, on: false }))];
     const edits = ed.gear.length + ed.abilities.length + Object.keys(ed.levels).length;
     // ---- what the import does not list, typed in (INV-8) ----
     const memberNames = (s.party || []).map(p => p?.record?.name).filter(Boolean);
@@ -6076,22 +6083,52 @@ class Component extends DCLogic {
     const addGearGroups = !cat ? [] : (cat.slots || []).map(sl => ({ label: slotText(String(sl.hrid || "").split("/").pop()),
       items: (sl.items || []).filter(it => (it.levelRequirements || []).every(r => COMBAT_REQ.includes(String(r.skillHrid || "").split("/").pop())))
         .map(it => ({ value: it.itemHrid, label: nm({ hrid: it.itemHrid, name: it.name }), iconId: it.iconId })) })).filter(g => g.items.length);
-    const ownedAbility = new Set((count?.abilityList || []).map(a => a.hrid));
+    const ownedAbility = new Set([...(count?.abilityList || []).map(a => a.hrid), ...typed.abilities.map(b => b.abilityHrid)]);
     const addAbilityItems = !cat ? [] : (cat.abilities || []).filter(a => !ownedAbility.has(a.abilityHrid)).map(a => ({ value: a.abilityHrid, label: nm({ hrid: a.abilityHrid, name: a.name }), iconId: a.iconId }))
       .sort((a, b) => a.label.localeCompare(b.label));
     const lvl = (v, lo, hi, fb) => { const x = Math.floor(Number(v)); return Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : fb; };
     const gearLevel = lvl(draft.gearLevel, 0, 20, 0), abilityLevel = lvl(draft.abilityLevel, 1, 200, 1);
-    const addedChips = [
-      ...typed.gear.map(g => ({ text: `${nm({ hrid: g.itemHrid, name: catItem(g.itemHrid)?.name })} +${g.enhancementLevel}`,
-        name: nm({ hrid: g.itemHrid, name: catItem(g.itemHrid)?.name }), mark: "+", level: String(g.enhancementLevel), min: 0, max: 20, levelTitle: Component.t("Enhancement level"),
-        setLevel: ev => { const v = ev.target.value === "" ? null : lvl(ev.target.value, 0, 20, null); if (v == null || v === g.enhancementLevel) return;
-          this.setInvAdded(who, a => ({ ...a, gear: [...a.gear.filter(x => x.itemHrid !== g.itemHrid || (x.enhancementLevel !== g.enhancementLevel && x.enhancementLevel !== v)), { itemHrid: g.itemHrid, enhancementLevel: v }] })); },
-        drop: () => this.setInvAdded(who, a => ({ ...a, gear: a.gear.filter(x => !(x.itemHrid === g.itemHrid && x.enhancementLevel === g.enhancementLevel)) })) })),
-      ...typed.abilities.map(b => ({ text: `${nm({ hrid: b.abilityHrid, name: catAbility(b.abilityHrid)?.name })} ${b.level}`,
-        name: nm({ hrid: b.abilityHrid, name: catAbility(b.abilityHrid)?.name }), mark: "", level: String(b.level), min: 1, max: 200, levelTitle: Component.t("Ability level"),
-        setLevel: ev => { const v = ev.target.value === "" ? null : lvl(ev.target.value, 1, 200, null); if (v == null || v === b.level) return;
-          this.setInvAdded(who, a => ({ ...a, abilities: a.abilities.map(x => (x.abilityHrid === b.abilityHrid ? { ...x, level: v } : x)) })); },
-        drop: () => this.setInvAdded(who, a => ({ ...a, abilities: a.abilities.filter(x => x.abilityHrid !== b.abilityHrid) })) }))];
+    // INV-14: what the user added is a row of the same two lists, with its level box and a remove button.
+    const typedGear = new Map(typed.gear.map(g => [gearKey(g), g])), listedGear = new Set(gearListed.map(gearKey));
+    const cutGear = new Map((count?.gear?.dropped || []).map(x => [gearKey(x), x])), pieceOf = x => `${nm({ hrid: x.itemHrid, name: x.name || String(x.itemHrid).split("/").pop() })} +${x.enhancementLevel}`;
+    const whyCut = x => (x.why === "level" ? Component.tf("{item}: you do not have the level for it", { item: pieceOf(x) })
+      : x.why === "lower enhancement" ? Component.tf("{item}: you own it at +{n}", { item: pieceOf(x), n: x.by?.enhancementLevel ?? 0 })
+      : Component.tf("{item}: {by} is at least as good on every stat", { item: pieceOf(x), by: x.by ? pieceOf(x.by) : "" }));
+    // An added piece the count does not list yet (it is being asked again), or left out as no better than another.
+    const gearUnlisted = typed.gear.filter(g => !listedGear.has(gearKey(g))).map(g => ({ itemHrid: g.itemHrid, enhancementLevel: g.enhancementLevel, name: catItem(g.itemHrid)?.name, slot: catItem(g.itemHrid)?.slot || "", on: true, cut: cutGear.get(gearKey(g)) || null, unlisted: true }));
+    const gearName = x => nm({ hrid: x.itemHrid, name: x.name });
+    const gearRows = [...gearListed, ...gearUnlisted]
+      .sort((a, b) => a.slot.localeCompare(b.slot) || gearName(a).localeCompare(gearName(b)) || b.enhancementLevel - a.enhancementLevel)
+      .map(x => { const mine = typedGear.get(gearKey(x)), added = !!mine;
+        return { on: x.on && !x.cut, locked: !!x.onSetup || !!x.unlisted, slot: slotText(x.slot), added, plain: !added, style: x.on && !x.cut ? "" : "opacity:0.6",
+          name: gearName(x), lv: `+${x.enhancementLevel}`, level: String(x.enhancementLevel),
+          title: x.cut ? whyCut(x.cut) : [`${slotText(x.slot)}: ${gearName(x)} +${x.enhancementLevel}`, x.onSetup ? Component.t("Worn on Setup now, so it is always tried. Change it there.") : ""].filter(Boolean).join("\n"),
+          toggle: () => this.setInvEdits(who, e => ({ ...e, gear: x.on ? [...new Set([...e.gear, gearKey(x)])] : e.gear.filter(k => k !== gearKey(x)) })),
+          setLevel: ev => { const v = ev.target.value === "" ? null : lvl(ev.target.value, 0, 20, null); if (!added || v == null || v === x.enhancementLevel) return;
+            this.setInvAdded(who, a => ({ ...a, gear: [...a.gear.filter(y => y.itemHrid !== x.itemHrid || (y.enhancementLevel !== x.enhancementLevel && y.enhancementLevel !== v)), { itemHrid: x.itemHrid, enhancementLevel: v }] })); },
+          drop: () => { this.setInvAdded(who, a => ({ ...a, gear: a.gear.filter(y => !(y.itemHrid === x.itemHrid && y.enhancementLevel === x.enhancementLevel)) }));
+            this.setInvEdits(who, e => ({ ...e, gear: e.gear.filter(k => k !== gearKey(x)) })); } }; });
+    const typedAbility = new Map(typed.abilities.map(b => [b.abilityHrid, b])), listedAbility = new Set((count?.abilityList || []).map(a => a.hrid));
+    const abilityRows = [...(count?.abilityList || []), ...typed.abilities.filter(b => !listedAbility.has(b.abilityHrid)).map(b => ({ hrid: b.abilityHrid, name: catAbility(b.abilityHrid)?.name, own: b.level, level: b.level, unlisted: true }))]
+      .map(a => { const mine = typedAbility.get(a.hrid), added = !!mine;
+        const name = nm({ hrid: a.hrid, name: a.name });
+        return { on: !a.excluded, locked: !!a.onSetup || !!a.unlisted, name, level: added ? mine.level : a.level, added, style: a.excluded ? "opacity:0.6" : "", levelAria: `${name}: ${Component.t("Ability level")}`,
+          yours: !added && a.level !== a.own ? Component.tf("yours is {n}", { n: a.own }) : "", title: [name, a.onSetup ? Component.t("On Setup's bar now, so it is always tried. Change it there.") : ""].filter(Boolean).join("\n"),
+          toggle: () => this.setInvEdits(who, e => ({ ...e, abilities: a.excluded ? e.abilities.filter(h => h !== a.hrid) : [...new Set([...e.abilities, a.hrid])] })),
+          // An added ability's level is the one typed for it; a learned one's is tried at another level.
+          setLevel: ev => { const v = Math.floor(Number(ev.target.value));
+            if (added) { if (v >= 1 && v !== mine.level) this.setInvAdded(who, x => ({ ...x, abilities: x.abilities.map(y => (y.abilityHrid === a.hrid ? { ...y, level: Math.min(200, v) } : y)) })); return; }
+            this.setInvEdits(who, e => { const levels = { ...e.levels }; if (v >= 1 && v !== a.own) levels[a.hrid] = Math.min(200, v); else delete levels[a.hrid]; return { ...e, levels }; }); },
+          drop: () => { this.setInvAdded(who, x => ({ ...x, abilities: x.abilities.filter(y => y.abilityHrid !== a.hrid) }));
+            this.setInvEdits(who, e => { const levels = { ...e.levels }; delete levels[a.hrid]; return { ...e, abilities: e.abilities.filter(h => h !== a.hrid), levels }; }); } }; });
+    const addedCount = typed.gear.length + typed.abilities.length;
+    // INV-16: one button a type the member has; it unticks every ability of that type, and ticks them back.
+    const TYPE_NAMES = { stab: "Stab", slash: "Slash", smash: "Smash", ranged: "Ranged", water: "Water", nature: "Nature", fire: "Fire", heal: "Heal" };
+    const typeButtons = Object.keys(TYPE_NAMES).map(t => { const of = (count?.abilityList || []).filter(a => a.type === t), free = of.filter(a => !a.onSetup); if (!of.length) return null;
+      const off = free.length > 0 && free.every(a => a.excluded), label = Component.t(TYPE_NAMES[t]), hrids = free.map(a => a.hrid);
+      return { label, off, disabled: !free.length, style: off ? "opacity:0.55;text-decoration:line-through" : "",
+        title: !free.length ? Component.t("On Setup's bar now, so it is always tried. Change it there.") : off ? Component.tf("Tick every {type} ability again", { type: label }) : Component.tf("Untick every {type} ability", { type: label }),
+        go: () => this.setInvEdits(who, e => ({ ...e, abilities: off ? e.abilities.filter(h => !hrids.includes(h)) : [...new Set([...e.abilities, ...hrids])] })) }; }).filter(Boolean);
     // ---- one line a zone (INV-3) ----
     const tierOf = d => (d?.bestTier != null ? d.bestTier : d?.difficultyTier), firstGoal = d => (d?.goals || [])[0] || "xp";
     const zoneRows = !parts ? [] : parts.map((d, i) => { if (!d) return null;
@@ -6201,7 +6238,7 @@ class Component extends DCLogic {
       hasPartyNote: partyDone, partyNote: Component.t("XP and profit are the whole party's, and deaths are those of the member who dies most. The lines under a party are what each member changes."),
       ownSummary: isParty ? [Component.tf("{n} members", { n: nf(memberNames.length) }), keptCount ? Component.tf("{n} kept as set up", { n: nf(keptCount) }) : "", s.invCount?.error ? Component.t("nothing to search") : ""].filter(Boolean).join(" \u00b7 ")
         : !s.invCount ? "" : s.invCount.error ? Component.t("nothing to search") : (who ? `${who} \u00b7 ` : "") + Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(s.invCount.gear.kept), a: nf(s.invCount.abilities), w: nf(s.invCount.weapons) }) + (edits ? ` \u00b7 ${Component.tf("{n} changed by you", { n: nf(edits) })}` : "")
-        + (addedChips.length ? ` \u00b7 ${Component.tf("{n} added by you", { n: nf(addedChips.length) })}` : ""),
+        + (addedCount ? ` \u00b7 ${Component.tf("{n} added by you", { n: nf(addedCount) })}` : ""),
       ownPop: !!s.invOwnPop, popNoList: !who, who, popLabel: Component.t("Edit gear and abilities"), soloTitle: memberNames.length <= 1,
       popSummary: !count ? "" : Component.tf("gear {g} \u00b7 abilities {a} \u00b7 weapons {w}", { g: nf(count.gear.kept), a: nf(count.abilities), w: nf(count.weapons) }), ownPopOpen: () => { if (!who && !this.upVal("player") && memberNames[0]) this.setUp({ player: memberNames[0], measure: "" }); this.setState({ invOwnPop: true }); },
       ownPopClose: () => { const d = document.getElementById("inv-own-dialog"); if (d && d.open) d.close(); else this.setState({ invOwnPop: false }); },
@@ -6217,13 +6254,13 @@ class Component extends DCLogic {
       addAbilityLevel: String(abilityLevel), setAddAbilityLevel: e => setDraft({ abilityLevel: e.target.value }), addAbilityOff: !draft.ability,
       doAddAbility: () => { const h = draft.ability; if (!h) return;
         this.setInvAdded(who, a => ({ ...a, abilities: [...a.abilities.filter(x => x.abilityHrid !== h), { abilityHrid: h, level: abilityLevel }] })); setDraft({ ability: "" }); },
-      hasAdded: addedChips.length > 0, addedChips, enhTitle: Component.t("Enhancement level"), abilityLevelTitle: Component.t("Ability level"), dropTitle: Component.t("Take it off the list"),
+      enhTitle: Component.t("Enhancement level"), abilityLevelTitle: Component.t("Ability level"), dropTitle: Component.t("Take it off the list"),
       // INV-3: the zones, from Setup.
       zonesSummary: !setupZones.length ? Component.t("none selected on Setup") : `${setupZones.length === 1 ? zoneText(setupZones[0].zone) : Component.tf("{n} zones", { n: nf(setupZones.length) })} \u00b7 ${bestTier ? Component.t("best tier") : Component.t("tiers as on Setup")}`,
       hasZones: setupZones.length > 0, zoneLines: setupZones.map(z => ({ text: `${zoneText(z.zone)}${z.difficultyTier === "best" ? "" : ` \u00b7 T${z.difficultyTier}`}` })),
       tierMode: bestTier ? "best" : "setup", pickTierMode: v => set({ tierMode: v === "setup" ? "setup" : "best" }),
       tierItems: [{ value: "best", label: Component.t("Best tier for each zone"), glyph: "ph-trend-up" }, { value: "setup", label: Component.t("The tiers selected on Setup"), glyph: "ph-list-checks" }],
-      hasOwnEdit: gearRows.length + abilityRows.length > 0, gearRows, abilityRows, hasEdits: edits > 0, clearEdits: () => this.setInvEdits(who, () => ({ gear: [], abilities: [], levels: {} })),
+      hasOwnEdit: gearRows.length + abilityRows.length > 0, gearRows, abilityRows, hasTypeButtons: typeButtons.length > 0, typeButtons, hasEdits: edits > 0, clearEdits: () => this.setInvEdits(who, () => ({ gear: [], abilities: [], levels: {} })),
       hasZoneRows: zoneRows.length > 0, zoneRows, zoneValueHead, zoneTitle: done && parts ? `${zoneText(done.zone)}${tierOf(done) == null ? "" : ` \u00b7 T${tierOf(done)}`}` : "", hasZoneTitle: !!(done && parts),
       screenSummary: Component.tf("2 h to 168 h \u00b7 {n} finalists", { n: finNow }),
       ownLines: own.lines.length ? own.lines : [{ text: Component.t("Add a zone on Setup to see what the export holds.") }], countError: !!s.invCount?.error,

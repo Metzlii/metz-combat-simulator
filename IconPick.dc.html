@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=e7dcbb7267e8"></script>
+<script src="./support.js?v=f13ad145c92e"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=e7dcbb7267e8">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=f13ad145c92e">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=e7dcbb7267e8">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=e7dcbb7267e8"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=f13ad145c92e">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=f13ad145c92e"></script>
 </helmet>
 
 <div style="position:relative;min-width:0;width:100%" onKeyDown="{{ onKey }}">
@@ -142,8 +142,9 @@ class Component extends DCLogic {
     const h = Number(P.height) || 29, fs = Number(P.fontSize) || 12.5;
     return {
       isOpen: open, isDisabled: !!P.disabled, isEmpty: open && rows.length === 0,
-      // A long list gets a filter box; a slot with four items does not need one.
-      searchable: open && all.length > 9,
+      // A long list gets a filter box; a slot with four items does not need one. Counted before the filter, so the
+      // box stays while a filter narrows the list (it used to go once nine or fewer matched).
+      searchable: open && this.groups().reduce((n, grp) => n + (grp.items || []).length, 0) > 9,
       q: this.state.q, setQ: e => this.setState({ q: e.target.value, hi: -1 }),
       rows, h, fs, iconSize: Math.max(16, Math.min(22, h - 9)), glyphSize: Math.max(12, Math.min(16, h - 14)),
       title: P.title || "", curTip: open ? "" : this.tipOf(cur), curLabel: cur ? cur.label : (P.placeholder || "Empty"),
