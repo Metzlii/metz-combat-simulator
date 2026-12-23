@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=78ad72123716"></script>
+<script src="./support.js?v=915b7b873f7c"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=78ad72123716">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=915b7b873f7c">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=78ad72123716">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=78ad72123716"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=915b7b873f7c">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=915b7b873f7c"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1819,7 +1819,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=78ad72123716").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=915b7b873f7c").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1831,6 +1831,7 @@ class Component extends DCLogic {
     globalThis.addEventListener?.("zone-queue-search", this._onQueueSearch = e => this.queueZoneSearch(e.detail || {}));
     // The talisman set Talisman Stat Weighting found, put on its player here (2026-11-28, operator).
     globalThis.addEventListener?.("zone-apply-talismans", this._onApplyTalismans = e => this.applyFoundTalismans(e.detail || {}));
+    globalThis.addEventListener?.("zone-apply-loadout", this._onApplyLoadout = e => this.applyBuiltLoadout(e.detail || {}));
     // DEV-2: the Development option changed (About tab). The zone list and the catalog are read again, since the
     // test server's zones, drinks and trigger conditions are in them only while it is on; derived stats follow.
     globalThis.addEventListener?.("zone-development", this._onDevelopment = () => { if (!this.client) return;
@@ -1863,7 +1864,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=78ad72123716").then(async m => {
+    import("./zone-web/zoneStore.js?v=915b7b873f7c").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -1881,6 +1882,14 @@ class Component extends DCLogic {
         patch.zoneBase = p.base || JSON.parse(JSON.stringify(p.party));
         patch.zoneActive = p.active || null;
         patch.zoneFormat = p.format || null;
+        // PICK-2 (operator, 2026-12-22): the Loadout picker read the group loadout's name after a reload, whatever
+        // was on the player, because the pick was not in the session. It is now; a session stored before that (or a
+        // pick that no longer fits the list) is read off the loadout itself.
+        const picks = {}, stored = p.picks && typeof p.picks === "object" && !Array.isArray(p.picks) ? p.picks : {};
+        for (const q of p.party) { const name = q?.record?.name || "", v = stored[name], n = (q?.record?.loadouts || []).length;
+          const k = typeof v === "string" && /^\d+$/.test(v) && Number(v) < n ? v : this.zoneMatchingPick(q);
+          if (k != null) picks[name] = k; }
+        patch.zoneLoadoutPick = picks;
       }
       if (Array.isArray(p.cands)) patch.zoneCands = p.cands;
       if (Array.isArray(p.queue)) patch.zoneQueue = Component.zoneQueuePrune(p.queue.filter(q => q && Array.isArray(q.seated)).map(q => ({ ...q, status: q.status === "done" ? "done" : "waiting", done: 0 })));
@@ -1912,7 +1921,7 @@ class Component extends DCLogic {
       : { ...r, candidates: [], derived: null, players: null, trimmed: true });
     const party = s.zoneParty || [], sameBase = s.zoneBase && JSON.stringify(s.zoneBase) === JSON.stringify(party);
     const snap = { at: Date.now(), party, base: sameBase ? null : s.zoneBase || null,
-      active: s.zoneActive || null, format: s.zoneFormat || null,
+      active: s.zoneActive || null, format: s.zoneFormat || null, picks: s.zoneLoadoutPick || {},
       cands: s.zoneCands || [], queue: (s.zoneQueue || []).map(q => ({ ...q, status: q.status === "done" ? "done" : "waiting", done: 0 })), queueInto: s.zoneQueueInto || "", tasks: s.zoneTasks || {}, runLog: log, baseline: s.zoneBaseline || null };
     const put = async payload => localStorage.setItem(Component.ZONE_SESSION_KEY, await m.packText(JSON.stringify(payload)));
     (async () => {
@@ -1926,6 +1935,7 @@ class Component extends DCLogic {
     if (this._onApplyTriggers) globalThis.removeEventListener?.("zone-apply-triggers", this._onApplyTriggers);
     if (this._onQueueSearch) globalThis.removeEventListener?.("zone-queue-search", this._onQueueSearch);
     if (this._onApplyTalismans) globalThis.removeEventListener?.("zone-apply-talismans", this._onApplyTalismans);
+    if (this._onApplyLoadout) globalThis.removeEventListener?.("zone-apply-loadout", this._onApplyLoadout);
     if (this._onDemoClear) globalThis.removeEventListener?.("zone-demo-clear", this._onDemoClear);
     if (this._onDevelopment) globalThis.removeEventListener?.("zone-development", this._onDevelopment);
     if (this._onTourOpen) globalThis.removeEventListener?.("zone-tour-open", this._onTourOpen); clearTimeout(this._sessionT); clearTimeout(this._zoneAutoT); clearInterval(this._zoneTicker); this.writeZoneSession(); }
@@ -2297,6 +2307,9 @@ class Component extends DCLogic {
       const filled = this.zoneSortParty(this.zoneFillSlots(this.zoneFillShrine(r.players || []), this.state.zoneCatalog));
       const picked = this.zoneGroupLoadouts(filled, this.state.zoneCatalog);
       picked.party = this.zoneWithSiteLoadouts(picked.party);
+      // PICK-3: one character keeps what the export wears; the picker names the saved loadout that is.
+      if (picked.party.length === 1 && (picked.party[0]?.record?.loadouts || []).some(l => l && l.groupCombat === true)) {
+        const at = this.zoneMatchingPick(picked.party[0]); if (at != null) picked.picks[picked.party[0].record?.name || ""] = at; }
       if (!this.state.zoneScriptSeen && Component.fromPartyScript(filled)) {
         this.setState({ zoneScriptSeen: true });
         try { localStorage.setItem(Component.PARTY_SCRIPT_KEY, "1"); } catch {}
@@ -2884,6 +2897,22 @@ class Component extends DCLogic {
   // run's belt at the run's enhancement and its talismans replace the player's belt section; the rest of the loadout
   // is left alone. The belt section's Reset brings the imported belt back, Save loadout keeps the set as a loadout.
   // Reported back like the trigger values: only this side knows whether the player is still in the party.
+  // The Loadout builder's pick on its player (INV-1): the gear, abilities, their triggers, food and drinks of the
+  // result replace the player's; the belt and talismans, the rooms and everything else stay. Reset player brings the
+  // import back, Save loadout keeps it. Reported back like the others: only this side knows who is still seated.
+  applyBuiltLoadout({ key, player, loadout }) {
+    const i = (this.state.zoneParty || []).findIndex(p => (p?.record?.name || "") === player);
+    const ok = i >= 0 && Array.isArray(loadout?.equipment) && Array.isArray(loadout?.abilities);
+    if (ok) { this.zoneDropFocus(); const copy = JSON.parse(JSON.stringify(loadout));
+      this.patchPlayer(i, next => { const l = next.loadout;
+        l.equipment = copy.equipment; l.abilities = copy.abilities; l.food = copy.food || {}; l.drinks = copy.drinks || {};
+        // The triggers the player set on anything not in this loadout are kept for when it comes back.
+        l.abilityTriggers = { ...(l.abilityTriggers || {}), ...(copy.abilityTriggers || {}) };
+        // An ability or consumable the result runs on the game's default must not pick up a stale saved trigger.
+        for (const h of [...copy.abilities.map(a => a.hrid), ...Object.values(copy.food || {}).flat().map(x => x?.itemHrid), ...Object.values(copy.drinks || {}).flat().map(x => x?.itemHrid)])
+          if (h && !(h in (copy.abilityTriggers || {}))) delete l.abilityTriggers[h]; }); }
+    globalThis.dispatchEvent?.(new CustomEvent("zone-loadout-applied", { detail: { key, player, applied: ok } }));
+  }
   applyFoundTalismans({ key, player, belt, talismans }) {
     const i = (this.state.zoneParty || []).findIndex(p => (p?.record?.name || "") === player);
     const ok = i >= 0 && belt?.itemHrid && Array.isArray(talismans) && talismans.length > 0;
@@ -3262,8 +3291,12 @@ class Component extends DCLogic {
   // profile's worn set is not lost: it joins the picker as "Profile Loadout", and the helper's own entry reads
   // "Group Loadout" (operator, 2026-11-20: "just have the 2 options for party members be Group Loadout and Profile
   // Loadout").
+  // PICK-3 (operator, 2026-12-22: "one-character import keeps the worn loadout"): a character imported alone is a
+  // solo setup, and the group loadout on it meant a solo sim ran on the party loadout until the picker was changed.
+  // With one character in the import the loadout stays what the export wears; the group loadout is still in the
+  // picker under its name, and the pick names the saved loadout that is on (or Profile Loadout when none is).
   zoneGroupLoadouts(party, catalog) {
-    const picks = {};
+    const picks = {}, alone = party.length === 1;
     const out = party.map(p => {
       const list = Array.isArray(p?.record?.loadouts) ? p.record.loadouts : [], k = list.findIndex(l => l && l.groupCombat === true);
       if (k < 0 || !list[k].loadout) return p;
@@ -3281,6 +3314,8 @@ class Component extends DCLogic {
       const twice = list.some(l => l && l.loadout && Component.zoneSameLoadout(
         this.zoneFillSlots([{ loadout: JSON.parse(JSON.stringify(l.loadout)) }], catalog)[0].loadout, p.loadout));
       const record = { ...p.record, loadouts: twice || named.some(l => l && l.wornAtExport) ? named : [...named, worn] };
+      // The pick is worked out by the caller once the list is final (the loadouts saved on this page join it).
+      if (alone) { delete picks[p.record?.name || ""]; return { ...p, record }; }
       return { ...group, record };
     });
     return { party: out, picks };
@@ -3302,6 +3337,28 @@ class Component extends DCLogic {
     if (pick !== "") return pick;
     const k = (Array.isArray(record?.loadouts) ? record.loadouts : []).findIndex(l => l && l.groupCombat === true);
     return k >= 0 ? String(k) : "";
+  }
+  /**
+   * The saved loadout this player is wearing right now, as the picker's value, or null when none matches (an edited
+   * loadout). The group loadout wins a tie. Saved loadouts carry no slot on their equipment rows, so slots are left
+   * out of the comparison; everything else is the editor's own "same loadout" rule.
+   */
+  zoneMatchingPick(p) {
+    const list = Array.isArray(p?.record?.loadouts) ? p.record.loadouts : [];
+    const sig = l => { const x = Component.zoneLoadoutSig({ ...l, equipment: (l?.equipment || []).map(e => ({ ...e, itemLocationHrid: "" })) });
+      return [x.equipment, x.abilities, x.consumables, x.talismans].join("\n"); };
+    const mine = sig(p?.loadout || {}), same = at => !!list[at]?.loadout && sig(list[at].loadout) === mine;
+    const g = list.findIndex(l => l && l.groupCombat === true);
+    if (g >= 0 && same(g)) return String(g);
+    const k = list.findIndex((_, j) => same(j));
+    return k >= 0 ? String(k) : null;
+  }
+  /** The picks after a reset: each named player's pick is whichever saved loadout its import baseline wears. */
+  zonePicksAfterReset(s, names) {
+    const picks = { ...(s.zoneLoadoutPick || {}) };
+    for (const b of s.zoneBase || []) { const name = b?.record?.name || ""; if (names && !names.includes(name)) continue;
+      const k = this.zoneMatchingPick(b); if (k != null) picks[name] = k; else delete picks[name]; }
+    return picks;
   }
   zonePickLoadout(i, value, { select = false } = {}) {
     this.zoneDropFocus();
@@ -3439,7 +3496,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=78ad72123716").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=915b7b873f7c").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3566,7 +3623,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=78ad72123716").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=915b7b873f7c").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -4806,8 +4863,8 @@ class Component extends DCLogic {
       editedLine: dirtyCount(i) > 0
         ? (dirtyCount(i) === 1 ? Component.t("1 section changed from the import — the loadout editor is below.") : Component.tf("{n} sections changed from the import — the loadout editor is below.", { n: dirtyCount(i) }))
         : Component.t("The loadout editor is below."),
-      revertPlayer: () => { this.zoneRevert("player", i); set({ zoneLoadoutPick: { ...(s.zoneLoadoutPick || {}), [p.record?.name || ""]: "" } }); },
-      revertParty: () => { this.zoneRevert("party"); set({ zoneLoadoutPick: {} }); },
+      revertPlayer: () => { this.zoneRevert("player", i); this.setState(st => ({ zoneLoadoutPick: this.zonePicksAfterReset(st, [p.record?.name || ""]) })); },
+      revertParty: () => { this.zoneRevert("party"); this.setState(st => ({ zoneLoadoutPick: this.zonePicksAfterReset(st, null) })); },
       addPlayer: () => this.zoneAddPlayer(),
       sendToGame: () => this.zoneSendToGame(i),
       sendTitle: Component.t("Sends this character's gear, abilities, food, drinks and trigger lists to the Metz Combat Sim Helper script in the game, which walks you through setting them up in a loadout there."),

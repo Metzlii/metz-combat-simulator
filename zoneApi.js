@@ -20,7 +20,7 @@ const devOn = () => { try { return localStorage.getItem("mwi.zone.development") 
 const withDev = body => (devOn() && body && typeof body === "object" ? { ...body, development: true } : body);
 
 export async function connectZoneOnly() {
-  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=78ad72123716");
+  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=915b7b873f7c");
   let cores = Math.max(1, globalThis.navigator?.hardwareConcurrency || 2);
   const zone = await createBrowserZoneClient({ workers: Math.min(cores, savedWorkers() || Math.max(1, cores - 1)), maxWorkers: cores });
   // The visitor's own lane count (every core but one) stands in for the server's worker pool.
@@ -63,6 +63,8 @@ export async function connectZoneOnly() {
     zoneLoadouts: body => zone.zoneLoadouts(withDev(body)),
     zoneLoadoutsStream: (body, handlers) => zone.zoneLoadoutsStream(withDev(body), handlers),
     zoneLoadoutCount: body => zone.zoneLoadoutCount(withDev(body)),
+    zoneInventoryStream: (body, handlers) => zone.zoneInventoryStream(withDev(body), handlers),
+    zoneInventoryCount: body => zone.zoneInventoryCount(withDev(body)),
     // DEV-1: the Development tab's talisman optimizer (unreleased game content).
     zoneTalismanChoices: () => zone.zoneTalismanChoices(),
     zoneTalismanRolls: body => zone.zoneTalismanRolls(body),
@@ -81,7 +83,7 @@ export async function connectZoneOnly() {
   // follow, with the header's lane count updated through the same event the Workers setting uses.
   (async () => {
     try {
-      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=78ad72123716");
+      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=915b7b873f7c");
       const measured = Math.max(1, await probeLanes());
       if (measured <= cores) return;
       cores = measured;
