@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="f488f1119d5b"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="9c1aaa12452f"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=f488f1119d5b"></script>
+<script src="./support.js?v=9c1aaa12452f"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=f488f1119d5b">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=9c1aaa12452f">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=f488f1119d5b">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=f488f1119d5b"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=9c1aaa12452f">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=9c1aaa12452f"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -427,6 +427,9 @@
                     <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this entry" onClick="{{ q.rename }}">✎</button>
                     <sc-if value="{{ q.canPause }}" hint-placeholder-val="{{ false }}">
                       <button class="btn btn-ghost" style="padding:0 7px;font-size:12.5px;flex:none" title="{{ q.pauseTip }}" onClick="{{ q.pause }}">Pause</button>
+                    </sc-if>
+                    <sc-if value="{{ q.canResume }}" hint-placeholder-val="{{ false }}">
+                      <button class="btn btn-ghost" style="padding:0 7px;font-size:12.5px;flex:none" title="{{ q.resumeTip }}" onClick="{{ q.resume }}">Resume</button>
                     </sc-if>
                     <span style="font-size:12.5px;white-space:nowrap;{{ q.statusStyle }}" title="{{ q.statusTip }}">{{ q.status }}</span>
                     <span style="width:24px;flex:none;display:inline-flex;justify-content:center">
@@ -2336,6 +2339,13 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.138</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Queue: a paused entry stays paused.</b> Pause an entry and Start leaves it alone, so you can pause a long search, queue a party and run it with every worker to itself. Press Resume on the paused row when you want it back, and it picks up where it stopped. Stop works as before: Start resumes whatever Stop stopped, and those rows now read "stopped". The panel's header counts paused entries on their own.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-23</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.137</b></div>
@@ -4466,7 +4476,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=f488f1119d5b");
+      const i18n = await import("./i18n.js?v=9c1aaa12452f");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4494,7 +4504,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=f488f1119d5b");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=9c1aaa12452f");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4668,7 +4678,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=f488f1119d5b").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=9c1aaa12452f").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -4925,7 +4935,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=f488f1119d5b");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=9c1aaa12452f");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -4946,7 +4956,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=f488f1119d5b");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=9c1aaa12452f");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -5010,7 +5020,7 @@ class Component extends DCLogic {
     { id: "share", tab: "setup", title: "Share a setup", body: "Copy setup and Save setup package up your whole party exactly as it is, including edits, offsets and loadout picks. Whoever you send it to can paste it into Character exports or load the file with Open a file…, and they'll see your changes marked just like you do. Their own queue, prices and results aren't touched." },
     { id: "pricing", tab: "setup", place: "above", title: "Pricing, buffs and advanced", body: "Pricing controls how loot, keys and capes are valued. Community buffs is where you set the community XP and drop buffs that are active in game. Advanced has the seed (starting point for RNG), wave transition delay and number of workers, and most people never need to touch it." },
     { id: "queue-add", tab: "setup", open: ["queue"], fixed: true, title: "Queue this party", body: "Want to compare setups? Queue them up.\nQueue this party, at the top of the Queue panel, queues the party as it is right now with your selected zones. On the Optimize tab, that same button queues whichever search you have open, using the party configuration on the Setup tab.\nMake changes you want to compare in the loadout editor and press queue again. Use the dropdown next to the button to put the new one under the first.\nThe first becomes the baseline. The new one gets named after what you changed, and its results are shown against the baseline's.\nThe dropdown also lists runs you've already finished. Pick one and the new party runs on that run's zones with the same seed, so you can compare against a result you already have.\nNothing starts until you tell it to, which is the next step." },
-    { id: "dock", tab: "setup", open: ["queue"], fixed: true, title: "The Queue panel", body: "This panel follows you to every tab, and it's where you start and stop everything. The gold button runs everything that's waiting. If nothing is queued, it just simulates your party as it is on Setup, on the zones you picked. That's the fastest way to get a first result. While things are running you can watch the progress here.\nPause on an entry stops just that one, and Stop stops everything. Either way nothing is lost: what was already simulated is kept, even if you close the browser, and Start picks it up where it left off. A paused entry goes back in line, so you can move shorter ones ahead of it first." },
+    { id: "dock", tab: "setup", open: ["queue"], fixed: true, title: "The Queue panel", body: "This panel follows you to every tab, and it's where you start and stop everything. The gold button runs everything that's waiting. If nothing is queued, it just simulates your party as it is on Setup, on the zones you picked. That's the fastest way to get a first result. While things are running you can watch the progress here.\nPause on an entry stops just that one, and Stop stops everything. Either way nothing is lost: what was already simulated is kept, even if you close the browser. Start picks up whatever Stop stopped. A paused entry stays paused until you press Resume on it, so you can run something else first." },
     { id: "queue-manage", tab: "setup", open: ["queue"], fixed: true, title: "Working the queue", body: "Click an entry to see everything that changed in it.\n✎ renames it.\n↑ and ↓ (or dragging) change the order.\nDropping one entry onto another, or using its Move menu, puts it under that one as its baseline.\n✕ removes an entry, and Clear empties everything still waiting.\nYou can fold the panel with its Queue button and resize it from the top and left edges." },
     { id: "results", tab: "results", title: "Results", body: "Everything that finishes shows up on this tab. An Optimize search shows up as soon as it starts, at the top of its tool's list, with its ranking filling in as it runs. A dot on the tab means there's something new. The bar at the top splits results by type: Simulations first, then one for each Optimize tool, each with a count." },
     { id: "results-runs", tab: "results", place: "below", fallback: "content", title: "The run list", body: "Finished runs stay here for three days. Click one to open it. Tags show which run is the baseline and which runs are measured against it. Save keeps a run forever, ✎ renames it and ✕ deletes it.\nUse as Baseline puts that run's party, zones and settings back on Setup, with the same seed. Change one thing, run it again, and the new run is measured against the old one." },
@@ -7667,7 +7677,7 @@ class Component extends DCLogic {
     const want = s.dockOpen ?? this._dockOpen, open = want && has, size = this.dockSize();
     const place = this.dockPlace(), float = place === "float";
     if (float) this.dockFitSoon();   // after this render: is the whole panel still inside the window?
-    const parts = [c.running ? Component.tf("{n} running", { n: c.running }) : "", c.waiting ? Component.tf("{n} waiting", { n: c.waiting }) : ""].filter(Boolean);
+    const parts = [c.running ? Component.tf("{n} running", { n: c.running }) : "", c.waiting ? Component.tf("{n} waiting", { n: c.waiting }) : "", c.paused ? Component.tf("{n} paused", { n: c.paused }) : ""].filter(Boolean);
     const note = d.running ? (search.on && !d.simRunning ? "" : d.runNote) : d.stopped ? d.stoppedNote : "";
     return { show: true, open, caret: open ? "▾" : "▸",
       toggle: () => { try { localStorage.setItem(Component.DOCK_KEY, want ? "0" : "1"); } catch {} this.setState({ dockOpen: !want }); },
@@ -7681,9 +7691,10 @@ class Component extends DCLogic {
       dragStart: e => this.dockDrag(e), dragReset: e => this.dockDragReset(e),
       resizeT: e => this.dockResize(e, "t"), resizeL: e => this.dockResize(e, "l"), resizeTL: e => this.dockResize(e, "tl"),
       resizeReset: () => this.dockResizeReset(),
-      // The one Start: every waiting entry, or -- with none -- the party as it stands on Setup.
-      canRun: !!c.waiting || !d.running, runOff: !!d.runDisabled, run: d.run, runLabel: d.runLabel, running: !!d.running, stop: d.stop,
-      runTip: c.waiting ? Component.t("Start every waiting entry") : Component.t("Simulate the party as it stands on Setup, on the zones selected there"),
+      // The one Start: every waiting entry, or -- with none -- the party as it stands on Setup. PAUSE-2: an entry
+      // paused by hand is not one of them; it has Resume on its row.
+      canRun: !!c.startable || !d.running, runOff: !!d.runDisabled, run: d.run, runLabel: d.runLabel, running: !!d.running, stop: d.stop,
+      runTip: c.startable ? Component.t("Start every waiting entry") : Component.t("Simulate the party as it stands on Setup, on the zones selected there"),
       progressPct: d.progressPct, progressStyle: d.progressStyle, progressLabel: d.progressLabel, simRunning: !!d.simRunning, search,
       hasNote: !!note, note, add: this.dockAddVals(up, q) };
   }
