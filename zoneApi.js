@@ -20,12 +20,13 @@ const savedWorkers = () => { try { const v = Number(localStorage.getItem(WORKERS
 // learns it from the market feed (server/testServer.mjs patchLiveIn: the feed lists the test server's new items), or
 // from the Metz Combat Sim Helper, which sees talismans in a live login and sets the same key. The key holds when it
 // was first seen; "off" holds the switch back by hand and is never overwritten.
-const PATCH_KEY = "mwi.zone.patchLive";
+// PATCH-3 (operator, 2026-12-24): the patch of 2026-12-23 is the site's own data and rules now, with nothing left to
+// follow. The key is a new one, so what was stored for that patch is not read as the next one, and the option's key
+// is new too (Zones.dc.html DEVELOPMENT_KEY): today it turns on the 15 s respawn and nothing else.
+const PATCH_KEY = "mwi.zone.patchLive.2";
 const patchValue = () => { try { return localStorage.getItem(PATCH_KEY) || ""; } catch { return ""; } };
-// PATCH-2 (operator, 2026-12-23, the day of the release: "just push the changes live"): the patch is the game now, so
-// every visitor follows it from the first load, seen in the feed or not. Only "off" still holds it back by hand.
-const patchLive = () => patchValue() !== "off";
-const devOn = () => { try { return patchLive() || localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } };
+const patchLive = () => { const v = patchValue(); return !!v && v !== "off"; };
+const devOn = () => { try { return patchLive() || localStorage.getItem("mwi.zone.testServer") === "1"; } catch { return false; } };
 const withDev = body => (devOn() && body && typeof body === "object" ? { ...body, development: true } : body);
 
 const announcePatch = () => globalThis.dispatchEvent?.(new CustomEvent("zone-patch-live"));
@@ -36,7 +37,7 @@ const seePatch = m => {
 };
 
 export async function connectZoneOnly() {
-  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=9c1aaa12452f");
+  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=6767267e3965");
   let cores = Math.max(1, globalThis.navigator?.hardwareConcurrency || 2);
   const zone = await createBrowserZoneClient({ workers: Math.min(cores, savedWorkers() || Math.max(1, cores - 1)), maxWorkers: cores });
   // The visitor's own lane count (every core but one) stands in for the server's worker pool.
@@ -96,9 +97,10 @@ export async function connectZoneOnly() {
   // and the check repeats every twenty minutes while the page is open. Seen once, it is kept and never asked again.
   // Any reading of the feed can be the one that shows it, the page's own Refresh prices included.
   const watchPatch = async () => {
-    if (patchValue() || patchLive()) return;   // PATCH-2: nothing left to watch for
+    if (patchValue()) return;
     try {
       let m = seePatch(await zone.zoneMarket());
+      if (m && !m.patchPending) return;   // no test-server patch is waiting to go live: nothing to watch for
       if (!m?.patchLive && (m?.ageMs == null || m.ageMs > 30 * 60e3)) m = seePatch(await zone.zoneMarketRefresh());
       if (m?.patchLive) return;
     } catch (e) { console.warn("patch check unavailable", e); }
@@ -116,7 +118,7 @@ export async function connectZoneOnly() {
   // follow, with the header's lane count updated through the same event the Workers setting uses.
   (async () => {
     try {
-      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=9c1aaa12452f");
+      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=6767267e3965");
       const measured = Math.max(1, await probeLanes());
       if (measured <= cores) return;
       cores = measured;

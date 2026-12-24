@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=9c1aaa12452f"></script>
+<script src="./support.js?v=6767267e3965"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=9c1aaa12452f">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=6767267e3965">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=9c1aaa12452f">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=9c1aaa12452f"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=6767267e3965">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=6767267e3965"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1629,14 +1629,15 @@ class Component extends DCLogic {
     const x = Component.zoneLoadoutSig(a), y = Component.zoneLoadoutSig(b);
     return x.equipment === y.equipment && x.abilities === y.abilities && x.consumables === y.consumables && x.talismans === y.talismans;
   }
-  // DEV-1: the Development opt-in (the About tab's option, kept in this browser). The belt and talismans are edited
-  // and fought with only while it is on.
-  // PATCH-1: or the game's patch is live (the key zoneApi.js sets when the market feed shows it).
-  static zonePatchLive() { try { const v = localStorage.getItem("mwi.zone.patchLive"); return !!v && v !== "off"; } catch { return false; } }
-  static zoneDevOn() { try { return Component.zonePatchLive() || localStorage.getItem("mwi.zone.development") === "1"; } catch { return false; } }
-  // The test server's 15 s planet respawn (measured 2026-12-06): an option under About › Development tools, set by
-  // Zones.dc.html and read when a run starts, and only while the Development option is on.
-  static zoneTestRespawnOn() { try { return localStorage.getItem("mwi.zone.development") === "1" && localStorage.getItem("gts.zone.respawn.v1") === "1"; } catch { return false; } }
+  // DEV-1: the Development opt-in (the About tab's "Follow the test server", kept in this browser).
+  // PATCH-1: or a test-server patch seen live in the game (the key zoneApi.js sets when the market feed shows it).
+  // PATCH-3 (2026-12-24): the patch of 2026-12-23 is the site's own data now, so the belt and talismans are edited
+  // and fought with by every visitor, and both keys are new ones (see Zones.dc.html DEVELOPMENT_KEY).
+  static zonePatchLive() { try { const v = localStorage.getItem("mwi.zone.patchLive.2"); return !!v && v !== "off"; } catch { return false; } }
+  static zoneDevOn() { try { return Component.zonePatchLive() || localStorage.getItem("mwi.zone.testServer") === "1"; } catch { return false; } }
+  // The test server's 15 s planet respawn (measured 2026-12-06): what "Follow the test server" under About ›
+  // Development tools turns on (PATCH-3: it is the option itself now, not a tick under it). Read when a run starts.
+  static zoneTestRespawnOn() { try { return localStorage.getItem("mwi.zone.testServer") === "1"; } catch { return false; } }
   // PERF-Z12: the low-health counter (Below ½ HP), an option under About's Development tools, kept in this browser.
   // Off by default: it costs about 3% of a run and was built to check the kernel against the game.
   static zoneLowHpOn() { try { return localStorage.getItem("gts.zone.lowhp.v1") === "1"; } catch { return false; } }
@@ -1826,7 +1827,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=9c1aaa12452f").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=6767267e3965").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1873,7 +1874,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=9c1aaa12452f").then(async m => {
+    import("./zone-web/zoneStore.js?v=6767267e3965").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -3523,7 +3524,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=9c1aaa12452f").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=6767267e3965").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3650,7 +3651,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=9c1aaa12452f").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=6767267e3965").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -4900,8 +4901,7 @@ class Component extends DCLogic {
       copyOpts: party.map((q, k) => ({ value: String(k), label: q.record?.name || Component.tf("Player {n}", { n: k + 1 }) })).filter((_, k) => k !== i),
       doCopy: e => { const k = Number(e.target.value); if (!Number.isNaN(k)) this.zoneCopyLoadout(i, k); },
       tal: (() => {
-        const on = Component.zoneDevOn();
-        if (!on) return { on: false, preview: false, specialNote: "", slots: [], beltOpts: [] };
+        const on = true;   // the belt and talismans are in the game since 2026-12-23
         this.zoneLoadTalChoices();
         const ch = s.zoneTalChoices || { belts: [], modifiers: [], info: { maxGrade: 6, maxModifierCount: 4 } };
         const l = p.loadout || {}, belt = ch.belts.find(x => x.hrid === l.belt?.itemHrid) || null, lv = Number(l.belt?.enhancementLevel) || 0;
@@ -4914,8 +4914,8 @@ class Component extends DCLogic {
         const byName = ch.modifiers.slice().sort((a, b) => modName(a.hrid).localeCompare(modName(b.hrid)));
         const talismans = l.talismans || [];
         // PATCH-1: with the patch live these are the game's own, so the Development tag and its sentence go.
-        const preview = !Component.zonePatchLive();
-        return { on: true, preview, specialNote: Component.t(preview ? "✦ marks the six special modifiers. Turn the Development option off (About tab) and these are left out of every run." : "✦ marks the six special modifiers."), ready: !!s.zoneTalChoices,
+        const preview = false;   // PATCH-3: no "Development" badge, the belt and talismans are the game's
+        return { on: true, preview, specialNote: Component.t("✦ marks the six special modifiers."), ready: !!s.zoneTalChoices,
           belt: l.belt?.itemHrid || "", level: String(lv),
           beltOpts: [{ value: "", label: Component.t("No belt") }, ...ch.belts.map(x => ({ value: x.hrid, label: `${Component.t(x.name)} (${x.slots})` }))],
           setBelt: e => edit(x => { const h = e.target.value; x.belt = h ? { itemHrid: h, enhancementLevel: Number(x.belt?.enhancementLevel) || 0 } : null; }),
