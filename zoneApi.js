@@ -37,7 +37,7 @@ const seePatch = m => {
 };
 
 export async function connectZoneOnly() {
-  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=37ad57077279");
+  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=ad7212cffba7");
   let cores = Math.max(1, globalThis.navigator?.hardwareConcurrency || 2);
   const zone = await createBrowserZoneClient({ workers: Math.min(cores, savedWorkers() || Math.max(1, cores - 1)), maxWorkers: cores });
   // The visitor's own lane count (every core but one) stands in for the server's worker pool.
@@ -120,7 +120,7 @@ export async function connectZoneOnly() {
   // follow, with the header's lane count updated through the same event the Workers setting uses.
   (async () => {
     try {
-      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=37ad57077279");
+      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=ad7212cffba7");
       const measured = Math.max(1, await probeLanes());
       if (measured <= cores) return;
       cores = measured;
