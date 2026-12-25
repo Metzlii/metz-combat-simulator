@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="08d527f2acb4"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="26d24f2a1802"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=08d527f2acb4"></script>
+<script src="./support.js?v=26d24f2a1802"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=08d527f2acb4">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=26d24f2a1802">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=08d527f2acb4">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=08d527f2acb4"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=26d24f2a1802">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=26d24f2a1802"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -483,7 +483,9 @@
               <button class="btn btn-ghost" style="padding:3px 12px;font-size:13px" title="One file: the ranked table and every curve point, for a spreadsheet or to send to someone" onClick="{{ res.exportCsv }}">Export CSV</button>
             </sc-if>
             <sc-if value="{{ res.reprice.on }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ res.reprice.canPick }}" hint-placeholder-val="{{ false }}">
               <label data-reprice-sim style="display:inline-flex;gap:6px;align-items:center;font-size:12.5px" title="Off: only the runs this answer already has are used, and an upgrade that would need more is marked. On: those runs are simulated too, reusing everything already run."><input type="checkbox" id="reprice-sim" checked="{{ res.reprice.sim }}" onChange="{{ res.reprice.toggleSim }}"><span class="text-muted">Simulate what the new prices bring in</span></label>
+              </sc-if>
               <button class="btn btn-secondary" data-reprice style="padding:3px 12px;font-size:13px" title="{{ res.reprice.tip }}" onClick="{{ res.reprice.go }}">Reprice</button>
             </sc-if>
             <button class="btn btn-ghost" style="padding:3px 12px;font-size:13px" title="Go to this tool on the Optimize tab, to change the search or run it again" onClick="{{ res.goTool }}">Open the tool</button>
@@ -521,17 +523,17 @@
               <sc-if value="{{ ans.inv.hasZoneRows }}" hint-placeholder-val="{{ false }}">
                 <div data-inv-zones style="display:flex;flex-direction:column;gap:4px">
                   <h4 style="margin:0;font-size:15px">Best loadout for each zone</h4>
-                  <div style="display:grid;grid-template-columns:minmax(0,1.2fr) 44px 92px 124px 128px 96px 76px minmax(0,1fr);gap:10px;padding:0 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 76px minmax(0,1.5fr) minmax(0,1.5fr) 92px 70px minmax(0,0.9fr);gap:10px;padding:0 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
                     <span>Zone</span><span>Tier</span><span>{{ ans.inv.zonePaceHead }}</span><span>{{ ans.inv.zoneXpHead }}</span><span>{{ ans.inv.zoneProfitHead }}</span><span title="{{ ans.inv.zoneGainTitle }}">vs as set up</span><span title="Deaths an hour">Deaths / h</span><span></span>
                   </div>
                   <sc-for list="{{ ans.inv.zoneRows }}" as="z" hint-placeholder-count="3">
-                    <button class="btn btn-ghost" style="display:grid;grid-template-columns:minmax(0,1.2fr) 44px 92px 124px 128px 96px 76px minmax(0,1fr);gap:10px;align-items:baseline;width:100%;padding:6px 10px;border:0;text-align:left;border-radius:var(--radius-sm);background:var(--color-surface);font-size:13.5px;{{ z.style }}" title="Show this zone's loadouts below" onClick="{{ z.pick }}">
+                    <button class="btn btn-ghost" style="display:grid;grid-template-columns:minmax(0,1fr) 40px 76px minmax(0,1.5fr) minmax(0,1.5fr) 92px 70px minmax(0,0.9fr);gap:10px;align-items:baseline;width:100%;padding:6px 10px;border:0;text-align:left;border-radius:var(--radius-sm);background:var(--color-surface);font-size:13.5px;{{ z.style }}" title="Show this zone's loadouts below" onClick="{{ z.pick }}">
                       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ z.name }}</span>
                       <span style="font-variant-numeric:tabular-nums">{{ z.tier }}</span>
                       <span style="font-variant-numeric:tabular-nums">{{ z.pace }}</span>
-                      <span style="font-variant-numeric:tabular-nums">{{ z.xp }}</span>
-                      <span style="font-variant-numeric:tabular-nums">{{ z.profit }}</span>
-                      <span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300)">{{ z.gain }}</span>
+                      <span style="display:flex;gap:7px;align-items:baseline;min-width:0;overflow:hidden" title="{{ z.xpTip }}"><span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300);flex:none">{{ z.xp }}</span><span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ z.xpEach }}</span></span>
+                      <span style="display:flex;gap:7px;align-items:baseline;min-width:0;overflow:hidden" title="{{ z.profitTip }}"><span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300);flex:none">{{ z.profit }}</span><span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ z.profitEach }}</span></span>
+                      <span style="font-variant-numeric:tabular-nums">{{ z.gain }}</span>
                       <span style="font-variant-numeric:tabular-nums">{{ z.deaths }}</span>
                       <span class="text-muted" style="font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ z.note }}</span>
                     </button>
@@ -543,7 +545,7 @@
                 <h4 style="margin:0;font-size:15px">{{ ans.inv.zoneTitle }}</h4>
               </sc-if>
               <sc-for list="{{ ans.inv.heads }}" as="h" hint-placeholder-count="2">
-                <div style="padding:9px 12px;border:1px solid var(--color-accent-700);border-radius:var(--radius-sm);background:color-mix(in srgb, var(--color-accent-700) 16%, transparent);font-size:13.5px;text-wrap:pretty;display:flex;flex-direction:column;gap:3px"><div>{{ h.text }}</div><div data-inv-head-figs style="font-variant-numeric:tabular-nums">{{ h.figs }}</div><sc-for list="{{ h.per }}" as="hp" hint-placeholder-count="0"><div class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">{{ hp.text }}</div></sc-for></div>
+                <div style="padding:9px 12px;border:1px solid var(--color-accent-700);border-radius:var(--radius-sm);background:color-mix(in srgb, var(--color-accent-700) 16%, transparent);font-size:13.5px;text-wrap:pretty;display:flex;flex-direction:column;gap:3px"><div>{{ h.text }}</div><div data-inv-head-figs style="display:flex;flex-wrap:wrap;gap:3px 22px;align-items:baseline"><span style="display:flex;gap:7px;align-items:baseline"><span class="text-muted" style="font-size:12px">{{ ans.inv.paceLabel }}</span><span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300)">{{ h.pace }}</span></span><span style="display:flex;gap:7px;align-items:baseline;min-width:0"><span class="text-muted" style="font-size:12px;flex:none">{{ ans.inv.zoneXpHead }}</span><span style="display:flex;gap:7px;align-items:baseline;min-width:0;overflow:hidden" title="{{ h.xpTip }}"><span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300);flex:none">{{ h.xp }}</span><span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ h.xpEach }}</span></span></span><span style="display:flex;gap:7px;align-items:baseline;min-width:0"><span class="text-muted" style="font-size:12px;flex:none">{{ ans.inv.zoneProfitHead }}</span><span style="display:flex;gap:7px;align-items:baseline;min-width:0;overflow:hidden" title="{{ h.profitTip }}"><span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300);flex:none">{{ h.profit }}</span><span class="text-muted" style="font-size:12px;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ h.profitEach }}</span></span></span></div></div>
               </sc-for>
               <sc-if value="{{ ans.inv.hasStopNote }}" hint-placeholder-val="{{ false }}">
                 <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ ans.inv.stopNote }}</div>
@@ -2363,6 +2365,14 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-25</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.160</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Reprice on every Optimize tool.</b> Trigger values, Skill levelling, Food &amp; drinks, Loadouts × planets and the Loadout builder now have the Reprice button Upgrades has. It checks for new market prices and works the answer out again, reusing every run the search already made, so it usually takes seconds. Anything the new prices bring into the search is simulated. Answers from before this version do not have it: run those again.</li>
+                <li><b>Loadout builder: each member's XP and profit sit beside the party's.</b> In Best loadout for each zone and in each Best by box, the way the Simulations results show them. Hover for names.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-25</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.159</b></div>
@@ -4656,7 +4666,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=08d527f2acb4");
+      const i18n = await import("./i18n.js?v=26d24f2a1802");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4684,7 +4694,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=08d527f2acb4");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=26d24f2a1802");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4838,13 +4848,15 @@ class Component extends DCLogic {
   static OPT_CLEAR = {
     // `upKept` (RESUME-1): the id this answer's runs are kept under, and -- for a repriced answer -- what it came from.
     upgrades: { upRows: [], upHead: null, upDone: null, upKept: null, upError: "" },
-    triggers: { trigRows: [], trigSteps: [], trigHead: null, trigDone: null, trigError: "" },
-    skills: { skillRows: [], skillHead: null, skillDone: null, skillError: "" },
-    food: { foodRows: [], foodHead: null, foodDone: null, foodError: "" },
-    loadouts: { ldRows: [], ldHead: null, ldDone: null, ldError: "" },
-    inventory: { invRows: [], invHead: null, invDone: null, invError: "" },
+    triggers: { trigRows: [], trigSteps: [], trigHead: null, trigDone: null, trigKept: null, trigError: "" },
+    skills: { skillRows: [], skillHead: null, skillDone: null, skillKept: null, skillError: "" },
+    food: { foodRows: [], foodHead: null, foodDone: null, foodKept: null, foodError: "" },
+    loadouts: { ldRows: [], ldHead: null, ldDone: null, ldKept: null, ldError: "" },
+    inventory: { invRows: [], invHead: null, invDone: null, invKept: null, invError: "" },
     talWeights: { devRows: [], devSteps: [], devHead: null, devDone: null, devError: "" },
   };
+  // REPRICE-2: where each tool's answer keeps the id of its runs.
+  static KEPT_KEY = { upgrades: "upKept", triggers: "trigKept", skills: "skillKept", food: "foodKept", loadouts: "ldKept", inventory: "invKept" };
   clearOptimize(mode) { this.setState({ ...Component.OPT_CLEAR[mode], optRestoredAt: null }); }
   // Saved results (operator, 2026-09-19): an optimizer answer kept past the 12-hour cache, named, per tool, in this
   // browser only -- like saved runs. Opening one puts it back on the page exactly as it was measured.
@@ -4858,7 +4870,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=08d527f2acb4").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=26d24f2a1802").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5115,7 +5127,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=08d527f2acb4");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=26d24f2a1802");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5136,7 +5148,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=08d527f2acb4");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=26d24f2a1802");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -5810,12 +5822,15 @@ class Component extends DCLogic {
     // `extra`: what the caller pins on the request -- the Survival goal's healing-food walk judged on run time.
     // `q` (QUEUE-7): a queued search -- the request as it was frozen, its lane priority, and the queue's stop handle.
     const body = q ? q.body : { ...this.modeBody(mode), ...(extra || {}) };
+    const runs = q?.runs || null, reprice = q?.reprice ? { reprice: "search", from: q.reprice } : null;
+    if (runs && !reprice) c.zoneRuns?.note?.(runs, { mode, body });
+    if (runs) this._keptInfo?.delete(runs);
     this._runBody = { ...(this._runBody || {}), [mode]: body };
     this._optParty = { ...(this._optParty || {}), [mode]: q ? body.players : null };
     this._upT0 = Date.now();
     clearInterval(this._upTick);
     this._upTick = setInterval(() => this.forceUpdate(), 1000);
-    this.setState({ [K.running]: true, [K.error]: "", [K.rows]: [], [K.head]: null, [K.done]: null,
+    this.setState({ [K.running]: true, [K.error]: "", [K.rows]: [], [K.head]: null, [K.done]: null, [Component.KEPT_KEY[mode]]: runs ? { id: runs, ...reprice } : null,
       ...(K.extra ? { [K.extra]: [] } : {}), ...(mode === "inventory" ? { invApplied: null, invPart: null } : {}), ...this.resOnStart(mode, q) });
     const finish = (patch, keep = true) => { clearInterval(this._upTick); this._upTick = null; this.setState(st => { const nx = { ...st, ...patch }, got = !!(nx[K.error] || nx[K.head] || (nx[K.rows] || []).length || (K.extra && (nx[K.extra] || []).length));
       return { [K.running]: false, ...patch, ...this.resFinishPatch(st, mode, got) }; }); this._pausedRuns = { ...(this._pausedRuns || {}), [mode]: keep ? null : q?.runs || null };
@@ -5860,7 +5875,7 @@ class Component extends DCLogic {
     this._upT0 = Date.now();
     clearInterval(this._upTick);
     this._upTick = setInterval(() => this.forceUpdate(), 1000);   // the bar moves between rounds, not only at one
-    this.setState({ [K.running]: true, [K.error]: "", [K.rows]: [], [K.head]: null, [K.done]: null, ...(mode === "upgrades" ? { upKept: runs ? { id: runs, ...reprice } : null } : {}), ...this.resOnStart(mode, q) });
+    this.setState({ [K.running]: true, [K.error]: "", [K.rows]: [], [K.head]: null, [K.done]: null, [Component.KEPT_KEY[mode]]: runs ? { id: runs, ...reprice } : null, ...this.resOnStart(mode, q) });
     // `keep`: a search stopped part way that will pick up again is not kept as an answer of its own.
     const finish = (patch, keep = true) => { clearInterval(this._upTick); this._upTick = null; this.setState(st => { const nx = { ...st, ...patch }, got = !!(nx[K.error] || nx[K.head] || (nx[K.rows] || []).length || (K.extra && (nx[K.extra] || []).length));
       return { [K.running]: false, ...patch, ...this.resFinishPatch(st, mode, got) }; }); this._pausedRuns = { ...(this._pausedRuns || {}), [mode]: keep ? null : runs };
@@ -6449,14 +6464,21 @@ class Component extends DCLogic {
     const tierOf = d => (d?.bestTier != null ? d.bestTier : d?.difficultyTier), firstGoal = d => (d?.goals || [])[0] || "xp";
     // INV-25: the search counts key fragments an hour; the page shows a day's worth.
     const fragDay = v => (v == null || !Number.isFinite(Number(v)) ? "\u2014" : (Number(v) * 24).toFixed(Number(v) * 24 < 100 ? 1 : 0));
+    // The Simulations results' own formats (ZoneSim's zone rows), so the two read alike.
+    const coinDay = v => { const x = Number(v || 0) * 24, a = Math.abs(x); return (x < 0 ? "\u2212" : "") + (a >= 1e9 ? (a / 1e9).toFixed(2) + "B" : a >= 1e6 ? (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? Math.round(a / 1e3) + "K" : String(Math.round(a))); };
+    const xpBig = v => (Number(v || 0) >= 1e6 ? (Number(v) / 1e6).toFixed(2) + "M" : nf(Math.round(Number(v) || 0))), xpSmall = v => (Number(v || 0) >= 1e6 ? `${(Number(v) / 1e6).toFixed(2)}M` : `${Math.round(Number(v || 0) / 1e3)}K`);
+    const eachOf = r => { const ms = (r?.members || []).filter(m => m && m.name && m.xp != null), pm = ms.filter(m => m.profit != null), same = pm.length > 0 && pm.every(m => m.profit === pm[0].profit);
+      return { xp: r?.xp == null ? "\u2014" : xpBig(r.xp), xpEach: ms.length > 1 ? ms.map(m => xpSmall(m.xp)).join(" \u00b7 ") : "", xpTip: ms.map(m => `${m.name} ${xpSmall(m.xp)}`).join("\n"),
+        profit: r?.profit == null ? "\u2014" : coinDay(r.profit), profitEach: pm.length > 1 && !same ? pm.map(m => coinDay(m.profit)).join(" \u00b7 ") : "",
+        profitTip: r?.profit == null ? "" : [same ? Component.t("every member the same \u2014 loot shared evenly") : pm.length > 1 ? Component.t("party total across members") : "", ...(same ? [] : pm.map(m => `${m.name} ${coinDay(m.profit)}`))].filter(Boolean).join("\n") }; };
     const zoneRows = !parts ? [] : parts.map((d, i) => { if (!d) return null;
-      if (d.error) return { name: zoneText(d.zone), tier: "", pace: "", xp: "", profit: "", gain: "", deaths: "", note: Component.t(d.error), style: "opacity:0.7", pick: () => {} };
+      if (d.error) return { name: zoneText(d.zone), tier: "", pace: "", xp: "", xpEach: "", xpTip: "", profit: "", profitEach: "", profitTip: "", gain: "", deaths: "", note: Component.t(d.error), style: "opacity:0.7", pick: () => {} };
       const g = firstGoal(d), rs = d.rows || [], w = rs.find(r => r.index === d.winners?.[g]), b = rs.find(r => r.baseline);
       // INV-20: the measure that was not judged is shown too (XP when profit was judged), and what as set up made.
       const dung = !!d.isDungeon, show = (r, k) => (!r || r[k] == null ? "\u2014" : k === "fragments" ? fragDay(r.fragments) : k === "eph" ? (Number(r.eph) > 0 ? (dung ? `${Math.floor(Math.round(3600 / r.eph) / 60)}:${String(Math.round(3600 / r.eph) % 60).padStart(2, "0")}m` : Number(r.eph).toFixed(2)) : "\u2014") : nf(Math.round(Number(r[k]) || 0)));
       const perDay = r => (!r || r.profit == null ? "\u2014" : nf(Math.round(Number(r.profit) * 24)));
       const pct = w && b && !w.baseline && Number(b[g]) > 0 ? (Number(w[g]) / Number(b[g]) - 1) * 100 : null;
-      return { name: zoneText(d.zone), tier: tierOf(d) == null ? "" : `T${tierOf(d)}`, pace: show(w, "eph"), xp: show(w, "xp"), profit: perDay(w), gain: !w ? "" : w.baseline ? Component.t("as set up") : pct == null ? "" : `${pct >= 0 ? "+" : "\u2212"}${Math.abs(pct).toFixed(Math.abs(pct) < 10 ? 2 : 1)}%`,
+      return { name: zoneText(d.zone), tier: tierOf(d) == null ? "" : `T${tierOf(d)}`, pace: show(w, "eph"), ...(w ? eachOf(w) : { xp: "\u2014", xpEach: "", xpTip: "", profit: "\u2014", profitEach: "", profitTip: "" }), gain: !w ? "" : w.baseline ? Component.t("as set up") : pct == null ? "" : `${pct >= 0 ? "+" : "\u2212"}${Math.abs(pct).toFixed(Math.abs(pct) < 10 ? 2 : 1)}%`,
         deaths: w ? (Number(w.deathsPerHour) || 0).toFixed(2) : "", note: [g === "fragments" && w ? `${Component.t("Key fragments / day")} ${show(w, g)}` : "", w && !w.baseline && b ? Component.tf("as set up: {value}", { value: g === "profit" ? perDay(b) : show(b, g) }) : "", w && !w.baseline && b && b.tier != null && w.tier != null && b.tier !== w.tier ? Component.tf("as set up does best at T{n}", { n: b.tier }) : ""].filter(Boolean).join(" \u00b7 "),
         style: i === partAt ? "outline:1px solid var(--color-accent-600)" : "", pick: () => this.setState({ invPart: i }) }; }).filter(Boolean);
     const zoneGoal = firstGoal(parts?.find(p => p && !p.error)), zoneSkill = whole?.skill || head?.skill;
@@ -6536,9 +6558,7 @@ class Component extends DCLogic {
     const valueOf = (r, g) => (g === "eph" ? pace(r.eph) : g === "fragments" ? fragDay(r.fragments) : fmt(r[g]));
     const close = (r, g) => { const a = r[`${g}SE`], b = base?.[`${g}SE`]; return base && a != null && b != null && Math.abs(Number(r[g]) - Number(base[g])) < 2 * Math.hypot(Number(a), Number(b)); };
     const dayOf = v => (v == null || !Number.isFinite(Number(v)) ? "\u2014" : nf(Math.round(Number(v) * 24)));
-    const figsOf = r => `${paceLabel} ${pace(r.eph)} \u00b7 ${xpUnit} ${fmt(r.xp)} \u00b7 ${Component.t("Profit / day")} ${dayOf(r.profit)}`;
-    const perOf = r => (partyDone ? (r.members || []).filter(m => m && m.name && m.xp != null).map(m => ({ text: `${m.name}: ${xpUnit} ${fmt(m.xp)} \u00b7 ${Component.t("Profit / day")} ${dayOf(m.profit)}` })) : []);
-    const heads = !done ? [] : (done.goals || []).filter(g => winners[g] != null).map(g => { const r = all.find(x => x.index === winners[g]); if (!r) return null; return { ...bestHead(g, r), figs: figsOf(r), per: perOf(r) }; }).filter(Boolean);
+    const heads = !done ? [] : (done.goals || []).filter(g => winners[g] != null).map(g => { const r = all.find(x => x.index === winners[g]); if (!r) return null; return { ...bestHead(g, r), pace: pace(r.eph), ...eachOf(r) }; }).filter(Boolean);
     function bestHead(g, r) {
       const vars = { measure: measureOf(g), rank: rankOf(r), what: nameOf(r), value: valueOf(r, g), delta: delta(r[g], base?.[g]) || "\u00b10%", deaths: (Number(r.deathsPerHour) || 0).toFixed(2) };
       if (partyDone) return { text: r.baseline ? Component.tf("Best by {measure}: the party as set up \u2014 {value}. No other combination beat it.", vars)
@@ -7731,31 +7751,37 @@ class Component extends DCLogic {
   }
   repriceVals(mode, cur) {
     const s = this.state, none = { on: false, gone: false, hasNote: false, note: "" };
-    if (mode !== "upgrades" || s.upRunning || !s.upDone) return none;
-    const kept = s.upKept, d = s.upDone, nf = n => new Intl.NumberFormat("en-US").format(Math.round(Number(n) || 0));
+    const keptKey = Component.KEPT_KEY[mode], up = mode === "upgrades";
+    if (!keptKey) return none;
+    const RK = this.resKeys(mode);
+    if (s[RK.running] || !s[RK.done]) return none;
+    const kept = s[keptKey], d = s[RK.done], nf = n => new Intl.NumberFormat("en-US").format(Math.round(Number(n) || 0));
     // What a repriced answer says about itself.
     const note = !kept?.reprice ? "" : kept.reprice === "prices"
       ? [Component.tf("Repriced from \u201c{name}\u201d at current prices. Nothing was simulated again.", { name: kept.from || "" }),
           Number(d.needsRuns) > 0 ? Component.tf(Number(d.needsRuns) === 1 ? "1 upgrade would need more runs at these prices." : "{n} upgrades would need more runs at these prices.", { n: nf(d.needsRuns) }) : "",
           (d.pending || []).length ? Component.tf("Never simulated, because the old prices left them out: {list}.", { list: (d.pending || []).slice(0, 6).map(p => `${Component.t(p.name)} ${p.from ?? ""}\u2192${p.to ?? ""}`).join(", ") + ((d.pending || []).length > 6 ? " \u2026" : "") }) : "",
           Number(d.comboMissing) > 0 ? Component.t("Some combinations were left out: their long runs were never made.") : ""].filter(Boolean).join(" ")
-      : Component.tf("Searched again from \u201c{name}\u201d at current prices: {kept} of {jobs} runs were reused.", { name: kept.from || "", kept: nf(d.kept || 0), jobs: nf(d.jobs || 0) });
+      : Component.tf("Searched again from \u201c{name}\u201d at current prices: {kept} of {jobs} runs were reused.", { name: kept.from || "", kept: nf(d.kept ?? d.runsKept ?? 0), jobs: nf(d.kept != null ? d.jobs || 0 : (d.runsKept || 0) + (d.runsNew || 0)) });
     if (!kept?.id || d.stopped) return { ...none, hasNote: !!note, note };
     const info = this.keptInfo(kept.id);
     if (info === undefined) return { ...none, hasNote: !!note, note };
     if (!info || !info.has) return { ...none, gone: true, hasNote: !!note, note };
     // A repriced answer repriced again is still named after the search it all came from.
-    const sim = !!s.repriceSim, id = kept.id, name = (kept.reprice && kept.from) || cur?.custom || this.resLabel("upgrades", s.upHead, this._resOver ? "" : this._optName?.upgrades, true);
-    return { on: true, gone: false, hasNote: !!note, note, sim, toggleSim: () => this.setState(st => ({ repriceSim: !st.repriceSim })),
-      go: () => this.repriceUpgrades(id, name, sim),
+    // Only Upgrades can be worked out again with nothing simulated; the others search again on the runs they have.
+    const sim = up ? !!s.repriceSim : true, id = kept.id, name = (kept.reprice && kept.from) || cur?.custom || this.resLabel(mode, s[RK.head], this._resOver ? "" : this._optName?.[mode], true);
+    return { on: true, canPick: up, gone: false, hasNote: !!note, note, sim, toggleSim: () => this.setState(st => ({ repriceSim: !st.repriceSim })),
+      go: () => this.repriceUpgrades(id, name, sim, mode),
       tip: sim ? Component.t("Search again at current prices. Every run this answer already has is reused, and only what the new prices bring in is simulated. It goes through the queue like any search.")
         : Component.t("Work this answer out again at current prices: costs, profit and the ranking. Nothing is simulated, so it takes seconds.") };
   }
-  async repriceUpgrades(id, name, sim) {
-    const s = this.state, info = await s.client?.zoneRuns?.info?.(id), body = info?.note?.body;
+  async repriceUpgrades(id, name, sim, mode = "upgrades") {
+    const s = this.state, info = await s.client?.zoneRuns?.info?.(id), body = info?.note?.body, run = info?.note?.mode || mode;
     if (!body) { this._keptInfo?.delete(id); return this.forceUpdate(); }
+    // The other tools ask the feed for newer prices first; Upgrades reads the prices held, as it always has.
+    if (mode !== "upgrades") { try { await s.client?.zoneMarketRefresh?.(); } catch {} }
     const zone = (s.zones || []).find(z => z.hrid === body.zone), names = (body.players || []).map(p => p?.record?.name).filter(Boolean);
-    globalThis.dispatchEvent?.(new CustomEvent("zone-queue-search", { detail: { run: "upgrades", body, tool: Component.OPT_MODE_LABEL.upgrades || "",
+    globalThis.dispatchEvent?.(new CustomEvent("zone-queue-search", { detail: { run, body, tool: Component.OPT_MODE_LABEL[mode] || "",
       where: zone ? `${Component.t(zone.name)} T${body.difficultyTier ?? 0}` : "", who: body.player || (names.length === 1 ? names[0] : ""), instant: true,
       runs: id, simulate: !!sim, reprice: name, name: Component.tf("{name} \u00b7 repriced", { name }) } }));
   }
@@ -7766,7 +7792,8 @@ class Component extends DCLogic {
     this._pruneT = setTimeout(async () => {
       const s = this.state, d = s.queueDock, store = s.client?.zoneRuns;
       if (!store?.prune || !d?.loaded || !this._optSavesLoaded) return;
-      const wanted = [s.upKept?.id, ...[...(s.optSaves || [])].sort((a, b) => (b.at || 0) - (a.at || 0)).map(x => x.data?.upKept?.id)].filter(Boolean);
+      const keys = Object.values(Component.KEPT_KEY);
+      const wanted = [...keys.map(k => s[k]?.id), ...[...(s.optSaves || [])].sort((a, b) => (b.at || 0) - (a.at || 0)).flatMap(x => keys.map(k => x.data?.[k]?.id))].filter(Boolean);
       const gone = await store.prune({ pinned: d.runsIds || [], wanted }).catch(() => []);
       if (gone.length) { for (const id of gone) this._keptInfo?.delete(id); this.forceUpdate(); }
     }, 5000);
