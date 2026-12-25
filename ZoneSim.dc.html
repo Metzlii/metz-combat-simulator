@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=e0da815e2c2f"></script>
+<script src="./support.js?v=3a8e006b63df"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=e0da815e2c2f">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=3a8e006b63df">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=e0da815e2c2f">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=e0da815e2c2f"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=3a8e006b63df">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=3a8e006b63df"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1032,7 +1032,13 @@
         <sc-if value="{{ zone.canClearUnsaved }}" hint-placeholder-val="{{ false }}">
           <button class="btn btn-ghost" style="padding:0 7px;font-size:12px;flex:none" title="Discard every run in this list that was never saved. Saved runs stay." onClick="{{ zone.clearUnsaved }}">{{ zone.clearUnsavedLabel }}</button>
         </sc-if>
+        <sc-if value="{{ zone.canRevalueAll }}" hint-placeholder-val="{{ false }}">
+          <button class="btn btn-ghost" data-revalue-all style="padding:0 7px;font-size:12px;flex:none" title="Check for new market prices, then work out every saved run's income, costs and profit again at them. Each run keeps the pricing settings it was run with. Nothing is simulated again." disabled="{{ zone.revalueBusy }}" onClick="{{ zone.revalueAll }}">{{ zone.revalueAllLabel }}</button>
+        </sc-if>
       </div>
+      <sc-if value="{{ zone.revalueNote }}" hint-placeholder-val="{{ false }}">
+        <div data-revalue-note style="font-size:12.5px;color:var(--color-accent-300);text-wrap:pretty">{{ zone.revalueNote }}</div>
+      </sc-if>
       <sc-if value="{{ zone.saveError }}" hint-placeholder-val="{{ false }}">
         <div style="font-size:13px;color:var(--color-accent-2-300);text-wrap:pretty">{{ zone.saveError }}</div>
       </sc-if>
@@ -1063,6 +1069,9 @@
               </sc-if>
               <sc-if value="{{ r.canSetup }}" hint-placeholder-val="{{ false }}">
                 <button class="btn btn-ghost" style="padding:1px 9px;font-size:12.5px;flex:none" title="Load this run's party, board and settings into Setup as the baseline, seed and hours pinned — change one thing and run to see what it was worth" onClick="{{ r.setup }}">Use as Baseline</button>
+              </sc-if>
+              <sc-if value="{{ r.canRevalue }}" hint-placeholder-val="{{ false }}">
+                <button class="btn btn-ghost" data-revalue style="padding:1px 9px;font-size:12.5px;flex:none" title="Check for new market prices, then work out this saved run's income, costs and profit again at them. It keeps the pricing settings it was run with. Nothing is simulated again." disabled="{{ r.revalueBusy }}" onClick="{{ r.revalue }}">{{ r.revalueLabel }}</button>
               </sc-if>
               <sc-if value="{{ r.canRename }}" hint-placeholder-val="{{ false }}">
                 <button class="btn btn-ghost" style="padding:0 5px;font-size:12.5px;flex:none" title="Rename this run" onClick="{{ r.rename }}">✎</button>
@@ -1693,7 +1702,7 @@ class Component extends DCLogic {
     // ZONE-178: what is typed in an offset field, by "<player>|<stat>", so "0." survives until the next digit.
     zoneOffsetText: {},
     zoneMarket: null, zoneMarketBusy: false, zoneMarketMsg: "", zoneMarketAt: 0,
-    zoneSaves: [], zoneSaveName: "", zoneRunLog: [], zoneShow: null, zoneBaseline: null, zoneSetupFrom: null,
+    zoneSaves: [], zoneSaveName: "", zoneRevaluing: null, zoneRevalueNote: "", zoneRunLog: [], zoneShow: null, zoneBaseline: null, zoneSetupFrom: null,
     zoneManaOpen: false, zoneNotExport: false,
     zoneRestoredAt: null, zoneCmp: { a: null, b: null }, zoneCmpGrain: "totals",
     // Default view (operator, 2026-09-16): every result section collapsed to its header, which carries the total.
@@ -1827,7 +1836,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=e0da815e2c2f").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=3a8e006b63df").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1874,7 +1883,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=e0da815e2c2f").then(async m => {
+    import("./zone-web/zoneStore.js?v=3a8e006b63df").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -3524,7 +3533,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=e0da815e2c2f").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=3a8e006b63df").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3651,7 +3660,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=e0da815e2c2f").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=3a8e006b63df").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -3718,6 +3727,49 @@ class Component extends DCLogic {
     this.setState({ zoneSaveName: "" });
   }
   deleteZoneSave(id) { this.writeZoneSaves((this.state.zoneSaves || []).filter(x => x.id !== id)); }
+  // REVALUE-1 (operator, 2026-12-24): a saved run keeps the prices it was run at. This checks the feed for newer
+  // prices and values the run again at them, with the pricing settings the run itself was made with (the Pricing
+  // panel as it stands now is not read): a saved row keeps every item as a count per hour, so nothing is simulated and only what a price is multiplied into changes (zoneSim.mjs
+  // revalueCandidate). A run with a row that cannot be valued again is left whole as it was, and the note says why.
+  async revalueZoneSaves(ids) {
+    const c = this.client;
+    if (!c?.zoneRevalue || this.state.zoneRevaluing || !ids.length) return;
+    this.setState({ zoneRevaluing: ids, zoneRevalueNote: "" });
+    const done = new Map(), notes = [];
+    const nameOf = sv => sv.name || sv.title || Component.t("Saved run");
+    try {
+      // The feed is asked for newer prices every time, however fresh the copy held is; if it cannot be reached the
+      // copy held is what the run is valued at.
+      if (c.zoneMarketRefresh) { this._zoneMarketP = this._zoneMarketP || this.refreshZoneMarket().finally(() => { this._zoneMarketP = null; }); await this._zoneMarketP; }
+      for (const id of ids) {
+        const sv = (this.state.zoneSaves || []).find(x => x.id === id);
+        if (!sv) continue;
+        // Each row is valued with its own pricing settings; the run's are for a row stored without them.
+        const out = await c.zoneRevalue({ candidates: sv.candidates || [], pricing: sv.pricing || null });
+        const bad = (out.failed || [])[0];
+        if (bad) { notes.push(bad.code === "no-drink-concentration"
+          ? Component.tf("Could not revalue {name}: its keys are crafted, and it was saved without each player's drink concentration. Run it again for current prices.", { name: nameOf(sv) })
+          : Component.tf("Could not revalue {name}: it was saved without the item counts that prices are worked out from. Run it again for current prices.", { name: nameOf(sv) })); continue; }
+        done.set(id, { candidates: out.candidates, marketTimestamp: out.marketTimestamp, revaluedAt: Date.now() });
+      }
+    } catch (e) {
+      notes.push(/^503/.test(String(e?.message || e)) ? Component.t("Could not reach the price feed.") : Component.tf("Could not revalue: {error}", { error: String(e?.message || e).replace(/^\d{3}\s*/, "") }));
+    }
+    if (done.size) {
+      const saves = (this.state.zoneSaves || []).map(x => (done.has(x.id) ? { ...x, ...done.get(x.id) } : x));
+      const first = saves.find(x => done.has(x.id));
+      notes.unshift(done.size === 1 ? Component.tf("Revalued {name} at current market prices.", { name: nameOf(first) }) : Component.tf("Revalued {n} saved runs at current market prices.", { n: done.size }));
+      this.writeZoneSaves(saves);
+      // A saved run of this session is also in the session's list, which is what Results reads: it follows its save.
+      this.setState(st => {
+        const fromRun = new Map(saves.filter(x => done.has(x.id) && x.fromRun).map(x => [x.fromRun, done.get(x.id)]));
+        const log = (st.zoneRunLog || []).map(r => (fromRun.has(r.id) && !r.savedRef ? { ...r, ...fromRun.get(r.id) } : r));
+        // The newest run is shown from the copy the run left on screen; picked from the list it shows as revalued.
+        return { zoneRunLog: log, ...(!st.zoneShow && st.zoneResult && log[0] && fromRun.has(log[0].id) ? { zoneShow: log[0].id } : {}) };
+      });
+    }
+    this.setState({ zoneRevaluing: null, zoneRevalueNote: notes.join(" ") });
+  }
   // Set Setup up from a run, so the next run is comparable to it: its party becomes the party AND the baseline
   // the editor measures edits against, its board is re-queued, and its seed, hours, lag, wave, pricing and
   // account buffs are restored and pinned. Edit one thing from here and the run that follows is a clean
@@ -4157,11 +4209,11 @@ class Component extends DCLogic {
     const entries = [
       // A saved session run goes by its saved name, so a rename on the Saved tab shows here too.
       ...log.map(r => ({ id: r.id, at: r.at, label: saves.find(x => x.fromRun === r.id)?.name || r.name || Component.runTitle(r.title || r.label), where: r.label, rows: (r.candidates || []).length,
-        hours: this.zoneRunHours(r), saved: savedFrom.has(r.id), session: true, saveId: saves.find(x => x.fromRun === r.id)?.id || null,
+        hours: this.zoneRunHours(r), saved: savedFrom.has(r.id), session: true, saveId: saves.find(x => x.fromRun === r.id)?.id || null, revaluedAt: saves.find(x => x.fromRun === r.id)?.revaluedAt || null,
         baseline: !!r.isBaseline, linked: !!r.basedOn, basedOn: r.basedOn || null, players: r.players || null })),
       ...saves.filter(x => !x.fromRun || !log.some(r => r.id === x.fromRun))
         .map(sv => ({ id: sv.id, at: sv.at || 0, label: sv.name || sv.title || "Saved run", where: sv.title || sv.label || "", rows: (sv.candidates || []).length,
-          hours: this.zoneRunHours(sv), saved: true, session: false, saveId: sv.id,
+          hours: this.zoneRunHours(sv), saved: true, session: false, saveId: sv.id, revaluedAt: sv.revaluedAt || null,
           linked: !!sv.basedOn && !sv.isBaseline, basedOn: sv.basedOn || null, players: sv.players || null })),
     ].sort((a, b) => (b.at || 0) - (a.at || 0));
     // A run still on the wire is not in the log yet, so it gets its own row at the top while it lasts.
@@ -4174,7 +4226,8 @@ class Component extends DCLogic {
     // With nothing run this session the newest saved run is what Results opens, so it is the marked row.
     const autoId = !s.zoneShow && !s.zoneResult ? entries[0]?.id || null : null;
     const rows = [], edit = s.zoneRunEdit, noop = () => {};
-    const plainRow = { canOpen: false, open: false, caret: "", toggle: noop, changesHead: "", changes: [], unsaved: false, canRename: false, editing: false, notEditing: true, removeTip: "", nameId: "", nameDraft: "", autoLabel: "", rename: noop, nameInput: noop, nameKey: noop, nameCommit: noop };
+    const busy = s.zoneRevaluing || null, stamp = at => new Date(at).toLocaleString(document.documentElement.lang || undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const plainRow = { canRevalue: false, revalueBusy: false, revalueLabel: "", revalue: noop, canOpen: false, open: false, caret: "", toggle: noop, changesHead: "", changes: [], unsaved: false, canRename: false, editing: false, notEditing: true, removeTip: "", nameId: "", nameDraft: "", autoLabel: "", rename: noop, nameInput: noop, nameKey: noop, nameCommit: noop };
     if (live) rows.push({ ...plainRow, label: "This run", sub: "on screen",
       mark: "", current: !s.zoneShow, pick: () => set({ zoneShow: null, zoneOpen: 0 }) });
     // 2026-12-07 (operator): a run measured against a baseline opens to every change from it, as its entry did in
@@ -4194,7 +4247,8 @@ class Component extends DCLogic {
           changes: !open ? [] : (d.changes || []).length ? d.changes.map(c => ({ text: c })) : [{ text: Component.t("none — the same party") }] }; })(),
       label: e.label,
       sub: [e.where, (e.rows === 1 ? Component.tf("{n} row", { n: nf(e.rows) }) : Component.tf("{n} rows", { n: nf(e.rows) })), e.hours > 0 ? `${nf(e.hours)} h` : "",
-        new Date(e.at).toDateString() === today ? time(e.at) : day(e.at)].filter(Boolean).join(" · "),
+        new Date(e.at).toDateString() === today ? time(e.at) : day(e.at),
+        e.revaluedAt ? Component.tf("revalued {when}", { when: new Date(e.revaluedAt).toDateString() === today ? time(e.revaluedAt) : stamp(e.revaluedAt) }) : ""].filter(Boolean).join(" · "),
       // One tag for what the run is: the baseline, or measured against it. Whether it is kept is the saved tag or
       // the Save button beside it; an unsaved run of this session is marked as one, since it is the kind that
       // ages out of the snapshot and the kind the ✕ discards.
@@ -4203,6 +4257,10 @@ class Component extends DCLogic {
       // Saving happens here, where the run is read; the Saved tab is for managing what has been kept.
       saved: e.saved, canSave: e.session && !e.saved, save: () => this.saveLoggedRun(e.id),
       canSetup: true, setup: () => this.useZoneBaseline(e.id),
+      // REVALUE-1: a saved run at the prices of now.
+      canRevalue: !!e.saveId && !!this.client?.zoneRevalue, revalueBusy: !!busy,
+      revalueLabel: busy && busy.includes(e.saveId) ? Component.t("Revaluing…") : Component.t("Revalue"),
+      revalue: () => this.revalueZoneSaves([e.saveId]),
       // Only an unsaved run is discarded from here. A saved one is managed where it is kept, on the Saved tab.
       // RESULTS-3 (operator, 2026-12-03): the Saved tab is gone, so a saved run is renamed and forgotten here. ✕ on a
       // saved run forgets the save: a run of this session goes back to unsaved, an older one leaves the list.
@@ -6103,6 +6161,11 @@ class Component extends DCLogic {
       canClearUnsaved: runs.filter(r => r.unsaved).length > 1,
       clearUnsavedLabel: Component.tf("Clear {n} unsaved", { n: runs.filter(r => r.unsaved).length }),
       clearUnsaved: () => this.clearUnsavedRuns(),
+      // REVALUE-1: every saved run at the prices of now, in one go.
+      canRevalueAll: !!this.client?.zoneRevalue && (s.zoneSaves || []).length > 1, revalueBusy: !!s.zoneRevaluing,
+      revalueAllLabel: s.zoneRevaluing && s.zoneRevaluing.length > 1 ? Component.t("Revaluing…") : Component.tf("Revalue {n} saved", { n: (s.zoneSaves || []).length }),
+      revalueAll: () => this.revalueZoneSaves((this.state.zoneSaves || []).map(x => x.id)),
+      revalueNote: s.zoneRevalueNote || "",
       header, rows, refused, hasRefused: refused.length > 0, rateLabel, rateHeadTip,
       // The sort value stays the pace either way (higher is faster), so a mixed board ranks in one direction even
       // though the dungeon rows print a clock, where the smaller number is the better one.

@@ -2,7 +2,7 @@
 // house rooms, guild shrines and scrolls -- in the pickers and the editor's rows.
 //
 // Anything carrying `data-tip="<kind>|<hrid>|<level>"` gets a card while the pointer is on it. The kinds are
-// item, ability, room and shrine; the level is the enhancement level of an item, the level of an ability, room or
+// item, ability, room and shrine (and talmod, a talisman's special modifier: see talismanModCard); the level is the enhancement level of an item, the level of an ability, room or
 // shrine (empty means the base). One listener on the document serves every row the page will ever render, so a
 // component only has to write the attribute.
 //
@@ -13,7 +13,7 @@
 //
 // The card carries `sc-interp`, the runtime's marker for data, so i18n.js never re-translates what is already in
 // the visitor's language.
-import { current, t as uiT } from "./i18n.js?v=e0da815e2c2f";
+import { current, t as uiT } from "./i18n.js?v=3a8e006b63df";
 
 let data = null;
 // TIP-2: two sets of the game's wording, by folder. The test server's is read while the data is the test server's
@@ -251,9 +251,23 @@ function shrineCard(hrid, level) {
   for (const b of s.buffs) pushBuff(blocks, buffLine(b, Math.max(1, lv)));
   return { title: `${uiT(s.name)} · ${uiT("Level")} ${lv}`, blocks };
 }
+// TIP-3 (operator, 2026-12-24): a talisman's special modifier (Smite, Overkill, Echo, Shatter, Fortify, Consistency),
+// as `talmod|<stat key>|<value>|<note>`: the game's own sentence for that stat, filled with the value the row gives
+// (a line's value on a belt), under the game's name for it. The note is the page's own line saying what the value is.
+function talismanModCard(key, value, note) {
+  if (!UNIQUE.has(key)) return null;
+  const title = g(`combatStats.${key}`) || key;
+  let sentence = statLine(key, Number(value) || 0).sentence || "";
+  // The game's sentence opens with the name, which is the card's title here.
+  for (const sep of [": ", "：", " : ", ":"]) if (sentence.startsWith(title + sep)) { sentence = sentence.slice(title.length + sep.length).trim(); break; }
+  if (!sentence) return null;
+  return { title, blocks: [{ text: sentence }, ...(note ? [{ muted: note }] : [])] };
+}
+
 function model(spec) {
-  const [kind, hrid, lv] = String(spec || "").split("|");
+  const [kind, hrid, lv, note] = String(spec || "").split("|");
   if (providers[kind]) return providers[kind](hrid, lv);
+  if (kind === "talmod") return talismanModCard(hrid, lv, note);
   const level = lv === "" || lv === undefined ? 0 : Number(lv) || 0;
   if (!hrid) return null;
   return kind === "item" ? itemCard(hrid, level) : kind === "ability" ? abilityCard(hrid, level)
