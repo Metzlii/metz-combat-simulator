@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="c4f8a37d8f17"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="da057becf748"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=c4f8a37d8f17"></script>
+<script src="./support.js?v=da057becf748"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c4f8a37d8f17">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=da057becf748">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=c4f8a37d8f17">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c4f8a37d8f17"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=da057becf748">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=da057becf748"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -2184,8 +2184,14 @@
                     </sc-raw-select>
                   </label>
                 </sc-if>
+                <label style="display:flex;flex-direction:column;gap:4px;min-width:0;grid-column:span 2" title="{{ roll.goalTip }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Goal</span>
+                  <sc-raw-select class="input" style="min-height:29px;padding:2px 6px;font-size:13px;min-width:0" value="{{ roll.goal }}" onChange="{{ roll.setGoal }}">
+                    <sc-for list="{{ roll.goalOpts }}" as="o" hint-placeholder-count="2"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                  </sc-raw-select></label>
+                <sc-if value="{{ roll.targetMode }}" hint-placeholder-val="{{ false }}">
                 <label title="The talisman's worth as a share of the best one possible on this weighting: your four most valuable modifiers, all at G6. A talisman's worth is its four lines' gains added together, in the unit the weighting measured. A special already on another talisman of this belt counts for nothing here: you would raise that one instead." style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;cursor:help;text-decoration:underline dotted">Target (% of the best)</span>
                   <input class="input" style="min-height:29px;padding:2px 6px;font-size:13px;" type="number" min="1" max="100" step="1" dc-attr-value="{{ roll.target }}" onChange="{{ roll.setTarget }}"></label>
+                </sc-if>
                 <label style="display:flex;flex-direction:column;gap:4px;min-width:0;grid-column:span 2"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Exchange Orb</span>
                   <sc-raw-select class="input" style="min-height:29px;padding:2px 6px;font-size:13px;min-width:0" value="{{ roll.exchange }}" onChange="{{ roll.setExchange }}">
                     <sc-for list="{{ roll.exchangeOpts }}" as="o" hint-placeholder-count="2"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
@@ -2206,7 +2212,7 @@
               </details>
               </sc-if>
               <div style="display:flex;gap:10px;align-items:center">
-                <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ roll.runDisabled }}" onClick="{{ roll.run }}">Work out the odds</button>
+                <button class="btn btn-primary" style="padding:4px 16px;font-size:14px" disabled="{{ roll.runDisabled }}" onClick="{{ roll.run }}">Develop Crafting Plans</button>
                 <sc-if value="{{ roll.running }}" hint-placeholder-val="{{ false }}">
                   <div style="display:flex;flex-direction:column;gap:5px;min-width:220px;flex:1">
                     <div style="display:flex;gap:9px;align-items:center">
@@ -2236,7 +2242,7 @@
                 <!-- One card per plan, as on Upgrades (operator, 2026-11-25): rank, a short title, its chance and power on the
                      right, what it takes beneath, and its steps behind a toggle, each with the orbs it used. -->
                 <div style="display:grid;grid-template-columns:32px minmax(0,1fr) 120px 170px;gap:10px;padding:0 11px;font-size:12px" class="text-muted">
-                  <span></span><span>Plan</span><span style="text-align:right">Chance</span><span style="text-align:right" title="{{ roll.powerTip }}">Average power</span>
+                  <span></span><span>Plan</span><span style="text-align:right" title="{{ roll.oddsTip }}">{{ roll.oddsHead }}</span><span style="text-align:right" title="{{ roll.powerTip }}">Average power</span>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px">
                   <sc-for list="{{ roll.plans }}" as="pl" hint-placeholder-count="6">
@@ -2249,8 +2255,9 @@
                       </div>
                       <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding-left:42px;font-size:12px;font-variant-numeric:tabular-nums" class="text-muted">
                         <sc-if value="{{ pl.tag }}" hint-placeholder-val="{{ false }}"><span class="tag tag-outline" style="font-size:10.5px">{{ pl.tag }}</span></sc-if>
-                        <span>{{ pl.spendLine }}</span>
+                        <span title="{{ pl.aimTip }}">{{ pl.spendLine }}</span>
                         <span>{{ pl.reachedLine }}</span>
+                        <span title="{{ pl.effTip }}">{{ pl.effLine }}</span>
                         <sc-if value="{{ pl.canSend }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="padding:0 7px;font-size:12px;margin-left:auto" title="{{ pl.sendTitle }}" onClick="{{ pl.sendToGame }}">Send to game</button></sc-if>
                         <sc-if value="{{ pl.detail }}" hint-placeholder-val="{{ false }}"><span>{{ pl.detail }}</span></sc-if>
                       </div>
@@ -2376,6 +2383,17 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-26</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.168</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Talisman Crafting: give it a budget.</b> A new Goal box. <b>Most power for the budget</b> is the default: plans are ranked by the power the talisman ends with on average when you spend up to the budget, with the average spend and what each 1% of the best talisman costs. Every plan is tried at several aims, from 20% to 100% of the best talisman, and shows the one that did best. <b>Cheapest way to a target</b> keeps the Target box and ranks plans by what the target costs if you keep trying until it lands.</li>
+                <li><b>Clearer numbers in the target mode.</b> Chance is now Odds within budget, and the cost line is Average success cost and 90% success cost, both over the tries that got there.</li>
+                <li><b>Orbs and cores at crafting cost.</b> Each one is priced at the lower of its market ask and what crafting it costs: the materials at their ask, with artisan tea and your own Guzzling Pouch. An orb nobody is selling no longer leaves plans at "needs a price".</li>
+                <li><b>Two new plans.</b> Lock the first G6 line, Reforging until two (or three) lines are G6, then unlock and Focus for the types.</li>
+                <li><b>The button is now Develop Crafting Plans.</b></li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-26</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.167</b></div>
@@ -4190,6 +4208,8 @@ class Component extends DCLogic {
     // Keep what it has (operator, 2026-11-26): lock the best line, roll the others with one orb, Attunement for the grades.
     const keep = /^keep-(.+)$/.exec(k);
     if (keep) return Component.tf("Keep the best line, then {finish}", { finish: both(FIN[keep[1]] ? ({ reshaping: "Reshaping", reforging: "Reforging", mutation: "Mutation", focus: "Focus" })[keep[1]] : keep[1], "Attunement") });
+    const hold = /^g6x(\d)-focus$/.exec(k);
+    if (hold) return Component.tf("Reforging to {n} G6 lines, then {finish}", { n: hold[1], finish: T("Focus") });
     const pctOf = x => `${Math.round(100 * x)}%`;
     return ({ "flow-attunement": T("Community flowchart"), "flow-mutation": T("Community flowchart, Mutation for the grades"),
       reforging: T("Reforging only"), reshaping: T("Reshaping only"), "reforge-focus-nolock": both("Reforging", "Focus"),
@@ -4209,12 +4229,14 @@ class Component extends DCLogic {
    *  2 points of chance and 5% or 5 of spend: the plan rerolls the changed lines anyway, operator 2026-11-26). */
   static keepOrTake(cur, roll) {
     if (!cur || !roll) return null;
+    // The budget goal (2026-12-26): the start that ends with more power; within 1% of the best talisman, either.
+    if (cur.goal === "budget" && roll.goal === "budget") { const d = roll.power - cur.power; return Math.abs(d) <= 0.01 * (cur.best || Math.max(cur.power, roll.power, 1e-12)) ? "either" : d > 0 ? "roll" : "current"; }
     const dc = roll.chance - cur.chance; if (Math.abs(dc) > 0.02) return dc > 0 ? "roll" : "current";
     const ds = roll.meanSpend - cur.meanSpend; if (Math.abs(ds) <= Math.max(5, 0.05 * Math.max(cur.meanSpend, roll.meanSpend))) return "either";
     return ds < 0 ? "roll" : "current";
   }
   /** A run's best plan, for the keep-or-take comparison: its title, chance and average spend. */
-  static bestOf(out) { const p = (out?.plans || []).find(x => !x.unavailable && !x.unreachable); return p ? { key: p.key, chance: p.chance, meanSpend: p.meanSpend, share: out.current?.share ?? null } : null; }
+  static bestOf(out) { const p = (out?.plans || []).find(x => !x.unavailable && !x.unreachable); return p ? { key: p.key, chance: p.chance, meanSpend: p.meanSpend, share: out.current?.share ?? null, goal: out.goal || "target", power: p.finalValue?.mean ?? 0, best: out.best?.value || 0 } : null; }
   /** The unit a weighting measured, by key: eph is its pace (clears or encounters an hour). */
   // OPT-PACE: a weighting measured on a planet is read in the pace only when it was ranked on it (before 1.0.135).
   static weightingHasPace(w) { return w?.paceUnit === "clears / h" || w?.metric === "eph"; }
@@ -4252,7 +4274,7 @@ class Component extends DCLogic {
     const coinMode = true;
     // A talisman worn on the belt and sent from the game too is the same one: it is not "elsewhere on the belt" for itself.
     const body = { weights, ...(views ? { views } : {}), talisman: pickT, context: onBelt.filter(t => t !== pickT && !(pickT && sig(t) === sig(pickT)) && !(k === "game-roll" && sig(t) === sig(r.fromGame?.talisman))), prices,
-      exchange: r.exchange === "shuffle" ? "shuffle" : "derangement", priceMode: coinMode ? "market" : "count", pouchLevel: this.ownPouchLevel(),
+      exchange: r.exchange === "shuffle" ? "shuffle" : "derangement", priceMode: coinMode ? "market" : "count", pouchLevel: this.ownPouchLevel(), goal: r.goal === "target" ? "target" : "budget",
       // The weighting's belt: the best talisman shares the specials out across its slots (one each, where that is worth more).
       slots: Number(done.belt?.slots) || null,
       // Keep the ones it has (operator, 2026-11-26): the starting talisman's specials stay in its target.
@@ -4275,7 +4297,7 @@ class Component extends DCLogic {
         // another talisman (operator, 2026-11-26: the keep-or-take box ignored the saving the keep-or-spread box counted).
         const savingOf = out => (keepMode ? (out.keepSavings || []).reduce((a, x) => a + (x.meanSpend || 0), 0) : 0);
         const net = (x, sv) => (x ? { ...x, meanSpend: Math.max(0, x.meanSpend - sv) } : x);
-        const byKey = (out, sv) => Object.fromEntries((out.plans || []).filter(x => !x.unavailable && !x.unreachable).map(x => [x.key, { chance: x.chance, meanSpend: Math.max(0, x.meanSpend - sv) }]));
+        const byKey = (out, sv) => Object.fromEntries((out.plans || []).filter(x => !x.unavailable && !x.unreachable).map(x => [x.key, { chance: x.chance, meanSpend: Math.max(0, x.meanSpend - sv), goal: out.goal || "target", power: x.finalValue?.mean ?? 0, best: out.best?.value || 0 }]));
         const svCur = savingOf(cur), svRoll = savingOf(roll);
         compare = { current: net(Component.bestOf(cur), svCur), roll: net(Component.bestOf(roll), svRoll), plans: { current: byKey(cur, svCur), roll: byKey(roll, svRoll) }, netOfSaving: keepMode && (svCur > 0 || svRoll > 0) };
       }
@@ -4301,7 +4323,7 @@ class Component extends DCLogic {
       ["/items/attunement_orb", "Attunement Orb"], ["/items/exchange_orb", "Exchange Orb"], ["/items/binding_orb", "Binding Orb"], ["/items/basic_talisman_core", "Basic Talisman Core"],
       ["/items/advanced_talisman_core", "Advanced Talisman Core"], ["/items/expert_talisman_core", "Expert Talisman Core"]];
     const used = out?.prices ? Object.values(out.prices) : [];
-    const coinMode = true, outCoins = out?.priceMode === "market";
+    const coinMode = true, outCoins = out?.priceMode === "market", budgetGoal = out ? out.goal === "budget" : r.goal !== "target";
     const spendText = v => (v == null ? "\u2013" : outCoins ? coins(v) : `${Math.round(v)}`);
     // What the power is shown in: the unit it was ranked by, or the same lines in pace, XP / h or profit a day.
     const hasViews = !!(done?.ranked || []).some(x => x.byGradeBy) && !!(out?.bestBy && Object.keys(out.bestBy).length);
@@ -4322,6 +4344,13 @@ class Component extends DCLogic {
         ...(r.fromGame?.newRoll ? [{ value: "game-roll", label: `${Component.t("From the game, the new roll:")} ${r.fromGame.newRoll.modifiers.map(m => `${nameOf(m.hrid)} G${m.grade}`).join(", ")}` }] : []),
         ...own.map((t, k) => ({ value: String(k), label: `${Component.tf("Talisman {n}:", { n: k + 1 })} ${t.modifiers.map(m => `${nameOf(m.hrid)} G${m.grade}`).join(", ")}` }))],
       target: String(r.target ?? 40), setTarget: e => this.setDevRoll({ target: e.target.value }),
+      // Operator, 2026-12-26: the budget is the goal by default ("find the path that gains the most power within that
+      // budget"); the target is "a second mode of cheapest way to x% power".
+      goal: r.goal === "target" ? "target" : "budget", setGoal: e => this.setDevRoll({ goal: e.target.value }), targetMode: r.goal === "target",
+      goalOpts: [{ value: "budget", label: Component.t("most power for the budget") }, { value: "target", label: Component.t("cheapest way to a target") }],
+      goalTip: Component.t("Most power for the budget: plans are ranked by the power the talisman ends with on average when you spend up to the budget. Cheapest way to a target: plans are ranked by what reaching the target costs if you keep trying until it lands."),
+      oddsHead: budgetGoal ? Component.t("Average spend") : Component.t("Odds within budget"),
+      oddsTip: budgetGoal ? Component.t("What the plan spends on average, every try counted. A plan stops early when it reaches its aim.") : Component.t("How often the plan reaches the target before the budget runs out"),
       specials: r.specials === "keep" ? "keep" : "", setSpecials: e => this.setDevRoll({ specials: e.target.value }),
       specialsOpts: [{ value: "", label: Component.t("spread across the belt (one per talisman)") }, { value: "keep", label: Component.t("keep the ones it has") }],
       specialsTip: Component.t("A special counts once on the belt. Spread: the best talisman has one, the others go on the belt's other talismans. Keep: the specials the starting talisman already has stay in its target, which saves finding them again for another talisman."),
@@ -4343,7 +4372,7 @@ class Component extends DCLogic {
           note: u ? (u.source === "your price" ? "" : u.via === "craft" ? Component.t("crafting cost") : u.coins != null ? Component.t("market") : Component.tf("no price (vendor {v})", { v: Component.coinsText(u.vendor) })) : "" }; }),
       run: () => this.devRollRun(), running: !!s.devRollRunning,
       progressPct: `${Math.round(100 * (s.devRollProgress?.total ? s.devRollProgress.done / s.devRollProgress.total : 0))}%`,
-      progressText: s.devRollProgress?.total ? Component.tf("Working out the odds: {done} of {total} rolls", { done: Math.round(s.devRollProgress.done).toLocaleString("en-US"), total: Math.round(s.devRollProgress.total).toLocaleString("en-US") }) : Component.t("Starting…"), runDisabled: !!s.devRollRunning || !done?.ranked?.length || !s.client?.zoneTalismanRolls,
+      progressText: s.devRollProgress?.total ? Component.tf("Developing crafting plans: {done} of {total} rolls", { done: Math.round(s.devRollProgress.done).toLocaleString("en-US"), total: Math.round(s.devRollProgress.total).toLocaleString("en-US") }) : Component.t("Starting…"), runDisabled: !!s.devRollRunning || !done?.ranked?.length || !s.client?.zoneTalismanRolls,
       error: s.devRollError || "", hasOut: !!out,
       ...(() => {
         // Keep the current lines or take the new roll: the likelier best plan wins; within 2 points, the cheaper one.
@@ -4351,20 +4380,24 @@ class Component extends DCLogic {
         const pick = Component.keepOrTake(c.current, c.roll);
         const sp = v => (outCoins ? coins(v) : `${Math.round(v)}`);
         return { compareVerdict: pick === "either" ? Component.t("Either: the best plan rerolls these lines anyway.") : pick === "roll" ? Component.t("Use New Roll.") : Component.t("Keep Current."),
-          compareText: Component.tf("From the current lines the best plan reaches the target {a} of the time for {as} on average; from the new roll, {b} for {bs}.",
-            { a: pct(c.current.chance), as: sp(c.current.meanSpend), b: pct(c.roll.chance), bs: sp(c.roll.meanSpend) })
+          compareText: (c.current.goal === "budget"
+            ? Component.tf("From the current lines the best plan ends at {a} of the best talisman on average, spending {as}; from the new roll, {b}, spending {bs}.",
+              { a: pct(c.current.best ? c.current.power / c.current.best : null), as: sp(c.current.meanSpend), b: pct(c.roll.best ? c.roll.power / c.roll.best : null), bs: sp(c.roll.meanSpend) })
+            : Component.tf("From the current lines the best plan reaches the target {a} of the time for {as} on average; from the new roll, {b} for {bs}.",
+              { a: pct(c.current.chance), as: sp(c.current.meanSpend), b: pct(c.roll.chance), bs: sp(c.roll.meanSpend) }))
             + (c.netOfSaving ? ` ${Component.t("Costs are less what each start's extra specials save on finding them for another talisman.")}` : "") };
       })(),
       ...(() => {
         // Keep the specials or spread them: keep's best plan less the saving, against spread's best plan.
-        const v = out?.keepVsSpread; if (!v?.keep || !v?.spread || !v.savings.length) return { keepVerdict: "", keepText: "" };
+        // Under the budget goal the two are worth in different measures (keeping changes what the best talisman is), so no verdict.
+        const v = out?.keepVsSpread; if (budgetGoal || !v?.keep || !v?.spread || !v.savings.length) return { keepVerdict: "", keepText: "" };
         const sp = x => (outCoins ? coins(x) : `${Math.round(x)}`), net = Math.max(0, v.keep.meanSpend - v.saving);
         const pick = Component.keepOrTake(v.spread, { chance: v.keep.chance, meanSpend: net });
         return { keepVerdict: pick === "either" ? Component.t("Keep or spread: about the same.") : pick === "roll" ? Component.t("Keep the specials.") : Component.t("Spread the specials."),
           keepText: Component.tf("Keeping: the best plan reaches its target {a} of the time for {as}, less {s} it saves on finding {mods} for another talisman: {net}. Spreading: {b} for {bs}.",
             { a: pct(v.keep.chance), as: sp(v.keep.meanSpend), s: sp(v.saving), mods: v.savings.map(x => `${Component.t(x.name)} G${x.grade}+`).join(", "), net: sp(net), b: pct(v.spread.chance), bs: sp(v.spread.meanSpend) }) };
       })(),
-      summary: out ? Component.tf("Target {t} of the best talisman ({best}), within {b}. Where you start: {c}.", { t: pct(out.target), b: outCoins ? coins(out.budget) : Component.tf("{n} orbs and cores", { n: out.budget }),
+      summary: out ? Component.tf(budgetGoal ? "The most power for {b}. The best talisman: {best}. Where you start: {c}." : "Target {t} of the best talisman ({best}), within {b}. Where you start: {c}.", { t: pct(out.target), b: outCoins ? coins(out.budget) : Component.tf("{n} orbs and cores", { n: out.budget }),
         best: out.best.lines.map(l => `${nameOf(l.hrid)} G${l.grade}`).join(", "), c: out.current.lines.length ? pct(out.current.share) : Component.t("nothing yet") }) : "",
       build: out?.build?.length ? Component.tf("A new talisman is built up to its lines first: {steps}, {cost}. Each plan's own count includes it.", { steps: out.build.map(b => `${b.count} ${Component.t(b.item)}`).join(" + "), cost: outCoins ? coins(out.buildCost) : Component.tf("{n} items", { n: out.buildCost }) }) : "",
       showAs: view, setShowAs: e => this.setDevRoll({ showAs: e.target.value }),
@@ -4380,7 +4413,7 @@ class Component extends DCLogic {
         // Keep or take for this plan, when both starts were worked out.
         rollText: (() => { const c = out?.compare?.plans; const a = c?.current?.[p.key], b = c?.roll?.[p.key]; if (!a || !b) return "";
           const v = Component.keepOrTake(a, b), sp = x => (outCoins ? coins(x) : `${Math.round(x)}`);
-          return `${v === "either" ? Component.t("Either start") : v === "roll" ? Component.t("Use New Roll") : Component.t("Keep Current")} · ${Component.tf("current lines {a} for {as}, new roll {b} for {bs}", { a: pct(a.chance), as: sp(a.meanSpend), b: pct(b.chance), bs: sp(b.meanSpend) })}`; })(),
+          return `${v === "either" ? Component.t("Either start") : v === "roll" ? Component.t("Use New Roll") : Component.t("Keep Current")} · ${Component.tf("current lines {a} for {as}, new roll {b} for {bs}", a.goal === "budget" ? { a: pct(a.best ? a.power / a.best : null), as: sp(a.meanSpend), b: pct(b.best ? b.power / b.best : null), bs: sp(b.meanSpend) } : { a: pct(a.chance), as: sp(a.meanSpend), b: pct(b.chance), bs: sp(b.meanSpend) })}`; })(),
         focusText: p.focus ? Component.tf("Focus Orbs favour {n}: {mods}", { n: p.focus.size, mods: p.focus.names.map(x => Component.t(x)).join(", ") }) : "",
         focusTip: p.focus ? Component.tf("Fewer picks make each one likelier (x5 against the rest). Every number from 1 to 10 was tried on the same dice; this one did best. Tried: {tried}",
           { tried: p.focus.tried.map(x => `${x.size}: ${pct(x.chance)}`).join(", ") }) : "",
@@ -4388,10 +4421,15 @@ class Component extends DCLogic {
         stepsLabel: Component.tf("Steps ({n})", { n: (p.steps || []).length }), hasSteps: !!(p.steps || []).length,
         toggleSteps: () => this.setState(st => ({ devRollOpen: { ...(st.devRollOpen || {}), [p.key]: !(st.devRollOpen || {})[p.key] } })),
         tag: p.vars?.mod ? Component.tf("{mod} to G6", { mod: Component.t(p.vars.mod) }) : "",
-        spendLine: p.unavailable || p.unreachable ? "" : `${outCoins ? Component.t("Average spend") : Component.t("Average items")} ${spendText(p.meanSpend)}`,
-        reachedLine: p.unavailable || p.unreachable || !p.chance ? "" : Component.tf("Spent when reached {m}, 9 in 10 within {p}", { m: spendText(p.spendWhenReached.median), p: spendText(p.spendWhenReached.p90) }),
+        // Operator, 2026-12-26: "A human would want a chance of success within the set budget, and an average cost of the
+        // successes": both figures are over the tries that reached the target. An answer kept from before has no average.
+        spendLine: budgetGoal ? (p.unavailable || p.unreachable || p.aim == null ? "" : Component.tf("Aims for {p} of the best", { p: pct(p.aim) })) : p.unavailable || p.unreachable || !p.chance || p.spendWhenReached?.mean == null ? "" : Component.tf("Average success cost: {m}", { m: spendText(p.spendWhenReached.mean) }),
+        effLine: p.unavailable || p.unreachable || p.costPerPoint == null ? "" : Component.tf("Cost per 1% power: {v}", { v: spendText(p.costPerPoint) }),
+        effTip: Component.t("The average spend for each 1% of the best talisman this plan adds, every try counted (reached or not)."),
+        aimTip: Component.t("Every plan is run toward several aims, from 20% to 100% of the best talisman; this is the one that ended with the most power for the budget. A plan stops spending when it reaches its aim."),
+        reachedLine: budgetGoal || p.unavailable || p.unreachable || !p.chance ? "" : Component.tf("90% success cost: {p}", { p: spendText(p.spendWhenReached.p90) }),
         name: p.template ? Component.tf(p.template, { mod: Component.t(p.vars?.mod || ""), orb: Component.t(p.vars?.orb || "") }) : Component.t(p.name),
-        chance: p.unavailable ? Component.t("needs a price") : p.unreachable ? Component.tf("cannot reach (tops out at {p})", { p: pct(p.ceiling) }) : pct(p.chance),
+        chance: p.unavailable ? Component.t("needs a price") : p.unreachable ? Component.tf("cannot reach (tops out at {p})", { p: pct(p.ceiling) }) : budgetGoal ? spendText(p.meanSpend) : pct(p.chance),
         mean: p.unavailable || p.unreachable ? "" : spendText(p.meanSpend),
         reached: p.unavailable || p.unreachable || !p.chance ? (p.unavailable ? p.missing.map(x => Component.t(x)).join(", ") : "") : `${spendText(p.spendWhenReached.median)} \u00b7 ${spendText(p.spendWhenReached.p90)}`,
         // What the plan used, on average, when it got there: every orb and core by name.
@@ -4434,7 +4472,7 @@ class Component extends DCLogic {
       // were ranked by (operator, 2026-11-26). Old saved weightings have no byGradeBy and send the ranked unit only.
       metric: pf || w.metric || null, paceUnit: w.paceUnit || null, baseline: w.baseline || null,
       weightsBy: (w.ranked || []).some(r => r.byGradeBy) ? Object.fromEntries(["eph", "xp", "profit"].map(k => [k, Object.fromEntries((w.ranked || []).filter(r => Array.isArray(r.byGradeBy?.[k])).map(r => [r.hrid, r.byGradeBy[k]]))])) : null,
-      plan: plan && out ? { key: plan.key, title: this.rollPlanTitle(plan), target: out.target, exchange: out.exchange, priceMode: out.priceMode,
+      plan: plan && out ? { key: plan.key, title: this.rollPlanTitle(plan), target: plan.aim ?? out.target, exchange: out.exchange, priceMode: out.priceMode,
         prices: Object.fromEntries(Object.entries(out.prices || {}).map(([k, v]) => [k, v?.coins ?? null])), chance: plan.chance ?? null,
         steps: this.rollPlanSteps(plan, out).map(a => a.text),
         keepSpecials: !!out.keepSpecials,
@@ -4740,8 +4778,8 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=c4f8a37d8f17");
-      import("./gearSets.js?v=c4f8a37d8f17").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+      const i18n = await import("./i18n.js?v=da057becf748");
+      import("./gearSets.js?v=da057becf748").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4769,7 +4807,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=c4f8a37d8f17");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=da057becf748");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4945,7 +4983,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=c4f8a37d8f17").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=da057becf748").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5202,7 +5240,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=c4f8a37d8f17");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=da057becf748");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5223,7 +5261,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=c4f8a37d8f17");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=da057becf748");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
