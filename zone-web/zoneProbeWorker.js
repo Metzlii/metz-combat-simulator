@@ -1,1 +1,1 @@
-import{burnN as e}from"./zoneProbe.js?v=3064ff1914fc";onmessage=n=>{const o=Number(n.data);e(o);const r=performance.now();e(o),postMessage(performance.now()-r)};
+import{burnN as e}from"./zoneProbe.js?v=5753a000cc2e";onmessage=n=>{const o=Number(n.data);e(o);const r=performance.now();e(o),postMessage(performance.now()-r)};
