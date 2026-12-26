@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=190e2b36a763"></script>
+<script src="./support.js?v=3064ff1914fc"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=190e2b36a763">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=3064ff1914fc">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=190e2b36a763">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=190e2b36a763"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=3064ff1914fc">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=3064ff1914fc"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1073,6 +1073,9 @@
               <sc-if value="{{ r.canSetup }}" hint-placeholder-val="{{ false }}">
                 <button class="btn btn-ghost" style="padding:1px 9px;font-size:12.5px;flex:none" title="Load this run's party, board and settings into Setup as the baseline, seed and hours pinned — change one thing and run to see what it was worth" onClick="{{ r.setup }}">Use as Baseline</button>
               </sc-if>
+              <sc-if value="{{ r.canCards }}" hint-placeholder-val="{{ false }}">
+                <button class="btn btn-ghost" data-cards style="padding:1px 9px;font-size:12.5px;flex:none" title="Open this run's party as loadout cards: one picture per player with gear, abilities, food, drinks, talismans and triggers. Copy or download them to share." onClick="{{ r.cards }}">Loadout cards</button>
+              </sc-if>
               <sc-if value="{{ r.canRevalue }}" hint-placeholder-val="{{ false }}">
                 <button class="btn btn-ghost" data-revalue style="padding:1px 9px;font-size:12.5px;flex:none" title="Check for new market prices, then work out this saved run's income, costs and profit again at them. It keeps the pricing settings it was run with. Nothing is simulated again." disabled="{{ r.revalueBusy }}" onClick="{{ r.revalue }}">{{ r.revalueLabel }}</button>
               </sc-if>
@@ -1847,7 +1850,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=190e2b36a763").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=3064ff1914fc").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1897,7 +1900,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=190e2b36a763").then(async m => {
+    import("./zone-web/zoneStore.js?v=3064ff1914fc").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -3583,7 +3586,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=190e2b36a763").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=3064ff1914fc").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3710,7 +3713,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=190e2b36a763").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=3064ff1914fc").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -3819,6 +3822,104 @@ class Component extends DCLogic {
       });
     }
     this.setState({ zoneRevaluing: null, zoneRevalueNote: notes.join(" ") });
+  }
+  // CARDS-1 (operator, 2026-12-25): a run's party as loadout cards, one picture per player, to hand to the party
+  // (Discord). Drawn by zone-web/zoneCards.js as plain SVG; this is the popup, and what a card is compared against.
+  // What a card marks as changed is read against the run's baseline when that run is still listed, else against
+  // the loadout each player was imported with. With neither, the card marks nothing.
+  zoneCardsBase(src) {
+    const s = this.state, log = s.zoneRunLog || [], saves = s.zoneSaves || [];
+    if (src.basedOn) {
+      const b = log.find(x => x.id === src.basedOn) || saves.find(x => x.fromRun === src.basedOn || x.id === src.basedOn);
+      if (b?.players) { const name = saves.find(x => x.fromRun === b.id)?.name || b.name || Component.runTitle(b.title || b.label);
+        return { players: b.players, head: Component.tf("Changes from the baseline ({title}):", { title: String(name || "").split(" — ")[0] }) }; }
+    }
+    return (s.zoneBase || []).length ? { players: s.zoneBase, head: Component.t("Changes from the loadout you imported:") } : null;
+  }
+  async openZoneCards(id) {
+    const s = this.state;
+    const src = (s.zoneRunLog || []).find(x => x.id === id) || (s.zoneSaves || []).find(x => x.id === id || x.fromRun === id);
+    if (!src?.players?.length || typeof document === "undefined") return;
+    const T = Component.t, el = (tag, style, text) => { const n = document.createElement(tag); if (style) n.style.cssText = style; if (text != null) n.textContent = text; return n; };
+    const saved = (s.zoneSaves || []).find(x => x.id === id || x.fromRun === id);
+    const runName = String(saved?.name || src.name || Component.runTitle(src.title || src.label) || "").split(" — ")[0];
+    document.getElementById("zone-cards-dialog")?.remove();
+    const dlg = el("dialog", "padding:0;border:1px solid var(--color-divider);border-radius:12px;background:var(--color-surface);color:var(--color-text);width:min(1380px,96vw);max-height:92vh;overflow:hidden");
+    dlg.id = "zone-cards-dialog";
+    // Everything in here is either translated where it is built or is data (a player called "Settings" stays so).
+    dlg.className = "sc-interp";
+    const wrap = el("div", "display:flex;flex-direction:column;max-height:92vh");
+    const head = el("div", "display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--color-divider)");
+    const body = el("div", "padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:12px");
+    const note = el("div", "font-size:12.5px;color:var(--color-accent-300);min-height:1.2em;flex:1 1 200px;text-align:right");
+    const button = (label, kind, fn) => { const b = el("button", "padding:2px 10px;font-size:12.5px;flex:none", label); b.type = "button"; b.className = `btn ${kind}`;
+      b.addEventListener("click", async () => { b.disabled = true; try { await fn(); } catch (e) { note.textContent = Component.tf("That did not work: {error}", { error: String(e?.message || e) }); } b.disabled = false; }); return b; };
+    head.append(el("strong", "font-size:15px", `${T("Loadout cards")}${runName ? ` · ${runName}` : ""}`), note);
+    wrap.append(head, body); dlg.append(wrap); document.body.append(dlg);
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => dlg.remove());
+    body.append(el("div", "font-size:13px", T("Drawing the cards…")));
+    dlg.showModal();
+    try {
+      const m = await import("./zone-web/zoneCards.js?v=3064ff1914fc");
+      await this.zoneLoadTalChoices();
+      const st = this.state, base = this.zoneCardsBase(src);
+      // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
+      // "Magician's Hat"). A refined piece is its plain name and a star, as everywhere else on the page.
+      const cat = st.zoneCatalog || {}, english = new Map();
+      for (const sl of cat.slots || []) for (const it of sl.items || []) english.set(it.itemHrid, it.name);
+      for (const a of cat.abilities || []) english.set(a.abilityHrid || a.hrid, a.name);
+      for (const c of [...(cat.food || []), ...(cat.drinks || []), ...((st.zoneTalChoices || {}).belts || []).map(x => ({ itemHrid: x.hrid, name: x.name }))]) english.set(c.itemHrid, c.name);
+      const name = h => { const full = String(h || ""), refined = /_refined$/.test(full), plain = full.replace(/_refined$/, ""), named = T(plain);
+        const own = english.get(plain) || String(english.get(full) || "").replace(/\s*★$/, "") || plain.replace(/^\/[a-z_]+\//, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        return (named !== plain ? named : T(own)) + (refined ? " ★" : ""); };
+      const word = (h, fb) => { const v = T(h); return v !== h ? v : fb ? T(fb) : String(h || "").split("/").pop().replace(/_/g, " "); };
+      const ctx = document.createElement("canvas").getContext("2d");
+      const measure = (text, size, weight) => { ctx.font = `${weight || 400} ${size}px ${m.CARD_FONT}`; return ctx.measureText(String(text)).width; };
+      const xml = new XMLSerializer();
+      const symbol = iconId => { const n = st.zoneSpriteReady ? document.getElementById(iconId) : null; return n && String(n.tagName).toLowerCase() === "symbol" ? xml.serializeToString(n) : ""; };
+      const title = Component.runTitle(src.label || "") || "";
+      const cards = src.players.map(p => { const b = base ? (base.players || []).find(x => (x?.record?.name || "") === (p?.record?.name || "")) || null : null;
+        const model = m.cardModel({ player: p, base: b, title, catalog: st.zoneCatalog, tal: st.zoneTalChoices, name, word, t: T, changes: b ? this.zoneRunTitle([p], [b]).changes : null });
+        if (b) model.text.changed = base.head;
+        return { who: p?.record?.name || "", ...m.cardSvg(model, { symbol, measure }) }; });
+      const sheet = m.sheetSvg(cards, { columns: cards.length > 4 ? 3 : 2 });
+      const pngs = new Map(), png = pic => { if (!pngs.has(pic)) pngs.set(pic, m.svgToPng(pic)); return pngs.get(pic); };
+      const fileName = who => `${[who, title || runName].filter(Boolean).join(" ").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "loadout"}.png`;
+      const copy = async pic => {
+        if (!navigator.clipboard?.write || typeof ClipboardItem !== "function") throw new Error(T("this browser cannot copy pictures. Download it instead."));
+        // The promise form is what Safari needs: it only allows the copy while the click is still being handled.
+        try { await navigator.clipboard.write([new ClipboardItem({ "image/png": png(pic) })]); }
+        catch (e) { throw new Error(e?.name === "NotAllowedError" ? T("this browser did not allow the copy. Download it instead.") : String(e?.message || e)); }
+        note.textContent = T("Copied. Paste it where you want it.");
+      };
+      const download = async (pic, who) => { const url = URL.createObjectURL(await png(pic)), a = el("a"); a.href = url; a.download = fileName(who);
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); };
+      const openTab = async () => {
+        // Opened while the click is still being handled, filled in once the pictures are drawn, so it is not blocked.
+        const tab = window.open("", "_blank");
+        if (!tab) throw new Error(T("the browser blocked the new tab."));
+        const dataUrl = blob => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => bad(r.error); r.readAsDataURL(blob); });
+        const urls = await Promise.all(cards.map(c => png(c).then(dataUrl)));
+        tab.document.title = `${T("Loadout cards")}${runName ? ` · ${runName}` : ""}`;
+        tab.document.body.style.cssText = "margin:0;padding:16px;background:#0f1320;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start";
+        cards.forEach((c, i) => { const img = tab.document.createElement("img"); img.src = urls[i]; img.alt = c.who; img.width = c.width; img.height = c.height; tab.document.body.append(img); });
+      };
+      body.textContent = "";
+      head.insertBefore(button(T("Open in new tab"), "btn-ghost", openTab), note);
+      head.append(button(T("Close"), "btn-ghost", () => dlg.close()));
+      if (cards.length > 1) { const all = el("div", "display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px");
+        all.append(el("span", "font-weight:600", T("Whole party in one picture")), button(T("Copy image"), "btn-secondary", () => copy(sheet)), button(T("Download PNG"), "btn-ghost", () => download(sheet, "")));
+        body.append(all); }
+      const grid = el("div", "display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start");
+      for (const c of cards) { const cell = el("div", "display:flex;flex-direction:column;gap:6px;flex:0 1 420px;min-width:280px");
+        const bar = el("div", "display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px");
+        bar.append(el("span", "font-weight:600;flex:1 1 auto", c.who), button(T("Copy image"), "btn-secondary", () => copy(c)), button(T("Download PNG"), "btn-ghost", () => download(c, c.who)));
+        const img = el("img", "width:100%;height:auto;border-radius:10px;display:block"); img.alt = c.who;
+        img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(c.svg)}`;
+        cell.append(bar, img); grid.append(cell); }
+      body.append(grid);
+    } catch (e) { body.textContent = Component.tf("Could not draw the cards: {error}", { error: String(e?.message || e) }); }
   }
   // Set Setup up from a run, so the next run is comparable to it: its party becomes the party AND the baseline
   // the editor measures edits against, its board is re-queued, and its seed, hours, lag, wave, pricing and
@@ -4277,7 +4378,7 @@ class Component extends DCLogic {
     const autoId = !s.zoneShow && !s.zoneResult ? entries[0]?.id || null : null;
     const rows = [], edit = s.zoneRunEdit, noop = () => {};
     const busy = s.zoneRevaluing || null, stamp = at => new Date(at).toLocaleString(document.documentElement.lang || undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-    const plainRow = { canRevalue: false, revalueBusy: false, revalueLabel: "", revalue: noop, canOpen: false, open: false, caret: "", toggle: noop, changesHead: "", changes: [], unsaved: false, canRename: false, editing: false, notEditing: true, removeTip: "", nameId: "", nameDraft: "", autoLabel: "", rename: noop, nameInput: noop, nameKey: noop, nameCommit: noop };
+    const plainRow = { canCards: false, cards: noop, canRevalue: false, revalueBusy: false, revalueLabel: "", revalue: noop, canOpen: false, open: false, caret: "", toggle: noop, changesHead: "", changes: [], unsaved: false, canRename: false, editing: false, notEditing: true, removeTip: "", nameId: "", nameDraft: "", autoLabel: "", rename: noop, nameInput: noop, nameKey: noop, nameCommit: noop };
     if (live) rows.push({ ...plainRow, label: "This run", sub: "on screen",
       mark: "", current: !s.zoneShow, pick: () => set({ zoneShow: null, zoneOpen: 0 }) });
     // 2026-12-07 (operator): a run measured against a baseline opens to every change from it, as its entry did in
@@ -4307,6 +4408,8 @@ class Component extends DCLogic {
       // Saving happens here, where the run is read; the Saved tab is for managing what has been kept.
       saved: e.saved, canSave: e.session && !e.saved, save: () => this.saveLoggedRun(e.id),
       canSetup: true, setup: () => this.useZoneBaseline(e.id),
+      // CARDS-1: the run's party as loadout cards. A run kept before parties were stored has none to draw.
+      canCards: !!(e.players || []).length, cards: () => this.openZoneCards(e.id),
       // REVALUE-1: a saved run at the prices of now.
       canRevalue: !!e.saveId && !!this.client?.zoneRevalue, revalueBusy: !!busy,
       revalueLabel: busy && busy.includes(e.saveId) ? Component.t("Revaluing…") : Component.t("Revalue"),
