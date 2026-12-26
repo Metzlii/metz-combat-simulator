@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="094d8f286668"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="c4f8a37d8f17"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=094d8f286668"></script>
+<script src="./support.js?v=c4f8a37d8f17"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=094d8f286668">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c4f8a37d8f17">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=094d8f286668">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=094d8f286668"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=c4f8a37d8f17">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c4f8a37d8f17"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -1900,6 +1900,19 @@
                         <button data-inv-add-gear class="btn btn-secondary" style="padding:3px 12px;font-size:12.5px;flex:none" disabled="{{ up.inv.addGearOff }}" onClick="{{ up.inv.doAddGear }}">Add</button>
                       </div>
                     </div>
+                    <!-- SETS-1: premade endgame sets, added like gear typed in by hand. -->
+                    <sc-if value="{{ up.inv.hasSets }}" hint-placeholder-val="{{ true }}">
+                    <div data-inv-sets style="display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap">
+                      <span class="text-muted" style="font-size:12.5px;text-wrap:pretty">{{ up.inv.setNote }}</span>
+                      <span class="text-muted" style="flex:none;font-size:12.5px">+</span>
+                      <input id="inv-set-level" class="input" type="number" min="0" max="20" step="1" title="{{ up.inv.setLevelTitle }}" aria-label="{{ up.inv.setLevelTitle }}" style="min-height:28px;padding:0 5px;font-size:12.5px;width:54px;flex:none" dc-attr-value="{{ up.inv.setLevel }}" onChange="{{ up.inv.setSetLevel }}">
+                      <label style="display:flex;gap:5px;align-items:center;font-size:12.5px;flex:none" title="Use the refined (★) version of each piece that has one"><input id="inv-set-refined" type="checkbox" checked="{{ up.inv.setRefined }}" onChange="{{ up.inv.toggleSetRefined }}">Refined</label>
+                      <label style="display:flex;gap:5px;align-items:center;font-size:12.5px;flex:none" title="{{ up.inv.setAbilityTitle }}"><span class="text-muted">{{ up.inv.setAbilityLabel }}</span><input id="inv-set-ability-level" class="input" type="number" min="1" max="200" step="1" style="min-height:28px;padding:0 5px;font-size:12.5px;width:58px;flex:none" dc-attr-value="{{ up.inv.setAbilityLevel }}" onChange="{{ up.inv.setSetAbilityLevel }}"></label>
+                      <sc-for list="{{ up.inv.sets }}" as="st" hint-placeholder-count="12">
+                        <button data-inv-set class="btn btn-secondary" style="padding:3px 10px;font-size:12.5px;flex:none" title="{{ st.title }}" onClick="{{ st.add }}">{{ st.label }}</button>
+                      </sc-for>
+                    </div>
+                    </sc-if>
                   </div>
                 </sc-if>
                 <sc-if value="{{ up.inv.hasOwnEdit }}" hint-placeholder-val="{{ true }}">
@@ -1917,7 +1930,7 @@
                       <div style="display:flex;flex-direction:column;gap:3px;min-width:0;break-inside:avoid;margin-bottom:12px;background:color-mix(in srgb, var(--color-text, #fff) 5%, transparent);border-radius:var(--radius-md, 8px);padding:7px 9px 8px">
                       <div style="font-size:13px;font-weight:600;color:var(--color-text-secondary, inherit);padding-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:capitalize">{{ gc.title }}</div>
                       <sc-for list="{{ gc.rows }}" as="g" hint-placeholder-count="2">
-                        <div style="display:flex;gap:5px;align-items:center;font-size:12.5px;min-width:0;{{ g.style }}" title="{{ g.title }}"><input type="checkbox" aria-label="{{ g.name }}" checked="{{ g.on }}" disabled="{{ g.locked }}" onChange="{{ g.toggle }}"><button data-inv-pin type="button" aria-pressed="{{ g.pinned }}" disabled="{{ g.noPin }}" title="{{ g.pinTitle }}" onClick="{{ g.togglePin }}" style="display:flex;gap:7px;align-items:center;min-width:0;flex:1 1 0;padding:0 6px;margin-left:-4px;min-height:22px;font:inherit;text-align:left;color:inherit;border-radius:var(--radius-sm);cursor:pointer;{{ g.pinStyle }}" style-hover="{{ g.pinHover }}"><sc-if value="{{ g.showLock }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 16 16" width="11" height="11" style="flex:none;opacity:{{ g.lockDim }}" fill="currentColor"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2H12a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h.5Zm1.5 0h4V5a2 2 0 0 0-4 0v2Z"/></svg></sc-if><span aria-hidden="true" style="width:18px;height:18px;flex:none;display:grid;place-items:center"><sc-if value="{{ g.hasIcon }}" hint-placeholder-val="{{ true }}">{{ g.icon }}</sc-if></span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</span><sc-if value="{{ g.plain }}" hint-placeholder-val="{{ true }}"><span style="flex:none;margin-left:-3px">{{ g.lv }}</span></sc-if></button><sc-if value="{{ g.added }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="flex:none;font-size:12px">+</span><input class="input" type="number" min="0" max="20" step="1" title="{{ up.inv.enhTitle }}" aria-label="{{ up.inv.enhTitle }}" style="min-height:24px;padding:0 4px;font-size:12px;width:46px;flex:none" dc-attr-value="{{ g.level }}" onChange="{{ g.setLevel }}"><button data-inv-drop class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent;flex:none" title="{{ up.inv.dropTitle }}" aria-label="{{ up.inv.dropTitle }}" onClick="{{ g.drop }}">✕</button></sc-if></div>
+                        <div style="display:flex;gap:5px;align-items:center;font-size:12.5px;min-width:0;{{ g.style }}" title="{{ g.title }}"><input type="checkbox" aria-label="{{ g.name }}" checked="{{ g.on }}" disabled="{{ g.locked }}" onChange="{{ g.toggle }}"><button data-inv-pin type="button" aria-pressed="{{ g.pinned }}" disabled="{{ g.noPin }}" title="{{ g.pinTitle }}" onClick="{{ g.togglePin }}" style="display:flex;gap:7px;align-items:center;min-width:0;flex:1 1 0;padding:0 6px;margin-left:-4px;min-height:22px;font:inherit;text-align:left;color:inherit;border-radius:var(--radius-sm);cursor:pointer;{{ g.pinStyle }}" style-hover="{{ g.pinHover }}"><sc-if value="{{ g.showLock }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 16 16" width="11" height="11" style="flex:none;opacity:{{ g.lockDim }}" fill="currentColor"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2H12a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h.5Zm1.5 0h4V5a2 2 0 0 0-4 0v2Z"/></svg></sc-if><span aria-hidden="true" style="width:18px;height:18px;flex:none;display:grid;place-items:center"><sc-if value="{{ g.hasIcon }}" hint-placeholder-val="{{ true }}">{{ g.icon }}</sc-if></span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</span><sc-if value="{{ g.plain }}" hint-placeholder-val="{{ true }}"><span style="flex:none;margin-left:-3px">{{ g.lv }}</span></sc-if></button><sc-if value="{{ g.added }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="flex:none;font-size:12px">+</span><input class="input" type="number" min="0" max="20" step="1" title="{{ up.inv.enhTitle }}" aria-label="{{ up.inv.enhTitle }}" style="min-height:24px;padding:0 4px;font-size:12px;width:46px;flex:none" dc-attr-value="{{ g.level }}" onChange="{{ g.setLevel }}"><button data-inv-drop class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent;flex:none" title="{{ up.inv.dropTitle }}" aria-label="{{ up.inv.dropTitle }}" onClick="{{ g.drop }}">✕</button></sc-if><sc-if value="{{ g.addedTal }}" hint-placeholder-val="{{ false }}"><button data-inv-drop class="btn btn-ghost" style="padding:0 5px;font-size:12px;border:0;background:transparent;flex:none" title="{{ up.inv.dropTitle }}" aria-label="{{ up.inv.dropTitle }}" onClick="{{ g.drop }}">✕</button></sc-if></div>
                       </sc-for>
                       </div>
                       </sc-for>
@@ -2177,15 +2190,12 @@
                   <sc-raw-select class="input" style="min-height:29px;padding:2px 6px;font-size:13px;min-width:0" value="{{ roll.exchange }}" onChange="{{ roll.setExchange }}">
                     <sc-for list="{{ roll.exchangeOpts }}" as="o" hint-placeholder-count="2"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
                   </sc-raw-select></label>
-                <label style="display:flex;flex-direction:column;gap:4px;min-width:0;grid-column:span 2"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Cost</span>
-                  <sc-raw-select class="input" style="min-height:29px;padding:2px 6px;font-size:13px;min-width:0" value="{{ roll.priceMode }}" onChange="{{ roll.setPriceMode }}">
-                    <sc-for list="{{ roll.priceModeOpts }}" as="o" hint-placeholder-count="2"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
-                  </sc-raw-select></label>
                 <label style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ roll.budgetLabel }}</span>
                   <input class="input" style="min-height:29px;padding:2px 6px;font-size:13px;" dc-attr-value="{{ roll.budget }}" onChange="{{ roll.setBudget }}"></label>
               </div>
               <sc-if value="{{ roll.coinMode }}" hint-placeholder-val="{{ false }}">
               <details style="font-size:13px"><summary class="text-muted" style="cursor:pointer;font-size:12.5px">Prices</summary>
+                <div class="text-muted" style="font-size:12.5px;text-wrap:pretty;padding-top:6px">An orb or core with no ask, or with one above what crafting it costs, is priced at its crafting cost: the materials at their ask with artisan tea and your Guzzling Pouch.</div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:5px 14px;padding-top:6px">
                   <sc-for list="{{ roll.prices }}" as="pr" hint-placeholder-count="10">
                     <label style="display:flex;gap:6px;align-items:center;min-width:0"><span style="flex:1;min-width:0;font-size:12.5px">{{ pr.label }}</span>
@@ -2366,6 +2376,16 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-26</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.167</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Premade endgame players.</b> Setup has an <b>Add premade player</b> row under the Party heading: pick one of twelve sets (Stab, two Slash, Smash, Crossbow, Bow, Water, Nature, Fire, Healer and two Tanks), an enhancement level and whether it is refined, and you get a whole character: the set, Philosopher's jewellery three levels behind, Guzzling Pouch +10, a +5 Grandmaster charm, Orion's Belt +1 with three 4-line G1 talismans, an aura and four abilities, food, drinks, level 6 combat house rooms and levels of 160 / 145 / 135. For trying a build nobody in the party has.</li>
+                <li><b>Loadout builder: add a whole set.</b> The same twelve sets are buttons beside Add gear. One adds the set's gear, talismans and abilities to a member's list, as if you had typed each in, and each piece can be taken off again. Ability level follows the enhancement level (60, plus 2 for each) until you type one.</li>
+                <li><b>Total level from the game.</b> With Metz Combat Sim Helper 0.8.10 an import carries each character's total level, so the Loadout builder knows who can wear what asks for one (Orion's Belt, Guzzling Pouch). Without it the builder could only go by combat levels and left those out.</li>
+                <li><b>Talisman Crafting prices in coins, at crafting cost where that is lower.</b> The Cost choice is gone. Each orb and core is priced at the lower of its market ask and what crafting it costs (materials at their ask with artisan tea), so an orb nobody is selling no longer leaves plans at "needs a price". You can still type your own price.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-26</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.166</b></div>
@@ -4227,10 +4247,12 @@ class Component extends DCLogic {
     const pickT = k === "new" ? null : k === "game" ? (r.fromGame?.talisman || null) : k === "game-roll" ? (r.fromGame?.newRoll || null) : own[Number(k)] || null;
     const sig = t => (t?.modifiers || []).map(m => `${m.hrid}:${m.grade}`).sort().join("|");
     const prices = Object.fromEntries(Object.entries(r.prices || {}).map(([h, v]) => [h, Component.coinsOf(v)]).filter(([, v]) => v != null));
-    const coinMode = r.priceMode === "market";
+    // Operator, 2026-12-26: "we have real market data now, so the cost block is no longer needed on talisman crafting. Just
+    // default to market prices." Always coins; an answer kept from the count-every-orb-as-one days still reads as it was.
+    const coinMode = true;
     // A talisman worn on the belt and sent from the game too is the same one: it is not "elsewhere on the belt" for itself.
     const body = { weights, ...(views ? { views } : {}), talisman: pickT, context: onBelt.filter(t => t !== pickT && !(pickT && sig(t) === sig(pickT)) && !(k === "game-roll" && sig(t) === sig(r.fromGame?.talisman))), prices,
-      exchange: r.exchange === "shuffle" ? "shuffle" : "derangement", priceMode: coinMode ? "market" : "count",
+      exchange: r.exchange === "shuffle" ? "shuffle" : "derangement", priceMode: coinMode ? "market" : "count", pouchLevel: this.ownPouchLevel(),
       // The weighting's belt: the best talisman shares the specials out across its slots (one each, where that is worth more).
       slots: Number(done.belt?.slots) || null,
       // Keep the ones it has (operator, 2026-11-26): the starting talisman's specials stay in its target.
@@ -4279,7 +4301,7 @@ class Component extends DCLogic {
       ["/items/attunement_orb", "Attunement Orb"], ["/items/exchange_orb", "Exchange Orb"], ["/items/binding_orb", "Binding Orb"], ["/items/basic_talisman_core", "Basic Talisman Core"],
       ["/items/advanced_talisman_core", "Advanced Talisman Core"], ["/items/expert_talisman_core", "Expert Talisman Core"]];
     const used = out?.prices ? Object.values(out.prices) : [];
-    const coinMode = r.priceMode === "market", outCoins = out?.priceMode === "market";
+    const coinMode = true, outCoins = out?.priceMode === "market";
     const spendText = v => (v == null ? "\u2013" : outCoins ? coins(v) : `${Math.round(v)}`);
     // What the power is shown in: the unit it was ranked by, or the same lines in pace, XP / h or profit a day.
     const hasViews = !!(done?.ranked || []).some(x => x.byGradeBy) && !!(out?.bestBy && Object.keys(out.bestBy).length);
@@ -4318,7 +4340,7 @@ class Component extends DCLogic {
       prices: ITEMS.map(([h, label]) => { const u = used.find(x => x.hrid === h);
         return { label: Component.t(label), value: String((r.prices || {})[h] ?? ""), set: e => this.setDevRoll({ prices: { [h]: e.target.value } }),
           placeholder: u?.coins != null && u.source !== "your price" ? Component.coinsText(u.coins) : Component.t("market"),
-          note: u ? (u.source === "your price" ? "" : u.coins != null ? Component.t("market") : Component.tf("no price (vendor {v})", { v: Component.coinsText(u.vendor) })) : "" }; }),
+          note: u ? (u.source === "your price" ? "" : u.via === "craft" ? Component.t("crafting cost") : u.coins != null ? Component.t("market") : Component.tf("no price (vendor {v})", { v: Component.coinsText(u.vendor) })) : "" }; }),
       run: () => this.devRollRun(), running: !!s.devRollRunning,
       progressPct: `${Math.round(100 * (s.devRollProgress?.total ? s.devRollProgress.done / s.devRollProgress.total : 0))}%`,
       progressText: s.devRollProgress?.total ? Component.tf("Working out the odds: {done} of {total} rolls", { done: Math.round(s.devRollProgress.done).toLocaleString("en-US"), total: Math.round(s.devRollProgress.total).toLocaleString("en-US") }) : Component.t("Starting…"), runDisabled: !!s.devRollRunning || !done?.ranked?.length || !s.client?.zoneTalismanRolls,
@@ -4718,7 +4740,8 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=094d8f286668");
+      const i18n = await import("./i18n.js?v=c4f8a37d8f17");
+      import("./gearSets.js?v=c4f8a37d8f17").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4746,7 +4769,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=094d8f286668");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=c4f8a37d8f17");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4922,7 +4945,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=094d8f286668").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=c4f8a37d8f17").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5179,7 +5202,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=094d8f286668");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=c4f8a37d8f17");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5200,7 +5223,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=094d8f286668");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=c4f8a37d8f17");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -5456,6 +5479,12 @@ class Component extends DCLogic {
     // Upgrades opens on the whole party (operator, 2026-10-05): an upgrade anywhere in the party speeds everyone's clears.
     if (k === "player") return (this.state.upMode || "upgrades") === "upgrades" ? "" : this.importerName();
     return this.upDefaults()[k];
+  }
+  // Your own Guzzling Pouch's level, worn or held, or null: its drink concentration deepens artisan tea's cut on a crafted orb.
+  ownPouchLevel() {
+    const own = (this.state.party || []).find(p => p?.record?.owned || p?.owned); if (!own) return null;
+    const rows = [...(own.record?.owned?.equipment || []), ...(own.record?.owned?.items || []), ...(own.loadout?.equipment || [])].filter(x => x && x.itemHrid === "/items/guzzling_pouch");
+    return rows.length ? Math.max(...rows.map(x => Number(x.enhancementLevel ?? x.level) || 0)) : null;
   }
   importerName() {
     const own = (this.state.party || []).find(p => p?.record?.owned || p?.owned);
@@ -5778,7 +5807,7 @@ class Component extends DCLogic {
         if (ed.gear.length || ed.abilities.length) o.exclude = { gear: ed.gear, abilities: ed.abilities };
         if (ed.abilitiesOn.length || ed.gearOn.length) o.include = { abilities: ed.abilitiesOn, gear: ed.gearOn };
         if (Object.keys(ed.levels).length) o.abilityLevels = ed.levels;
-        if (typed.gear.length || typed.abilities.length) o.extra = typed;
+        if (typed.gear.length || typed.abilities.length || typed.talismans.length) o.extra = typed;
         // INV-30: the food and drinks ticked on or off by hand for this member; the rest follow the builder's usual picks.
         const fd = this.invFoodOf(name); if (fd.on.length || fd.off.length) o.consumables = fd;
         const pn = this.invPinOf(name); if (pn.gear.length || pn.abilities.length || pn.consumables.length) o.pin = pn;
@@ -6323,8 +6352,11 @@ class Component extends DCLogic {
   // carries. Kept per character name in this browser, since typing a teammate's bag in twice is nobody's idea of fun.
   // INV-30: the food and drinks ticked on or off for one member. Ticks made when the list was the whole party's stand until that member has their own.
   invFoodOf(name) { const f = this.state.invForm || {}, v = f.foodBy?.[name] || f.food || {}; return { on: [...(v.on || [])], off: [...(v.off || [])] }; }
-  invAddedOf(name) { const a = (this.state.invAdded || {})[name] || {}; return { gear: Array.isArray(a.gear) ? a.gear : [], abilities: Array.isArray(a.abilities) ? a.abilities : [] }; }
-  setInvAdded(name, fn) { if (!name) return; this.setState(s => { const now = this.invAddedOf(name), next = fn({ gear: [...now.gear], abilities: [...now.abilities] }), all = { ...(s.invAdded || {}) };
+  invAddedOf(name) { const a = (this.state.invAdded || {})[name] || {}; return { gear: Array.isArray(a.gear) ? a.gear : [], abilities: Array.isArray(a.abilities) ? a.abilities : [], talismans: Array.isArray(a.talismans) ? a.talismans : [] }; }
+  // SETS-1: the premade sets live in gearSets.js, shared with Setup's Add premade player.
+  static get SETS() { return globalThis.MetzGearSets || null; }
+  static talSig(mods) { return (mods || []).map(m => `${String(m.hrid).split("/").pop()}.${Math.floor(Number(m.grade))}`).sort().join("+"); }
+  setInvAdded(name, fn) { if (!name) return; this.setState(s => { const now = this.invAddedOf(name), next = fn({ gear: [...now.gear], abilities: [...now.abilities], talismans: [...now.talismans] }), all = { ...(s.invAdded || {}) };
     if (next.gear.length || next.abilities.length) all[name] = next; else delete all[name];
     try { localStorage.setItem("mwi.zone.invAdded", JSON.stringify(all)); } catch {}
     return { invAdded: all }; }); }
@@ -6451,17 +6483,20 @@ class Component extends DCLogic {
     const iconOf = hrid => { const id = String(hrid || "").split("/").pop(), ok = !!id && typeof document !== "undefined" && !!document.getElementById(id); return { hasIcon: ok, icon: ok ? React.createElement("svg", { width: 18, height: 18, "aria-hidden": "true" }, React.createElement("use", { href: `#${id}` })) : null }; };
     const gearRows = [...gearListed, ...gearUnlisted]
       .sort((a, b) => a.slot.localeCompare(b.slot) || gearName(a).localeCompare(gearName(b)) || b.enhancementLevel - a.enhancementLevel)
-      .map(x => { const mine = typedGear.get(gearKey(x)), added = !!mine;
+      .map(x => { const mine = typedGear.get(gearKey(x)), tal0 = isTal(x), added = !!mine && !tal0, addedTal = tal0 && typed.talismans.some(t => Component.talSig(t.modifiers) === Component.talSig(x.modifiers));
         const sameSlot = list => list.filter(k => { const [h] = k.split("|"); return [...gearListed, ...gearUnlisted].some(y => y.slot === x.slot && y.itemHrid === h && gearKey(y) === k); });
         // A belt has up to three talisman slots, so that many talismans can be locked; any other slot holds one lock.
         const tal = isTal(x), lock = tal ? { max: 3, group: l => l.filter(k => isTal({ itemHrid: k })) } : { clear: sameSlot };
-        return { ...pinRow("gear", gearKey(x), { off: !x.on || !!x.cut || !!x.unlisted, ...lock }), on: x.on && !x.cut, locked: !!x.unlisted, slot: slotText(x.slot), ...iconOf(tal ? `talisman_${Math.min(4, (x.modifiers || []).length || 1)}` : x.itemHrid), added, plain: !added, style: x.on && !x.cut ? "" : "opacity:0.6",
+        return { ...pinRow("gear", gearKey(x), { off: !x.on || !!x.cut || !!x.unlisted, ...lock }), on: x.on && !x.cut, locked: !!x.unlisted, slot: slotText(x.slot), ...iconOf(tal ? `talisman_${Math.min(4, (x.modifiers || []).length || 1)}` : x.itemHrid), added, addedTal, plain: !added, style: x.on && !x.cut ? "" : "opacity:0.6",
           name: gearName(x), lv: tal ? "" : `+${x.enhancementLevel}`, level: String(x.enhancementLevel),
           title: x.cut ? whyCut(x.cut) : x.why === "charm" && !x.on ? Component.t("Charms other than the one worn on Setup start unticked. Tick one to have it tried.") : tal ? gearName(x).split(", ").join("\n") : [`${slotText(x.slot)}: ${gearName(x)} +${x.enhancementLevel}`].filter(Boolean).join("\n"),
           toggle: () => { if (x.on) unpin("gear", gearKey(x)); this.setInvEdits(who, e => (x.on ? { ...e, gear: [...new Set([...e.gear, gearKey(x)])], gearOn: e.gearOn.filter(k => k !== gearKey(x)) } : { ...e, gear: e.gear.filter(k => k !== gearKey(x)), gearOn: [...new Set([...e.gearOn, gearKey(x)])] })); },
           setLevel: ev => { const v = ev.target.value === "" ? null : lvl(ev.target.value, 0, 20, null); if (!added || v == null || v === x.enhancementLevel) return;
             this.setInvAdded(who, a => ({ ...a, gear: [...a.gear.filter(y => y.itemHrid !== x.itemHrid || (y.enhancementLevel !== x.enhancementLevel && y.enhancementLevel !== v)), { itemHrid: x.itemHrid, enhancementLevel: v }] })); },
-          drop: () => { this.setInvAdded(who, a => ({ ...a, gear: a.gear.filter(y => !(y.itemHrid === x.itemHrid && y.enhancementLevel === x.enhancementLevel)) }));
+          drop: () => { if (tal0) { const sig = Component.talSig(x.modifiers); unpin("gear", gearKey(x));
+              this.setInvAdded(who, a => { const i = a.talismans.findIndex(t => Component.talSig(t.modifiers) === sig); return i < 0 ? a : { ...a, talismans: a.talismans.filter((_, k) => k !== i) }; });
+              this.setInvEdits(who, e => ({ ...e, gear: e.gear.filter(k => k !== gearKey(x)) })); return; }
+            this.setInvAdded(who, a => ({ ...a, gear: a.gear.filter(y => !(y.itemHrid === x.itemHrid && y.enhancementLevel === x.enhancementLevel)) }));
             this.setInvEdits(who, e => ({ ...e, gear: e.gear.filter(k => k !== gearKey(x)) })); } }; });
     const TYPE_NAMES = { physical: "Physical", stab: "Stab", slash: "Slash", smash: "Smash", ranged: "Ranged", water: "Water", nature: "Nature", fire: "Fire", heal: "Heal", defense: "Defense", buff: "Buffs", special: "Special" };
     // The heading an ability sits under; the untick buttons cover the same abilities as the headings (operator, 2026-12-25).
@@ -6684,6 +6719,19 @@ class Component extends DCLogic {
       addAbilityLevel: String(abilityLevel), setAddAbilityLevel: e => setDraft({ abilityLevel: e.target.value }), addAbilityOff: !draft.ability,
       doAddAbility: () => { const h = draft.ability; if (!h) return;
         this.setInvAdded(who, a => ({ ...a, abilities: [...a.abilities.filter(x => x.abilityHrid !== h), { abilityHrid: h, level: abilityLevel }] })); setDraft({ ability: "" }); },
+      // SETS-1: the premade sets, added at one enhancement level.
+      setLevel: String(lvl(draft.setLevel, 0, 20, 10)), setSetLevel: e => setDraft({ setLevel: e.target.value }), setRefined: !!draft.setRefined, toggleSetRefined: e => setDraft({ setRefined: !!e.target.checked }),
+      // Operator: "a baseline of level 60 + 2 levels per gear enhance level", until a level is typed.
+      setAbilityLevel: String(lvl(draft.setAbilityLevel || undefined, 1, 200, 60 + 2 * lvl(draft.setLevel, 0, 20, 10))), setSetAbilityLevel: e => setDraft({ setAbilityLevel: e.target.value }),
+      setAbilityTitle: Component.t("Level of the set's abilities. It follows the enhancement level (60, plus 2 for each) until you type one."), setAbilityLabel: Component.t("abilities at level"),
+      hasSets: !!Component.SETS, setNote: Component.tf("Or add a whole endgame set for {name}:", { name: who }), setLevelTitle: Component.t("Enhancement level of the set's weapon and armour"),
+      sets: (Component.SETS?.GEAR_SETS || []).map(set => { const n = lvl(draft.setLevel, 0, 20, 10), al = lvl(draft.setAbilityLevel || undefined, 1, 200, 60 + 2 * n); return { key: set.key, label: Component.t(set.label),
+        title: Component.tf("Adds the {set} set at +{n}: weapon, armour and back at +{n}, Philosopher's jewellery at +{j}, Guzzling Pouch +10, a +5 Grandmaster charm, Orion's Belt +1, three 4-line G1 talismans, and its aura and four abilities at level {a}. Nothing already on the list is removed, and each piece can be taken off again.", { set: Component.t(set.label), n, j: Math.max(0, n - 3), a: al }),
+        add: () => { const c = Component.SETS.setContents(set, n, !!draft.setRefined, h => !!catItem(h), al), key = g => `${g.itemHrid}|${g.enhancementLevel}`, gear = [...c.gear, c.belt], sig = Component.talSig(c.talismans[0].modifiers);
+          // An ability the member already has at a higher level keeps it: a set never lowers anything.
+          const ownLevel = h => Math.max(0, ...(count?.abilityList || []).filter(a => a.hrid === h).map(a => Number(a.own) || 0));
+          this.setInvAdded(who, a => ({ ...a, gear: [...a.gear.filter(x => !gear.some(g => key(g) === key(x))), ...gear], talismans: [...a.talismans.filter(t => Component.talSig(t.modifiers) !== sig), ...c.talismans],
+            abilities: [...a.abilities.filter(x => !c.abilities.some(b => b.abilityHrid === x.abilityHrid)), ...c.abilities.filter(b => b.level > ownLevel(b.abilityHrid))] })); } }; }),
       enhTitle: Component.t("Enhancement level"), abilityLevelTitle: Component.t("Ability level"), dropTitle: Component.t("Take it off the list"),
       // INV-3: the zones, from Setup.
       zonesSummary: !setupZones.length ? Component.t("none selected on Setup") : `${setupZones.length === 1 ? zoneText(setupZones[0].zone) : Component.tf("{n} zones", { n: nf(setupZones.length) })} \u00b7 ${bestTier ? Component.t("best tier") : Component.t("tiers as on Setup")}`,

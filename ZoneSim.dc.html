@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=094d8f286668"></script>
+<script src="./support.js?v=c4f8a37d8f17"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=094d8f286668">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c4f8a37d8f17">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=094d8f286668">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=094d8f286668"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=c4f8a37d8f17">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c4f8a37d8f17"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -387,6 +387,19 @@
           <button class="btn btn-ghost" style="padding:0 7px;font-size:12px;margin:0 auto;flex:none" title="Add an empty player. Pick another player under Copy loadout from and the whole character is copied into it." onClick="{{ zone.editor.addPlayer }}">Add player</button>
           <div class="text-muted" style="font-size:12px;flex:none">{{ zone.editor.railNote }}</div>
         </div>
+        <!-- SETS-1: a whole premade endgame character, for trying a build nobody in the party has. -->
+        <sc-if value="{{ zone.editor.hasPremade }}" hint-placeholder-val="{{ true }}">
+          <div data-premade style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:12px" title="{{ zone.editor.premadeTitle }}">
+            <select id="premade-set" class="input" aria-label="{{ zone.editor.premadeSetLabel }}" style="min-height:25px;padding:1px 5px;font-size:12px;width:auto;min-width:0;flex:1 1 110px" value="{{ zone.editor.premadeSet }}" onChange="{{ zone.editor.setPremadeSet }}">
+              <sc-for list="{{ zone.editor.premadeSets }}" as="ps" hint-placeholder-count="12"><option value="{{ ps.key }}">{{ ps.label }}</option></sc-for>
+            </select>
+            <span class="text-muted" style="flex:none">+</span>
+            <input id="premade-level" class="input" type="number" min="0" max="20" step="1" title="{{ zone.editor.premadeLevelTitle }}" aria-label="{{ zone.editor.premadeLevelTitle }}" style="min-height:25px;padding:0 4px;font-size:12px;width:46px;flex:none" value="{{ zone.editor.premadeLevel }}" onChange="{{ zone.editor.setPremadeLevel }}">
+            <label style="display:flex;gap:4px;align-items:center;flex:none" title="Use the refined (★) version of each piece that has one"><input id="premade-refined" type="checkbox" checked="{{ zone.editor.premadeRefined }}" onChange="{{ zone.editor.togglePremadeRefined }}">Refined</label>
+            <label style="display:flex;gap:4px;align-items:center;flex:none" title="{{ zone.editor.premadeAbilityTitle }}"><span class="text-muted">{{ zone.editor.premadeAbilityLabel }}</span><input id="premade-ability-level" class="input" type="number" min="1" max="200" step="1" style="min-height:25px;padding:0 4px;font-size:12px;width:50px;flex:none" value="{{ zone.editor.premadeAbilityLevel }}" onChange="{{ zone.editor.setPremadeAbilityLevel }}"></label>
+            <button data-premade-add class="btn btn-secondary" style="padding:2px 9px;font-size:12px;flex:none" onClick="{{ zone.editor.addPremade }}">Add premade player</button>
+          </div>
+        </sc-if>
         <!-- Ten rows tall at most, then it scrolls (operator, 2026-09-21): an import can carry a whole guild, and
              the rail used to grow with it. -->
         <div style="display:flex;flex-direction:column;gap:4px;max-height:660px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px">
@@ -1850,7 +1863,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=094d8f286668").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=c4f8a37d8f17").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1900,7 +1913,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=094d8f286668").then(async m => {
+    import("./zone-web/zoneStore.js?v=c4f8a37d8f17").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -3554,6 +3567,24 @@ class Component extends DCLogic {
           zoneSel: party.length - 1, zoneStatOpen: null }; });
     } catch (e) { this.setState({ zoneImportError: e?.message || String(e) }); }
   }
+  // SETS-1: a premade endgame character (gearSets.js), through the importer like every other player. The belt rides in
+  // the equipment list (the importer keeps it apart); the talismans and the total level are set on what comes back.
+  async zoneAddPremade(key, level, refined, abilityLevel) {
+    const G = globalThis.MetzGearSets, set = (G?.GEAR_SETS || []).find(x => x.key === key);
+    if (!this.client || !set) return;
+    const slots = this.zoneSlotMap(this.state.zoneCatalog), c = G.setContents(set, level, refined, h => !slots || slots.has(h), abilityLevel);
+    const names = new Set((this.state.zoneParty || []).map((p, i) => this.zonePartyName(p, i))), base = `${Component.t(set.label)} +${level}`;
+    let n = 1, name = base; while (names.has(name)) name = `${base} (${++n})`;
+    try {
+      const r = await this.client.zoneImport([{ name, totalLevel: c.totalLevel, player: { ...c.levels, equipment: [...c.gear, { ...c.belt, itemLocationHrid: "/item_locations/belt" }] }, abilities: c.abilities, food: c.food, drinks: c.drinks, houseRooms: c.houseRooms }]);
+      const added = this.zoneFillSlots(this.zoneFillShrine(r.players || []), this.state.zoneCatalog)[0];
+      if (!added) return;
+      if (added.loadout?.belt) added.loadout.talismans = c.talismans.map((t, i) => ({ slotIndex: i, modifiers: t.modifiers }));
+      this.setState(s => { const party = [...(s.zoneParty || []), added];
+        return { zoneParty: party, zoneBase: [...(s.zoneBase || []), JSON.parse(JSON.stringify(added))], zoneActive: this.zoneActiveNames(s),
+          zoneSel: party.length - 1, zoneStatOpen: null }; });
+    } catch (e) { this.setState({ zoneImportError: e?.message || String(e) }); }
+  }
   // LOAD-1 (live, 2026-09-16): /zone-sim/import answers equipment as { itemHrid, enhancementLevel } — the slot
   // is implied by the item, not stated. The doll reads slots, so the slot is resolved from the catalog's own
   // item lists and written back onto the party; without this a fully geared character shows every slot Empty.
@@ -3588,7 +3619,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=094d8f286668").then(async m => { m.installTips();
+    import("./gearSets.js?v=c4f8a37d8f17").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=c4f8a37d8f17").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3715,7 +3747,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=094d8f286668").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=c4f8a37d8f17").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -3863,7 +3895,7 @@ class Component extends DCLogic {
     body.append(el("div", "font-size:13px", T("Drawing the cards…")));
     dlg.showModal();
     try {
-      const m = await import("./zone-web/zoneCards.js?v=094d8f286668");
+      const m = await import("./zone-web/zoneCards.js?v=c4f8a37d8f17");
       await this.zoneLoadTalChoices();
       const st = this.state, base = this.zoneCardsBase(src);
       // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
@@ -5107,6 +5139,16 @@ class Component extends DCLogic {
       revertPlayer: () => { this.zoneRevert("player", i); this.setState(st => ({ zoneLoadoutPick: this.zonePicksAfterReset(st, [p.record?.name || ""]) })); },
       revertParty: () => { this.zoneRevert("party"); this.setState(st => ({ zoneLoadoutPick: this.zonePicksAfterReset(st, null) })); },
       addPlayer: () => this.zoneAddPlayer(),
+      ...(() => { const G = globalThis.MetzGearSets, d = s.zonePremade || {}, lv = v => { const x = v == null || v === "" ? NaN : Math.floor(Number(v)); return Number.isFinite(x) ? x : null; };
+        const level = Math.max(0, Math.min(20, lv(d.level) ?? 10)), ability = Math.max(1, Math.min(200, lv(d.abilityLevel) ?? (60 + 2 * level))), key = d.set || G?.GEAR_SETS?.[0]?.key || "";
+        const put = p => this.setState(st => ({ zonePremade: { ...(st.zonePremade || {}), ...p } }));
+        return { hasPremade: !!G, premadeSets: (G?.GEAR_SETS || []).map(x => ({ key: x.key, label: Component.t(x.label) })), premadeSet: key, setPremadeSet: e => put({ set: e.target.value }),
+          premadeLevel: String(level), setPremadeLevel: e => put({ level: e.target.value }), premadeRefined: !!d.refined, togglePremadeRefined: e => put({ refined: !!e.target.checked }),
+          premadeAbilityLevel: String(ability), setPremadeAbilityLevel: e => put({ abilityLevel: e.target.value }),
+          premadeSetLabel: Component.t("Premade set"), premadeLevelTitle: Component.t("Enhancement level of the set's weapon and armour"), premadeAbilityLabel: Component.t("abilities at level"),
+          premadeAbilityTitle: Component.t("Level of the set's abilities. It follows the enhancement level (60, plus 2 for each) until you type one."),
+          premadeTitle: Component.t("Adds a new player wearing a whole endgame set: weapon, armour and back at the level you type, Philosopher's jewellery three behind, Guzzling Pouch +10, a +5 Grandmaster charm, Orion's Belt +1 with three 4-line G1 talismans, an aura and four abilities. Levels are 160 in the main skill, 145 Attack and 135 in the rest, with a total level of 1,500."),
+          addPremade: () => this.zoneAddPremade(key, level, !!d.refined, ability) }; })(),
       sendToGame: () => this.zoneSendToGame(i),
       sendTitle: Component.t("Sends this character's gear, abilities, food, drinks and trigger lists to the Metz Combat Sim Helper script in the game, which walks you through setting them up in a loadout there."),
       sendNote: s.zoneSendNote && s.zoneSendNote.name === (p.record?.name || "") ? s.zoneSendNote.text : "",
