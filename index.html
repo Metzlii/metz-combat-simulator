@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="2d489a6bc003"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="094d8f286668"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=2d489a6bc003"></script>
+<script src="./support.js?v=094d8f286668"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=2d489a6bc003">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=094d8f286668">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=2d489a6bc003">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=2d489a6bc003"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=094d8f286668">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=094d8f286668"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -1147,6 +1147,7 @@
                         <button class="seg-opt" style="font-size:12px;border:0;{{ ans.tal.viewProfitStyle }}" onClick="{{ ans.tal.viewProfit }}">Profit</button>
                       </div>
                       <label style="display:flex;gap:6px;align-items:center;font-size:12.5px" title="Without the Experience lines the table, the scores and the copied weights leave them out."><input type="checkbox" checked="{{ ans.tal.viewShowXp }}" onChange="{{ ans.tal.toggleViewXp }}">Experience modifiers</label>
+                      <label style="display:flex;gap:6px;align-items:center;font-size:12.5px" title="Without the Combat Drop Rate line the table, the scores and the copied weights leave it out."><input type="checkbox" checked="{{ ans.tal.viewShowDrops }}" onChange="{{ ans.tal.toggleViewDrops }}">Drop Rate modifier</label>
                     </sc-if>
                     <sc-if value="{{ ans.tal.hasGrades }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="padding:2px 8px;font-size:12.5px" title="Gain per grade for every modifier, as JSON, for use in another tool" onClick="{{ ans.tal.copyWeights }}">{{ ans.tal.copyLabel }}</button></sc-if>
                     <sc-if value="{{ ans.tal.hasGrades }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="padding:2px 8px;font-size:12.5px" title="{{ ans.tal.sendTitle }}" onClick="{{ ans.tal.sendToGame }}">Send to game</button></sc-if>
@@ -2365,6 +2366,13 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-26</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.166</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Talisman Stat Weighting: Combat Drop Rate is treated like the Experience lines.</b> Drop rate multiplies profit without making the party stronger, the way an Experience line does for XP, so on profit it outranked everything. The scores' 100 is now the best line that is neither, and a Drop Rate modifier tick box beside Experience modifiers takes it out of the table, the scores, the copied weights and the best talismans.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-25</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.165</b></div>
@@ -4075,7 +4083,7 @@ class Component extends DCLogic {
     return { players: this.state.party, zone: this.upVal("zone"), difficultyTier: num(this.upVal("tier"), 0), player: this.devVal("player"),
       belt: { itemHrid: this.devVal("belt"), enhancementLevel: Math.max(0, Math.min(20, Math.floor(num(this.devVal("level"), 0)))) }, grade: num(this.devVal("grade"), 6),
       goal: { metric: this._devSim?.metric || this.devMetric() }, ...(this._devSim ? { build: true, ...(this._devSim.prior ? { prior: this._devSim.prior } : {}) } : {}),
-      exclude: [...new Set([...Object.keys(this.devOff()), ...(this._devSim?.noXp ? (this.state.devChoices?.modifiers || []).filter(m => m.purpose === "experience").map(m => m.hrid) : [])])], accountBuffs: this.state.buffs || null, ...(this.state.measure || {}),
+      exclude: [...new Set([...Object.keys(this.devOff()), ...(this._devSim?.noXp ? (this.state.devChoices?.modifiers || []).filter(m => m.purpose === "experience").map(m => m.hrid) : []), ...(this._devSim?.noDrops ? ["/talisman_modifiers/combat_drop_rate"] : [])])], accountBuffs: this.state.buffs || null, ...(this.state.measure || {}),
       hours: num(this.devVal("hours"), 1000), seeds: num(this.devVal("seeds"), 8) };
   }
   // QUEUE (operator, 2026-12-05: "Talisman sims are also not respecting the Queue"): Run and Simulate the set put the
@@ -4380,7 +4388,11 @@ class Component extends DCLogic {
   }
   /** The whole table as JSON for another tool (a userscript that scores a talisman in the game): gain per grade, by modifier. */
   // How a finished run is read: its unit and whether the Experience lines show; a new run starts from its own metric.
-  devView(ranMetric) { const v = this.state.devView || {}; return { unit: ["eph", "xp", "profit"].includes(v.unit) ? v.unit : ranMetric || "eph", xp: v.xp !== false }; }
+  // TAL-DROP (operator, 2026-12-26): Combat Drop Rate is to profit what an Experience line is to XP, a flat multiplier
+  // that does not make the party stronger. It is left out of the 100 the scores are measured against, and a tick box
+  // beside Experience modifiers takes it out of the table, the scores and the copied weights.
+  static DROP_RATE = "/talisman_modifiers/combat_drop_rate";
+  devView(ranMetric) { const v = this.state.devView || {}; return { unit: ["eph", "xp", "profit"].includes(v.unit) ? v.unit : ranMetric || "eph", xp: v.xp !== false, drops: v.drops !== false }; }
   // Talisman advice to the game (operator, 2026-11-25: "the site to game integration for Talisman stats weights and reroll
   // steps"). One package, schema metz-talisman-advice/1: the weights (each modifier's gain at each grade, in the unit
   // the weighting ranked by), the modifier list the crafting rules need, and optionally one crafting plan by its key
@@ -4447,9 +4459,9 @@ class Component extends DCLogic {
     if (!d?.ranked) return;
     // What the table shows is what is copied: its unit, and no Experience lines when they are hidden.
     const view = this.devView(d.goal?.metric), mods = this.state.devChoices?.modifiers || [];
-    const pick = r => (r.byGradeBy?.[view.unit] || r.byGrade), keep = r => view.xp || mods.find(m => m.hrid === r.hrid)?.purpose !== "experience";
+    const pick = r => (r.byGradeBy?.[view.unit] || r.byGrade), keep = r => (view.xp || mods.find(m => m.hrid === r.hrid)?.purpose !== "experience") && (view.drops || r.hrid !== Component.DROP_RATE);
     const out = { schema: "metz-talisman-weights/1", gameVersion: d.gameVersion || this.state.devChoices?.gameVersion || null, player: d.player, zone: d.zone, difficultyTier: d.difficultyTier,
-      belt: d.belt, metric: view.unit, ...(view.xp ? {} : { excluded: "experience" }), baseline: d.baseline, measuredGrade: d.grade,
+      belt: d.belt, metric: view.unit, ...(view.xp && view.drops ? {} : { excluded: [view.xp ? "" : "experience", view.drops ? "" : "drop rate"].filter(Boolean).join(", ") }), baseline: d.baseline, measuredGrade: d.grade,
       weights: Object.fromEntries(d.ranked.filter(r => Array.isArray(pick(r)) && keep(r)).map(r => [r.hrid, pick(r).map(v => Number(v.toFixed(4)))])) };
     try { await navigator.clipboard.writeText(JSON.stringify(out, null, 1)); this.setState({ devCopied: true }); setTimeout(() => this.setState({ devCopied: false }), 2000); }
     catch (e) { this.setState({ devError: Component.t("The browser did not allow copying to the clipboard.") }); }
@@ -4488,7 +4500,8 @@ class Component extends DCLogic {
     const view = view0.unit === "eph" && !viewPaceOk ? { ...view0, unit: ranMetric } : view0;
     const U = { eph: ["deltaEph", "deltaEphSE"], xp: ["deltaXp", "deltaXpSE"], profit: ["deltaProfit", "deltaProfitSE"] };
     const isXp = r => mods.find(m => m.hrid === r.hrid)?.purpose === "experience";
-    const shown = r => !done || view.xp || !isXp(r);
+    const isDrop = r => r.hrid === Component.DROP_RATE, flat = r => isXp(r) || isDrop(r);
+    const shown = r => !done || ((view.xp || !isXp(r)) && (view.drops || !isDrop(r)));
     const gainOf = r => (done ? Number(r[U[view.unit][0]]) || 0 : Number(r.delta) || 0);
     const seOf = r => (done ? Number(r[U[view.unit][1]]) || 0 : Number(r.deltaSE) || 0);
     const gradesOf = r => (done ? r.byGradeBy?.[view.unit] : null) || r.byGrade || null;
@@ -4496,7 +4509,7 @@ class Component extends DCLogic {
     // line: an XP line can be worth many combat lines, and against it every combat line sat between 2 and 13. An
     // Experience line may score over 100.
     const allRanked = (done?.ranked || []).filter(r => Array.isArray(gradesOf(r)) && shown(r));
-    const scorePool = allRanked.filter(r => !isXp(r)).length ? allRanked.filter(r => !isXp(r)) : allRanked;
+    const scorePool = allRanked.filter(r => !flat(r)).length ? allRanked.filter(r => !flat(r)) : allRanked;
     const topRow = scorePool.reduce((b, r) => (!b || Math.max(...gradesOf(r)) > Math.max(...gradesOf(b)) ? r : b), null);
     const topGain = topRow ? Math.max(0, ...gradesOf(topRow)) : 0;
     const score = v => (topGain > 0 ? Math.round(100 * v / topGain) : 0);
@@ -4546,6 +4559,7 @@ class Component extends DCLogic {
     const simSet = (() => { const t = done?.talismans || []; if (!t.length || !done?.belt?.hrid) return null;
       if ((done.goal?.metric || ranMetric) !== view.unit) return null;
       if (!view.xp && t.some(x => (x.modifiers || []).some(m => isXp(m)))) return null;
+      if (!view.drops && t.some(x => (x.modifiers || []).some(m => isDrop(m)))) return null;
       const f = { eph: "deltaEph", xp: "deltaXp", profit: "deltaProfit" }[view.unit], sf = `${f}SE`;
       // The set the original weights give, measured on the same seeds (operator, 2026-11-28: report the gain against it).
       const ws = done.weightsSet, wc = ws?.combined;
@@ -4557,8 +4571,8 @@ class Component extends DCLogic {
           changes: [...diffText(a, b, "+"), ...diffText(b, a, "−")].join(", ") } : null }; })();
     const shownSet = simSet || bestSet;
     // Which set an Equip note belongs to: a note from another player, measure or set is not shown.
-    const setKey = shownSet ? [shownSet.player, view.unit, view.xp ? 1 : 0, shownSet.simulated ? "sim" : "w", ...shownSet.talismans.flatMap(t => (t.modifiers || []).map(m => m.hrid))].join("|") : "";
-    const viewName = Component.t({ eph: "Run time", xp: "XP / h", profit: "Profit" }[view.unit] || view.unit), viewXpText = view.xp ? "" : Component.t(", without Experience lines");
+    const setKey = shownSet ? [shownSet.player, view.unit, view.xp ? 1 : 0, view.drops ? 1 : 0, shownSet.simulated ? "sim" : "w", ...shownSet.talismans.flatMap(t => (t.modifiers || []).map(m => m.hrid))].join("|") : "";
+    const viewName = Component.t({ eph: "Run time", xp: "XP / h", profit: "Profit" }[view.unit] || view.unit), viewXpText = (view.xp ? "" : Component.t(", without Experience lines")) + (view.drops ? "" : Component.t(", without Drop Rate"));
     const el = this._devT0 ? Date.now() - this._devT0 : 0;
     const stage = s.devRunning ? `${head.stage ? String(head.stage).trim() : Component.t("starting\u2026")} \u00b7 ${Component.tf("{n} runs", { n: Number(head.jobsDone) || 0 })} \u00b7 ${Component.tf("{elapsed} elapsed", { elapsed: Component.durText(el) })}`
       : done ? (done.stopped ? Component.t("stopped") : Component.tf("done in {t} \u00b7 {n} runs", { t: Component.durText(Number(done.ms) || 0), n: Number(done.jobs) || 0 })) : "";
@@ -4599,13 +4613,15 @@ class Component extends DCLogic {
       noImported: !(s.party || []).some(p => p?.loadout?.belt || (p?.loadout?.talismans || []).length),
       hasGrades: gradeRows.length > 0, gradeRows,
       gradeHead: Array.from({ length: ch.info?.maxGrade || 6 }, (_, i) => ({ label: `G${i + 1}` })),
-      gradeNote: Component.tf("Grade columns: 100 is the best line at the top grade that is not an Experience line ({name}); every other cell is its share of that, so an Experience line can score over 100. A line scales with its value, so its lower grades are worked out from the measured one.", { name: topRow ? Component.t(topRow.name) : "" }),
+      gradeNote: Component.tf("Grade columns: 100 is the best line at the top grade that is not an Experience line ({name}); every other cell is its share of that, so an Experience line can score over 100. A line scales with its value, so its lower grades are worked out from the measured one.", { name: topRow ? Component.t(topRow.name) : "" })
+        + " " + Component.t("Combat Drop Rate is left out of the 100 as well: it multiplies profit without making the party stronger, so it can score over 100 too."),
       hasDone: !!done,
       // On Results: how the finished search went, where the tool's own stage line says it on Optimize.
       doneNote: !s.devRunning && done ? stage : "",
       viewPaceStyle: seg2(view.unit === "eph"), viewXpStyle: seg2(view.unit === "xp"), viewProfitStyle: seg2(view.unit === "profit"),
       viewPace: () => this.setState({ devView: { ...view, unit: "eph" } }), viewXp: () => this.setState({ devView: { ...view, unit: "xp" } }), viewProfit: () => this.setState({ devView: { ...view, unit: "profit" } }),
       viewShowXp: view.xp, toggleViewXp: e => this.setState({ devView: { ...view, xp: !!e.target.checked } }),
+      viewShowDrops: view.drops, toggleViewDrops: e => this.setState({ devView: { ...view, drops: !!e.target.checked } }),
       copyWeights: () => this.devCopyWeights(done), copyLabel: s.devCopied ? Component.t("Copied") : Component.t("Copy the weights"),
       sendTitle: Component.t("Send these weights to the game through the Metz Combat Sim Helper: the talisman window, tooltips and the Talismans tab show what each line is worth"),
       sendToGame: () => { const d = s.devDone; if (d?.ranked) this.devSendToGame(this.devAdvicePackage(this.devWeightingOf(d)), "weights"); },
@@ -4631,7 +4647,7 @@ class Component extends DCLogic {
         this.setDev({ player: done.player, belt: done.belt.hrid, level: done.belt.enhancementLevel, grade: done.grade,
           // The run's own length and seeds: the reused rows were measured at them, so the new ones must be too.
           ...(Number(done.hours ?? head.hours) > 0 ? { hours: done.hours ?? head.hours } : {}), ...(Number(done.ranked?.[0]?.seeds) > 0 ? { seeds: done.ranked[0].seeds } : {}) });
-        this._devSim = { metric: view.unit, noXp: !view.xp, prior: { ranked: done.ranked || [], baseline: done.baseline || head.baseline || null, measures: done.measures || [] } };
+        this._devSim = { metric: view.unit, noXp: !view.xp, noDrops: !view.drops, prior: { ranked: done.ranked || [], baseline: done.baseline || head.baseline || null, measures: done.measures || [] } };
         setTimeout(() => { try { this.devRun(); } finally { this._devSim = null; } }, 0); },
       talApplyNote: (() => { const a = s.talApplied; if (!a || a.key !== setKey) return "";
         return a.applied ? Component.tf("{n} talismans put on {name} in Setup. Reset in the player's Belt and talismans section brings the imported belt back.", { n: a.count, name: a.player || "" })
@@ -4702,7 +4718,7 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=2d489a6bc003");
+      const i18n = await import("./i18n.js?v=094d8f286668");
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4730,7 +4746,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=2d489a6bc003");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=094d8f286668");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4906,7 +4922,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=2d489a6bc003").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=094d8f286668").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5163,7 +5179,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=2d489a6bc003");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=094d8f286668");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5184,7 +5200,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=2d489a6bc003");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=094d8f286668");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
