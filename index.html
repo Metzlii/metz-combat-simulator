@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="632b9d3a04d8"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="941ad3cb7aa6"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=632b9d3a04d8"></script>
+<script src="./support.js?v=941ad3cb7aa6"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=632b9d3a04d8">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=941ad3cb7aa6">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=632b9d3a04d8">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=632b9d3a04d8"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=941ad3cb7aa6">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=941ad3cb7aa6"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -2258,6 +2258,8 @@
                         <span title="{{ pl.aimTip }}">{{ pl.spendLine }}</span>
                         <span>{{ pl.reachedLine }}</span>
                         <span title="{{ pl.effTip }}">{{ pl.effLine }}</span>
+                        <sc-if value="{{ pl.partsLine }}" hint-placeholder-val="{{ false }}"><span title="{{ pl.partsTip }}" style="cursor:help;text-decoration:underline dotted">{{ pl.partsLine }}</span></sc-if>
+                        <sc-if value="{{ pl.overLine }}" hint-placeholder-val="{{ false }}"><span title="{{ pl.overTip }}" style="cursor:help;color:var(--warn, #d9a441)">{{ pl.overLine }}</span></sc-if>
                         <sc-if value="{{ pl.canSend }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" style="padding:0 7px;font-size:12px;margin-left:auto" title="{{ pl.sendTitle }}" onClick="{{ pl.sendToGame }}">Send to game</button></sc-if>
                         <sc-if value="{{ pl.detail }}" hint-placeholder-val="{{ false }}"><span>{{ pl.detail }}</span></sc-if>
                       </div>
@@ -2385,6 +2387,18 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-26</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.173</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Trade volume from the MWI Market Observatory.</b> The site now reads how much of each item actually traded in the last day, and what it sold for over the last week, from Star's MWI Market Observatory (used with her permission).</li>
+                <li><b>Talisman Crafting: how long the parts take.</b> Each plan says how long the market takes to trade what it uses, set by its slowest material. Hover for each material: how many you need and how many trade a day.</li>
+                <li><b>Upgrades: skill books priced by a real day of trade.</b> The premium over the lowest ask was measured against one hour of trade, so books were priced as scarcer than they are. It now uses the last day, and the warning says how many days of market trade the books come to.</li>
+                <li><b>Upgrades: gear bought at a level says how many traded.</b> A step that buys a piece as listed adds how many sold at that level in the last day.</li>
+                <li><b>Inflated price warning.</b> A skill book, a piece of gear or a crafting material whose lowest ask is 15% or more over its 7-day average sale price is flagged.</li>
+                <li><b>Talisman Crafting: a better roll is kept while rolling for a G6.</b> On the step that rolls the other lines for a G6, a new roll with no G6 that is worth more than the current one is now kept.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-26</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.172</b></div>
@@ -4468,6 +4482,17 @@ class Component extends DCLogic {
         // Operator, 2026-12-26: "A human would want a chance of success within the set budget, and an average cost of the
         // successes": both figures are over the tries that reached the target. An answer kept from before has no average.
         spendLine: budgetGoal ? (p.unavailable || p.unreachable || p.aim == null ? "" : p.chance >= 0.005 ? Component.tf("Stops at {p} of the best ({c} of tries get there)", { p: pct(p.aim), c: pct(p.chance) }) : Component.t("Spends the whole budget")) : p.unavailable || p.unreachable || !p.chance || p.spendWhenReached?.mean == null ? "" : Component.tf("Average success cost: {m}", { m: spendText(p.spendWhenReached.mean) }),
+        overLine: p.parts?.inflated?.length ? "\u26a0 " + p.parts.inflated.map(x => Component.tf("{item}: the ask is {p} over its 7-day average", { item: Component.t(x.name), p: Math.round(x.over * 100) + "%" })).join(" \u00b7 ") : "",
+        overTip: Component.t("The lowest ask stands well over what this sold for across the last week: the market may be inflated or being moved. Average sale prices: MWI Market Observatory."),
+        ...(() => { const pt = p.parts; if (!pt?.list?.length) return { partsLine: "", partsTip: "" };
+          const dur = d => (d < 1 / 24 ? Component.t("under an hour") : d < 1 ? Component.tf("{n} hours", { n: Math.max(1, Math.round(d * 24)) }) : Component.tf("{n} days", { n: d >= 10 ? Math.round(d) : Number(d.toFixed(1)) }));
+          const num = v => (v >= 100 ? Math.round(v).toLocaleString("en-US") : v >= 10 ? String(Math.round(v)) : v.toFixed(1));
+          const rows = [...pt.list.filter(x => x.perDay === 0).map(x => Component.tf("{name}: {need} needed, none traded in the last day", { name: Component.t(x.name), need: num(x.need) })),
+            ...pt.list.filter(x => x.days != null).slice(0, 8).map(x => Component.tf("{name}: {need} needed, {perDay} traded a day ({t})", { name: Component.t(x.name), need: num(x.need), perDay: num(x.perDay), t: dur(x.days) }))];
+          return { partsLine: pt.dry?.length ? Component.tf("Parts: {item} did not trade in the last day", { item: pt.dry.map(x => Component.t(x)).join(", ") })
+              : pt.days == null ? Component.t("Parts: no trade record") : Component.tf("Parts: about {t} of market trade ({item})", { t: dur(pt.days), item: Component.t(pt.worst) }),
+            partsTip: [Component.t("How long the market takes to trade what this plan uses, at the last day's rate and if you got all of it. The slowest material sets it; expect longer. Trade volume: MWI Market Observatory."), ...rows,
+              ...(pt.unknown?.length ? [Component.tf("No trade record: {names}", { names: pt.unknown.map(x => Component.t(x)).join(", ") })] : [])].join("\n") }; })(),
         effLine: p.unavailable || p.unreachable || p.costPerPoint == null ? "" : Component.tf("Cost per 1% power: {v}", { v: spendText(p.costPerPoint) }),
         effTip: Component.t("The average spend for each 1% of the best talisman this plan adds, every try counted (reached or not)."),
         aimTip: Component.t("Every plan is run toward several aims, from 20% to 100% of the best talisman; this is the one that ended with the most power for the budget. A plan stops spending when it reaches its aim."),
@@ -4824,8 +4849,8 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=632b9d3a04d8");
-      import("./gearSets.js?v=632b9d3a04d8").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+      const i18n = await import("./i18n.js?v=941ad3cb7aa6");
+      import("./gearSets.js?v=941ad3cb7aa6").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4853,7 +4878,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=632b9d3a04d8");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=941ad3cb7aa6");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -5029,7 +5054,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=632b9d3a04d8").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=941ad3cb7aa6").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5160,7 +5185,10 @@ class Component extends DCLogic {
       if (copy && a.spare) return Component.tf("For the mirror copy, a spare {item}, worth {coins} decomposed", { item, coins: coin(a.coins) });
       // PRICE-W: a +0 nobody lists is crafted from its recipe.
       if (a.crafted) return Component.tf("Craft {item} +{level}, nobody lists it: {coins} in materials", { item, level: a.level, coins: coin(a.coins) });
-      return Component.tf(copy ? "For the mirror copy, buy {item} +{level} at the ask: {coins}" : "Buy {item} +{level} at the ask: {coins}", { item, level: a.level, coins: coin(a.coins) });
+      // What traded at that level in the last day (the MWI Market Observatory's record), when the answer carries it.
+      const traded = a.traded == null ? "" : " \u00b7 " + (Number(a.traded) > 0 ? Component.tf("{n} traded in the last day", { n: Math.round(Number(a.traded)).toLocaleString("en-US") }) : Component.t("none traded in the last day"));
+      const over = Number(a.over) > 0 ? " \u00b7 \u26a0 " + Component.tf("{p} over its 7-day average", { p: Math.round(Number(a.over) * 100) + "%" }) : "";
+      return Component.tf(copy ? "For the mirror copy, buy {item} +{level} at the ask: {coins}" : "Buy {item} +{level} at the ask: {coins}", { item, level: a.level, coins: coin(a.coins) }) + traded + over;
     }
     if (a.act === "enhance") {
       const vars = { item, from: a.from, to: a.to, materials: coin(a.materialCoins), hours: (Number(a.hours) || 0).toFixed(1), time: coin(a.timeCoins) };
@@ -5174,8 +5202,15 @@ class Component extends DCLogic {
     if (a.act === "mirror") return Component.tf("Mirror the {item} +{from} with the +{copy} copy \u2192 +{to}: {coins} for the {mirror}", { item, from: a.from, to: a.to, copy: a.copy?.level, coins: coin(a.coins), mirror: Component.hridName("/items/philosophers_mirror") });
     return "";
   }
-  /** The fill warning, by the same rule the server applies: more books needed than the feed traded recently. */
+  /** The fill warning, by the same rule the server applies: more books needed than traded in the last day (an answer saved before 2026-12-26 carries the feed's one hour instead). */
   costWarning(cost) {
+    // The ask well over what the book sold for across the week (2026-12-26), ahead of any fill warning.
+    if (cost?.route === "books" && Number(cost.over) > 0 && !cost.overSaid) { const rest = this.costWarning({ ...cost, overSaid: true }), own = Component.tf("the ask is {p} over its 7-day average", { p: Math.round(Number(cost.over) * 100) + "%" });
+      return rest ? own + "; " + rest : own; }
+    if (cost?.route === "books" && cost.perDay === 0) return Component.tf("needs {count} books; none traded in the last day", { count: Number(cost.books).toLocaleString("en-US") });
+    if (cost?.route === "books" && Number(cost.perDay) > 0) { const d = Number(cost.books) / Number(cost.perDay);
+      return d > 1 ? Component.tf("needs {count} books; about {volume} traded a day ({t} of market trade)", { count: Number(cost.books).toLocaleString("en-US"), volume: Math.round(Number(cost.perDay)).toLocaleString("en-US"),
+        t: Component.tf("{n} days", { n: d >= 10 ? Math.round(d) : Number(d.toFixed(1)) }) }) : ""; }
     if (cost?.route === "books" && cost.volume != null && Number(cost.books) > Number(cost.volume))
       return Component.tf("needs {count} books; about {volume} traded recently",
         { count: Number(cost.books).toLocaleString("en-US"), volume: Number(cost.volume).toLocaleString("en-US") });
@@ -5286,7 +5321,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=632b9d3a04d8");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=941ad3cb7aa6");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5307,7 +5342,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=632b9d3a04d8");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=941ad3cb7aa6");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
