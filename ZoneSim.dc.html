@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=78615c1bc264"></script>
+<script src="./support.js?v=190e2b36a763"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=78615c1bc264">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=190e2b36a763">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=78615c1bc264">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=78615c1bc264"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=190e2b36a763">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=190e2b36a763"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -945,6 +945,9 @@
           <div style="display:flex;flex-direction:column;gap:1px;min-width:0">
             <span class="text-muted" style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase">Market prices</span>
             <span style="font-size:12.5px;font-variant-numeric:tabular-nums">{{ zone.marketLine }}</span>
+            <sc-if value="{{ zone.liveLine }}" hint-placeholder-val="{{ false }}">
+              <span data-live-prices style="font-size:12px;font-variant-numeric:tabular-nums;color:var(--color-accent-300)">{{ zone.liveLine }}</span>
+            </sc-if>
             <sc-if value="{{ zone.hasMarketMsg }}" hint-placeholder-val="{{ false }}">
               <span class="text-muted" style="font-size:11.5px;text-wrap:pretty">{{ zone.marketMsg }}</span>
             </sc-if>
@@ -1462,6 +1465,14 @@
                  (operator, 2026-09-21). Kills by monster fold away by default; the tax moved into the Profit / day
                  label; the notes that explained the model are gone from the page (the CSV and the API keep them). -->
             <div class="text-muted" style="font-size:12.5px;text-wrap:pretty"><span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Pricing</span> — {{ zone.detail.pricingLine }}</div>
+            <sc-if value="{{ zone.detail.canLivePrices }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap">
+                <button class="btn btn-secondary" data-live-prices-send style="padding:2px 10px;font-size:12.5px;flex:none" title="Sends the game a short list of the items this run's profit depends on most. In the game, the helper's Next price button opens them in the marketplace one click at a time, and the prices you see there are used here in place of the feed's until a newer feed arrives." disabled="{{ zone.detail.livePricesBusy }}" onClick="{{ zone.detail.sendPrices }}">Get live prices</button>
+                <sc-if value="{{ zone.detail.livePricesNote }}" hint-placeholder-val="{{ false }}">
+                  <span data-live-prices-note style="font-size:12.5px;text-wrap:pretty;color:var(--color-accent-300)">{{ zone.detail.livePricesNote }}</span>
+                </sc-if>
+              </div>
+            </sc-if>
             <sc-if value="{{ zone.detail.hasMonsters }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;flex-direction:column;gap:3px">
                 <button class="btn btn-ghost" style="padding:1px 0;border-color:transparent;justify-content:flex-start;display:flex;gap:7px;align-items:center;align-self:flex-start" onClick="{{ zone.detail.monstersToggle }}">
@@ -1836,7 +1847,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=78615c1bc264").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=190e2b36a763").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1846,6 +1857,9 @@ class Component extends DCLogic {
     // this page owns, and retyping twelve of them by hand is how they get mistyped.
     globalThis.addEventListener?.("zone-apply-triggers", this._onApplyTriggers = e => this.applyTunedTriggers(e.detail?.changes || []));
     globalThis.addEventListener?.("zone-queue-search", this._onQueueSearch = e => this.queueZoneSearch(e.detail || {}));
+    // LIVE-1: the helper scripts hand over the prices the player saw in their own game.
+    document.addEventListener("game-prices-to-site", this._onGamePrices = () => this.takeGamePrices());
+    this.takeGamePrices();
     // The talisman set Talisman Stat Weighting found, put on its player here (2026-11-28, operator).
     globalThis.addEventListener?.("zone-apply-talismans", this._onApplyTalismans = e => this.applyFoundTalismans(e.detail || {}));
     globalThis.addEventListener?.("zone-apply-loadout", this._onApplyLoadout = e => this.applyBuiltLoadout(e.detail || {}));
@@ -1883,7 +1897,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=78615c1bc264").then(async m => {
+    import("./zone-web/zoneStore.js?v=190e2b36a763").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -1953,6 +1967,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this._onApplyTriggers) globalThis.removeEventListener?.("zone-apply-triggers", this._onApplyTriggers);
     if (this._onQueueSearch) globalThis.removeEventListener?.("zone-queue-search", this._onQueueSearch);
+    if (this._onGamePrices) document.removeEventListener("game-prices-to-site", this._onGamePrices);
     if (this._onApplyTalismans) globalThis.removeEventListener?.("zone-apply-talismans", this._onApplyTalismans);
     if (this._onApplyLoadout) globalThis.removeEventListener?.("zone-apply-loadout", this._onApplyLoadout);
     if (this._onDemoClear) globalThis.removeEventListener?.("zone-demo-clear", this._onDemoClear);
@@ -2374,6 +2389,41 @@ class Component extends DCLogic {
   // the next run is priced at, never a result already on screen.
   async loadZoneMarket() {
     try { this.setState({ zoneMarket: await this.client.zoneMarket() }); } catch { /* no line: runs still price */ }
+  }
+  // LIVE-1 (operator, 2026-12-25; Star's idea, as Toolasha does it in the game): a price the player saw in their own
+  // game after the feed was made is used in its place, until a newer feed arrives. The helper scripts write what
+  // they saw into a node and fire an event (an event's detail may not cross the userscript sandbox).
+  async takeGamePrices() {
+    let p = null; try { p = JSON.parse(document.getElementById("game-prices-to-site")?.textContent || "null"); } catch { p = null; }
+    if (!p || p.schema !== "metz-live-prices/1" || !p.prices || p.at === this._gamePricesAt || !this.client?.zoneLivePrices) return;
+    this._gamePricesAt = p.at;
+    try {
+      const before = this.state.zoneMarket?.live?.count || 0, m = await this.client.zoneLivePrices(p.prices), now = m?.live?.count || 0;
+      this.setState({ zoneMarket: m, ...(now > before ? { zoneMarketMsg: Component.tf("{n} newer prices taken from your game · revalue or run again to use them", { n: now - before }) } : {}) });
+    } catch { /* the feed's prices stand */ }
+  }
+  // The items the row's profit rides on, handed to the game so the helper's Next price button can open each.
+  async sendPriceList(c, label) {
+    if (!this.client?.zonePriceList || this.state.zonePriceSend?.busy) return;
+    const note = (text, busy = false) => this.setState({ zonePriceSend: { busy, text, zone: c.zone, tier: c.difficultyTier } });
+    note(Component.t("Working out the list…"), true);
+    let out;
+    try { out = await this.client.zonePriceList({ candidate: c, pricing: this.state.zoneResult?.pricing || null }); }
+    catch (e) { return note(Component.tf("Could not work out the list: {error}", { error: String(e?.message || e).replace(/^\d{3}\s*\{.*?"error"\s*:\s*"([^"]*)".*\}$/, "$1").replace(/^\d{3}\s*/, "") })); }
+    if (!(out.items || []).length) return note(Component.t("Nothing in this run is priced from the market."));
+    const sent = { schema: "metz-price-list/1", at: Date.now(), from: "metz-combat-simulator", label: String(label || ""), items: out.items.map(r => ({ itemHrid: r.itemHrid, name: r.name })) };
+    let node = document.getElementById("zone-price-list-to-game");
+    if (!node) { node = document.createElement("script"); node.type = "application/json"; node.id = "zone-price-list-to-game"; document.body.appendChild(node); }
+    delete node.dataset.stored;
+    node.textContent = JSON.stringify(sent);
+    document.dispatchEvent(new CustomEvent("zone-price-list-to-game"));
+    const started = Date.now();
+    const poll = () => {
+      if (node.dataset.stored === "ok") return note(Component.tf("{n} items sent to the game: they carry {pct}% of this run's profit. In the game, click Next price until the list is done, then come back and revalue or run again.", { n: sent.items.length, pct: Math.round((out.covered || 0) * 100) }));
+      if (node.dataset.stored !== "error" && Date.now() - started < 1500) return setTimeout(poll, 100);
+      note(Component.t("Metz Combat Sim Helper 0.8.8 or later was not seen on this page: install or update it, then reload."));
+    };
+    poll();
   }
   async refreshZoneMarket() {
     if (this.state.zoneMarketBusy || !this.client?.zoneMarketRefresh) return;
@@ -3533,7 +3583,7 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    if (this.client?.zoneTipData) import("./gameTips.js?v=78615c1bc264").then(async m => { m.installTips();
+    if (this.client?.zoneTipData) import("./gameTips.js?v=190e2b36a763").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3660,7 +3710,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=78615c1bc264").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=190e2b36a763").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -5563,6 +5613,10 @@ class Component extends DCLogic {
             monstersToggle: () => this.setState(st => ({ zoneMonstersOpen: !st.zoneMonstersOpen })),
             profitLabel: tax ? Component.tf("Profit / day − {pct}% tax", { pct: tax[1] }) : Component.t("Profit / day"),
             pricingLine: facts.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(" · "),
+            // LIVE-1: the list of what to open in the game's marketplace for this row.
+            canLivePrices: !!this.client?.zonePriceList && pr.mode !== "iron" && (c.players || []).some(p => Array.isArray(p?.loot?.income?.items)),
+            livePricesBusy: !!s.zonePriceSend?.busy, sendPrices: () => this.sendPriceList(c, `${Component.t(c.name)} T${c.difficultyTier}`),
+            livePricesNote: s.zonePriceSend && s.zonePriceSend.zone === c.zone && s.zonePriceSend.tier === c.difficultyTier ? s.zonePriceSend.text : "",
             notes: notes.filter(t => !DROP.some(re => re.test(t))).map(t => ({ text: Component.t(t) })) };
         })(),
         players: (() => { const built = (c.players || []).map(p => ({
@@ -5926,6 +5980,8 @@ class Component extends DCLogic {
         const published = age == null ? Component.t("age unknown") : age < 90e3 ? Component.t("published just now")
           : age < 90 * 60e3 ? Component.tf("published {n} min ago", { n: Math.round(age / 60e3) }) : Component.tf("published {n} h ago", { n: Math.round(age / 36e5) });
         return published; })(),
+      liveLine: (() => { const l = s.zoneMarket?.live; if (!l?.count) return "";
+        return Component.tf("{n} prices from your own game · newest seen {m} min ago", { n: l.count, m: Math.max(0, Math.round((Date.now() - l.newest) / 60e3)) }); })(),
       marketBusy: !!s.zoneMarketBusy, marketBtn: s.zoneMarketBusy ? Component.t("Checking…") : `↻ ${Component.t("Refresh")}`,
       refreshMarket: () => this.refreshZoneMarket(),
       marketMsg: s.zoneMarketMsg || "", hasMarketMsg: !!s.zoneMarketMsg,

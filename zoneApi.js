@@ -37,7 +37,7 @@ const seePatch = m => {
 };
 
 export async function connectZoneOnly() {
-  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=78615c1bc264");
+  const { createBrowserZoneClient } = await import("./zone-web/zoneClient.js?v=190e2b36a763");
   let cores = Math.max(1, globalThis.navigator?.hardwareConcurrency || 2);
   const zone = await createBrowserZoneClient({ workers: Math.min(cores, savedWorkers() || Math.max(1, cores - 1)), maxWorkers: cores });
   // The visitor's own lane count (every core but one) stands in for the server's worker pool.
@@ -66,6 +66,9 @@ export async function connectZoneOnly() {
     zoneLimits: () => zone.zoneLimits(),
     zoneMarket: async () => seePatch(await zone.zoneMarket()),
     zoneMarketRefresh: async () => seePatch(await zone.zoneMarketRefresh()),
+    // LIVE-1: prices seen in the player's own game, and the items a kept row's profit rides on.
+    zoneLivePrices: async seen => seePatch(await zone.zoneLivePrices(seen)),
+    zonePriceList: body => zone.zonePriceList(withDev(body)),
     zoneRunStream: (body, handlers) => zone.zoneRunStream(withDev(body), handlers),
     // ZONE-53 (1): the upgrade finder, passed through exactly as the rest are. Streamed is the form the page
     // uses — a search runs for minutes to hours, and the ranking fills in as rows land.
@@ -120,7 +123,7 @@ export async function connectZoneOnly() {
   // follow, with the header's lane count updated through the same event the Workers setting uses.
   (async () => {
     try {
-      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=78615c1bc264");
+      const { probeLanes } = await import("./zone-web/zoneProbe.js?v=190e2b36a763");
       const measured = Math.max(1, await probeLanes());
       if (measured <= cores) return;
       cores = measured;
