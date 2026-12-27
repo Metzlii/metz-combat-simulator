@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="f3797d380870"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="4db51a437ff8"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=f3797d380870"></script>
+<script src="./support.js?v=4db51a437ff8"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=f3797d380870">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=4db51a437ff8">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=f3797d380870">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=f3797d380870"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=4db51a437ff8">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=4db51a437ff8"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -1417,6 +1417,15 @@
                 <label style="display:flex;gap:7px;align-items:flex-start;font-size:13px"><input type="checkbox" style="margin-top:3px" checked="{{ up.spendTokens }}" onChange="{{ up.toggleSpendTokens }}"><span>Spend spare tokens on credits<span class="text-muted" style="display:block;font-size:12px;text-wrap:pretty">Off: every credit is priced in coins, and each row says which credits your spare tokens would save the most on. On: the spare tokens buy those credits, and the price drops by what they save.</span></span></label>
               </div>
               <label style="display:flex;gap:7px;align-items:flex-start;font-size:13px"><input type="checkbox" style="margin-top:3px" checked="{{ up.refine }}" onChange="{{ up.toggleRefine }}"><span>Refine un-refined gear<span class="text-muted" style="display:block;font-size:12px;text-wrap:pretty">Refining keeps the enhancement level. Each worn unrefined piece is tested as its refined version at +10 or above, a cape at +3 or above: at the held level when it is already there, and at every level above that fits the budget, the shards included.</span></span></label>
+              <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:13px">
+                <label style="display:flex;gap:7px;align-items:center" title="Tests crafted talismans beside the other upgrades: from a Talisman Stat Weighting answer and the crafting odds, the talisman a typical try at your budget ends with, at its average cost, simulated like every other row. Also fills the slot a new belt adds when no spare talisman is owned."><input type="checkbox" id="up-craft" checked="{{ up.craft }}" onChange="{{ up.toggleCraft }}"><span>Talisman Crafting</span></label>
+                <sc-if value="{{ up.craft }}" hint-placeholder-val="{{ false }}">
+                  <sc-raw-select id="up-craft-weighting" class="input" style="min-height:29px;padding:2px 6px;font-size:12.5px;flex:1;min-width:0" value="{{ up.craftPick }}" onChange="{{ up.setCraftPick }}">
+                    <sc-for list="{{ up.craftOpts }}" as="o" hint-placeholder-count="3"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                  </sc-raw-select>
+                </sc-if>
+                <sc-if value="{{ up.craftNote }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="font-size:12px">{{ up.craftNote }}</span></sc-if>
+              </div>
               <label style="display:flex;gap:7px;align-items:flex-start;font-size:13px"><input type="checkbox" style="margin-top:3px" checked="{{ up.items }}" onChange="{{ up.toggleItems }}"><span>Better items in the slot<span class="text-muted" style="display:block;font-size:12px;text-wrap:pretty">Every higher item of the same kind the player can wear (a mage's robes, a tank's plate, a weapon of the same style), at every enhancement level the budget allows (a +5 often costs no more than a +0), less the worn piece sold at the bid.</span></span></label>
               <div style="display:flex;gap:9px;align-items:baseline;flex-wrap:wrap">
                 <span style="font-size:12.5px;text-wrap:pretty;color:var(--color-accent-300)">{{ up.countLine }}</span>
@@ -2205,6 +2214,11 @@
                     <sc-for list="{{ roll.talismanOpts }}" as="o" hint-placeholder-count="2"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
                   </sc-raw-select>
                 </label>
+                <label style="display:flex;flex-direction:column;gap:4px;min-width:0" title="Which market price the materials are read at"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Market price used</span>
+                  <sc-raw-select id="roll-basis" class="input" style="min-height:29px;padding:2px 6px;font-size:13px;min-width:0" value="{{ roll.basis }}" onChange="{{ roll.setBasis }}">
+                    <sc-for list="{{ roll.basisOpts }}" as="o" hint-placeholder-count="3"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                  </sc-raw-select>
+                </label>
                 <label style="display:flex;flex-direction:column;gap:4px;min-width:0" title="{{ roll.specialsTip }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Specials</span>
                   <sc-raw-select class="input" style="min-height:29px;padding:2px 6px;font-size:13px;min-width:0" value="{{ roll.specials }}" onChange="{{ roll.setSpecials }}">
                     <sc-for list="{{ roll.specialsOpts }}" as="o" hint-placeholder-count="2"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
@@ -2420,6 +2434,17 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-27</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.184</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Upgrades tests your belt.</b> Each higher level of the belt you wear, a belt with more slots, and a first belt if you have none. A new slot takes your best spare talisman. There is a Belt tick in the slot list; if you have changed your slot ticks, tick it once.</li>
+                <li><b>Upgrades: Talisman Crafting.</b> A new option, off by default. Pick a saved Talisman Stat Weighting answer or run a fresh one, and it tests crafted talismans beside every other upgrade: the talisman a typical try at your budget ends with, at its average cost, simulated and ranked like any other row. It also fills the slot a new belt adds when you have no spare.</li>
+                <li><b>Upgrades needs a budget.</b> With the budget box empty the search does not run.</li>
+                <li><b>Midpoint is now what things actually sold for:</b> the average price of completed sales from the MWI Market Observatory's record, over the most recent of the last 24 hours, 3 days, 7 days or 14 days that had a sale. The old halfway point between ask and bid stays as Enhancelator Price; a low buy order nobody will fill drags that one down.</li>
+                <li><b>Talisman Crafting: Market price used.</b> Price the orbs, cores and their materials at the ask, the bid, the week average or the midpoint.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-27</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.183</b></div>
@@ -4439,7 +4464,7 @@ class Component extends DCLogic {
     const coinMode = true;
     // A talisman worn on the belt and sent from the game too is the same one: it is not "elsewhere on the belt" for itself.
     const body = { weights, ...(views ? { views } : {}), talisman: pickT, context: onBelt.filter(t => t !== pickT && !(pickT && sig(t) === sig(pickT)) && !(k === "game-roll" && sig(t) === sig(r.fromGame?.talisman))), prices,
-      exchange: r.exchange === "shuffle" ? "shuffle" : "derangement", priceMode: coinMode ? "market" : "count", pouchLevel: this.ownPouchLevel(), goal: r.goal === "target" ? "target" : "budget",
+      exchange: r.exchange === "shuffle" ? "shuffle" : "derangement", priceMode: coinMode ? "market" : "count", basis: ["bid", "week", "mid"].includes(r.basis) ? r.basis : "ask", pouchLevel: this.ownPouchLevel(), goal: r.goal === "target" ? "target" : "budget",
       // The weighting's belt: the best talisman shares the specials out across its slots (one each, where that is worth more).
       slots: Number(done.belt?.slots) || null,
       // Keep the ones it has (operator, 2026-11-26): the starting talisman's specials stay in its target.
@@ -4518,6 +4543,8 @@ class Component extends DCLogic {
       oddsHead: budgetGoal ? Component.t("Average spend") : Component.t("Odds within budget"),
       oddsTip: budgetGoal ? Component.t("What the plan spends on average, every try counted. A plan stops early when it reaches its aim.") : Component.t("How often the plan reaches the target before the budget runs out"),
       specials: r.specials === "keep" ? "keep" : "", setSpecials: e => this.setDevRoll({ specials: e.target.value }),
+      basis: ["bid", "week", "mid"].includes(r.basis) ? r.basis : "ask", setBasis: e => this.setDevRoll({ basis: e.target.value }),
+      basisOpts: [{ value: "ask", label: Component.t("Ask") }, { value: "bid", label: Component.t("Bid") }, { value: "week", label: Component.t("Week average") }, { value: "mid", label: Component.t("Midpoint") }],
       specialsOpts: [{ value: "", label: Component.t("spread across the belt (one per talisman)") }, { value: "keep", label: Component.t("keep the ones it has") }],
       specialsTip: Component.t("A special counts once on the belt. Spread: the best talisman has one, the others go on the belt's other talismans. Keep: the specials the starting talisman already has stay in its target, which saves finding them again for another talisman."),
       planFor: ["eph", "xp", "profit"].includes(r.planFor) ? r.planFor : "", setPlanFor: e => this.setDevRoll({ planFor: e.target.value }),
@@ -4958,8 +4985,8 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=f3797d380870");
-      import("./gearSets.js?v=f3797d380870").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+      const i18n = await import("./i18n.js?v=4db51a437ff8");
+      import("./gearSets.js?v=4db51a437ff8").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4987,7 +5014,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=f3797d380870");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=4db51a437ff8");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -5061,7 +5088,7 @@ class Component extends DCLogic {
     // The hybrid (operator, 2026-09-21): bought at an intermediate level, then enhanced the rest of the way.
     "market+enhance": "Buy, then enhance", "market+mirror": "Buy, then mirror", "market+enhance+mirror": "Buy, then enhance + mirror",
     // 2026-09-25: a house-room level and a refine; "refine+<route>" is composed on the row.
-    room: "House room", refine: "Refine", shrine: "Guild credits" };
+    room: "House room", refine: "Refine", shrine: "Guild credits", craft: "Talisman Crafting" };
 
   async loadZoneMeta(client) {
     try {
@@ -5166,7 +5193,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=f3797d380870").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=4db51a437ff8").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5221,6 +5248,10 @@ class Component extends DCLogic {
     if (r.kind === "room") return `${nameOf(r.roomHrid)} ${r.from} \u2192 ${r.to}`;
     if (r.kind === "shrine") return `${nameOf(r.shrineHrid)} ${r.from} \u2192 ${r.to}` + (r.tokens ? Component.tf(" \u00b7 {n} guild tokens", { n: Number(r.tokens).toLocaleString("en-US") }) : "");
     if (r.kind === "refine") return Component.tf("Refine {item} +{from} \u2192 {refined} +{to}", { item: itemName(r.fromHrid), from: r.from, refined: itemName(r.itemHrid), to: r.to });
+    if (r.kind === "talisman") return r.kind === "talisman" ? (r.fromLines ? Component.tf("Craft talisman: {from} \u2192 {to}", { from: this.talLineText(r.fromLines), to: this.talLineText(r.lines) }) : Component.tf("New talisman: {lines}", { lines: this.talLineText(r.lines) })) : "";
+    if (r.kind === "belt" && r.lines) return (r.fromHrid ? `${itemName(r.fromHrid)} +${r.from} \u2192 ${itemName(r.itemHrid)} +${r.to}` : Component.tf("{item} +{to} in the empty slot", { item: itemName(r.itemHrid), to: r.to })) + (r.lines ? " \u00b7 " + Component.tf("crafted talisman: {lines}", { lines: this.talLineText(r.lines) }) : "");
+    if (r.kind === "belt" && r.fromHrid) return `${itemName(r.fromHrid)} +${r.from} \u2192 ${itemName(r.itemHrid)} +${r.to}` + (r.spares ? " \u00b7 " + Component.tf("{n} spare talismans slotted", { n: r.spares }) : "");
+    if (r.kind === "belt" && r.first) return Component.tf("{item} +{to} in the empty slot", { item: itemName(r.itemHrid), to: r.to }) + (r.spares ? " \u00b7 " + Component.tf("{n} spare talismans slotted", { n: r.spares }) : "");
     if ((r.kind === "grade" || r.kind === "item" || r.kind === "philo" || r.kind === "pouch") && r.fromHrid) return `${itemName(r.fromHrid)} +${r.from} \u2192 ${itemName(r.itemHrid)} +${r.to}`;
     if (r.kind === "philo" || r.kind === "pouch") return Component.tf("{item} +{to} in the empty slot", { item: itemName(r.itemHrid), to: r.to });
     if (r.kind === "consumable") return r.party ? Component.tf("{item} for the whole party", { item: r.itemHrid ? itemName(r.itemHrid) : Component.t(r.name || "") }) : (r.itemHrid ? itemName(r.itemHrid) : r.name || "");
@@ -5292,6 +5323,7 @@ class Component extends DCLogic {
   planLine(a, itemName, coin) {
     if (!a) return "";
     const item = itemName(a.hrid), copy = a.purpose === "copy";
+    if (a.act === "craft") return Component.tf("Craft a talisman, {coins} on average: {lines}", { coins: coin(a.coins), lines: this.talLineText(a.lines) });
     if (a.act === "sell") return Component.tf("Sell the held {item} +{level} at the bid: {coins} back after tax", { item, level: a.level, coins: coin(a.coins) });
     if (a.act === "buy") {
       if (copy && a.spare) return Component.tf("For the mirror copy, a spare {item}, worth {coins} decomposed", { item, coins: coin(a.coins) });
@@ -5433,7 +5465,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=f3797d380870");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=4db51a437ff8");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5454,7 +5486,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=f3797d380870");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=4db51a437ff8");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -5797,6 +5829,53 @@ class Component extends DCLogic {
     const free = Component.SPEED_ITEMS.find(h => !list.some(g => g.itemHrid === h)) || Component.SPEED_ITEMS[0];
     this.setEnh({ speedGear: [...list, { itemHrid: free, enhancementLevel: 0 }] });
   }
+  upNoBudget(mode) { return mode === "upgrades" && !(Component.parseCoins(this.upVal("budget")) > 0); }
+  talLineText(lines) {
+    const mods = this.state.devChoices?.modifiers || [];
+    return (lines || []).map(l => { const t = Component.t(l.hrid); return `${t !== l.hrid ? t : (mods.find(m => m.hrid === l.hrid)?.name || String(l.hrid).split("/").pop())} G${l.grade}`; }).join(", ");
+  }
+  /** A fresh Talisman Stat Weighting for one member, in the Upgrades search's zone and measure, kept as a saved answer. */
+  async freshWeighting(body, name, q) {
+    const c = this.state.client, member = (body.players || []).find(p => p?.record?.name === name), { build, prior, ...base } = this.devBody();
+    const wb = { ...base, players: body.players, zone: body.zone, difficultyTier: body.difficultyTier, player: name, ...(member?.loadout?.belt ? { belt: member.loadout.belt } : {}), goal: { metric: body.goal?.metric || "xp" }, exclude: Object.keys(this.devOff()) };
+    let wHead = null; const wRows = [];
+    const stream = c.zoneTalismansStream(wb, { priority: q?.priority, onHead: h => { wHead = h; }, onStep: () => {},
+      onRow: m => { const row = { ...(m.row || m), index: m.index }, at = wRows.findIndex(x => x.index === m.index); if (at < 0) wRows.push(row); else wRows[at] = row; } });
+    if (q?.ctl) q.ctl.abort = () => stream.abort();
+    const wDone = await stream.done;
+    if (!wDone?.ranked?.length || wDone.stopped) return null;
+    const rec = { id: `o${Date.now().toString(36)}`, mode: "talWeights", name: [Component.OPT_MODE_LABEL.talWeights, this.headWhere(wHead, false), name].filter(Boolean).join(" \u00b7 "), at: Date.now(), auto: false,
+      sig: ["talWeights", wHead?.zone, wHead?.difficultyTier, name, wDone.ms ?? "", wDone.stoppedBy || ""].join("|"), data: Component.trimOpt({ devRows: wRows, devSteps: [], devHead: wHead, devDone: wDone }),
+      party: (body.players || []).map(p => ({ name: p?.record?.name || "", style: null })).filter(m => m.name) };
+    await this.writeOptSaves([rec, ...(this.state.optSaves || [])]);
+    return { player: name, belt: wDone.belt, ranked: wDone.ranked.filter(r => Array.isArray(r.byGrade)) };
+  }
+  /** The talismans the Upgrades search tests for each member: what a typical try at the budget ends with, and its average cost. */
+  async upCrafts(body, q) {
+    const c = this.state.client, pick = String(body.talismanCraft?.weighting || ""), crafts = [];
+    if (!c?.zoneTalismanRolls) return crafts;
+    const budget = Number(body.budget);
+    if (!(budget > 0)) return crafts;
+    const names = body.player ? [body.player] : (body.players || []).map(p => p?.record?.name).filter(Boolean);
+    const unitKey = ["eph", "xp", "profit"].includes(body.goal?.metric) ? body.goal.metric : "";
+    const zoneName = (this.state.zones || []).find(z => z.hrid === body.zone)?.name || "";
+    for (const name of names) {
+      this.setState({ upCraftNote: Component.tf("Working out talismans: {name}", { name }) });
+      const saved = this.weightings().filter(w => w.player === name);
+      const w = pick === "fresh" ? await this.freshWeighting(body, name, q) : (saved.find(x => x.id === pick) || saved.find(x => x.zoneName === zoneName) || saved[0]);
+      if (!w?.ranked?.length) continue;
+      const useBy = unitKey && w.ranked.some(x => Array.isArray(x.byGradeBy?.[unitKey]));
+      const weights = Object.fromEntries(w.ranked.map(x => [x.hrid, useBy ? (x.byGradeBy?.[unitKey] || [0, 0, 0, 0, 0, 0]) : x.byGrade]));
+      const loadout = (body.players || []).find(p => p?.record?.name === name)?.loadout || {}, worn = loadout.belt ? (loadout.talismans || []).filter(t => (t?.modifiers || []).length) : [];
+      const base = { weights, exchange: "derangement", priceMode: "market", basis: ["bid", "week", "mid"].includes(this.state.devRoll?.basis) ? this.state.devRoll.basis : "ask", pouchLevel: this.ownPouchLevel(), goal: "budget", slots: Number(w.belt?.slots) || null, target: 0.4 };
+      const best = async (talisman, context, coins) => { const got = await c.zoneTalismanRolls({ ...base, talisman, context, budget: coins });
+        return (got?.plans || []).find(p => !p.unavailable && !p.unreachable && (p.typical || []).length && Number(p.meanSpend) > 0) || null; };
+      // Each worn talisman crafted further on the whole budget; a new one at the whole budget, a half and a quarter of it.
+      for (const t of worn) { const plan = await best({ modifiers: t.modifiers }, worn.filter(o => o !== t), budget); if (plan) crafts.push({ player: name, slot: t.slotIndex, modifiers: plan.typical, coins: plan.meanSpend, plan: plan.name || "" }); }
+      for (const share of [1, 0.5, 0.25]) { const plan = await best(null, worn, budget * share); if (plan) crafts.push({ player: name, slot: null, modifiers: plan.typical, coins: plan.meanSpend, plan: plan.name || "" }); }
+    }
+    return crafts;
+  }
   upNames() { return (this.state.party || []).map((p, i) => p?.record?.name || Component.tf("Player {n}", { n: i + 1 })); }
   upBody() {
     const num = (k, fb) => { const n = Number(this.upVal(k)); return Number.isFinite(n) ? n : fb; };
@@ -5822,6 +5901,7 @@ class Component extends DCLogic {
       slots: Array.isArray(this.upVal("slots")) ? this.upVal("slots") : (this.state.limits?.upgrades?.slotChoices || []).map(y => y.hrid),
       rooms: Array.isArray(this.upVal("rooms")) ? this.upVal("rooms") : [],
       roomLevels: num("roomLevels", 1), refine: !!this.upVal("refine"), items: this.upVal("items") !== false,
+      ...(this.upVal("craft") ? { talismanCraft: { weighting: String(this.upVal("craftWeighting") || "") } } : {}),
       // 2026-09-29: the combat shrines to test, their level cap, the guild tokens owned.
       shrines: Array.isArray(this.upVal("shrines")) ? this.upVal("shrines") : [],
       shrineLevels: num("shrineLevels", 1), guildTokens: Math.max(0, Math.floor(num("guildTokens", 0))), spendTokens: !!this.upVal("spendTokens"),
@@ -6179,7 +6259,9 @@ class Component extends DCLogic {
     const K = mode === "food" ? { running: "foodRunning", error: "foodError", rows: "foodRows", head: "foodHead", done: "foodDone" }
       : { running: "upRunning", error: "upError", rows: "upRows", head: "upHead", done: "upDone" };
     if (!c || !(q ? q.body.players || [] : this.state.party || []).length || (!q && !this.upVal("zone")) || this.state[K.running]) return null;
-    const body = q ? q.body : this.upBodyFor(mode);
+    // Operator, 2026-12-27: "With no upgrades budget, the entire tool should not function."
+    if (mode === "upgrades" && !q && this.upNoBudget(mode)) return null;
+    let body = q ? q.body : this.upBodyFor(mode);
     // RESUME-1 (operator, 2026-12-20): a queued search keeps every run it finishes under `runs`, with the request
     // beside them. Started again (after a Pause, a Stop, or a closed browser) it replays those and simulates on from
     // there; `simulate: false` is a reprice of a finished answer, which replays and simulates nothing.
@@ -6197,6 +6279,12 @@ class Component extends DCLogic {
       if (keep) this.keepFinished(mode); if (runs) { this._keptInfo?.delete(runs); this.pruneRuns(); } };
     // A refused request arrives as `400 {"error":"…"}`; the visitor can only act on the sentence inside it.
     const fail = e => { const msg = `${e?.message || e}`.replace(/^\d{3}\s*\{.*?"error"\s*:\s*"([^"]*)".*\}$/, "$1").replace(/^\d{3}\s*/, ""); finish({ [K.error]: msg }); return { error: msg }; };
+    // Talisman Crafting (operator, 2026-12-27): the talismans to test are worked out first, from the weighting picked.
+    if (mode === "upgrades" && body.talismanCraft && !body.talismanCrafts) {
+      try { body = { ...body, talismanCrafts: await this.upCrafts(body, q) }; if (q) q.body = body; this._runBody = { ...(this._runBody || {}), [mode]: body }; }
+      catch (e) { this.setState({ upCraftNote: "" }); return fail(e); }
+      this.setState({ upCraftNote: "" });
+    }
     if (!c.zoneUpgradesStream) {   // an older build: one request, and nothing to watch until it returns
       try {
         const r = await c.zoneUpgrades(body);
@@ -7458,6 +7546,10 @@ class Component extends DCLogic {
         title: r.kind === "shrine" ? `${(h => { const t = h ? Component.t(h) : h; return h && t !== h ? t : (r.name || ""); })(r.shrineHrid)} ${r.from} \u2192 ${r.to}`
           : r.kind === "room" ? `${(h => { const t = Component.t(h); return t !== h ? t : (r.name || ""); })(r.roomHrid)} ${r.from} \u2192 ${r.to}`
           : r.kind === "refine" ? Component.tf("Refine {item} +{from} \u2192 {refined} +{to}", { item: itemName(r.fromHrid), from: r.from, refined: itemName(r.itemHrid), to: r.to })
+          : r.kind === "talisman" ? (r.fromLines ? Component.tf("Craft talisman: {from} \u2192 {to}", { from: this.talLineText(r.fromLines), to: this.talLineText(r.lines) }) : Component.tf("New talisman: {lines}", { lines: this.talLineText(r.lines) }))
+          : r.kind === "belt" && r.lines ? (r.fromHrid ? `${itemName(r.fromHrid)} +${r.from} \u2192 ${itemName(r.itemHrid)} +${r.to}` : Component.tf("{item} +{to} in the empty slot", { item: itemName(r.itemHrid), to: r.to })) + (r.lines ? " \u00b7 " + Component.tf("crafted talisman: {lines}", { lines: this.talLineText(r.lines) }) : "")
+          : r.kind === "belt" && r.fromHrid ? `${itemName(r.fromHrid)} +${r.from} \u2192 ${itemName(r.itemHrid)} +${r.to}` + (r.spares ? " \u00b7 " + Component.tf("{n} spare talismans slotted", { n: r.spares }) : "")
+          : r.kind === "belt" && r.first ? Component.tf("{item} +{to} in the empty slot", { item: itemName(r.itemHrid), to: r.to }) + (r.spares ? " \u00b7 " + Component.tf("{n} spare talismans slotted", { n: r.spares }) : "")
           : r.kind === "grade" || r.kind === "item" || ((r.kind === "philo" || r.kind === "pouch") && r.fromHrid) ? `${itemName(r.fromHrid)} +${r.from} \u2192 ${itemName(r.itemHrid)} +${r.to}`
           : r.kind === "philo" || r.kind === "pouch" ? Component.tf("{item} +{to} in the empty slot", { item: itemName(r.itemHrid), to: r.to })
           : `${(r.itemHrid || r.abilityHrid) ? itemName(r.itemHrid || r.abilityHrid) : (r.name || "")} ${r.from} \u2192 ${r.to}`,
@@ -7682,6 +7774,8 @@ class Component extends DCLogic {
       spendTokens: !!v("spendTokens"), toggleSpendTokens: () => set({ spendTokens: !v("spendTokens") }),
       roomLevels: String(v("roomLevels") ?? 1), setRoomLevels: e => set({ roomLevels: Math.max(1, Math.min(8, Math.floor(Number(e.target.value) || 1))) }),
       refine: !!v("refine"), toggleRefine: () => set({ refine: !v("refine") }),
+      craft: !!v("craft"), toggleCraft: () => set({ craft: !v("craft") }), craftPick: String(v("craftWeighting") || ""), setCraftPick: e => set({ craftWeighting: e.target.value }), craftNote: s.upCraftNote || "",
+      craftOpts: [{ value: "", label: Component.t("Newest saved weighting for each member") }, ...this.weightings().map(w => ({ value: w.id, label: this.optSaveLabel((s.optSaves || []).find(x => x.id === w.id)) })), { value: "fresh", label: Component.t("Run a fresh weighting") }],
       items: v("items") !== false, toggleItems: () => set({ items: v("items") === false }),
       countHasRows: !!(s.upCount?.rows || []).length,
       countPop: !!s.upCountOpen && !!(s.upCount?.rows || []).length,
@@ -7691,7 +7785,7 @@ class Component extends DCLogic {
         cost: r.coins == null ? Component.t("no price") : Component.tf("{n} coins", { n: nf(Math.round(r.coins)) }) })),
       countMore: (c => c && c.total > (c.listed || 0) ? Component.tf("and {n} more, not listed here", { n: nf(c.total - (c.listed || 0)) }) : "")(s.upCount),
       countLine: (c => { if (!c) return ""; if (c.error) return Component.t(c.error);
-        const parts = [["enhance", "{n} enhancements"], ["item", "{n} better items"], ["ability", "{n} abilities"], ["room", "{n} rooms"], ["shrine", "{n} shrine levels"], ["refine", "{n} refinements"], ["grade", "{n} higher charm grades"], ["philo", "{n} Philosopher's jewellery"], ["pouch", "{n} Guzzling Pouch levels"]]
+        const parts = [["enhance", "{n} enhancements"], ["item", "{n} better items"], ["ability", "{n} abilities"], ["room", "{n} rooms"], ["shrine", "{n} shrine levels"], ["refine", "{n} refinements"], ["grade", "{n} higher charm grades"], ["philo", "{n} Philosopher's jewellery"], ["pouch", "{n} Guzzling Pouch levels"], ["belt", "{n} belts"], ["talisman", "{n} crafted talismans"]]
           .map(([k, key]) => [key, (c.byKind?.[k] || 0) - (c.exactByKind?.[k] || 0)]).filter(([, count]) => count > 0).map(([key, count]) => Component.tf(key, { n: nf(count) }));
         // Charm changes are arithmetic on the baseline's runs (2026-10-09): counted apart, they cost no simulation.
         const exact = c.exact || 0;
@@ -7795,18 +7889,18 @@ class Component extends DCLogic {
       talismanTip: Component.t("The lines on the enhancer's skilling talismans that change a price: Enhancing Speed and Skilling Speed shorten a chain, Conservation keeps a share of the protection items. Each is raised by the belt's Talisman Power; only the best Conservation line counts."),
       running: !!s.upRunning, idleButton: true,
       // QUEUE-14: a tool's Run button is a queue entry at the top; a tool that is searching cannot take a second.
-      runDisabled: !ready || !has || this.optRunning(resMode),
+      runDisabled: !ready || !has || this.optRunning(resMode) || this.upNoBudget(mode),
       // ZONE-62: the skills run additionally needs at least one skill ticked. The other two modes are unaffected,
       // which is why this is its own flag rather than a term in the shared one.
       skillsRunDisabled: !ready || !has || this.skillsOn().length === 0 || !!s.skillRunning,
-      runNote: onLd ? "" : onInv && (s.party || []).length ? !this.invZones().length ? Component.t("add a zone on Setup first") : [(s.party || []).length > 1 ? Component.tf("{n} members", { n: (s.party || []).length }) : s.invCount?.player || v("player") || "", (z => (z.length === 1 ? Component.t((s.zones || []).find(x => x.hrid === z[0].zone)?.name || "") + (z[0].difficultyTier === "best" ? "" : ` T${z[0].difficultyTier}`) : Component.tf("{n} zones", { n: z.length })))(this.invZones()), this.invCap() ? Component.tf("up to {n} min", { n: this.invCap() }) : ""].filter(Boolean).join(" \u00b7 ") : !has ? "" : !(s.party || []).length ? "" : !v("zone") ? Component.t("pick a zone first")
+      runNote: onLd ? "" : onInv && (s.party || []).length ? !this.invZones().length ? Component.t("add a zone on Setup first") : [(s.party || []).length > 1 ? Component.tf("{n} members", { n: (s.party || []).length }) : s.invCount?.player || v("player") || "", (z => (z.length === 1 ? Component.t((s.zones || []).find(x => x.hrid === z[0].zone)?.name || "") + (z[0].difficultyTier === "best" ? "" : ` T${z[0].difficultyTier}`) : Component.tf("{n} zones", { n: z.length })))(this.invZones()), this.invCap() ? Component.tf("up to {n} min", { n: this.invCap() }) : ""].filter(Boolean).join(" \u00b7 ") : !has ? "" : !(s.party || []).length ? "" : !v("zone") ? Component.t("pick a zone first") : this.upNoBudget(mode) ? Component.t("set a budget first")
         : (names.length === 1 ? Component.tf("{n} player", { n: names.length }) : Component.tf("{n} players", { n: names.length })) + ` \u00b7 ${zone ? `${Component.t(zone.name)} T${tier}` : ""}`
         + (onSkill ? (skillCap ? Component.tf(" \u00b7 up to {n} min", { n: skillCap }) : "") : (() => { const est = onTrig ? trigEst : upEst, cap = onFood ? foodCap : onTrig ? trigCap : upCap;
           return est != null ? ` \u00b7 ${Component.tf("about {t}", { t: Component.durText(cap ? Math.min(est, cap * 60000) : est) })}` : cap ? Component.tf(" \u00b7 up to {n} min", { n: cap }) : ""; })()),
       run: () => this.queueSearch({ instant: true }), stop: () => this.stopUpgrades(),
       // QUEUE-7: the tool's request into the queue. The picker is the queue's own "into" choice, shared with Setup.
       canQueue: Component.QUEUE_MODES.includes(mode),
-      queueDisabled: !has || !(s.party || []).length || (onLd ? false : onInv ? !this.invZones().length : !v("zone")) || (onSkill && this.skillsOn().length === 0),
+      queueDisabled: !has || !(s.party || []).length || (onLd ? false : onInv ? !this.invZones().length : !v("zone")) || (onSkill && this.skillsOn().length === 0) || this.upNoBudget(mode),
       queueSearch: () => this.queueSearch(),
       // 2026-12-07 (operator): the button names the search it queues.
       queueLabel: Component.queueLabel(mode),
