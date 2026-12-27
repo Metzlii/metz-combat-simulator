@@ -3933,6 +3933,8 @@
  "The community buffs every player gets": "每位玩家都獲得的社群增益",
  "The community drop quantity bonus this level gives every player": "此等級給每位玩家的社群掉落數量加成",
  "The cost of crafting it": "製作它的成本",
+ "The crafter drinks Artisan Tea: every craft uses 10% fewer materials, more with a Guzzling Pouch. The item being upgraded is never saved.": "製作者飲用工匠茶：每次製作少用 10% 材料，搭配暴飲之囊更多。被升級的物品不會節省。",
+ "The crafter's Guzzling Pouch: its drink concentration makes the tea stronger": "製作者的暴飲之囊：其飲料濃度讓茶更強",
  "The damage this buff or debuff added to the party's hits a second. On each hit, the buffs and debuffs that raised it share what they added together by Shapley value, so the shares add up to the gain; speed buffs are credited with the time they saved. Hover a value for whose hits it was": "此增益或減益每秒為隊伍攻擊增加的傷害。每次命中時，提升它的增益與減益依 Shapley 值分攤它們共同增加的部分，各份相加等於增益；速度增益按節省的時間計算。滑鼠移到數值上可查看是誰的攻擊",
  "The damage this buff or debuff kept off the party a second: armour or the resistance an attack goes against, evasion and damage taken on the player, damage and accuracy debuffs on the monster attacking. On each attack, the ones in play share what they kept off together by Shapley value, so the shares add up. Hover a value for whom it protected": "此增益或減益每秒為隊伍擋下的傷害：玩家的護甲或攻擊所對應的抗性、閃避與受到傷害，以及攻擊中怪物身上的傷害與命中減益。每次攻擊時，生效中的效果依 Shapley 值分攤它們共同擋下的部分，各份相加一致。滑鼠移到數值上可查看保護了誰",
  "The dragons use Dragonbreath, which charges for 5 seconds before it lands. A stun or a silence on the dragon interrupts the charge. Its damage is reduced by the target's Overall Resistance and by Dragonbreath Resistance, which the new Dragon Scale Coffee gives.": "巨龍會使用龍息，需蓄力 5 秒才命中。巨龍被眩暈或沉默會打斷蓄力。其傷害會被目標的綜合抗性和龍息抗性降低，後者由新的龍鱗咖啡提供。",

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=ba42fd412812"></script>
+<script src="./support.js?v=93c2b47cee39"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=ba42fd412812">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=93c2b47cee39">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=ba42fd412812">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=ba42fd412812"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=93c2b47cee39">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=93c2b47cee39"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -314,6 +314,12 @@
       <button class="enh-head" onClick="{{ sec.craft.toggle }}"><span class="cap">{{ sec.craft.caret }} Crafting the base item</span><span class="sum">{{ sec.craft.summary }}</span></button>
       <sc-if value="{{ sec.craft.open }}" hint-placeholder-val="{{ false }}">
         <div class="enh-box">
+          <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:13px;margin-bottom:8px">
+            <label title="The crafter drinks Artisan Tea: every craft uses 10% fewer materials, more with a Guzzling Pouch. The item being upgraded is never saved." style="display:flex;gap:6px;align-items:center"><input id="enh-artisan" type="checkbox" checked="{{ art.on }}" onChange="{{ art.toggle }}"><span>Artisan Tea</span></label>
+            <label title="The crafter's Guzzling Pouch: its drink concentration makes the tea stronger" style="display:flex;gap:6px;align-items:center"><input id="enh-artisan-pouch" type="checkbox" checked="{{ art.pouchOn }}" onChange="{{ art.togglePouch }}"><span>Guzzling Pouch</span></label>
+            <input id="enh-artisan-level" class="input enh-in enh-num" type="number" min="0" max="20" step="1" aria-label="Enhancement level" value="{{ art.level }}" onChange="{{ art.setLevel }}">
+            <span class="text-muted">{{ art.saved }}</span>
+          </div>
           <div class="enh-tree">
             <sc-for list="{{ craftTree }}" as="r" hint-placeholder-count="5"><div style="padding-left:{{ r.pad }}px;display:flex;gap:8px"><span data-tip="{{ r.tip }}" style="flex:1;min-width:0">{{ r.label }}</span><span class="text-muted">{{ r.each }}</span><span style="min-width:74px;text-align:right">{{ r.total }}</span></div></sc-for>
           </div>
@@ -369,7 +375,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=ba42fd412812").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=93c2b47cee39").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -385,9 +391,10 @@ class Component extends DCLogic {
     try {
       const got = await client.zoneEnhancingFromExport(pkg.character), name = String(got?.name || "").slice(0, 40);
       if (!got?.setup || !name) { this.setForm({ heardAt: pkg.at }, { luck: true }); this.setState({ note: Component.tf("{name}'s profile shows no enhancing level.", { name: name || "?" }) }); return; }
-      // A profile that shows its gear replaces every slot; one that hides it leaves the gear as set.
+      // A profile that shows its gear replaces every slot, the belt and the talisman lines too (none shown = none worn);
+      // one that hides it leaves them as set.
       const cur = this.state.form.setup || {}, shown = Object.keys(got.setup.gear || {}).length > 0;
-      const setup = { ...cur, ...got.setup, gear: shown ? got.setup.gear : cur.gear || {} };
+      const setup = { ...cur, ...(shown ? { belt: null, talismans: [] } : {}), ...got.setup, gear: shown ? got.setup.gear : cur.gear || {} };
       const others = (this.state.form.saved || []).filter(x => x.name !== name), id = "e" + Date.now().toString(36);
       this.setState({ note: Component.tf(shown ? "{name}, sent from the game, is loaded and saved. What a profile does not show stays as set: check the teas." : "{name}, sent from the game, is loaded and saved. This profile hides its gear: the gear stays as set.", { name }) });
       this.setForm({ setup, heardAt: pkg.at, saved: [...others, { id, name, setup, at: pkg.at }], savedId: id, savedName: name });
@@ -423,7 +430,10 @@ class Component extends DCLogic {
     this.setState(st => { const form = { ...st.form, ...patch }; this.save(form); return { form, ...(luck ? {} : { luckOut: null }) }; }, () => this.calc());
   }
   setSetup(patch) { this.setForm({ setup: { ...(this.state.form.setup || {}), ...patch } }); }
-  body() { const f = this.state.form; return { setup: f.setup || {}, item: f.item, target: f.target, basis: f.basis, base: f.base, own: f.own, protection: (f.protection || {})[f.item] || null }; }
+  // The crafter's tea and pouch; until touched, the pouch is the one on the enhancer.
+  crafter(f) { const c = f.craft || {}, p = f.setup?.gear?.pouch, mine = p && p.hrid === "/items/guzzling_pouch" ? Math.max(0, Number(p.level) || 0) : null;
+    const pouch = c.pouch === undefined ? mine : c.pouch; return { artisan: c.artisan !== false, pouch: pouch == null ? null : pouch, level: c.level != null ? c.level : pouch != null ? pouch : mine != null ? mine : 0 }; }
+  body() { const f = this.state.form; return { setup: f.setup || {}, item: f.item, target: f.target, basis: f.basis, base: f.base, craft: this.crafter(f), own: f.own, protection: (f.protection || {})[f.item] || null }; }
   async calc() {
     const client = this.props.client, id = (this._calcId = (this._calcId || 0) + 1);
     if (!client || !this.state.choices) return;
@@ -447,7 +457,7 @@ class Component extends DCLogic {
       if (!got) { this.setState({ note: Component.tf("{name}'s export has no enhancing data. Export again with the Metz Combat Sim Helper or Toolasha.", { name }) }); return; }
       const cur = this.state.form.setup || {};
       this.setState({ note: Component.tf("Filled from {name}. What the export does not carry stays as set.", { name }) });
-      this.setSetup({ ...got, gear: { ...(cur.gear || {}), ...got.gear }, ratePerHour: 0 });
+      this.setSetup({ belt: null, talismans: [], ...got, gear: { ...(cur.gear || {}), ...got.gear }, ratePerHour: 0 });
     } catch (e) { this.setState({ note: String(e?.message || e) }); }
   }
 
@@ -527,6 +537,9 @@ class Component extends DCLogic {
       addLine: () => setLines([...lines, { hrid: ch.lines[0].hrid, grade: ch.maxGrade }]),
       item: f.item, itemGroups: this._groups, target: f.target,
       pickItem: v => { if (v) this.setForm({ item: v, luck: { ...f.luck, protectAt: null } }); },
+      art: (() => { const c = this.crafter(f), put = craft => this.setForm({ craft: { ...(f.craft || {}), ...craft } }, { luck: true }), lv = e => Math.max(0, Math.min(20, Math.floor(Number(e.target.value) || 0)));
+        return { on: c.artisan, pouchOn: c.pouch != null, level: c.level, saved: "",
+          toggle: () => put({ artisan: !c.artisan }), togglePouch: () => put({ pouch: c.pouch != null ? null : c.level, level: c.level }), setLevel: e => put({ level: lv(e), pouch: c.pouch != null ? lv(e) : null }) }; })(),
       setTarget: e => this.setForm({ target: Math.max(1, Math.min(20, Math.floor(Number(e.target.value) || 1))), luck: { ...f.luck, protectAt: null } }),
       isFav: favs.includes(f.item), favMark: favs.includes(f.item) ? "\u2605" : "\u2606", favTip: favs.includes(f.item) ? T("Drop this item from your favourites") : T("Keep this item as a favourite"),
       toggleFav: () => this.setForm({ favs: favs.includes(f.item) ? favs.filter(h => h !== f.item) : [...favs, f.item] }, { luck: true }),
@@ -536,7 +549,7 @@ class Component extends DCLogic {
         enhancer: fold("enhancer", tf("level {level} \u00b7 {tool}", { level: setup.level ?? 1, tool: tool ? `${name(tool.hrid)} +${tool.level}` : T("no tool") })),
         buffs: fold("buffs", ""), item: fold("item", `${name(f.item)} +${f.target}`), rates: fold("rates", `${C.coins(setup.ratePerHour || 0)} / h`),
         teas: fold("teas", [setup.tea && setup.tea !== "none" ? T({ enhancing: "Enhancing Tea", super: "Super Enhancing Tea", ultra: "Ultra Enhancing Tea" }[setup.tea]) : null, setup.blessed ? T("Blessed Tea") : null, setup.wisdom ? T("Wisdom Tea") : null].filter(Boolean).join(" \u00b7 ") || T("none")),
-        talismans: fold("talismans", lines.length ? lines.map(l => `${lineName(l.hrid)} G${l.grade}`).join(" \u00b7 ") : T("none")),
+        talismans: fold("talismans", [setup.belt ? `${name(setup.belt.hrid)} +${setup.belt.level || 0}` : null, ...lines.map(l => `${lineName(l.hrid)} G${l.grade}`)].filter(Boolean).join(" \u00b7 ") || T("none")),
         prices: fold("prices", ""), table: fold("table", ""), buy: fold("buy", ""), craft: fold("craft", ""), mirror: fold("mirror", ""), luck: fold("luck", ""),
       },
     };
@@ -598,6 +611,7 @@ class Component extends DCLogic {
     if (out.base.craft) {
       const tree = [], walk = (inputs, depth, times) => { for (const x of inputs || []) { tree.push({ pad: depth * 16, tip: `item|${x.hrid}|`, label: `${C.num(x.count * times)} \u00d7 ${name(x.hrid)}${x.upgrade ? ` (${T("upgraded from")})` : ""}`, each: x.hrid === "/items/coin" ? "" : x.source === "none" ? T("no price") : C.coins(x.each), total: x.source === "none" ? "\u2013" : C.coins(x.count * times * x.each) }); if (x.inputs) walk(x.inputs, depth + 1, times * x.count); } };
       walk(out.base.craft.inputs, 0, 1);
+      if (out.base.craft.artisan > 0) vals.art = { ...vals.art, saved: `−${(out.base.craft.artisan * 100).toFixed(1)}%` };
       Object.assign(vals, { hasCraft: true, craftTree: tree,
         craftList: out.base.craft.list.filter(x => x.hrid !== "/items/coin").map(x => ({ name: name(x.hrid), tip: `item|${x.hrid}|`, count: C.num(x.count), each: C.coins(x.each), cost: C.coins(x.count * x.each), perDay: perDay(x.perDay), days: days(x.days), daysCls: x.days > 1 || x.perDay === 0 ? "enh-warn" : "", ...overOf(x) })) });
       vals.sec.craft = fold("craft", `${C.coins(out.base.craft.coins)}${out.base.craft.partial ? ` \u00b7 ${T("a piece with no price is left out")}` : ""}${out.base.market != null ? ` \u00b7 ${tf("market {coins}", { coins: C.coins(out.base.market) })}` : ""}`);
