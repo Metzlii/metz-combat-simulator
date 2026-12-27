@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=2aee9470cb28"></script>
+<script src="./support.js?v=91d0c824426d"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=2aee9470cb28">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=91d0c824426d">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=2aee9470cb28">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=2aee9470cb28"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=91d0c824426d">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=91d0c824426d"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1863,7 +1863,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=2aee9470cb28").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=91d0c824426d").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1879,6 +1879,7 @@ class Component extends DCLogic {
     // The talisman set Talisman Stat Weighting found, put on its player here (2026-11-28, operator).
     globalThis.addEventListener?.("zone-apply-talismans", this._onApplyTalismans = e => this.applyFoundTalismans(e.detail || {}));
     globalThis.addEventListener?.("zone-apply-loadout", this._onApplyLoadout = e => this.applyBuiltLoadout(e.detail || {}));
+    globalThis.addEventListener?.("zone-open-cards", this._onOpenCards = e => this.openBuiltCards(e.detail || {}));
     // DEV-2: the Development option changed (About tab). The zone list and the catalog are read again, since the
     // test server's zones, drinks and trigger conditions are in them only while it is on; derived stats follow.
     globalThis.addEventListener?.("zone-development", this._onDevelopment = () => { if (!this.client) return;
@@ -1913,7 +1914,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=2aee9470cb28").then(async m => {
+    import("./zone-web/zoneStore.js?v=91d0c824426d").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -1986,6 +1987,7 @@ class Component extends DCLogic {
     if (this._onGamePrices) document.removeEventListener("game-prices-to-site", this._onGamePrices);
     if (this._onApplyTalismans) globalThis.removeEventListener?.("zone-apply-talismans", this._onApplyTalismans);
     if (this._onApplyLoadout) globalThis.removeEventListener?.("zone-apply-loadout", this._onApplyLoadout);
+    if (this._onOpenCards) globalThis.removeEventListener?.("zone-open-cards", this._onOpenCards);
     if (this._onDemoClear) globalThis.removeEventListener?.("zone-demo-clear", this._onDemoClear);
     if (this._onDevelopment) globalThis.removeEventListener?.("zone-development", this._onDevelopment);
     if (this._onPatchLive) globalThis.removeEventListener?.("zone-patch-live", this._onPatchLive);
@@ -3619,8 +3621,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    import("./gearSets.js?v=2aee9470cb28").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
-    if (this.client?.zoneTipData) import("./gameTips.js?v=2aee9470cb28").then(async m => { m.installTips();
+    import("./gearSets.js?v=91d0c824426d").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=91d0c824426d").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3747,7 +3749,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=2aee9470cb28").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=91d0c824426d").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -3870,13 +3872,56 @@ class Component extends DCLogic {
     }
     return (s.zoneBase || []).length ? { players: s.zoneBase, head: Component.t("Changes from the loadout you imported:") } : null;
   }
-  async openZoneCards(id) {
+  /** The loadout cards of `players`, marked against `base` (`{ players, head }`, or null to mark nothing): `{ m, cards }`. */
+  async zoneDrawCards(players, base, title) {
+    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=91d0c824426d");
+    await this.zoneLoadTalChoices();
+    const st = this.state;
+    // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
+    // "Magician's Hat"). A refined piece is its plain name and a star, as everywhere else on the page.
+    const cat = st.zoneCatalog || {}, english = new Map();
+    for (const sl of cat.slots || []) for (const it of sl.items || []) english.set(it.itemHrid, it.name);
+    for (const a of cat.abilities || []) english.set(a.abilityHrid || a.hrid, a.name);
+    for (const c of [...(cat.food || []), ...(cat.drinks || []), ...((st.zoneTalChoices || {}).belts || []).map(x => ({ itemHrid: x.hrid, name: x.name }))]) english.set(c.itemHrid, c.name);
+    const name = h => { const full = String(h || ""), refined = /_refined$/.test(full), plain = full.replace(/_refined$/, ""), named = T(plain);
+      const own = english.get(plain) || String(english.get(full) || "").replace(/\s*★$/, "") || plain.replace(/^\/[a-z_]+\//, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      return (named !== plain ? named : T(own)) + (refined ? " ★" : ""); };
+    const word = (h, fb) => { const v = T(h); return v !== h ? v : fb ? T(fb) : String(h || "").split("/").pop().replace(/_/g, " "); };
+    const ctx = document.createElement("canvas").getContext("2d");
+    const measure = (text, size, weight) => { ctx.font = `${weight || 400} ${size}px ${m.CARD_FONT}`; return ctx.measureText(String(text)).width; };
+    const xml = new XMLSerializer();
+    const symbol = iconId => { const n = st.zoneSpriteReady ? document.getElementById(iconId) : null; return n && String(n.tagName).toLowerCase() === "symbol" ? xml.serializeToString(n) : ""; };
+    const cards = players.map(p => { const b = base ? (base.players || []).find(x => (x?.record?.name || "") === (p?.record?.name || "")) || null : null;
+      const model = m.cardModel({ player: p, base: b, title, catalog: st.zoneCatalog, tal: st.zoneTalChoices, name, word, t: T, changes: b ? this.zoneRunTitle([p], [b]).changes : null });
+      if (b) model.text.changed = base.head;
+      return { who: p?.record?.name || "", ...m.cardSvg(model, { symbol, measure }) }; });
+    return { m, cards };
+  }
+  // INV-47 (operator, 2026-12-26: "let's have the loadout cards generate for each option. So they have a visual rather
+  // than just a change list", then "Let's make those have the same popup behavior they do everywhere else"): a row of
+  // the Loadout builder's answer opens this popup too. Its cards are the seated players wearing the row's loadouts,
+  // marked against the loadout as set up; someone no longer seated has no card.
+  openBuiltCards({ members, base, title, name }) {
+    const party = this.state.zoneParty || [];
+    const seat = x => { const p = party.find(y => (y?.record?.name || "") === x?.name), l = x?.loadout; if (!p || !Array.isArray(l?.equipment)) return null;
+      const c = JSON.parse(JSON.stringify(l)), next = { ...(p.loadout || {}), equipment: c.equipment, abilities: c.abilities || [], food: c.food || {}, drinks: c.drinks || {}, abilityTriggers: c.abilityTriggers || {} };
+      delete next.belt; delete next.talismans; if (c.belt) { next.belt = c.belt; if ((c.talismans || []).length) next.talismans = c.talismans; }
+      return { ...p, loadout: next }; };
+    const players = (members || []).map(seat).filter(Boolean), basePlayers = (base || []).map(seat).filter(Boolean);
+    if (players.length) this.openCardsDialog({ players, base: basePlayers.length ? { players: basePlayers, head: Component.t("Changes from the loadout as set up:") } : null, title: title || "", runName: name || "" });
+  }
+  openZoneCards(id) {
     const s = this.state;
     const src = (s.zoneRunLog || []).find(x => x.id === id) || (s.zoneSaves || []).find(x => x.id === id || x.fromRun === id);
-    if (!src?.players?.length || typeof document === "undefined") return;
-    const T = Component.t, el = (tag, style, text) => { const n = document.createElement(tag); if (style) n.style.cssText = style; if (text != null) n.textContent = text; return n; };
+    if (!src?.players?.length) return;
     const saved = (s.zoneSaves || []).find(x => x.id === id || x.fromRun === id);
     const runName = String(saved?.name || src.name || Component.runTitle(src.title || src.label) || "").split(" — ")[0];
+    return this.openCardsDialog({ players: src.players, base: this.zoneCardsBase(src), title: Component.runTitle(src.label || "") || "", runName });
+  }
+  /** The loadout cards popup: `players` drawn one card each, marked against `base` (`{ players, head }` or null). */
+  async openCardsDialog({ players, base, title, runName }) {
+    if (!players?.length || typeof document === "undefined") return;
+    const T = Component.t, el = (tag, style, text) => { const n = document.createElement(tag); if (style) n.style.cssText = style; if (text != null) n.textContent = text; return n; };
     document.getElementById("zone-cards-dialog")?.remove();
     const dlg = el("dialog", "padding:0;border:1px solid var(--color-divider);border-radius:12px;background:var(--color-surface);color:var(--color-text);width:min(1380px,96vw);max-height:92vh;overflow:hidden");
     dlg.id = "zone-cards-dialog";
@@ -3895,28 +3940,7 @@ class Component extends DCLogic {
     body.append(el("div", "font-size:13px", T("Drawing the cards…")));
     dlg.showModal();
     try {
-      const m = await import("./zone-web/zoneCards.js?v=2aee9470cb28");
-      await this.zoneLoadTalChoices();
-      const st = this.state, base = this.zoneCardsBase(src);
-      // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
-      // "Magician's Hat"). A refined piece is its plain name and a star, as everywhere else on the page.
-      const cat = st.zoneCatalog || {}, english = new Map();
-      for (const sl of cat.slots || []) for (const it of sl.items || []) english.set(it.itemHrid, it.name);
-      for (const a of cat.abilities || []) english.set(a.abilityHrid || a.hrid, a.name);
-      for (const c of [...(cat.food || []), ...(cat.drinks || []), ...((st.zoneTalChoices || {}).belts || []).map(x => ({ itemHrid: x.hrid, name: x.name }))]) english.set(c.itemHrid, c.name);
-      const name = h => { const full = String(h || ""), refined = /_refined$/.test(full), plain = full.replace(/_refined$/, ""), named = T(plain);
-        const own = english.get(plain) || String(english.get(full) || "").replace(/\s*★$/, "") || plain.replace(/^\/[a-z_]+\//, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-        return (named !== plain ? named : T(own)) + (refined ? " ★" : ""); };
-      const word = (h, fb) => { const v = T(h); return v !== h ? v : fb ? T(fb) : String(h || "").split("/").pop().replace(/_/g, " "); };
-      const ctx = document.createElement("canvas").getContext("2d");
-      const measure = (text, size, weight) => { ctx.font = `${weight || 400} ${size}px ${m.CARD_FONT}`; return ctx.measureText(String(text)).width; };
-      const xml = new XMLSerializer();
-      const symbol = iconId => { const n = st.zoneSpriteReady ? document.getElementById(iconId) : null; return n && String(n.tagName).toLowerCase() === "symbol" ? xml.serializeToString(n) : ""; };
-      const title = Component.runTitle(src.label || "") || "";
-      const cards = src.players.map(p => { const b = base ? (base.players || []).find(x => (x?.record?.name || "") === (p?.record?.name || "")) || null : null;
-        const model = m.cardModel({ player: p, base: b, title, catalog: st.zoneCatalog, tal: st.zoneTalChoices, name, word, t: T, changes: b ? this.zoneRunTitle([p], [b]).changes : null });
-        if (b) model.text.changed = base.head;
-        return { who: p?.record?.name || "", ...m.cardSvg(model, { symbol, measure }) }; });
+      const { m, cards } = await this.zoneDrawCards(players, base, title);
       const sheet = m.sheetSvg(cards, { columns: cards.length > 4 ? 3 : 2 });
       const pngs = new Map(), png = pic => { if (!pngs.has(pic)) pngs.set(pic, m.svgToPng(pic)); return pngs.get(pic); };
       const fileName = who => `${[who, title || runName].filter(Boolean).join(" ").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "loadout"}.png`;
