@@ -3600,6 +3600,7 @@
  "Save what is set up here as a loadout of this character: it joins the Loadout picker, is kept in this browser and comes back with the next import": "Сохраняет настроенное здесь как набор этого персонажа: он появится в списке наборов, хранится в этом браузере и вернётся при следующем импорте",
  "Save what is set up now as a new loadout": "Сохранить текущие настройки как новый набор",
  "Saved": "Сохранённое",
+ "Saved Enhancers": "Сохранённые улучшатели",
  "Saved as {name}.": "Сохранено как {name}.",
  "Saved enhancers": "Сохранённые улучшатели",
  "Saved loadout “{name}”": "Сохранённый набор «{name}»",

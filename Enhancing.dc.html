@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=169278188a8b"></script>
+<script src="./support.js?v=bcb78b8153cb"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=169278188a8b">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=bcb78b8153cb">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=169278188a8b">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=169278188a8b"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=bcb78b8153cb">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=bcb78b8153cb"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -22,6 +22,7 @@
     .enh-mid { flex:0 1 290px; min-width:240px; display:flex; flex-direction:column; gap:8px; align-items:stretch; }
     .enh-row { display:flex; gap:8px; align-items:center; min-width:0; }
     .enh-row > span:first-child { flex:1; min-width:0; }
+    .enh-rowname { min-width:118px; flex:none; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent-300); }
     .enh-part { display:flex; flex-direction:column; gap:6px; }
     .enh-rule { border-top:1px solid var(--color-divider); margin:3px 0; }
     .enh-art { position:relative; aspect-ratio:1; display:grid; place-items:center; border:1px solid var(--color-divider); border-radius:14px; background:var(--color-surface); }
@@ -70,6 +71,7 @@
   <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
   <div class="enh-bar">
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <span class="enh-rowname">Party</span>
       <sc-if value="{{ hasParty }}" hint-placeholder-val="{{ false }}">
         <sc-raw-select class="input enh-in" style="flex:1;min-width:120px" title="An imported character: the Metz Combat Sim Helper's export or Toolasha's, from the Setup tab" value="{{ fromName }}" onChange="{{ setFrom }}">
           <sc-for list="{{ partyOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
@@ -82,6 +84,7 @@
       <button class="btn btn-ghost" style="padding:3px 10px;font-size:12.5px;border:1px solid var(--color-divider)" title="{{ proTip }}" onClick="{{ usePro }}">Professional enhancer</button>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <span class="enh-rowname">Saved Enhancers</span>
       <sc-raw-select id="enh-saved" class="input enh-in" style="flex:1;min-width:120px" title="Enhancers you saved, and the ones the Metz Combat Sim Helper's Enhancing sim button sent from a profile in the game. Picking one loads it." value="{{ savedId }}" onChange="{{ pickSaved }}">
         <option value="">Saved enhancers</option>
         <sc-for list="{{ savedOpts }}" as="o" hint-placeholder-count="0"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
@@ -378,7 +381,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=169278188a8b").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=bcb78b8153cb").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();

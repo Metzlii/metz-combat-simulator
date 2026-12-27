@@ -3601,6 +3601,7 @@
  "Save what is set up here as a loadout of this character: it joins the Loadout picker, is kept in this browser and comes back with the next import": "ここでの設定をこのキャラクターの装備セットとして保存します。装備セットの選択肢に加わり、このブラウザに保存され、次回のインポートでも戻ってきます",
  "Save what is set up now as a new loadout": "現在の設定を新しい装備セットとして保存します",
  "Saved": "保存済み",
+ "Saved Enhancers": "保存済みの強化師",
  "Saved as {name}.": "{name} として保存しました。",
  "Saved enhancers": "保存済みの強化師",
  "Saved loadout “{name}”": "保存した装備セット「{name}」",

@@ -908,6 +908,7 @@
  "Save this whole setup, with every change you made, as a file to send to a party member": "把整个配置连同你做的每项改动保存为文件，发送给队友",
  "Save what is set up here as a loadout of this character: it joins the Loadout picker, is kept in this browser and comes back with the next import": "把这里的设置保存为该角色的一套配装：它会加入配装选择框，保存在本浏览器中，下次导入时也会保留",
  "Save what is set up now as a new loadout": "把当前设置保存为一套新配装",
+ "Saved Enhancers": "已保存的强化师",
  "Saved as {name}.": "已保存为 {name}。",
  "Saved enhancers": "已保存的强化师",
  "Saved loadout “{name}”": "已保存的配装“{name}”",

@@ -3542,6 +3542,7 @@
  "Save what is set up here as a loadout of this character: it joins the Loadout picker, is kept in this browser and comes back with the next import": "Salva o que está configurado aqui como um equipamento deste personagem: ele entra no seletor de equipamento, fica guardado neste navegador e volta na próxima importação",
  "Save what is set up now as a new loadout": "Salva o que está configurado agora como um novo equipamento",
  "Saved": "Salvos",
+ "Saved Enhancers": "Aprimoradores salvos",
  "Saved as {name}.": "Salvo como {name}.",
  "Saved enhancers": "Aprimoradores salvos",
  "Saved loadout “{name}”": "Equipamento salvo “{name}”",

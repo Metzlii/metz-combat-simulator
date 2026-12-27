@@ -3601,6 +3601,7 @@
  "Save what is set up here as a loadout of this character: it joins the Loadout picker, is kept in this browser and comes back with the next import": "여기 설정을 이 캐릭터의 장비 세트로 저장합니다. 장비 세트 선택 목록에 추가되고, 이 브라우저에 보관되며, 다음 가져오기 때도 다시 나타납니다",
  "Save what is set up now as a new loadout": "지금 설정을 새 장비 세트로 저장합니다",
  "Saved": "저장됨",
+ "Saved Enhancers": "저장된 강화사",
  "Saved as {name}.": "{name}(으)로 저장했습니다.",
  "Saved enhancers": "저장된 강화사",
  "Saved loadout “{name}”": "저장된 장비 세트 “{name}”",

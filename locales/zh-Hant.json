@@ -3604,6 +3604,7 @@
  "Save what is set up here as a loadout of this character: it joins the Loadout picker, is kept in this browser and comes back with the next import": "把這裡的設定儲存為該角色的一套配裝：它會加入配裝選擇框，儲存在本瀏覽器中，下次匯入時也會保留",
  "Save what is set up now as a new loadout": "把目前設定儲存為一套新配裝",
  "Saved": "已儲存",
+ "Saved Enhancers": "已儲存的強化師",
  "Saved as {name}.": "已儲存為 {name}。",
  "Saved enhancers": "已儲存的強化師",
  "Saved loadout “{name}”": "已儲存的配裝「{name}」",
