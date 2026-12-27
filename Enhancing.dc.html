@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=93c2b47cee39"></script>
+<script src="./support.js?v=169278188a8b"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=93c2b47cee39">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=169278188a8b">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=93c2b47cee39">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=93c2b47cee39"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=169278188a8b">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=169278188a8b"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -86,6 +86,9 @@
         <option value="">Saved enhancers</option>
         <sc-for list="{{ savedOpts }}" as="o" hint-placeholder-count="0"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
       </sc-raw-select>
+      <sc-if value="{{ hasSavedPick }}" hint-placeholder-val="{{ false }}">
+        <button class="btn btn-ghost" style="padding:3px 10px;font-size:12.5px;border:1px solid var(--color-accent-700)" title="Loads this saved enhancer again, in place of what is on screen" onClick="{{ loadSaved }}">Load</button>
+      </sc-if>
       <input id="enh-saved-name" class="input enh-in" style="flex:1;min-width:110px" type="text" maxlength="40" placeholder="Name" title="The name this setup is saved under" value="{{ savedName }}" onChange="{{ setSavedName }}">
       <button class="btn btn-ghost" style="padding:3px 10px;font-size:12.5px;border:1px solid var(--color-accent-700)" title="{{ saveTip }}" onClick="{{ saveEnhancer }}">Save</button>
       <sc-if value="{{ hasSavedPick }}" hint-placeholder-val="{{ false }}">
@@ -375,7 +378,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=93c2b47cee39").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=169278188a8b").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -511,7 +514,7 @@ class Component extends DCLogic {
       proTip: T("Level 145, Celestial Enhancer +18, Ultra Enhancing and Blessed Tea, Guzzling Pouch +14, Observatory 8, Champion, Enhancer's Top and Bottoms +14, Chance Cape \u2605 +12, Enchanted Gloves +16, Philosopher's Necklace +12, 25M coins an hour"),
       usePro: () => { this.setState({ note: "" }); this.setForm({ setup: JSON.parse(JSON.stringify(ch.professional)) }); },
       savedOpts: (f.saved || []).map(x => ({ value: x.id, label: x.name })), savedId: (f.saved || []).some(x => x.id === f.savedId) ? f.savedId : "", hasSavedPick: (f.saved || []).some(x => x.id === f.savedId),
-      savedName: f.savedName || "", setSavedName: e => this.setForm({ savedName: e.target.value }, { luck: true }), pickSaved: e => this.pickSaved(e.target.value),
+      savedName: f.savedName || "", setSavedName: e => this.setForm({ savedName: e.target.value }, { luck: true }), pickSaved: e => this.pickSaved(e.target.value), loadSaved: () => this.pickSaved(f.savedId),
       saveEnhancer: () => this.saveEnhancer(), deleteEnhancer: () => this.deleteEnhancer(),
       saveTip: T("Keeps the setup below under this name, to load again or compare with another enhancer. With a saved enhancer picked, it updates that one."),
       f: { level: setup.level ?? 1, observatory: setup.observatory ?? 0, blessed: !!setup.blessed, wisdom: !!setup.wisdom, communitySpeed: setup.communitySpeed ?? 0, communityExp: setup.communityExp ?? 0,
