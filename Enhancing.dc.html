@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=196a80302915"></script>
+<script src="./support.js?v=ba42fd412812"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=196a80302915">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=ba42fd412812">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=196a80302915">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=196a80302915"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=ba42fd412812">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=ba42fd412812"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -22,6 +22,7 @@
     .enh-mid { flex:0 1 290px; min-width:240px; display:flex; flex-direction:column; gap:8px; align-items:stretch; }
     .enh-row { display:flex; gap:8px; align-items:center; min-width:0; }
     .enh-row > span:first-child { flex:1; min-width:0; }
+    .enh-part { display:flex; flex-direction:column; gap:6px; }
     .enh-rule { border-top:1px solid var(--color-divider); margin:3px 0; }
     .enh-art { position:relative; aspect-ratio:1; display:grid; place-items:center; border:1px solid var(--color-divider); border-radius:14px; background:var(--color-surface); }
     .enh-pin { position:absolute; top:8px; left:8px; width:28px; height:28px; border-radius:50%; border:1px solid var(--color-divider); background:var(--color-bg, transparent); color:var(--color-accent-300); cursor:pointer; font-size:15px; line-height:1; }
@@ -95,10 +96,10 @@
 
   </div>
 
-  <button class="enh-head" onClick="{{ sec.enhancer.toggle }}"><span class="cap">{{ sec.enhancer.caret }} Setup</span><span class="sum">{{ sec.enhancer.summary }}</span></button>
-  <sc-if value="{{ sec.enhancer.open }}" hint-placeholder-val="{{ true }}">
   <div class="enh-top">
     <div class="enh-col">
+      <button class="enh-head" onClick="{{ sec.enhancer.toggle }}"><span class="cap">{{ sec.enhancer.caret }} Enhancer</span><span class="sum">{{ sec.enhancer.summary }}</span></button>
+      <sc-if value="{{ sec.enhancer.open }}" hint-placeholder-val="{{ true }}"><div class="enh-part">
       <div class="enh-row"><span>Skill Level</span><input id="enh-level" class="input enh-in enh-num" type="number" min="1" max="400" step="1" value="{{ f.level }}" onChange="{{ set.level }}"></div>
       <div class="enh-row"><span>Observatory Level</span><input id="enh-observatory" class="input enh-in enh-num" type="number" min="0" max="8" step="1" value="{{ f.observatory }}" onChange="{{ set.observatory }}"></div>
       <div class="enh-rule"></div>
@@ -108,13 +109,16 @@
           <input class="input enh-in enh-num" type="number" min="0" max="20" step="1" title="Enhancement level" disabled="{{ g.empty }}" value="{{ g.level }}" onChange="{{ g.setLevel }}">
         </div>
       </sc-for>
+      </div></sc-if>
       <div class="enh-rule"></div>
+      <button class="enh-head" onClick="{{ sec.teas.toggle }}"><span class="cap">{{ sec.teas.caret }} Teas and buffs</span><span class="sum">{{ sec.teas.summary }}</span></button>
+      <sc-if value="{{ sec.teas.open }}" hint-placeholder-val="{{ true }}"><div class="enh-part">
       <div class="enh-row" title="The community buff Enhancing Speed, by level; 0 when it is not running"><span>Enhancing buff</span><input id="enh-cspeed" class="input enh-in enh-num" type="number" min="0" max="20" step="1" value="{{ f.communitySpeed }}" onChange="{{ set.communitySpeed }}"></div>
       <div class="enh-row" title="The community buff Experience, by level; 0 when it is not running"><span>Experience buff</span><input id="enh-cexp" class="input enh-in enh-num" type="number" min="0" max="20" step="1" value="{{ f.communityExp }}" onChange="{{ set.communityExp }}"></div>
-      <div class="enh-rule"></div>
       <div class="enh-icons">
         <sc-for list="{{ teas }}" as="t" hint-placeholder-count="5"><button class="enh-icon" type="button" title="{{ t.name }}" aria-pressed="{{ t.on }}" style="{{ t.style }}" onClick="{{ t.toggle }}">{{ t.mark }}</button></sc-for>
       </div>
+      </div></sc-if>
       <div class="enh-rule"></div>
       <div>
         <button class="enh-head" onClick="{{ sec.buffs.toggle }}"><span class="cap">{{ sec.buffs.caret }} Shrines, house and achievements</span><span class="sum">{{ sec.buffs.summary }}</span></button>
@@ -160,6 +164,8 @@
     </div>
 
     <div class="enh-mid">
+      <button class="enh-head" onClick="{{ sec.item.toggle }}"><span class="cap">{{ sec.item.caret }} Item</span><span class="sum">{{ sec.item.summary }}</span></button>
+      <sc-if value="{{ sec.item.open }}" hint-placeholder-val="{{ true }}"><div class="enh-part" style="gap:8px">
       <div class="enh-art" data-tip="{{ itemTip }}">
         <button class="enh-pin" type="button" title="{{ favTip }}" aria-pressed="{{ isFav }}" onClick="{{ toggleFav }}">{{ favMark }}</button>
         {{ bigIcon }}
@@ -175,14 +181,25 @@
           <sc-for list="{{ stats }}" as="x" hint-placeholder-count="5"><span title="{{ x.tip }}"><span class="text-muted">{{ x.label }}</span> <b>{{ x.value }}</b></span></sc-for>
         </div>
       </sc-if>
+      </div></sc-if>
       <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div class="enh-warn" style="font-size:12.5px">{{ error }}</div></sc-if>
     </div>
 
     <div class="enh-col">
+      <div class="enh-row"><span>Target</span><input id="enh-target" class="input enh-in enh-num" type="number" min="1" max="20" step="1" value="{{ target }}" onChange="{{ setTarget }}"></div>
+      <div class="enh-rule"></div>
+      <button class="enh-head" onClick="{{ sec.rates.toggle }}"><span class="cap">{{ sec.rates.caret }} Rates</span><span class="sum">{{ sec.rates.summary }}</span></button>
+      <sc-if value="{{ sec.rates.open }}" hint-placeholder-val="{{ true }}"><div class="enh-part">
       <div class="enh-row" title="What the enhancer's time is charged at, in coins an hour; 0 when it is your own time"><span>Hourly Rate</span><input id="enh-rate" class="input enh-in" style="width:104px;text-align:right" inputmode="decimal" value="{{ rate }}" onChange="{{ setRate }}"></div>
       <div class="enh-row" title="A percentage added on top of the whole cost"><span>% Rate</span><input id="enh-fee" class="input enh-in enh-num" type="number" min="0" max="100" step="0.5" value="{{ fee }}" onChange="{{ setFee }}"></div>
+      </div></sc-if>
       <div class="enh-rule"></div>
       <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
+      <button class="enh-head" onClick="{{ sec.prices.toggle }}"><span class="cap">{{ sec.prices.caret }} Prices</span><span class="sum">{{ sec.prices.summary }}</span></button>
+      <sc-if value="{{ sec.prices.open }}" hint-placeholder-val="{{ true }}"><div class="enh-part">
+      <div class="enh-row" title="Which market price the materials are read at"><span>Market price used</span>
+        <div class="seg" style="flex-wrap:wrap"><sc-for list="{{ basisOpts }}" as="o" hint-placeholder-count="4"><button class="seg-opt" title="{{ o.tip }}" style="font-size:12px;{{ o.style }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div>
+      </div>
       <table class="enh-table enh-mats">
         <thead><tr><th>Item</th><th>Count</th><th title="Type a price of your own; empty it to go back to the market's">Price</th><th title="Units traded on the market in the last day">Traded a day</th></tr></thead>
         <tbody>
@@ -209,17 +226,10 @@
         <div class="seg" style="flex:1"><sc-for list="{{ base.opts }}" as="o" hint-placeholder-count="2"><button class="seg-opt" title="{{ o.tip }}" disabled="{{ o.disabled }}" style="font-size:12.5px;{{ o.style }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div>
         <input class="input enh-in" style="width:104px;text-align:right" inputmode="decimal" title="{{ base.sourceTip }}" placeholder="{{ base.placeholder }}" value="{{ base.own }}" onChange="{{ base.setOwn }}">
       </div>
-      <div class="enh-rule"></div>
-      </sc-if>
-      <div class="enh-row"><span>Target</span><input id="enh-target" class="input enh-in enh-num" type="number" min="1" max="20" step="1" value="{{ target }}" onChange="{{ setTarget }}"></div>
-      <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
-      <div class="enh-row" title="Which market price the materials are read at"><span>Prices</span>
-        <div class="seg" style="flex-wrap:wrap"><sc-for list="{{ basisOpts }}" as="o" hint-placeholder-count="4"><button class="seg-opt" title="{{ o.tip }}" style="font-size:12px;{{ o.style }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div>
-      </div>
+      </div></sc-if>
       </sc-if>
     </div>
   </div>
-  </sc-if>
 
   <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
   <div class="enh-rule"></div>
@@ -359,7 +369,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=196a80302915").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=ba42fd412812").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -524,7 +534,8 @@ class Component extends DCLogic {
       hasOut: !!out, hasCraft: false, hasMirror: false,
       sec: {
         enhancer: fold("enhancer", tf("level {level} \u00b7 {tool}", { level: setup.level ?? 1, tool: tool ? `${name(tool.hrid)} +${tool.level}` : T("no tool") })),
-        buffs: fold("buffs", [setup.tea && setup.tea !== "none" ? T({ enhancing: "Enhancing Tea", super: "Super Enhancing Tea", ultra: "Ultra Enhancing Tea" }[setup.tea]) : null, setup.blessed ? T("Blessed Tea") : null, setup.wisdom ? T("Wisdom Tea") : null].filter(Boolean).join(" \u00b7 ") || T("none")),
+        buffs: fold("buffs", ""), item: fold("item", `${name(f.item)} +${f.target}`), rates: fold("rates", `${C.coins(setup.ratePerHour || 0)} / h`),
+        teas: fold("teas", [setup.tea && setup.tea !== "none" ? T({ enhancing: "Enhancing Tea", super: "Super Enhancing Tea", ultra: "Ultra Enhancing Tea" }[setup.tea]) : null, setup.blessed ? T("Blessed Tea") : null, setup.wisdom ? T("Wisdom Tea") : null].filter(Boolean).join(" \u00b7 ") || T("none")),
         talismans: fold("talismans", lines.length ? lines.map(l => `${lineName(l.hrid)} G${l.grade}`).join(" \u00b7 ") : T("none")),
         prices: fold("prices", ""), table: fold("table", ""), buy: fold("buy", ""), craft: fold("craft", ""), mirror: fold("mirror", ""), luck: fold("luck", ""),
       },
