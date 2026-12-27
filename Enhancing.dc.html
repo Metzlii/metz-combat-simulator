@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=0d3b2c3f6a3f"></script>
+<script src="./support.js?v=196a80302915"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0d3b2c3f6a3f">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=196a80302915">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=0d3b2c3f6a3f">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0d3b2c3f6a3f"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=196a80302915">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=196a80302915"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -95,6 +95,8 @@
 
   </div>
 
+  <button class="enh-head" onClick="{{ sec.enhancer.toggle }}"><span class="cap">{{ sec.enhancer.caret }} Setup</span><span class="sum">{{ sec.enhancer.summary }}</span></button>
+  <sc-if value="{{ sec.enhancer.open }}" hint-placeholder-val="{{ true }}">
   <div class="enh-top">
     <div class="enh-col">
       <div class="enh-row"><span>Skill Level</span><input id="enh-level" class="input enh-in enh-num" type="number" min="1" max="400" step="1" value="{{ f.level }}" onChange="{{ set.level }}"></div>
@@ -217,9 +219,12 @@
       </sc-if>
     </div>
   </div>
+  </sc-if>
 
   <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
   <div class="enh-rule"></div>
+  <button class="enh-head" onClick="{{ sec.table.toggle }}"><span class="cap">{{ sec.table.caret }} Protection levels</span><span class="sum">{{ sec.table.summary }}</span></button>
+  <sc-if value="{{ sec.table.open }}" hint-placeholder-val="{{ true }}">
   <div class="enh-scroll">
     <table class="enh-table enh-big">
       <thead><tr><sc-for list="{{ heads }}" as="h" hint-placeholder-count="10"><th title="{{ h.tip }}">{{ h.mark }}{{ h.label }}</th></sc-for></tr></thead>
@@ -230,11 +235,13 @@
       </tbody>
     </table>
   </div>
+  </sc-if>
 
   <sc-if value="{{ hasMirror }}" hint-placeholder-val="{{ false }}">
   <div class="enh-rule"></div>
+  <button class="enh-head" onClick="{{ sec.mirror.toggle }}"><span class="cap">{{ sec.mirror.caret }} Philosopher's Mirror</span><span class="sum">{{ sec.mirror.summary }}</span></button>
+  <sc-if value="{{ sec.mirror.open }}" hint-placeholder-val="{{ true }}">
   <div class="enh-center">
-    <div class="enh-title">Philosopher's Mirror</div>
     <table class="enh-table enh-grid2">
       <thead><tr><th></th><th>Num</th><th>Cost Each</th><th>Total Cost</th></tr></thead>
       <tbody>
@@ -243,8 +250,11 @@
     </table>
   </div>
   </sc-if>
+  </sc-if>
 
   <div class="enh-rule"></div>
+  <button class="enh-head" onClick="{{ sec.luck.toggle }}"><span class="cap">{{ sec.luck.caret }} Simulation</span><span class="sum">{{ sec.luck.summary }}</span></button>
+  <sc-if value="{{ sec.luck.open }}" hint-placeholder-val="{{ true }}">
   <div class="enh-center">
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:13px">
       <label style="display:flex;gap:6px;align-items:center" title="How many times the item is enhanced with dice"><span># Simulation</span>
@@ -269,6 +279,7 @@
       <sc-if value="{{ luck.hasWithin }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px">{{ luck.within }}</div></sc-if>
     </sc-if>
   </div>
+  </sc-if>
 
   <div class="enh-rule"></div>
   <div class="enh-extra">
@@ -348,7 +359,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=0d3b2c3f6a3f").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=196a80302915").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
