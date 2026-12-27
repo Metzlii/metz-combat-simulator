@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=bcb78b8153cb"></script>
+<script src="./support.js?v=f3797d380870"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=bcb78b8153cb">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=f3797d380870">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=bcb78b8153cb">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=bcb78b8153cb"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=f3797d380870">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=f3797d380870"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -336,6 +336,7 @@
                 <sc-for list="{{ craftList }}" as="r" hint-placeholder-count="5">
                   <tr><td><span data-tip="{{ r.tip }}">{{ r.name }}</span><sc-if value="{{ r.over }}" hint-placeholder-val="{{ false }}"><span class="enh-chip enh-warn" title="{{ r.overTip }}">{{ r.overText }}</span></sc-if></td><td>{{ r.count }}</td><td>{{ r.each }}</td><td>{{ r.cost }}</td><td>{{ r.perDay }}</td><td class="{{ r.daysCls }}">{{ r.days }}</td></tr>
                 </sc-for>
+                <tr style="font-weight:600;border-top:1px solid var(--color-divider)"><td>Total</td><td></td><td></td><td>{{ craftTotal }}</td><td></td><td></td></tr>
               </tbody>
             </table>
           </div>
@@ -381,7 +382,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=bcb78b8153cb").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=f3797d380870").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -618,7 +619,7 @@ class Component extends DCLogic {
       const tree = [], walk = (inputs, depth, times) => { for (const x of inputs || []) { tree.push({ pad: depth * 16, tip: `item|${x.hrid}|`, label: `${C.num(x.count * times)} \u00d7 ${name(x.hrid)}${x.upgrade ? ` (${T("upgraded from")})` : ""}`, each: x.hrid === "/items/coin" ? "" : x.source === "none" ? T("no price") : C.coins(x.each), total: x.source === "none" ? "\u2013" : C.coins(x.count * times * x.each) }); if (x.inputs) walk(x.inputs, depth + 1, times * x.count); } };
       walk(out.base.craft.inputs, 0, 1);
       if (out.base.craft.artisan > 0) vals.art = { ...vals.art, saved: `−${(out.base.craft.artisan * 100).toFixed(1)}%` };
-      Object.assign(vals, { hasCraft: true, craftTree: tree,
+      Object.assign(vals, { hasCraft: true, craftTree: tree, craftTotal: C.coins(out.base.craft.coins),
         craftList: out.base.craft.list.filter(x => x.hrid !== "/items/coin").map(x => ({ name: name(x.hrid), tip: `item|${x.hrid}|`, count: C.num(x.count), each: C.coins(x.each), cost: C.coins(x.count * x.each), perDay: perDay(x.perDay), days: days(x.days), daysCls: x.days > 1 || x.perDay === 0 ? "enh-warn" : "", ...overOf(x) })) });
       vals.sec.craft = fold("craft", `${C.coins(out.base.craft.coins)}${out.base.craft.partial ? ` \u00b7 ${T("a piece with no price is left out")}` : ""}${out.base.market != null ? ` \u00b7 ${tf("market {coins}", { coins: C.coins(out.base.market) })}` : ""}`);
     }
