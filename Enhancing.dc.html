@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js?v=0d3b2c3f6a3f"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0d3b2c3f6a3f">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="spira-theme.css?v=0d3b2c3f6a3f">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0d3b2c3f6a3f"></script>
+  <style>
+    /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
+       materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
+    .enh-wrap { display:flex; flex-direction:column; gap:var(--space-3); padding:var(--space-4); max-width:1500px; margin:0 auto; }
+    .enh-bar { display:flex; flex-direction:column; gap:6px; max-width:860px; width:100%; margin:0 auto; }
+    .enh-top { display:flex; gap:26px; align-items:flex-start; justify-content:center; flex-wrap:wrap; }
+    .enh-col { flex:0 1 330px; min-width:280px; display:flex; flex-direction:column; gap:6px; font-size:13px; }
+    .enh-mid { flex:0 1 290px; min-width:240px; display:flex; flex-direction:column; gap:8px; align-items:stretch; }
+    .enh-row { display:flex; gap:8px; align-items:center; min-width:0; }
+    .enh-row > span:first-child { flex:1; min-width:0; }
+    .enh-rule { border-top:1px solid var(--color-divider); margin:3px 0; }
+    .enh-art { position:relative; aspect-ratio:1; display:grid; place-items:center; border:1px solid var(--color-divider); border-radius:14px; background:var(--color-surface); }
+    .enh-pin { position:absolute; top:8px; left:8px; width:28px; height:28px; border-radius:50%; border:1px solid var(--color-divider); background:var(--color-bg, transparent); color:var(--color-accent-300); cursor:pointer; font-size:15px; line-height:1; }
+    .enh-icons { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .enh-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:6px; border:1px solid transparent; background:transparent; cursor:pointer; opacity:0.45; padding:0; }
+    .enh-icon:hover { opacity:0.8; }
+    .enh-ic { display:inline-grid; place-items:center; vertical-align:middle; }
+    .enh-center { display:flex; flex-direction:column; gap:10px; align-items:center; }
+    .enh-title { font-size:15px; }
+    .enh-extra { display:flex; flex-direction:column; gap:var(--space-3); max-width:980px; width:100%; margin:0 auto; }
+    .enh-big th, .enh-big td { border:1px solid var(--color-divider); }
+    .enh-big th { text-align:center; font-weight:600; color:var(--color-text); }
+    .enh-big th:first-child, .enh-big td:first-child { text-align:right; }
+    .enh-table.enh-grid2 { width:auto; } .enh-grid2 th, .enh-grid2 td { border:1px solid var(--color-divider); padding:4px 14px; } .enh-grid2 th { text-align:center; font-weight:600; color:var(--color-text); }
+    .enh-grid2 th:first-child, .enh-grid2 td:first-child { text-align:center; font-weight:600; }
+    .enh-mats th:first-child, .enh-mats td:first-child { text-align:left; }
+    .enh-box { display:flex; flex-direction:column; gap:8px; padding:9px 10px; border:1px solid var(--color-divider); border-radius:var(--radius-sm); background:var(--color-surface); }
+    .enh-head { display:flex; gap:9px; align-items:baseline; justify-content:flex-start; width:100%; padding:3px 6px; border:0; background:transparent; text-align:left; border-radius:var(--radius-sm); cursor:pointer; }
+    .enh-head:hover { background:color-mix(in srgb, var(--color-accent) 10%, transparent); }
+    .enh-head .cap { font-size:12px; letter-spacing:0.06em; text-transform:uppercase; flex:none; color:var(--color-accent-300); }
+    .enh-head .sum { font-size:12px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-left:auto; color:var(--color-neutral-400); }
+    .enh-grid { display:grid; grid-template-columns:112px minmax(0,1fr); gap:7px 9px; align-items:center; font-size:13px; }
+    .enh-grid > .lab { font-size:12.5px; color:var(--color-neutral-400); }
+    .enh-in { min-height:29px; padding:2px 6px; font-size:12.5px; }
+    .enh-num { width:64px; flex:none; }
+    .enh-pair { display:flex; gap:5px; min-width:0; align-items:center; }
+    .enh-check { display:flex; gap:7px; align-items:center; font-size:13px; }
+    .enh-scroll { overflow-x:auto; }
+    .enh-table { border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; width:100%; }
+    .enh-table th { text-align:right; font-weight:500; color:var(--color-neutral-400); padding:4px 8px; border-bottom:1px solid var(--color-divider); white-space:nowrap; }
+    .enh-table td { text-align:right; padding:4px 8px; border-bottom:1px solid color-mix(in srgb, var(--color-divider) 55%, transparent); white-space:nowrap; }
+    .enh-table th:first-child, .enh-table td:first-child { text-align:left; }
+    .enh-table tr.mat td { background:color-mix(in srgb, var(--color-info, #5b8def) 16%, transparent); }
+    .enh-table tr.tot td { background:color-mix(in srgb, var(--color-success, #4caf7d) 18%, transparent); }
+    .enh-chip { display:inline-block; font-size:10.5px; padding:0 6px; border-radius:999px; border:1px solid var(--color-divider); margin-left:6px; color:var(--color-neutral-300); }
+    .enh-stats { display:flex; gap:6px 16px; flex-wrap:wrap; font-size:12.5px; font-variant-numeric:tabular-nums; }
+    .enh-stats b { font-weight:600; color:var(--color-text); }
+    .enh-warn { color:var(--color-warning, #d9a441); }
+    .enh-tree { font-size:12.5px; font-variant-numeric:tabular-nums; display:flex; flex-direction:column; gap:2px; }
+  </style>
+</helmet>
+
+<div class="enh-wrap">
+  <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div class="text-muted" style="font-size:13px">Loading…</div></sc-if>
+  <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+  <div class="enh-bar">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <sc-if value="{{ hasParty }}" hint-placeholder-val="{{ false }}">
+        <sc-raw-select class="input enh-in" style="flex:1;min-width:120px" title="An imported character: the Metz Combat Sim Helper's export or Toolasha's, from the Setup tab" value="{{ fromName }}" onChange="{{ setFrom }}">
+          <sc-for list="{{ partyOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+        </sc-raw-select>
+        <button class="btn btn-ghost" style="padding:3px 10px;font-size:12.5px;border:1px solid var(--color-accent-700)" title="{{ fillTip }}" onClick="{{ fill }}">Fill from this character</button>
+      </sc-if>
+      <sc-if value="{{ noParty }}" hint-placeholder-val="{{ false }}">
+        <span class="text-muted" style="font-size:12.5px;flex:1" title="Import on the Setup tab with the Metz Combat Sim Helper or Toolasha; your enhancing level, tool, gear, Observatory and talismans can then be filled in here.">No character imported</span>
+      </sc-if>
+      <button class="btn btn-ghost" style="padding:3px 10px;font-size:12.5px;border:1px solid var(--color-divider)" title="{{ proTip }}" onClick="{{ usePro }}">Professional enhancer</button>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <sc-raw-select id="enh-saved" class="input enh-in" style="flex:1;min-width:120px" title="Enhancers you saved, and the ones the Metz Combat Sim Helper's Enhancing sim button sent from a profile in the game. Picking one loads it." value="{{ savedId }}" onChange="{{ pickSaved }}">
+        <option value="">Saved enhancers</option>
+        <sc-for list="{{ savedOpts }}" as="o" hint-placeholder-count="0"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+      </sc-raw-select>
+      <input id="enh-saved-name" class="input enh-in" style="flex:1;min-width:110px" type="text" maxlength="40" placeholder="Name" title="The name this setup is saved under" value="{{ savedName }}" onChange="{{ setSavedName }}">
+      <button class="btn btn-ghost" style="padding:3px 10px;font-size:12.5px;border:1px solid var(--color-accent-700)" title="{{ saveTip }}" onClick="{{ saveEnhancer }}">Save</button>
+      <sc-if value="{{ hasSavedPick }}" hint-placeholder-val="{{ false }}">
+        <button class="btn btn-ghost" style="padding:3px 10px;font-size:12.5px;border:1px solid var(--color-divider)" title="Remove this saved enhancer. The setup on screen stays." onClick="{{ deleteEnhancer }}">Delete</button>
+      </sc-if>
+    </div>
+    <sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><div class="text-muted" style="font-size:12px">{{ note }}</div></sc-if>
+
+  </div>
+
+  <div class="enh-top">
+    <div class="enh-col">
+      <div class="enh-row"><span>Skill Level</span><input id="enh-level" class="input enh-in enh-num" type="number" min="1" max="400" step="1" value="{{ f.level }}" onChange="{{ set.level }}"></div>
+      <div class="enh-row"><span>Observatory Level</span><input id="enh-observatory" class="input enh-in enh-num" type="number" min="0" max="8" step="1" value="{{ f.observatory }}" onChange="{{ set.observatory }}"></div>
+      <div class="enh-rule"></div>
+      <sc-for list="{{ gear }}" as="g" hint-placeholder-count="8">
+        <div class="enh-row" title="{{ g.label }}">
+          <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ g.value }}" options="{{ g.options }}" on-pick="{{ g.pick }}" placeholder="{{ g.none }}" tip-kind="item" tip-level="{{ g.level }}" fallback-glyph="ph-minus" hint-size="100%,29px"></dc-import></div>
+          <input class="input enh-in enh-num" type="number" min="0" max="20" step="1" title="Enhancement level" disabled="{{ g.empty }}" value="{{ g.level }}" onChange="{{ g.setLevel }}">
+        </div>
+      </sc-for>
+      <div class="enh-rule"></div>
+      <div class="enh-row" title="The community buff Enhancing Speed, by level; 0 when it is not running"><span>Enhancing buff</span><input id="enh-cspeed" class="input enh-in enh-num" type="number" min="0" max="20" step="1" value="{{ f.communitySpeed }}" onChange="{{ set.communitySpeed }}"></div>
+      <div class="enh-row" title="The community buff Experience, by level; 0 when it is not running"><span>Experience buff</span><input id="enh-cexp" class="input enh-in enh-num" type="number" min="0" max="20" step="1" value="{{ f.communityExp }}" onChange="{{ set.communityExp }}"></div>
+      <div class="enh-rule"></div>
+      <div class="enh-icons">
+        <sc-for list="{{ teas }}" as="t" hint-placeholder-count="5"><button class="enh-icon" type="button" title="{{ t.name }}" aria-pressed="{{ t.on }}" style="{{ t.style }}" onClick="{{ t.toggle }}">{{ t.mark }}</button></sc-for>
+      </div>
+      <div class="enh-rule"></div>
+      <div>
+        <button class="enh-head" onClick="{{ sec.buffs.toggle }}"><span class="cap">{{ sec.buffs.caret }} Shrines, house and achievements</span><span class="sum">{{ sec.buffs.summary }}</span></button>
+        <sc-if value="{{ sec.buffs.open }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:6px;padding-top:4px">
+            <div class="enh-row" title="Your guild's Shrine of Tempo skilling buff level; 0 without it"><span>Shrine of Tempo</span><input id="enh-tempo" class="input enh-in enh-num" type="number" min="0" max="20" step="1" value="{{ f.tempo }}" onChange="{{ set.tempo }}"></div>
+            <div class="enh-row" title="Your guild's Shrine of Scholar skilling buff level; 0 without it"><span>Shrine of Scholar</span><input id="enh-scholar" class="input enh-in enh-num" type="number" min="0" max="20" step="1" value="{{ f.scholar }}" onChange="{{ set.scholar }}"></div>
+            <div class="enh-row" title="Every house room gives 0.05% experience a level: add up the levels of all your rooms"><span>House room levels, all rooms</span><input id="enh-house" class="input enh-in enh-num" type="number" min="0" max="{{ houseCap }}" step="1" value="{{ f.houseLevels }}" onChange="{{ set.houseLevels }}"></div>
+            <label class="enh-check" title="{{ championTip }}"><input id="enh-champion" type="checkbox" checked="{{ f.champion }}" onChange="{{ set.champion }}">Champion achievement tier</label>
+            <label class="enh-check" title="{{ noviceTip }}"><input id="enh-novice" type="checkbox" checked="{{ f.novice }}" onChange="{{ set.novice }}">Novice achievement tier</label>
+          </div>
+        </sc-if>
+      </div>
+    <div>
+      <button class="enh-head" onClick="{{ sec.talismans.toggle }}"><span class="cap">{{ sec.talismans.caret }} Belt and talismans</span><span class="sum">{{ sec.talismans.summary }}</span></button>
+      <sc-if value="{{ sec.talismans.open }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:4px">
+          <div class="enh-grid">
+            <span class="lab">Belt</span>
+            <div class="enh-pair">
+              <sc-raw-select id="enh-belt" class="input enh-in" style="flex:1;min-width:0" value="{{ belt.value }}" onChange="{{ belt.set }}">
+                <sc-for list="{{ belt.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+              </sc-raw-select>
+              <input id="enh-belt-level" class="input enh-in enh-num" type="number" min="0" max="20" step="1" title="Enhancement level" disabled="{{ belt.empty }}" value="{{ belt.level }}" onChange="{{ belt.setLevel }}">
+            </div>
+          </div>
+          <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px;align-items:center">
+              <sc-raw-select class="input enh-in" style="min-width:0" value="{{ l.value }}" onChange="{{ l.setLine }}">
+                <sc-for list="{{ lineOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+              </sc-raw-select>
+              <sc-raw-select class="input enh-in" title="Grade" value="{{ l.grade }}" onChange="{{ l.setGrade }}">
+                <sc-for list="{{ gradeOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+              </sc-raw-select>
+              <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Drop this line" onClick="{{ l.remove }}">✕</button>
+            </div>
+          </sc-for>
+          <div><button class="btn btn-ghost" style="padding:1px 8px;font-size:12px;border:1px solid var(--color-divider)" title="A line on one of your skilling talismans that reaches enhancing" onClick="{{ addLine }}">Add a talisman line</button></div>
+        </div>
+      </sc-if>
+    </div>
+
+    </div>
+
+    <div class="enh-mid">
+      <div class="enh-art" data-tip="{{ itemTip }}">
+        <button class="enh-pin" type="button" title="{{ favTip }}" aria-pressed="{{ isFav }}" onClick="{{ toggleFav }}">{{ favMark }}</button>
+        {{ bigIcon }}
+      </div>
+      <dc-import name="IconPick" value="{{ item }}" groups="{{ itemGroups }}" on-pick="{{ pickItem }}" placeholder="Pick an item" tip-kind="item" tip-level="{{ target }}" height="{{ 34 }}" hint-size="100%,34px"></dc-import>
+      <sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">
+          <sc-for list="{{ favs }}" as="v" hint-placeholder-count="3"><button class="btn btn-ghost" style="padding:1px 8px;font-size:12px;border:1px solid var(--color-divider);{{ v.style }}" onClick="{{ v.pick }}">{{ v.label }}</button></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
+        <div class="enh-stats" style="justify-content:center">
+          <sc-for list="{{ stats }}" as="x" hint-placeholder-count="5"><span title="{{ x.tip }}"><span class="text-muted">{{ x.label }}</span> <b>{{ x.value }}</b></span></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div class="enh-warn" style="font-size:12.5px">{{ error }}</div></sc-if>
+    </div>
+
+    <div class="enh-col">
+      <div class="enh-row" title="What the enhancer's time is charged at, in coins an hour; 0 when it is your own time"><span>Hourly Rate</span><input id="enh-rate" class="input enh-in" style="width:104px;text-align:right" inputmode="decimal" value="{{ rate }}" onChange="{{ setRate }}"></div>
+      <div class="enh-row" title="A percentage added on top of the whole cost"><span>% Rate</span><input id="enh-fee" class="input enh-in enh-num" type="number" min="0" max="100" step="0.5" value="{{ fee }}" onChange="{{ setFee }}"></div>
+      <div class="enh-rule"></div>
+      <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
+      <table class="enh-table enh-mats">
+        <thead><tr><th>Item</th><th>Count</th><th title="Type a price of your own; empty it to go back to the market's">Price</th><th title="Units traded on the market in the last day">Traded a day</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ priceRows }}" as="r" hint-placeholder-count="4">
+            <tr>
+              <td><span class="enh-ic" data-tip="{{ r.tip }}" title="{{ r.name }}">{{ r.mark }}</span><sc-if value="{{ r.over }}" hint-placeholder-val="{{ false }}"><span class="enh-chip enh-warn" title="{{ r.overTip }}">{{ r.overText }}</span></sc-if></td>
+              <td>{{ r.count }}</td>
+              <td><input class="input enh-in" style="width:104px;text-align:right" inputmode="decimal" title="{{ r.sourceTip }}" placeholder="{{ r.placeholder }}" value="{{ r.own }}" onChange="{{ r.setOwn }}"></td>
+              <td>{{ r.perDay }}</td>
+            </tr>
+          </sc-for>
+          <tr><td><span class="enh-ic" title="{{ coinName }}">{{ coinMark }}</span></td><td>{{ coinCount }}</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="enh-rule"></div>
+      <div class="enh-row" title="What a failure at or above the protection level uses up">
+        <div class="enh-icons" style="flex:1">
+          <sc-for list="{{ prot.icons }}" as="o" hint-placeholder-count="3"><button class="enh-icon" type="button" title="{{ o.title }}" aria-pressed="{{ o.on }}" style="{{ o.style }}" onClick="{{ o.pick }}">{{ o.mark }}</button></sc-for>
+        </div>
+        <input class="input enh-in" style="width:104px;text-align:right" inputmode="decimal" title="{{ prot.sourceTip }}" placeholder="{{ prot.placeholder }}" value="{{ prot.own }}" onChange="{{ prot.setOwn }}">
+      </div>
+      <div class="enh-row" title="The item itself at +0">
+        <span class="enh-ic" style="flex:none">{{ base.mark }}</span>
+        <div class="seg" style="flex:1"><sc-for list="{{ base.opts }}" as="o" hint-placeholder-count="2"><button class="seg-opt" title="{{ o.tip }}" disabled="{{ o.disabled }}" style="font-size:12.5px;{{ o.style }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div>
+        <input class="input enh-in" style="width:104px;text-align:right" inputmode="decimal" title="{{ base.sourceTip }}" placeholder="{{ base.placeholder }}" value="{{ base.own }}" onChange="{{ base.setOwn }}">
+      </div>
+      <div class="enh-rule"></div>
+      </sc-if>
+      <div class="enh-row"><span>Target</span><input id="enh-target" class="input enh-in enh-num" type="number" min="1" max="20" step="1" value="{{ target }}" onChange="{{ setTarget }}"></div>
+      <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
+      <div class="enh-row" title="Which market price the materials are read at"><span>Prices</span>
+        <div class="seg" style="flex-wrap:wrap"><sc-for list="{{ basisOpts }}" as="o" hint-placeholder-count="4"><button class="seg-opt" title="{{ o.tip }}" style="font-size:12px;{{ o.style }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
+  <div class="enh-rule"></div>
+  <div class="enh-scroll">
+    <table class="enh-table enh-big">
+      <thead><tr><sc-for list="{{ heads }}" as="h" hint-placeholder-count="10"><th title="{{ h.tip }}">{{ h.mark }}{{ h.label }}</th></sc-for></tr></thead>
+      <tbody>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+          <tr class="{{ r.cls }}" title="{{ r.tip }}"><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="10"><td>{{ c.text }}</td></sc-for></tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+
+  <sc-if value="{{ hasMirror }}" hint-placeholder-val="{{ false }}">
+  <div class="enh-rule"></div>
+  <div class="enh-center">
+    <div class="enh-title">Philosopher's Mirror</div>
+    <table class="enh-table enh-grid2">
+      <thead><tr><th></th><th>Num</th><th>Cost Each</th><th>Total Cost</th></tr></thead>
+      <tbody>
+        <sc-for list="{{ mirrorRows }}" as="r" hint-placeholder-count="3"><tr><td>{{ r.name }}</td><td>{{ r.count }}</td><td>{{ r.each }}</td><td>{{ r.cost }}</td></tr></sc-for>
+      </tbody>
+    </table>
+  </div>
+  </sc-if>
+
+  <div class="enh-rule"></div>
+  <div class="enh-center">
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:13px">
+      <label style="display:flex;gap:6px;align-items:center" title="How many times the item is enhanced with dice"><span># Simulation</span>
+        <input id="enh-luck-runs" class="input enh-in" style="width:84px" type="number" min="100" max="200000" step="100" value="{{ luck.runs }}" onChange="{{ luck.setRuns }}"></label>
+      <label style="display:flex;gap:6px;align-items:center" title="The chance your coins cover the base item, materials and protection"><span>Coins I have</span>
+        <input id="enh-luck-coins" class="input enh-in" style="width:104px;text-align:right" inputmode="decimal" placeholder="e.g. 1.5b" value="{{ luck.coins }}" onChange="{{ luck.setCoins }}"></label>
+      <label style="display:flex;gap:6px;align-items:center" title="The protection level the dice run at; the cheapest one unless you pick another"><span>Prot</span>
+        <sc-raw-select id="enh-luck-prot" class="input enh-in" value="{{ luck.protectAt }}" onChange="{{ luck.setProtectAt }}">
+          <sc-for list="{{ luck.protOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+        </sc-raw-select></label>
+    </div>
+    <button class="btn btn-ghost" style="padding:4px 16px;font-size:13px;border:1px solid var(--color-accent-700)" disabled="{{ luck.busy }}" onClick="{{ luck.run }}">{{ luck.runLabel }}</button>
+    <sc-if value="{{ luck.has }}" hint-placeholder-val="{{ false }}">
+      <div class="enh-scroll">
+        <table class="enh-table enh-grid2">
+          <thead><tr><th title="The share of runs that did this well or better">Luck</th><th>Actions</th><th>Time</th><th>Protects</th><th title="Materials, coins and protection">Mat Cost</th><th title="Material cost plus the base item">With the base item</th><th title="With the hourly rate and the fee">Total Cost</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ luck.rows }}" as="r" hint-placeholder-count="6"><tr><td>{{ r.pct }}</td><td>{{ r.actions }}</td><td>{{ r.time }}</td><td>{{ r.protects }}</td><td>{{ r.matTip }}</td><td>{{ r.baseTip }}</td><td>{{ r.totalTip }}</td></tr></sc-for>
+          </tbody>
+        </table>
+      </div>
+      <sc-if value="{{ luck.hasWithin }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px">{{ luck.within }}</div></sc-if>
+    </sc-if>
+  </div>
+
+  <div class="enh-rule"></div>
+  <div class="enh-extra">
+    <div>
+      <button class="enh-head" onClick="{{ sec.buy.toggle }}"><span class="cap">{{ sec.buy.caret }} Buying the materials</span><span class="sum">{{ sec.buy.summary }}</span></button>
+      <sc-if value="{{ sec.buy.open }}" hint-placeholder-val="{{ false }}">
+        <div class="enh-box enh-scroll">
+          <table class="enh-table">
+            <thead><tr><th>Item</th><th>Needed</th><th>Cost</th><th title="Units traded on the market in the last day">Traded a day</th><th title="How long the market takes to trade what this needs">Days of trade</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ buys }}" as="r" hint-placeholder-count="4">
+                <tr><td><span data-tip="{{ r.tip }}">{{ r.name }}</span><sc-if value="{{ r.over }}" hint-placeholder-val="{{ false }}"><span class="enh-chip enh-warn" title="{{ r.overTip }}">{{ r.overText }}</span></sc-if></td><td>{{ r.need }}</td><td>{{ r.cost }}</td><td>{{ r.perDay }}</td><td class="{{ r.daysCls }}">{{ r.days }}</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ hasCraft }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <button class="enh-head" onClick="{{ sec.craft.toggle }}"><span class="cap">{{ sec.craft.caret }} Crafting the base item</span><span class="sum">{{ sec.craft.summary }}</span></button>
+      <sc-if value="{{ sec.craft.open }}" hint-placeholder-val="{{ false }}">
+        <div class="enh-box">
+          <div class="enh-tree">
+            <sc-for list="{{ craftTree }}" as="r" hint-placeholder-count="5"><div style="padding-left:{{ r.pad }}px;display:flex;gap:8px"><span data-tip="{{ r.tip }}" style="flex:1;min-width:0">{{ r.label }}</span><span class="text-muted">{{ r.each }}</span><span style="min-width:74px;text-align:right">{{ r.total }}</span></div></sc-for>
+          </div>
+          <div class="enh-scroll">
+            <table class="enh-table">
+              <thead><tr><th>To buy</th><th>Count</th><th>Price each</th><th>Cost</th><th title="Units traded on the market in the last day">Traded a day</th><th title="How long the market takes to trade what this needs">Days of trade</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ craftList }}" as="r" hint-placeholder-count="5">
+                  <tr><td><span data-tip="{{ r.tip }}">{{ r.name }}</span><sc-if value="{{ r.over }}" hint-placeholder-val="{{ false }}"><span class="enh-chip enh-warn" title="{{ r.overTip }}">{{ r.overText }}</span></sc-if></td><td>{{ r.count }}</td><td>{{ r.each }}</td><td>{{ r.cost }}</td><td>{{ r.perDay }}</td><td class="{{ r.daysCls }}">{{ r.days }}</td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+
+    <div class="text-muted" style="font-size:12px" title="{{ decompTip }}">{{ decomp }}</div>
+  </div>
+  </sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:700}}">
+// ENH-1 (operator, 2026-12-27): the Enhancing tab. Enhancelator's calculator on this site's data and prices: an
+// enhancer's setup of its own (never the Upgrades tool's), the table per protection level, the Philosopher's Mirror
+// plan and the luck simulation, with the patch's capes, gloves, talismans and experience rules, and the enhancer's
+// level, gear, Observatory and talismans filled in from an imported character. The arithmetic is
+// server/enhancingCalc.mjs; this file is the form and the tables.
+class Component extends DCLogic {
+  static t = s => s;
+  static tf(template, vars) { let out = Component.t(template); for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v); return out; }
+  static KEY = "mwi.zone.enhancing.v1";
+  static SLOT_LABELS = { tool: "Tool", hands: "Gloves", body: "Top", legs: "Bottoms", back: "Cape", neck: "Necklace", charm: "Charm", pouch: "Pouch" };
+  static BASES = [["mid", "Midpoint", "Halfway between the lowest ask and the highest bid, as Enhancelator prices"], ["ask", "Ask", "The lowest ask: what buying now costs"],
+    ["bid", "Bid", "The highest bid: what a buy order would pay"], ["week", "Week average", "The average sale price over the last 7 days"]];
+  static coinsOf(text) { const m = /^\s*([\d.,]+)\s*([kmb]?)\s*$/i.exec(String(text ?? "")); if (!m) return null; const v = Number(m[1].replace(/,/g, ""));
+    return Number.isFinite(v) ? v * ({ k: 1e3, m: 1e6, b: 1e9 }[m[2].toLowerCase()] || 1) : null; }
+  static coins(v) { const a = Math.abs(Number(v) || 0); return a >= 1e9 ? `${(v / 1e9).toFixed(2)}B` : a >= 1e6 ? `${(v / 1e6).toFixed(a >= 1e8 ? 0 : 1)}M` : a >= 1e4 ? `${(v / 1e3).toFixed(0)}k` : Math.round(v || 0).toLocaleString("en-US"); }
+  static full(v) { return Math.round(Number(v) || 0).toLocaleString("en-US"); }
+  static num(v, d = 0) { return (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  static time(sec) { const s = Math.max(0, Math.round(sec)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return h >= 48 ? `${Math.floor(h / 24)}d ${String(h % 24).padStart(2, "0")}h` : h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m ${String(r).padStart(2, "0")}s`; }
+  static pct(v, d = 1) { return `${(v * 100).toFixed(d)}%`; }
+
+  static load() {
+    const base = { setup: null, item: "/items/orions_belt", target: 10, basis: "mid", base: "craft", protection: {}, own: {}, favs: [], shut: { buy: true, craft: true }, luck: { runs: 10000, protectAt: null, coins: "" }, from: "", saved: [], savedId: "", savedName: "", heardAt: "" };
+    try { const saved = JSON.parse(localStorage.getItem(Component.KEY) || "null"); if (saved && typeof saved === "object") return { ...base, ...saved, luck: { ...base.luck, ...(saved.luck || {}) }, shut: { ...base.shut, ...(saved.shut || {}) } }; } catch {}
+    return base;
+  }
+  state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
+
+  componentDidMount() {
+    import("./i18n.js?v=0d3b2c3f6a3f").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
+    // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
+    this._heard = () => this.hear();
+    document.addEventListener("game-enhancer-to-site", this._heard);
+    this.boot();
+  }
+  componentWillUnmount() { if (this._heard) document.removeEventListener("game-enhancer-to-site", this._heard); }
+  async hear() {
+    const client = this.props.client, node = document.getElementById("game-enhancer-to-site");
+    if (!client || !this.state.choices || !node) return;
+    let pkg = null; try { pkg = JSON.parse(node.textContent || "null"); } catch { pkg = null; }
+    if (!pkg || pkg.schema !== "metz-enhancer/1" || !pkg.character || !pkg.at || pkg.at === this.state.form.heardAt) return;
+    try {
+      const got = await client.zoneEnhancingFromExport(pkg.character), name = String(got?.name || "").slice(0, 40);
+      if (!got?.setup || !name) { this.setForm({ heardAt: pkg.at }, { luck: true }); this.setState({ note: Component.tf("{name}'s profile shows no enhancing level.", { name: name || "?" }) }); return; }
+      // A profile that shows its gear replaces every slot; one that hides it leaves the gear as set.
+      const cur = this.state.form.setup || {}, shown = Object.keys(got.setup.gear || {}).length > 0;
+      const setup = { ...cur, ...got.setup, gear: shown ? got.setup.gear : cur.gear || {} };
+      const others = (this.state.form.saved || []).filter(x => x.name !== name), id = "e" + Date.now().toString(36);
+      this.setState({ note: Component.tf(shown ? "{name}, sent from the game, is loaded and saved. What a profile does not show stays as set: check the teas." : "{name}, sent from the game, is loaded and saved. This profile hides its gear: the gear stays as set.", { name }) });
+      this.setForm({ setup, heardAt: pkg.at, saved: [...others, { id, name, setup, at: pkg.at }], savedId: id, savedName: name });
+    } catch (e) { this.setForm({ heardAt: pkg.at }, { luck: true }); this.setState({ note: String(e?.message || e) }); }
+  }
+  pickSaved(id) {
+    const hit = (this.state.form.saved || []).find(x => x.id === id);
+    if (!hit) { this.setForm({ savedId: "", savedName: "" }, { luck: true }); return; }
+    this.setState({ note: "" }); this.setForm({ setup: JSON.parse(JSON.stringify(hit.setup)), savedId: hit.id, savedName: hit.name });
+  }
+  saveEnhancer() {
+    const f = this.state.form, list = f.saved || [], cur = list.find(x => x.id === f.savedId);
+    const name = String(f.savedName || "").trim().slice(0, 40) || cur?.name || Component.tf("Enhancer {n}", { n: list.length + 1 });
+    const setup = JSON.parse(JSON.stringify(f.setup || {})), id = cur ? cur.id : "e" + Date.now().toString(36);
+    const saved = cur ? list.map(x => (x.id === id ? { ...x, name, setup } : x)) : [...list, { id, name, setup, at: new Date().toISOString() }];
+    this.setState({ note: Component.tf("Saved as {name}.", { name }) }); this.setForm({ saved, savedId: id, savedName: name }, { luck: true });
+  }
+  deleteEnhancer() { const f = this.state.form; this.setForm({ saved: (f.saved || []).filter(x => x.id !== f.savedId), savedId: "", savedName: "" }, { luck: true }); }
+  componentDidUpdate() { this.boot(); }
+  async boot() {
+    const client = this.props.client;
+    if (!client || this._booted) return;
+    this._booted = true;
+    try {
+      const choices = await client.zoneEnhancingChoices();
+      const form = this.state.form.setup ? this.state.form : { ...this.state.form, setup: JSON.parse(JSON.stringify(choices.professional)) };
+      this.setState({ choices, form }, () => { this.calc(); this.hear(); });
+    } catch (e) { this._booted = false; this.setState({ error: String(e?.message || e) }); }
+  }
+
+  save(form) { try { localStorage.setItem(Component.KEY, JSON.stringify(form)); } catch {} }
+  setForm(patch, { luck = false } = {}) {
+    this.setState(st => { const form = { ...st.form, ...patch }; this.save(form); return { form, ...(luck ? {} : { luckOut: null }) }; }, () => this.calc());
+  }
+  setSetup(patch) { this.setForm({ setup: { ...(this.state.form.setup || {}), ...patch } }); }
+  body() { const f = this.state.form; return { setup: f.setup || {}, item: f.item, target: f.target, basis: f.basis, base: f.base, own: f.own, protection: (f.protection || {})[f.item] || null }; }
+  async calc() {
+    const client = this.props.client, id = (this._calcId = (this._calcId || 0) + 1);
+    if (!client || !this.state.choices) return;
+    try { const out = await client.zoneEnhancing(this.body()); if (id === this._calcId) this.setState({ out, error: "" }); }
+    catch (e) { if (id === this._calcId) this.setState({ out: null, error: String(e?.message || e) }); }
+  }
+  async runLuck() {
+    const client = this.props.client, f = this.state.form;
+    if (!client || this.state.luckBusy) return;
+    this.setState({ luckBusy: true });
+    try {
+      const luckOut = await client.zoneEnhancingLuck({ ...this.body(), protectAt: f.luck.protectAt || undefined, runs: f.luck.runs, coinsHave: Component.coinsOf(f.luck.coins) || 0, seed: Math.floor(Math.random() * 2e9) });
+      this.setState({ luckOut, luckBusy: false });
+    } catch (e) { this.setState({ luckBusy: false, error: String(e?.message || e) }); }
+  }
+  async fill() {
+    const client = this.props.client, party = (this.props.party || []).filter(p => p?.record?.name), name = party.some(p => p.record.name === this.state.form.from) ? this.state.form.from : party[0]?.record?.name, player = party.find(p => p.record.name === name);
+    if (!client || !player) return;
+    try {
+      const got = await client.zoneEnhancingFromPlayer(player);
+      if (!got) { this.setState({ note: Component.tf("{name}'s export has no enhancing data. Export again with the Metz Combat Sim Helper or Toolasha.", { name }) }); return; }
+      const cur = this.state.form.setup || {};
+      this.setState({ note: Component.tf("Filled from {name}. What the export does not carry stays as set.", { name }) });
+      this.setSetup({ ...got, gear: { ...(cur.gear || {}), ...got.gear }, ratePerHour: 0 });
+    } catch (e) { this.setState({ note: String(e?.message || e) }); }
+  }
+
+  itemName(hrid) {
+    const full = String(hrid || ""), refined = /_refined$/.test(full), baseHrid = full.replace(/_refined$/, "");
+    const byHrid = Component.t(baseHrid);
+    if (byHrid !== baseHrid) return byHrid + (refined ? " \u2605" : "");
+    // English, or a name the locale lacks: the game data's own name (it has the apostrophes a title-cased hrid loses).
+    const own = this.state.choices?.names?.[baseHrid];
+    const base = own || baseHrid.replace(/^\/[a-z_]+\//, "").replace(/_/g, " ").replace(/\b\w/g, ch => ch.toUpperCase());
+    const said = Component.t(base);
+    return (said !== base ? said : base) + (refined ? " \u2605" : "");
+  }
+  iconId(hrid) { return String(hrid || "").split("/").pop(); }
+
+  renderVals() {
+    const s = this.state, f = s.form, ch = s.choices, out = s.out, T = Component.t, tf = Component.tf, C = Component;
+    if (!ch) return { loading: !s.error, ready: false, hasError: !!s.error, error: s.error };
+    const setup = f.setup || {}, gearNow = setup.gear || {}, name = h => this.itemName(h);
+    const int = (key, lo, hi) => e => { const v = Math.max(lo, Math.min(hi, Math.floor(Number(e.target.value) || 0))); this.setSetup({ [key]: v }); };
+    const flag = key => e => this.setSetup({ [key]: !!e.target.checked });
+    const fold = (key, summary) => ({ open: !f.shut?.[key], caret: f.shut?.[key] ? "\u25b8" : "\u25be", summary: f.shut?.[key] ? summary : "",
+      toggle: () => { const shut = { ...(f.shut || {}), [key]: !f.shut?.[key] }; this.setState(prev => { const form = { ...prev.form, shut }; this.save(form); return { form }; }); } });
+    const mk = (hrid, size) => { const id = this.iconId(hrid), ok = id && typeof document !== "undefined" && document.getElementById(id);
+      return ok ? React.createElement("svg", { width: size, height: size, "aria-hidden": "true" }, React.createElement("use", { href: `#${id}` })) : React.createElement("span", { style: { fontSize: 11 } }, name(hrid)); };
+    const iconOn = on => (on ? "opacity:1;border-color:var(--color-accent-700);background:color-mix(in srgb, var(--color-accent-700) 30%, transparent)" : "");
+    const segStyle = on => (on ? "border:0;background:color-mix(in srgb, var(--color-accent-700) 34%, transparent);color:var(--color-text)" : "border:0;background:transparent;color:var(--color-neutral-300)");
+    const party = (Array.isArray(this.props.party) ? this.props.party : []).map(p => ({ name: p?.record?.name || p?.name || "", player: p })).filter(p => p.name);
+    // Gear slots.
+    const gear = Object.keys(ch.slots).map(slot => { const cur = gearNow[slot] || null;
+      return { label: T(C.SLOT_LABELS[slot]), none: T(C.SLOT_LABELS[slot]), value: cur?.hrid || "", level: cur ? cur.level : 0, empty: !cur,
+        options: [{ value: "", label: T(C.SLOT_LABELS[slot]), note: T("none"), glyph: "ph-minus" }, ...ch.slots[slot].map(o => ({ value: o.hrid, label: name(o.hrid), iconId: this.iconId(o.hrid) }))],
+        pick: v => this.setSetup({ gear: { ...gearNow, [slot]: v ? { hrid: v, level: cur?.level || 0 } : null } }),
+        setLevel: e => { if (cur) this.setSetup({ gear: { ...gearNow, [slot]: { ...cur, level: Math.max(0, Math.min(20, Math.floor(Number(e.target.value) || 0))) } } }); } }; });
+    const tool = gearNow.tool, lines = setup.talismans || [];
+    const lineName = h => T(ch.lines.find(l => l.hrid === h)?.name || "");
+    const setLines = next => this.setSetup({ talismans: next });
+    // Items, grouped by what they are.
+    const typeName = t => T(String(t || "").split("/").pop().replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) || "Other");
+    const byType = new Map();
+    for (const it of ch.items) { if (!byType.has(it.type)) byType.set(it.type, []); byType.get(it.type).push(it); }
+    if (!this._groups || this._groupsFor !== Component.t) { this._groupsFor = Component.t;
+      this._groups = [...byType.entries()].map(([type, items]) => ({ label: typeName(type), items: items.slice().sort((a, b) => a.itemLevel - b.itemLevel || a.sortIndex - b.sortIndex)
+        .map(it => ({ value: it.hrid, label: name(it.hrid), iconId: this.iconId(it.hrid), note: tf("level {n}", { n: it.itemLevel }) })) })).sort((a, b) => a.label.localeCompare(b.label)); }
+    const favs = (f.favs || []).filter(h => ch.items.some(i => i.hrid === h));
+    const vals = {
+      loading: false, ready: true, hasError: !!s.error, error: s.error, hasNote: !!s.note, note: s.note,
+      hasParty: party.length > 0, noParty: party.length === 0, fromName: party.some(p => p.name === f.from) ? f.from : party[0]?.name || "",
+      partyOpts: party.map(p => ({ value: p.name, label: p.name })), setFrom: e => this.setForm({ from: e.target.value }, { luck: true }), fill: () => this.fill(),
+      fillTip: T("Fills in the enhancing level, tool, gear, Observatory, house rooms, Champion tier, belt and talismans this character's export carries. Your own export from the Metz Combat Sim Helper also carries your enhancing teas, the community buffs and your skilling shrines."),
+      proTip: T("Level 145, Celestial Enhancer +18, Ultra Enhancing and Blessed Tea, Guzzling Pouch +14, Observatory 8, Champion, Enhancer's Top and Bottoms +14, Chance Cape \u2605 +12, Enchanted Gloves +16, Philosopher's Necklace +12, 25M coins an hour"),
+      usePro: () => { this.setState({ note: "" }); this.setForm({ setup: JSON.parse(JSON.stringify(ch.professional)) }); },
+      savedOpts: (f.saved || []).map(x => ({ value: x.id, label: x.name })), savedId: (f.saved || []).some(x => x.id === f.savedId) ? f.savedId : "", hasSavedPick: (f.saved || []).some(x => x.id === f.savedId),
+      savedName: f.savedName || "", setSavedName: e => this.setForm({ savedName: e.target.value }, { luck: true }), pickSaved: e => this.pickSaved(e.target.value),
+      saveEnhancer: () => this.saveEnhancer(), deleteEnhancer: () => this.deleteEnhancer(),
+      saveTip: T("Keeps the setup below under this name, to load again or compare with another enhancer. With a saved enhancer picked, it updates that one."),
+      f: { level: setup.level ?? 1, observatory: setup.observatory ?? 0, blessed: !!setup.blessed, wisdom: !!setup.wisdom, communitySpeed: setup.communitySpeed ?? 0, communityExp: setup.communityExp ?? 0,
+        tempo: setup.tempo ?? 0, scholar: setup.scholar ?? 0, houseLevels: setup.houseLevels ?? 0, champion: !!setup.champion, novice: !!setup.novice },
+      set: { level: int("level", 1, 400), observatory: int("observatory", 0, 8), blessed: flag("blessed"), wisdom: flag("wisdom"), communitySpeed: int("communitySpeed", 0, 20), communityExp: int("communityExp", 0, 20),
+        tempo: int("tempo", 0, 20), scholar: int("scholar", 0, 20), houseLevels: int("houseLevels", 0, ch.caps.house), champion: flag("champion"), novice: flag("novice") },
+      houseCap: ch.caps.house, championTip: T("Every Champion achievement done: +0.2% enhancing success"), noviceTip: T("Every Novice achievement done: +2% experience"),
+      gear,
+      teas: [["enhancing_tea", "tea", "enhancing"], ["super_enhancing_tea", "tea", "super"], ["ultra_enhancing_tea", "tea", "ultra"], ["blessed_tea", "blessed", true], ["wisdom_tea", "wisdom", true]].map(([k, key, v]) => {
+        const hrid = `/items/${k}`, on = key === "tea" ? setup.tea === v : !!setup[key];
+        return { name: name(hrid), on, style: iconOn(on), mark: mk(hrid, 30), toggle: () => this.setSetup({ [key]: key === "tea" ? (on ? "none" : v) : !on }) }; }),
+      bigIcon: mk(f.item, 190), itemTip: `item|${f.item}|${f.target}`,
+      teaOpts: [["none", "None"], ["enhancing", "Enhancing"], ["super", "Super"], ["ultra", "Ultra"]].map(([v, label]) => ({ label: T(label), style: segStyle((setup.tea || "none") === v), pick: () => this.setSetup({ tea: v }) })),
+      belt: { value: setup.belt?.hrid || "", level: setup.belt?.level || 0, empty: !setup.belt,
+        options: [{ value: "", label: T("None") }, ...ch.belts.map(b => ({ value: b.hrid, label: name(b.hrid) }))],
+        set: e => this.setSetup({ belt: e.target.value ? { hrid: e.target.value, level: setup.belt?.level || 0 } : null }),
+        setLevel: e => { if (setup.belt) this.setSetup({ belt: { ...setup.belt, level: Math.max(0, Math.min(20, Math.floor(Number(e.target.value) || 0))) } }); } },
+      lines: lines.map((l, i) => ({ value: l.hrid, grade: String(l.grade),
+        setLine: e => setLines(lines.map((x, k) => (k === i ? { ...x, hrid: e.target.value } : x))),
+        setGrade: e => setLines(lines.map((x, k) => (k === i ? { ...x, grade: Number(e.target.value) || 1 } : x))),
+        remove: () => setLines(lines.filter((_, k) => k !== i)) })),
+      lineOpts: ch.lines.map(l => ({ value: l.hrid, label: T(l.name) })), gradeOpts: Array.from({ length: ch.maxGrade }, (_, i) => ({ value: String(i + 1), label: `G${i + 1}` })),
+      addLine: () => setLines([...lines, { hrid: ch.lines[0].hrid, grade: ch.maxGrade }]),
+      item: f.item, itemGroups: this._groups, target: f.target,
+      pickItem: v => { if (v) this.setForm({ item: v, luck: { ...f.luck, protectAt: null } }); },
+      setTarget: e => this.setForm({ target: Math.max(1, Math.min(20, Math.floor(Number(e.target.value) || 1))), luck: { ...f.luck, protectAt: null } }),
+      isFav: favs.includes(f.item), favMark: favs.includes(f.item) ? "\u2605" : "\u2606", favTip: favs.includes(f.item) ? T("Drop this item from your favourites") : T("Keep this item as a favourite"),
+      toggleFav: () => this.setForm({ favs: favs.includes(f.item) ? favs.filter(h => h !== f.item) : [...favs, f.item] }, { luck: true }),
+      hasFavs: favs.length > 0, favs: favs.map(h => ({ label: name(h), style: h === f.item ? "color:var(--color-accent-300);border-color:var(--color-accent-700)" : "", pick: () => this.setForm({ item: h, luck: { ...f.luck, protectAt: null } }) })),
+      hasOut: !!out, hasCraft: false, hasMirror: false,
+      sec: {
+        enhancer: fold("enhancer", tf("level {level} \u00b7 {tool}", { level: setup.level ?? 1, tool: tool ? `${name(tool.hrid)} +${tool.level}` : T("no tool") })),
+        buffs: fold("buffs", [setup.tea && setup.tea !== "none" ? T({ enhancing: "Enhancing Tea", super: "Super Enhancing Tea", ultra: "Ultra Enhancing Tea" }[setup.tea]) : null, setup.blessed ? T("Blessed Tea") : null, setup.wisdom ? T("Wisdom Tea") : null].filter(Boolean).join(" \u00b7 ") || T("none")),
+        talismans: fold("talismans", lines.length ? lines.map(l => `${lineName(l.hrid)} G${l.grade}`).join(" \u00b7 ") : T("none")),
+        prices: fold("prices", ""), table: fold("table", ""), buy: fold("buy", ""), craft: fold("craft", ""), mirror: fold("mirror", ""), luck: fold("luck", ""),
+      },
+    };
+    if (!out) return vals;
+
+    // ---- the answer ----
+    const sx = out.stats, partName = p => (C.SLOT_LABELS[p.source] ? T(C.SLOT_LABELS[p.source]) : T({ level: "Level", observatory: "Observatory", champion: "Champion tier", tea: "Tea", community: "Community buff", tempo: "Shrine of Tempo", scholar: "Shrine of Scholar", talismans: "Talismans", house: "House rooms", novice: "Novice tier" }[p.source] || p.source));
+    const partsTip = kinds => out.stats.parts.filter(p => kinds.includes(p.kind)).map(p => `${p.kind === "wisdom" ? `${T("Wisdom")}: ` : p.kind === "experience" && kinds.length > 1 ? `${T("Action Experience")}: ` : ""}${partName(p)} ${p.value >= 0 ? "+" : ""}${(p.value * 100).toFixed(2)}%`).join("\n");
+    const stats = [
+      { label: T("Item level"), value: String(sx.itemLevel), tip: tf("Your level with tea: {n}", { n: C.num(sx.effectiveLevel, 1) }) },
+      { label: T("Success"), value: `\u00d7${sx.successMult.toFixed(4)}`, tip: partsTip(["success"]) },
+      { label: T("Per action"), value: `${sx.seconds.toFixed(2)} s`, tip: partsTip(["speed"]) },
+      { label: T("Experience"), value: `\u00d7${sx.xpMult.toFixed(3)}`, tip: partsTip(["wisdom", "experience"]) },
+      ...(sx.blessed > 0 ? [{ label: T("Blessed"), value: C.pct(sx.blessed, 2), tip: T("The share of successes that go up two levels") }] : []),
+      ...(sx.conservation > 0 ? [{ label: T("Conservation"), value: C.pct(sx.conservation), tip: T("The chance a protection item is kept") }] : []),
+      ...(sx.epiphany > 0 ? [{ label: T("Epiphany"), value: C.pct(sx.epiphany), tip: T("The chance of double experience") }] : []),
+    ];
+    const srcTip = src => T({ own: "Your own price", market: "From the market", craft: "The cost of crafting it", shop: "The game shop's price", vendor: "Not on the market: the vendor's price", none: "No price: type one", coin: "" }[src] || "");
+    const perDay = v => (v == null ? "\u2013" : C.num(v));
+    const overOf = r => (r.over ? { over: true, overText: tf("+{pct} on the week", { pct: C.pct(r.over, 0) }), overTip: T("The lowest ask is well over what this sold for across the last week") } : { over: false, overText: "", overTip: "" });
+    const setOwn = hrid => e => { const raw = String(e.target.value || "").trim(), v = raw === "" ? null : C.coinsOf(raw), own = { ...(f.own || {}) }; if (v == null) delete own[hrid]; else own[hrid] = v; this.setForm({ own }); };
+    const ownText = hrid => (f.own?.[hrid] != null ? C.full(f.own[hrid]) : "");
+    const flowOf = hrid => (out.buys.find(b => b.hrid === hrid) || out.base.craft?.list?.find(b => b.hrid === hrid) || {});
+    const best = out.rows.find(r => r.protectAt === out.bestTotal) || out.rows[0];
+    const days = d => (d == null ? "\u2013" : d < 0.05 ? "< 0.1" : C.num(d, 1));
+    const protCur = out.protection;
+    Object.assign(vals, {
+      stats,
+      basisOpts: C.BASES.map(([v, label, tip]) => ({ label: T(label), tip: T(tip), style: segStyle(f.basis === v), pick: () => this.setForm({ basis: v }) })),
+      coinMark: mk("/items/coin", 22), coinName: name("/items/coin"), coinCount: C.num(out.coinsPerAction),
+      priceRows: out.materials.map(m => ({ mark: mk(m.hrid, 22), name: name(m.hrid), tip: `item|${m.hrid}|`, count: C.num(m.count), own: ownText(m.hrid), placeholder: C.full(m.each), sourceTip: srcTip(m.source), setOwn: setOwn(m.hrid),
+        perDay: perDay(flowOf(m.hrid).perDay), ...overOf(flowOf(m.hrid)) })),
+      prot: { icons: out.protectionOptions.map(o => ({ mark: mk(o.hrid, 28), on: o.hrid === protCur.hrid, style: iconOn(o.hrid === protCur.hrid), title: `${name(o.hrid)}${o.priced || o.each > 0 ? ` \u00b7 ${C.coins(o.each)}` : ""}`,
+          pick: () => this.setForm({ protection: { ...(f.protection || {}), [f.item]: o.hrid } }) })),
+        value: protCur.hrid, options: out.protectionOptions.map(o => ({ value: o.hrid, label: `${name(o.hrid)}${o.priced || o.each > 0 ? ` \u00b7 ${C.coins(o.each)}` : ""}` })),
+        set: e => this.setForm({ protection: { ...(f.protection || {}), [f.item]: e.target.value } }),
+        own: protCur.hrid === f.item ? "" : ownText(protCur.hrid), placeholder: C.full(protCur.each), sourceTip: protCur.hrid === f.item ? T("A copy of the item: priced as the base item below") : srcTip(protCur.source),
+        setOwn: protCur.hrid === f.item ? () => {} : setOwn(protCur.hrid), perDay: perDay(flowOf(protCur.hrid).perDay) },
+      base: { mark: mk(f.item, 26), opts: [["craft", "Crafted", "Priced from its recipe, as Enhancelator does", !out.base.craft], ["market", "Market", "Bought on the market", out.base.market == null]].map(([v, label, tip, off]) => ({ label: T(label), tip: T(tip), disabled: off, style: segStyle(out.base.mode === v) + (off ? ";opacity:0.45" : ""), pick: () => { const own = { ...(f.own || {}) }; delete own[f.item]; this.setForm({ base: v, own }); } })),
+        own: ownText(f.item), placeholder: C.full(out.base.coins), sourceTip: srcTip(out.base.mode), setOwn: setOwn(f.item), perDay: out.item.tradable ? "" : T("not tradable") },
+      rate: C.full(setup.ratePerHour || 0), setRate: e => this.setSetup({ ratePerHour: Math.max(0, C.coinsOf(e.target.value) || 0) }),
+      fee: setup.percentRate || 0, setFee: e => this.setSetup({ percentRate: Math.max(0, Number(e.target.value) || 0) }),
+      heads: [{ label: T("Prot"), tip: T("A failure at this level or above costs a protection item and one level; below it the item goes back to +0") }, { label: T("Actions"), tip: "" }, { label: T("Time"), tip: "" }, { label: T("Exp"), tip: "" }, { label: T("Exp/h"), tip: "" },
+        { label: T("G/E"), tip: T("Material cost for each point of experience") }, ...out.materials.map(m => ({ label: "", mark: mk(m.hrid, 20), tip: name(m.hrid) })), { label: "", mark: mk("/items/coin", 20), tip: T("The coins the attempts themselves cost") },
+        { label: T("Protects"), tip: name(protCur.hrid) }, { label: T("Mat Cost"), tip: T("Materials, coins and protection") }, { label: T("Total Cost"), tip: T("With the base item, the hourly rate and the fee") }],
+      rows: out.rows.map(r => ({ cls: r.protectAt === out.bestTotal ? "tot" : r.protectAt === out.bestMat ? "mat" : "", tip: r.protectAt === out.bestTotal ? T("least total") : r.protectAt === out.bestMat ? T("least materials") : "",
+        cells: [{ text: String(r.protectAt) }, { text: C.num(r.actions) }, { text: C.time(r.seconds) }, { text: C.full(r.xp) }, { text: C.full(r.xpPerHour) }, { text: C.num(r.coinsPerXp, 0) },
+          ...out.materials.map(m => ({ text: C.num(m.count * r.actions) })), { text: C.full(out.coinsPerAction * r.actions) },
+          { text: C.num(r.protects, 2) }, { text: C.full(r.matCost) }, { text: C.full(r.totalCost) }] })),
+      buys: out.buys.map(b => ({ name: name(b.hrid), tip: `item|${b.hrid}|`, need: C.num(b.need, b.protection ? 1 : 0), cost: C.coins(b.need * b.each), perDay: perDay(b.perDay), days: days(b.days), daysCls: b.days > 1 || b.perDay === 0 ? "enh-warn" : "", ...overOf(b) })),
+      decomp: tf("Decomposing it at +{n}: {coins} ({count} Enhancing Essence)", { n: out.target, coins: C.coins(out.decompose.coins), count: C.num(out.decompose.essences) }),
+      decompTip: T("Enhancelator's estimate: the essences at the price used, less tax and fees"),
+    });
+    const slowest = out.buys.filter(b => b.days != null).sort((a, b) => b.days - a.days)[0];
+    vals.sec.prices = fold("prices", `${T(C.BASES.find(b => b[0] === f.basis)[1])} \u00b7 ${tf("{coins} an attempt", { coins: C.coins(out.perAction) })}`);
+    vals.sec.table = fold("table", tf("protect from {p} \u00b7 {coins}", { p: best.protectAt, coins: C.coins(best.totalCost) }));
+    vals.sec.buy = fold("buy", slowest ? tf("{name}: {d} days of trade", { name: name(slowest.hrid), d: days(slowest.days) }) : "");
+    // Crafting the base item.
+    if (out.base.craft) {
+      const tree = [], walk = (inputs, depth, times) => { for (const x of inputs || []) { tree.push({ pad: depth * 16, tip: `item|${x.hrid}|`, label: `${C.num(x.count * times)} \u00d7 ${name(x.hrid)}${x.upgrade ? ` (${T("upgraded from")})` : ""}`, each: x.hrid === "/items/coin" ? "" : x.source === "none" ? T("no price") : C.coins(x.each), total: x.source === "none" ? "\u2013" : C.coins(x.count * times * x.each) }); if (x.inputs) walk(x.inputs, depth + 1, times * x.count); } };
+      walk(out.base.craft.inputs, 0, 1);
+      Object.assign(vals, { hasCraft: true, craftTree: tree,
+        craftList: out.base.craft.list.filter(x => x.hrid !== "/items/coin").map(x => ({ name: name(x.hrid), tip: `item|${x.hrid}|`, count: C.num(x.count), each: C.coins(x.each), cost: C.coins(x.count * x.each), perDay: perDay(x.perDay), days: days(x.days), daysCls: x.days > 1 || x.perDay === 0 ? "enh-warn" : "", ...overOf(x) })) });
+      vals.sec.craft = fold("craft", `${C.coins(out.base.craft.coins)}${out.base.craft.partial ? ` \u00b7 ${T("a piece with no price is left out")}` : ""}${out.base.market != null ? ` \u00b7 ${tf("market {coins}", { coins: C.coins(out.base.market) })}` : ""}`);
+    }
+    // Philosopher's Mirror.
+    if (out.mirror) {
+      const m = out.mirror;
+      Object.assign(vals, { hasMirror: true, mirrorRows: [...m.pieces.map(p => ({ name: `+${p.level}`, count: C.num(p.count), each: C.full(p.each), cost: C.full(p.each * p.count) })),
+        { name: T("Mirrors"), count: C.num(m.mirrors), each: C.full(m.mirrorEach), cost: C.full(m.mirrorEach * m.mirrors) },
+        { name: T("Total"), count: "", each: "", cost: C.full(m.total) }] });
+      vals.sec.mirror = fold("mirror", tf("from +{n} \u00b7 saves {coins}", { n: m.at, coins: C.coins(m.saves) }));
+    }
+    // Luck.
+    const lk = s.luckOut, protAt = f.luck.protectAt || out.bestTotal;
+    vals.luck = { protectAt: String(protAt), protOpts: out.rows.map(r => ({ value: String(r.protectAt), label: String(r.protectAt) })),
+      setProtectAt: e => this.setForm({ luck: { ...f.luck, protectAt: Number(e.target.value) || null } }),
+      runs: f.luck.runs, setRuns: e => this.setForm({ luck: { ...f.luck, runs: Math.max(100, Math.min(200000, Math.floor(Number(e.target.value) || 10000))) } }),
+      coins: f.luck.coins || "", setCoins: e => this.setForm({ luck: { ...f.luck, coins: e.target.value } }),
+      busy: s.luckBusy, runLabel: s.luckBusy ? T("Rolling\u2026") : T("Simulate"), run: () => this.runLuck(),
+      has: !!lk, rows: lk ? lk.rows.map(r => ({ pct: `${r.pct}%`, actions: C.num(r.actions), time: C.time(r.seconds), protects: C.num(r.protects), mat: C.coins(r.matCost), matTip: C.full(r.matCost), withBase: C.coins(r.withBase), baseTip: C.full(r.withBase), total: C.coins(r.totalCost), totalTip: C.full(r.totalCost) })) : [],
+      hasWithin: !!(lk && lk.within != null), within: lk && lk.within != null ? tf("{coins} coins finish it in {pct} of runs.", { coins: C.coins(lk.coinsHave), pct: C.pct(lk.within) }) : "" };
+    vals.sec.luck = fold("luck", lk ? tf("{n} runs", { n: C.num(lk.runs) }) : "");
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

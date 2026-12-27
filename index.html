@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="7556a5877fa5"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="0d3b2c3f6a3f"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=7556a5877fa5"></script>
+<script src="./support.js?v=0d3b2c3f6a3f"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=7556a5877fa5">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0d3b2c3f6a3f">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=7556a5877fa5">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=7556a5877fa5"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=0d3b2c3f6a3f">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0d3b2c3f6a3f"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -406,6 +406,10 @@
         </div>
       </div>
     </sc-if>
+
+    <div style="{{ enhWrap }}">
+      <dc-import name="Enhancing" client="{{ client }}" party="{{ party }}" hint-size="100%,520px"></dc-import>
+    </div>
 
     <div style="{{ simWrap }}">
       <dc-import name="ZoneSim" client="{{ client }}" view="{{ simView }}" on-results="{{ noteResults }}" on-party="{{ noteParty }}" on-queue="{{ noteQueue }}" on-sim-runs="{{ noteSimRuns }}" zone-only="{{ true }}" active="{{ true }}" hint-size="100%,520px"></dc-import>
@@ -1450,6 +1454,17 @@
                       <input class="input" type="number" min="0" max="20" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.pouchLevel }}" onChange="{{ up.setPouchLevel }}">
                       <span class="text-muted" style="font-size:12.5px">Observatory</span>
                       <input class="input" type="number" min="0" max="8" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.observatory }}" onChange="{{ up.setObservatory }}">
+                      <span class="text-muted" style="font-size:12.5px" title="The community buff Enhancing Speed, by level: 20% at level 1 and 0.5% a level after">Community speed</span>
+                      <input class="input" type="number" min="0" max="20" step="1" title="The community buff Enhancing Speed, by level: 20% at level 1 and 0.5% a level after" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.communitySpeed }}" onChange="{{ up.setCommunitySpeed }}">
+                      <span class="text-muted" style="font-size:12.5px" title="The guild shrine's skilling buff: 0.5% action speed a level">Shrine of Tempo</span>
+                      <input class="input" type="number" min="0" max="20" step="1" title="The guild shrine's skilling buff: 0.5% action speed a level" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.tempo }}" onChange="{{ up.setTempo }}">
+                      <span class="text-muted" style="font-size:12.5px" title="The belt's Talisman Power raises every talisman line below">Belt</span>
+                      <div style="display:flex;gap:5px;min-width:0">
+                        <sc-raw-select class="input" style="min-height:29px;padding:2px 6px;font-size:12.5px;flex:1;min-width:0" value="{{ up.beltHrid }}" onChange="{{ up.setBelt }}">
+                          <sc-for list="{{ up.beltOpts }}" as="o" hint-placeholder-count="2"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                        </sc-raw-select>
+                        <input class="input" type="number" min="0" max="20" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:60px;flex:none" disabled="{{ up.noBelt }}" dc-attr-value="{{ up.beltLevel }}" onChange="{{ up.setBeltLevel }}">
+                      </div>
                       <span class="text-muted" style="font-size:12.5px">Rate, M / h</span>
                       <input class="input" type="number" min="0" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.rateM }}" onChange="{{ up.setRateM }}">
                     </div>
@@ -1468,6 +1483,21 @@
                           </sc-raw-select>
                           <input class="input" type="number" min="0" max="20" step="1" style="min-height:29px;padding:2px 5px;font-size:12.5px;width:58px" dc-attr-value="{{ g.level }}" onChange="{{ g.setLevel }}">
                           <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Drop this piece" onClick="{{ g.remove }}">✕</button>
+                        </div>
+                      </sc-for>
+                    <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap" title="{{ up.talismanTip }}">
+                      <span class="text-muted" style="font-size:12.5px">Talisman lines</span>
+                      <sc-if value="{{ up.canAddEnhLine }}" hint-placeholder-val="{{ true }}">
+                        <button class="btn btn-ghost" style="padding:0 7px;font-size:12px;margin-left:auto;flex:none" onClick="{{ up.addEnhLine }}">add line</button>
+                      </sc-if>
+                    </div>
+                      <sc-for list="{{ up.enhLines }}" as="g" hint-placeholder-count="0">
+                        <div style="display:grid;grid-template-columns:minmax(0,1fr) 58px auto;gap:6px;align-items:center">
+                          <sc-raw-select class="input" style="min-height:29px;padding:2px 6px;font-size:12.5px;min-width:0" value="{{ g.value }}" onChange="{{ g.setLine }}">
+                            <sc-for list="{{ up.enhLineOpts }}" as="o" hint-placeholder-count="3"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                          </sc-raw-select>
+                          <input class="input" type="number" min="1" max="6" step="1" title="Grade" style="min-height:29px;padding:2px 5px;font-size:12.5px;width:58px" dc-attr-value="{{ g.grade }}" onChange="{{ g.setGrade }}">
+                          <button class="btn btn-ghost" style="padding:0 6px;font-size:12px;flex:none" title="Drop this line" onClick="{{ g.remove }}">✕</button>
                         </div>
                       </sc-for>
                     <div class="text-muted" style="font-size:12px;text-wrap:pretty">{{ up.rateNote }} Only the best speed piece in each slot counts.</div>
@@ -2390,6 +2420,18 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-27</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.177</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>A new Enhancing tab.</b> Enhancelator's calculator, laid out the way you know it, on the patch's rules: pick an item and a target and read the table for every protection level, the Philosopher's Mirror plan and the simulation. It knows the capes, Explorer's Gloves, the enhancing charms, the Celestial Enhancer, belts and skilling talismans (Conservation and Epiphany included), the shrines, and that gear experience now multiplies Wisdom.</li>
+                <li><b>Prices you can see and change.</b> Materials are priced at the midpoint as Enhancelator does, with a switch for Ask, Bid or the week's average, and any price can be typed over. Each material shows how much of it trades in a day, and "Buying the materials" says how many days of trade a run needs. "Crafting the base item" lists the recipe and what to buy for it.</li>
+                <li><b>Fill in your own enhancer, or someone else's.</b> "Fill from this character" takes the level, tool, gear, house, belt and talismans from an import on Setup. With Metz Combat Sim Helper 0.8.15, your own export also carries your enhancing teas, the community buffs and your skilling shrines, and a profile window in the game has an "Enhancing sim" button that sends that player here. Setups can be saved by name and loaded again.</li>
+                <li><b>Upgrades: the enhancer has the patch's options.</b> Community speed, Shrine of Tempo, a belt and talisman lines (Enhancing Speed, Skilling Speed, Conservation) join the Enhancer panel, and Explorer's Gloves are among the speed pieces. All start off, so prices stay as they were until you set them.</li>
+                <li><b>Upgrades: a cape's enhancing speed is read from the game's own numbers.</b> A +12 Chance Cape ★ counts for 16.9% speed, so an enhancer's time is charged a little lower.</li>
+                <li><b>Icons for the patch's new items</b> (Eternal Cheese, Dragon Leather, Ethereal Fabric, the Explorer's set) show everywhere.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-27</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.176</b></div>
@@ -4085,6 +4127,8 @@ class Component extends DCLogic {
     { id: "optimize", label: "Optimize", glyph: "ph-target" },
     // Shown only to a visitor who ticked "Show the Development tab" at the bottom of About.
     { id: "development", label: "Development", glyph: "ph-flask", development: true },
+    // ENH-1 (operator, 2026-12-27): the enhancing calculator, a tool of its own beside the simulator.
+    { id: "enhancing", label: "Enhancing", glyph: "ph-hammer" },
     { id: "about", label: "About", glyph: "ph-info" },
   ];
   // The Development opt-in ("Follow the test server"), per browser. Off by default; nothing unreleased is shown or
@@ -4876,8 +4920,8 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=7556a5877fa5");
-      import("./gearSets.js?v=7556a5877fa5").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+      const i18n = await import("./i18n.js?v=0d3b2c3f6a3f");
+      import("./gearSets.js?v=0d3b2c3f6a3f").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -4905,7 +4949,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=7556a5877fa5");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=0d3b2c3f6a3f");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -4914,6 +4958,7 @@ class Component extends DCLogic {
         client.zoneLimits?.().then(limits => this.setState({ limits: limits || this.state.limits })).catch(() => {});
       });
       this.loadZoneMeta(client);   // the zone list and the served upgrade defaults, for the Optimize form
+      client.zoneEnhancingChoices?.().then(enhChoices => this.setState({ enhChoices })).catch(() => {});   // belts and talisman lines for the Enhancer panel
       this.loadFoodForm();         // the food optimizer's exclusions and switches, kept per browser
       this.loadOptSaves();         // the answers kept
       this.loadOptimize();         // and which of them each tool showed, if within the past 12 hours
@@ -4967,8 +5012,10 @@ class Component extends DCLogic {
     return 0.1 * (g("stamina") + g("intelligence") + g("attack") + g("defense") + style) + 0.5 * Math.max(g("attack"), g("defense"), style);
   }
   // Verified against the game data: the pieces the kernel counts for enhancing speed.
-  static SPEED_ITEMS = ["enhancers_top", "enhancers_bottoms", "enchanted_gloves", "chance_cape",
+  static SPEED_ITEMS = ["enhancers_top", "enhancers_bottoms", "enchanted_gloves", "explorers_gloves", "explorers_gloves_refined", "chance_cape",
     "chance_cape_refined", "necklace_of_speed", "philosophers_necklace"].map(k => `/items/${k}`);
+  // The talisman lines that change an enhancement's cost: speed shortens a chain, Conservation keeps protection items.
+  static UP_TALISMAN_LINES = ["enhancing_speed", "skilling_speed", "conservation"].map(k => `/talisman_modifiers/${k}`);
   static ALCHEMY_TEAS = [["none", "No alchemy tea"], ["alchemy", "Alchemy Tea"], ["super", "Super Alchemy Tea"], ["ultra", "Ultra Alchemy Tea"]];
   static CATALYSTS = [["none", "No catalyst"], ["catalyst", "Catalyst Of Decomposition"], ["prime", "Prime Catalyst"]];
   static UP_TEAS = [["none", "No enhancing tea"], ["enhancing", "Enhancing Tea"], ["super", "Super Enhancing Tea"], ["ultra", "Ultra Enhancing Tea"]];
@@ -5081,7 +5128,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=7556a5877fa5").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=0d3b2c3f6a3f").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5348,7 +5395,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=7556a5877fa5");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=0d3b2c3f6a3f");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5369,7 +5416,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=7556a5877fa5");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=0d3b2c3f6a3f");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -5704,6 +5751,9 @@ class Component extends DCLogic {
     this.setEnh({ speedGear: list });
   }
   removeSpeedGear(i) { this.setEnh({ speedGear: this.upEnhancer().speedGear.filter((_, k) => k !== i) }); }
+  setEnhLine(i, patch) { this.setEnh({ talismans: (this.upEnhancer().talismans || []).map((t, k) => (k === i ? { ...t, ...patch } : t)) }); }
+  removeEnhLine(i) { this.setEnh({ talismans: (this.upEnhancer().talismans || []).filter((_, k) => k !== i) }); }
+  addEnhLine() { this.setEnh({ talismans: [...(this.upEnhancer().talismans || []), { hrid: Component.UP_TALISMAN_LINES[0], grade: 6 }] }); }
   addSpeedGear() {
     const list = this.upEnhancer().speedGear;
     const free = Component.SPEED_ITEMS.find(h => !list.some(g => g.itemHrid === h)) || Component.SPEED_ITEMS[0];
@@ -7694,6 +7744,17 @@ class Component extends DCLogic {
         : Component.t("Capes cannot be bought, so every protect is priced as a Mirror of Protection. Raise this if you hold spares of that kind and would burn them first."),
       pouchLevel: String(enh.pouchLevel), setPouchLevel: e => this.setEnh({ pouchLevel: Number(e.target.value) || 0 }),
       observatory: String(enh.observatory), setObservatory: e => this.setEnh({ observatory: Number(e.target.value) || 0 }),
+      communitySpeed: String(Number(enh.communitySpeed) || 0), setCommunitySpeed: e => this.setEnh({ communitySpeed: Math.min(20, Math.max(0, Math.floor(Number(e.target.value) || 0))) }),
+      tempo: String(Number(enh.tempo) || 0), setTempo: e => this.setEnh({ tempo: Math.min(20, Math.max(0, Math.floor(Number(e.target.value) || 0))) }),
+      beltHrid: enh.belt?.hrid || "", beltLevel: String(Number(enh.belt?.level) || 0), noBelt: !enh.belt?.hrid,
+      beltOpts: [{ value: "", label: Component.t("No belt") }, ...((s.enhChoices?.belts || []).map(b => ({ value: b.hrid, label: itemName(b.hrid) })))],
+      setBelt: e => this.setEnh({ belt: e.target.value ? { hrid: e.target.value, level: Number(enh.belt?.level) || 0 } : null }),
+      setBeltLevel: e => this.setEnh({ belt: enh.belt?.hrid ? { hrid: enh.belt.hrid, level: Math.min(20, Math.max(0, Math.floor(Number(e.target.value) || 0))) } : null }),
+      enhLines: (enh.talismans || []).map((t, i) => ({ value: t.hrid, grade: String(Number(t.grade) || 1),
+        setLine: e => this.setEnhLine(i, { hrid: e.target.value }), setGrade: e => this.setEnhLine(i, { grade: Math.min(6, Math.max(1, Math.floor(Number(e.target.value) || 1))) }), remove: () => this.removeEnhLine(i) })),
+      enhLineOpts: Component.UP_TALISMAN_LINES.map(h => ({ value: h, label: Component.t((s.enhChoices?.lines || []).find(l => l.hrid === h)?.name || h.split("/").pop().replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase())) })),
+      addEnhLine: () => this.addEnhLine(), canAddEnhLine: (enh.talismans || []).length < 12,
+      talismanTip: Component.t("The lines on the enhancer's skilling talismans that change a price: Enhancing Speed and Skilling Speed shorten a chain, Conservation keeps a share of the protection items. Each is raised by the belt's Talisman Power; only the best Conservation line counts."),
       running: !!s.upRunning, idleButton: true,
       // QUEUE-14: a tool's Run button is a queue entry at the top; a tool that is searching cannot take a second.
       runDisabled: !ready || !has || this.optRunning(resMode),
@@ -8232,7 +8293,7 @@ class Component extends DCLogic {
     const s = this.state, mode = s.upMode || "upgrades";
     const opt = s.tab === "optimize", tal = opt && this.rulesOn() && mode === "talWeights", craft = opt && this.rulesOn() && mode === "talCraft";
     const search = opt && (tal || Component.QUEUE_MODES.includes(mode));
-    if (craft || !q || (opt && !search)) return { show: false, hasRoots: false, items: [] };
+    if (craft || s.tab === "enhancing" || !q || (opt && !search)) return { show: false, hasRoots: false, items: [] };
     const roots = q.roots || [];
     if (search) return { show: true, label: Component.queueLabel(tal ? "talWeights" : mode),
       tip: Component.tf("Queue the {tool} search as it is set up on Optimize now", { tool: Component.t(Component.OPT_MODE_LABEL[mode] || "") }),
@@ -8302,6 +8363,7 @@ class Component extends DCLogic {
       res, ans,
       noteSimRuns: v => { const a = this.state.simRuns || {}; if (a.count !== v?.count || !!a.running !== !!v?.running) this.setState({ simRuns: { count: v?.count || 0, running: !!v?.running } }); },
       onOptimize: s.tab === "optimize", onAbout: s.tab === "about",
+      enhWrap: s.tab === "enhancing" ? "display:block" : "display:none", party: s.party || [],
       onDevelopment: s.development && s.tab === "development",
       development: !!s.development, toggleDevelopment: e => this.setDevelopment(!!e.target.checked),
       patchLive: !!s.patchLive, talTools: this.rulesOn(),
