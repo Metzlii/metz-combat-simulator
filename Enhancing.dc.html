@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=102ca724022a"></script>
+<script src="./support.js?v=72fb0a57a31c"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=102ca724022a">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=72fb0a57a31c">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=102ca724022a">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=102ca724022a"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=72fb0a57a31c">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=72fb0a57a31c"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -172,11 +172,17 @@
     <div class="enh-mid">
       <button class="enh-head" onClick="{{ sec.item.toggle }}"><span class="cap">{{ sec.item.caret }} Item</span><span class="sum">{{ sec.item.summary }}</span></button>
       <sc-if value="{{ sec.item.open }}" hint-placeholder-val="{{ true }}"><div class="enh-part" style="gap:8px">
+      <button class="enh-head" onClick="{{ sec.art.toggle }}"><span class="cap">{{ sec.art.caret }} Picture</span></button>
+      <sc-if value="{{ sec.art.open }}" hint-placeholder-val="{{ true }}">
       <div class="enh-art" data-tip="{{ itemTip }}">
         <button class="enh-pin" type="button" title="{{ favTip }}" aria-pressed="{{ isFav }}" onClick="{{ toggleFav }}">{{ favMark }}</button>
         {{ bigIcon }}
       </div>
-      <dc-import name="IconPick" value="{{ item }}" groups="{{ itemGroups }}" on-pick="{{ pickItem }}" placeholder="Pick an item" tip-kind="item" tip-level="{{ target }}" height="{{ 34 }}" hint-size="100%,34px"></dc-import>
+      </sc-if>
+      <div style="display:flex;gap:6px;align-items:center">
+        <sc-if value="{{ sec.art.shut }}" hint-placeholder-val="{{ false }}"><button class="enh-pin" style="position:static;flex:none" type="button" title="{{ favTip }}" aria-pressed="{{ isFav }}" onClick="{{ toggleFav }}">{{ favMark }}</button></sc-if>
+        <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ item }}" groups="{{ itemGroups }}" on-pick="{{ pickItem }}" placeholder="Pick an item" tip-kind="item" tip-level="{{ target }}" height="{{ 34 }}" hint-size="100%,34px"></dc-import></div>
+      </div>
       <sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">
           <sc-for list="{{ favs }}" as="v" hint-placeholder-count="3"><button class="btn btn-ghost" style="padding:1px 8px;font-size:12px;border:1px solid var(--color-divider);{{ v.style }}" onClick="{{ v.pick }}">{{ v.label }}</button></sc-for>
@@ -385,7 +391,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=102ca724022a").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=72fb0a57a31c").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -489,7 +495,7 @@ class Component extends DCLogic {
     const setup = f.setup || {}, gearNow = setup.gear || {}, name = h => this.itemName(h);
     const int = (key, lo, hi) => e => { const v = Math.max(lo, Math.min(hi, Math.floor(Number(e.target.value) || 0))); this.setSetup({ [key]: v }); };
     const flag = key => e => this.setSetup({ [key]: !!e.target.checked });
-    const fold = (key, summary) => ({ open: !f.shut?.[key], caret: f.shut?.[key] ? "\u25b8" : "\u25be", summary: f.shut?.[key] ? summary : "",
+    const fold = (key, summary) => ({ open: !f.shut?.[key], shut: !!f.shut?.[key], caret: f.shut?.[key] ? "\u25b8" : "\u25be", summary: f.shut?.[key] ? summary : "",
       toggle: () => { const shut = { ...(f.shut || {}), [key]: !f.shut?.[key] }; this.setState(prev => { const form = { ...prev.form, shut }; this.save(form); return { form }; }); } });
     const mk = (hrid, size) => { const id = this.iconId(hrid), ok = id && typeof document !== "undefined" && document.getElementById(id);
       return ok ? React.createElement("svg", { width: size, height: size, "aria-hidden": "true" }, React.createElement("use", { href: `#${id}` })) : React.createElement("span", { style: { fontSize: 11 } }, name(hrid)); };
@@ -557,7 +563,7 @@ class Component extends DCLogic {
       hasOut: !!out, hasCraft: false, hasMirror: false,
       sec: {
         enhancer: fold("enhancer", tf("level {level} \u00b7 {tool}", { level: setup.level ?? 1, tool: tool ? `${name(tool.hrid)} +${tool.level}` : T("no tool") })),
-        buffs: fold("buffs", ""), item: fold("item", `${name(f.item)} +${f.target}`), rates: fold("rates", `${C.coins(setup.ratePerHour || 0)} / h`),
+        buffs: fold("buffs", ""), item: fold("item", `${name(f.item)} +${f.target}`), art: fold("art", ""), rates: fold("rates", `${C.coins(setup.ratePerHour || 0)} / h`),
         teas: fold("teas", [setup.tea && setup.tea !== "none" ? T({ enhancing: "Enhancing Tea", super: "Super Enhancing Tea", ultra: "Ultra Enhancing Tea" }[setup.tea]) : null, setup.blessed ? T("Blessed Tea") : null, setup.wisdom ? T("Wisdom Tea") : null].filter(Boolean).join(" \u00b7 ") || T("none")),
         talismans: fold("talismans", [setup.belt ? `${name(setup.belt.hrid)} +${setup.belt.level || 0}` : null, ...lines.map(l => `${lineName(l.hrid)} G${l.grade}`)].filter(Boolean).join(" \u00b7 ") || T("none")),
         prices: fold("prices", ""), table: fold("table", ""), buy: fold("buy", ""), craft: fold("craft", ""), mirror: fold("mirror", ""), luck: fold("luck", ""),

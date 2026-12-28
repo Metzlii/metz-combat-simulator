@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-28T02:22:37.004Z",
- "commit": "a8c8ac9",
+ "builtAt": "2026-12-28T02:27:50.404Z",
+ "commit": "c56fd7e",
  "page": "9bac88b6af5dc696655418cc7ab07d30c44b63a02873a157dcf3bfb8da3f67c9",
  "firstLoad": {
   "files": [
@@ -13,8 +13,8 @@
  },
  "site": {
   "files": 88,
-  "bytes": 23757152,
-  "gzip": 4657453
+  "bytes": 23758465,
+  "gzip": 4657659
  },
  "files": {
   "assets/abilities_sprite.svg": {
@@ -46,8 +46,8 @@
    "gzip": 3220
   },
   "Enhancing.dc.html": {
-   "bytes": 64529,
-   "gzip": 17060
+   "bytes": 65155,
+   "gzip": 17137
   },
   "game-text/en.json": {
    "bytes": 28118,
@@ -123,7 +123,7 @@
   },
   "gameTips.js": {
    "bytes": 21640,
-   "gzip": 7432
+   "gzip": 7429
   },
   "gearSets.js": {
    "bytes": 7206,
@@ -138,8 +138,8 @@
    "gzip": 4561
   },
   "index.html": {
-   "bytes": 972853,
-   "gzip": 240024
+   "bytes": 973323,
+   "gzip": 240077
   },
   "init_client_data.json": {
    "bytes": 2960823,
@@ -147,47 +147,47 @@
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm.js": {
    "bytes": 3666,
-   "gzip": 1480
+   "gzip": 1479
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm_bg.wasm": {
    "bytes": 4121380,
    "gzip": 519176
   },
   "locales/en.json": {
-   "bytes": 275011,
-   "gzip": 55998
+   "bytes": 275035,
+   "gzip": 56004
   },
   "locales/es.json": {
-   "bytes": 440702,
-   "gzip": 130008
+   "bytes": 440725,
+   "gzip": 130016
   },
   "locales/fr.json": {
-   "bytes": 445093,
-   "gzip": 131446
+   "bytes": 445115,
+   "gzip": 131456
   },
   "locales/ja.json": {
-   "bytes": 471249,
-   "gzip": 145585
+   "bytes": 471272,
+   "gzip": 145590
   },
   "locales/ko.json": {
-   "bytes": 443863,
-   "gzip": 140623
+   "bytes": 443886,
+   "gzip": 140627
   },
   "locales/pt.json": {
-   "bytes": 436123,
-   "gzip": 129081
+   "bytes": 436146,
+   "gzip": 129089
   },
   "locales/ru.json": {
-   "bytes": 578707,
-   "gzip": 157010
+   "bytes": 578740,
+   "gzip": 157022
   },
   "locales/zh-Hant.json": {
-   "bytes": 402377,
-   "gzip": 140390
+   "bytes": 402400,
+   "gzip": 140399
   },
   "locales/zh.json": {
-   "bytes": 442759,
-   "gzip": 157653
+   "bytes": 442782,
+   "gzip": 157667
   },
   "server/abilities.mjs": {
    "bytes": 6802,
@@ -227,11 +227,11 @@
   },
   "server/zoneApi.mjs": {
    "bytes": 10657,
-   "gzip": 3385
+   "gzip": 3383
   },
   "server/zoneCatalog.mjs": {
    "bytes": 10434,
-   "gzip": 3659
+   "gzip": 3660
   },
   "server/zoneCsv.mjs": {
    "bytes": 3123,
@@ -243,11 +243,11 @@
   },
   "server/zoneImport.mjs": {
    "bytes": 17239,
-   "gzip": 6103
+   "gzip": 6101
   },
   "server/zoneInventory.mjs": {
    "bytes": 61304,
-   "gzip": 21975
+   "gzip": 21976
   },
   "server/zoneMemo.mjs": {
    "bytes": 1606,
@@ -271,7 +271,7 @@
   },
   "server/zoneTalismans.mjs": {
    "bytes": 11854,
-   "gzip": 4877
+   "gzip": 4876
   },
   "server/zoneTestServerData.mjs": {
    "bytes": 441,
@@ -283,7 +283,7 @@
   },
   "server/zoneUpgrades.mjs": {
    "bytes": 63458,
-   "gzip": 22455
+   "gzip": 22456
   },
   "spira-theme.css": {
    "bytes": 3113,
@@ -327,7 +327,7 @@
   },
   "zone-web/zoneCountWorker.js": {
    "bytes": 923,
-   "gzip": 546
+   "gzip": 547
   },
   "zone-web/zoneProbe.js": {
    "bytes": 1320,
@@ -339,7 +339,7 @@
   },
   "zone-web/zoneRollsWorker.js": {
    "bytes": 380,
-   "gzip": 273
+   "gzip": 275
   },
   "zone-web/zoneRuns.js": {
    "bytes": 4168,
@@ -351,15 +351,15 @@
   },
   "zone-web/zoneWorker.js": {
    "bytes": 273,
-   "gzip": 217
+   "gzip": 218
   },
   "zoneApi.js": {
    "bytes": 10518,
-   "gzip": 3811
+   "gzip": 3812
   },
   "ZoneSim.dc.html": {
    "bytes": 579588,
-   "gzip": 150400
+   "gzip": 150401
   },
   "_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css": {
    "bytes": 13029,
