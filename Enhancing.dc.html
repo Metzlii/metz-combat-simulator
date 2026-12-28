@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=58f503c30949"></script>
+<script src="./support.js?v=9f93a4a66f3c"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=58f503c30949">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=9f93a4a66f3c">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=58f503c30949">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=58f503c30949"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=9f93a4a66f3c">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=9f93a4a66f3c"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -136,6 +136,7 @@
             <label class="enh-check" title="{{ championTip }}"><input id="enh-champion" type="checkbox" checked="{{ f.champion }}" onChange="{{ set.champion }}">Champion achievement tier</label>
             <label class="enh-check" title="{{ noviceTip }}"><input id="enh-novice" type="checkbox" checked="{{ f.novice }}" onChange="{{ set.novice }}">Novice achievement tier</label>
             <label class="enh-check" title="{{ veteranTip }}"><input id="enh-veteran" type="checkbox" checked="{{ f.veteran }}" onChange="{{ set.veteran }}">Veteran achievement tier</label>
+            <label class="enh-check" title="{{ mooPassTip }}"><input id="enh-moopass" type="checkbox" checked="{{ f.mooPass }}" onChange="{{ set.mooPass }}">Moo Pass</label>
           </div>
         </sc-if>
       </div>
@@ -356,6 +357,8 @@
 
 
     <div class="text-muted" style="font-size:12px" title="{{ decompTip }}">{{ decomp }}</div>
+    <div class="text-muted" style="font-size:12px" title="{{ dropsTip }}">{{ drops }}</div>
+    <div class="text-muted" style="font-size:12px" title="{{ profitTip }}">{{ profit }}</div>
   </div>
   </sc-if>
   </sc-if>
@@ -393,7 +396,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=58f503c30949").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=9f93a4a66f3c").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -533,10 +536,10 @@ class Component extends DCLogic {
       saveEnhancer: () => this.saveEnhancer(), deleteEnhancer: () => this.deleteEnhancer(),
       saveTip: T("Keeps the setup below under this name, to load again or compare with another enhancer. With a saved enhancer picked, it updates that one."),
       f: { level: setup.level ?? 1, observatory: setup.observatory ?? 0, blessed: !!setup.blessed, wisdom: !!setup.wisdom, communitySpeed: setup.communitySpeed ?? 0, communityExp: setup.communityExp ?? 0,
-        tempo: setup.tempo ?? 0, scholar: setup.scholar ?? 0, houseLevels: setup.houseLevels ?? 0, champion: !!setup.champion, novice: !!setup.novice, veteran: !!setup.veteran },
+        tempo: setup.tempo ?? 0, scholar: setup.scholar ?? 0, houseLevels: setup.houseLevels ?? 0, champion: !!setup.champion, novice: !!setup.novice, veteran: !!setup.veteran, mooPass: !!setup.mooPass },
       set: { level: int("level", 1, 400), observatory: int("observatory", 0, 8), blessed: flag("blessed"), wisdom: flag("wisdom"), communitySpeed: int("communitySpeed", 0, 20), communityExp: int("communityExp", 0, 20),
-        tempo: int("tempo", 0, 20), scholar: int("scholar", 0, 20), houseLevels: int("houseLevels", 0, ch.caps.house), champion: flag("champion"), novice: flag("novice"), veteran: flag("veteran") },
-      houseCap: ch.caps.house, championTip: T("Every Champion achievement done: +0.2% enhancing success"), noviceTip: T("Every Novice achievement done: +2% experience"), veteranTip: T("Every Veteran achievement done: +2% rare find"),
+        tempo: int("tempo", 0, 20), scholar: int("scholar", 0, 20), houseLevels: int("houseLevels", 0, ch.caps.house), champion: flag("champion"), novice: flag("novice"), veteran: flag("veteran"), mooPass: flag("mooPass") },
+      houseCap: ch.caps.house, championTip: T("Every Champion achievement done: +0.2% enhancing success"), noviceTip: T("Every Novice achievement done: +2% experience"), veteranTip: T("Every Veteran achievement done: +2% rare find"), mooPassTip: T("Moo Pass: +5% experience"),
       gear,
       teas: [["enhancing_tea", "tea", "enhancing"], ["super_enhancing_tea", "tea", "super"], ["ultra_enhancing_tea", "tea", "ultra"], ["blessed_tea", "blessed", true], ["wisdom_tea", "wisdom", true]].map(([k, key, v]) => {
         const hrid = `/items/${k}`, on = key === "tea" ? setup.tea === v : !!setup[key];
@@ -574,7 +577,7 @@ class Component extends DCLogic {
     if (!out) return vals;
 
     // ---- the answer ----
-    const sx = out.stats, partName = p => (C.SLOT_LABELS[p.source] ? T(C.SLOT_LABELS[p.source]) : T({ level: "Level", observatory: "Observatory", champion: "Champion tier", tea: "Tea", community: "Community buff", tempo: "Shrine of Tempo", scholar: "Shrine of Scholar", talismans: "Talismans", house: "House rooms", novice: "Novice tier", veteran: "Veteran tier" }[p.source] || p.source));
+    const sx = out.stats, partName = p => (C.SLOT_LABELS[p.source] ? T(C.SLOT_LABELS[p.source]) : T({ level: "Level", observatory: "Observatory", champion: "Champion tier", tea: "Tea", community: "Community buff", tempo: "Shrine of Tempo", scholar: "Shrine of Scholar", talismans: "Talismans", house: "House rooms", novice: "Novice tier", veteran: "Veteran tier", mooPass: "Moo Pass" }[p.source] || p.source));
     const partsTip = kinds => out.stats.parts.filter(p => kinds.includes(p.kind)).map(p => `${p.kind === "wisdom" ? `${T("Wisdom")}: ` : p.kind === "experience" && kinds.length > 1 ? `${T("Action Experience")}: ` : ""}${partName(p)} ${p.value >= 0 ? "+" : ""}${(p.value * 100).toFixed(2)}%`).join("\n");
     const stats = [
       { label: T("Item level"), value: String(sx.itemLevel), tip: tf("Your level with tea: {n}", { n: C.num(sx.effectiveLevel, 1) }) },
@@ -623,6 +626,10 @@ class Component extends DCLogic {
       buys: out.buys.map(b => ({ name: name(b.hrid), tip: `item|${b.hrid}|`, need: C.num(b.need, b.protection ? 1 : 0), cost: C.coins(b.need * b.each), perDay: perDay(b.perDay), days: days(b.days), daysCls: b.days > 1 || b.perDay === 0 ? "enh-warn" : "", ...overOf(b) })),
       decomp: tf("Decomposing it at +{n}: {coins} ({count} Enhancing Essence)", { n: out.target, coins: C.coins(out.decompose.coins), count: C.num(out.decompose.essences) }),
       decompTip: T("Enhancelator's estimate: the essences at the price used, less tax and fees"),
+      profit: tf("Enhancer's profit: {total} ({perHour} an hour), {fee} in fees and {drops} in drops", { total: C.coins(out.profit.total), perHour: C.coins(out.profit.perHour), fee: C.coins(out.profit.fee), drops: C.coins(out.profit.drops) }),
+      profitTip: tf("Fees are the Hourly Rate and % Rate above: {fee} an hour. Drops are the enhancer's to keep: {drops} an hour", { fee: C.coins(out.profit.feePerHour), drops: C.coins(out.profit.dropsPerHour) }),
+      drops: tf("Drops along the way: {coins} ({count} Enhancing Essence, {crates} {crate})", { coins: C.coins(out.drops.coins), count: C.num(out.drops.essences, 0), crates: C.num(out.drops.crates, 2), crate: name(out.drops.crate) }),
+      dropsTip: tf("Each attempt has a {e} chance of an Enhancing Essence and a {c} chance of a crate, with your Essence Find and Rare Find. The essence is at the price used; the crate is what its contents sell for. Not taken off the cost above", { e: C.pct(out.drops.essence, 1), c: C.pct(out.drops.crateRate, 3) }),
     });
     const slowest = out.buys.filter(b => b.days != null).sort((a, b) => b.days - a.days)[0];
     vals.sec.prices = fold("prices", `${T(C.BASES.find(b => b[0] === f.basis)[1])} \u00b7 ${tf("{coins} an attempt", { coins: C.coins(out.perAction) })}`);
