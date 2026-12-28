@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=f39fbc339744"></script>
+<script src="./support.js?v=58f503c30949"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=f39fbc339744">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=58f503c30949">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=f39fbc339744">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=f39fbc339744"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=58f503c30949">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=58f503c30949"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -135,6 +135,7 @@
             <div class="enh-row" title="Every house room gives 0.05% experience a level: add up the levels of all your rooms"><span>House room levels, all rooms</span><input id="enh-house" class="input enh-in enh-num" type="number" min="0" max="{{ houseCap }}" step="1" value="{{ f.houseLevels }}" onChange="{{ set.houseLevels }}"></div>
             <label class="enh-check" title="{{ championTip }}"><input id="enh-champion" type="checkbox" checked="{{ f.champion }}" onChange="{{ set.champion }}">Champion achievement tier</label>
             <label class="enh-check" title="{{ noviceTip }}"><input id="enh-novice" type="checkbox" checked="{{ f.novice }}" onChange="{{ set.novice }}">Novice achievement tier</label>
+            <label class="enh-check" title="{{ veteranTip }}"><input id="enh-veteran" type="checkbox" checked="{{ f.veteran }}" onChange="{{ set.veteran }}">Veteran achievement tier</label>
           </div>
         </sc-if>
       </div>
@@ -372,7 +373,7 @@ class Component extends DCLogic {
   static later(template, vars) { return [template, vars]; }
   static tf(template, vars) { let out = Component.t(template); for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v); return out; }
   static KEY = "mwi.zone.enhancing.v1";
-  static SLOT_LABELS = { tool: "Tool", hands: "Gloves", body: "Top", legs: "Bottoms", back: "Cape", neck: "Necklace", charm: "Charm", pouch: "Pouch" };
+  static SLOT_LABELS = { tool: "Tool", hands: "Gloves", body: "Top", legs: "Bottoms", back: "Cape", neck: "Necklace", charm: "Charm", pouch: "Pouch", earrings: "Earrings", ring: "Ring" };
   static BASES = [["mid", "Midpoint", "The average price of completed sales, over the most recent of the last 24 hours, 3 days, 7 days or 14 days that had a sale (the MWI Market Observatory's record). Halfway between the lowest ask and the highest bid only when nothing sold"], ["enh", "Enhancelator Price", "Halfway between the lowest ask and the highest bid, as Enhancelator prices. A low buy order that nobody will fill drags it down, so it can show a price nothing can be bought for"], ["ask", "Ask", "The lowest ask: what buying now costs"],
     ["bid", "Bid", "The highest bid: what a buy order would pay"], ["week", "Week average", "The average sale price over the last 7 days"]];
   static coinsOf(text) { const m = /^\s*([\d.,]+)\s*([kmb]?)\s*$/i.exec(String(text ?? "")); if (!m) return null; const v = Number(m[1].replace(/,/g, ""));
@@ -392,7 +393,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=f39fbc339744").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=58f503c30949").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -532,10 +533,10 @@ class Component extends DCLogic {
       saveEnhancer: () => this.saveEnhancer(), deleteEnhancer: () => this.deleteEnhancer(),
       saveTip: T("Keeps the setup below under this name, to load again or compare with another enhancer. With a saved enhancer picked, it updates that one."),
       f: { level: setup.level ?? 1, observatory: setup.observatory ?? 0, blessed: !!setup.blessed, wisdom: !!setup.wisdom, communitySpeed: setup.communitySpeed ?? 0, communityExp: setup.communityExp ?? 0,
-        tempo: setup.tempo ?? 0, scholar: setup.scholar ?? 0, houseLevels: setup.houseLevels ?? 0, champion: !!setup.champion, novice: !!setup.novice },
+        tempo: setup.tempo ?? 0, scholar: setup.scholar ?? 0, houseLevels: setup.houseLevels ?? 0, champion: !!setup.champion, novice: !!setup.novice, veteran: !!setup.veteran },
       set: { level: int("level", 1, 400), observatory: int("observatory", 0, 8), blessed: flag("blessed"), wisdom: flag("wisdom"), communitySpeed: int("communitySpeed", 0, 20), communityExp: int("communityExp", 0, 20),
-        tempo: int("tempo", 0, 20), scholar: int("scholar", 0, 20), houseLevels: int("houseLevels", 0, ch.caps.house), champion: flag("champion"), novice: flag("novice") },
-      houseCap: ch.caps.house, championTip: T("Every Champion achievement done: +0.2% enhancing success"), noviceTip: T("Every Novice achievement done: +2% experience"),
+        tempo: int("tempo", 0, 20), scholar: int("scholar", 0, 20), houseLevels: int("houseLevels", 0, ch.caps.house), champion: flag("champion"), novice: flag("novice"), veteran: flag("veteran") },
+      houseCap: ch.caps.house, championTip: T("Every Champion achievement done: +0.2% enhancing success"), noviceTip: T("Every Novice achievement done: +2% experience"), veteranTip: T("Every Veteran achievement done: +2% rare find"),
       gear,
       teas: [["enhancing_tea", "tea", "enhancing"], ["super_enhancing_tea", "tea", "super"], ["ultra_enhancing_tea", "tea", "ultra"], ["blessed_tea", "blessed", true], ["wisdom_tea", "wisdom", true]].map(([k, key, v]) => {
         const hrid = `/items/${k}`, on = key === "tea" ? setup.tea === v : !!setup[key];
@@ -573,13 +574,15 @@ class Component extends DCLogic {
     if (!out) return vals;
 
     // ---- the answer ----
-    const sx = out.stats, partName = p => (C.SLOT_LABELS[p.source] ? T(C.SLOT_LABELS[p.source]) : T({ level: "Level", observatory: "Observatory", champion: "Champion tier", tea: "Tea", community: "Community buff", tempo: "Shrine of Tempo", scholar: "Shrine of Scholar", talismans: "Talismans", house: "House rooms", novice: "Novice tier" }[p.source] || p.source));
+    const sx = out.stats, partName = p => (C.SLOT_LABELS[p.source] ? T(C.SLOT_LABELS[p.source]) : T({ level: "Level", observatory: "Observatory", champion: "Champion tier", tea: "Tea", community: "Community buff", tempo: "Shrine of Tempo", scholar: "Shrine of Scholar", talismans: "Talismans", house: "House rooms", novice: "Novice tier", veteran: "Veteran tier" }[p.source] || p.source));
     const partsTip = kinds => out.stats.parts.filter(p => kinds.includes(p.kind)).map(p => `${p.kind === "wisdom" ? `${T("Wisdom")}: ` : p.kind === "experience" && kinds.length > 1 ? `${T("Action Experience")}: ` : ""}${partName(p)} ${p.value >= 0 ? "+" : ""}${(p.value * 100).toFixed(2)}%`).join("\n");
     const stats = [
       { label: T("Item level"), value: String(sx.itemLevel), tip: tf("Your level with tea: {n}", { n: C.num(sx.effectiveLevel, 1) }) },
       { label: T("Success"), value: `\u00d7${sx.successMult.toFixed(4)}`, tip: partsTip(["success"]) },
       { label: T("Per action"), value: `${sx.seconds.toFixed(2)} s`, tip: partsTip(["speed"]) },
       { label: T("Experience"), value: `\u00d7${sx.xpMult.toFixed(3)}`, tip: partsTip(["wisdom", "experience"]) },
+      ...(sx.rareFind > 0 ? [{ label: T("Rare Find"), value: `+${C.pct(sx.rareFind, 1)}`, tip: partsTip(["rareFind"]) }] : []),
+      ...(sx.essenceFind > 0 ? [{ label: T("Essence Find"), value: `+${C.pct(sx.essenceFind, 1)}`, tip: partsTip(["essenceFind"]) }] : []),
       ...(sx.blessed > 0 ? [{ label: T("Blessed"), value: C.pct(sx.blessed, 2), tip: T("The share of successes that go up two levels") }] : []),
       ...(sx.conservation > 0 ? [{ label: T("Conservation"), value: C.pct(sx.conservation), tip: T("The chance a protection item is kept") }] : []),
       ...(sx.epiphany > 0 ? [{ label: T("Epiphany"), value: C.pct(sx.epiphany), tip: T("The chance of double experience") }] : []),
