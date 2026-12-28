@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=8657499195b0"></script>
+<script src="./support.js?v=f39fbc339744"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=8657499195b0">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=f39fbc339744">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=8657499195b0">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=8657499195b0"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=f39fbc339744">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=f39fbc339744"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -184,7 +184,8 @@
         <div style="flex:1;min-width:0"><dc-import name="IconPick" value="{{ item }}" groups="{{ itemGroups }}" on-pick="{{ pickItem }}" placeholder="Pick an item" tip-kind="item" tip-level="{{ target }}" height="{{ 34 }}" hint-size="100%,34px"></dc-import></div>
       </div>
       <sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center">
+          <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-300)">{{ favsTitle }}</span>
           <sc-for list="{{ favs }}" as="v" hint-placeholder-count="3"><button class="btn btn-ghost" style="padding:1px 8px;font-size:12px;border:1px solid var(--color-divider);{{ v.style }}" onClick="{{ v.pick }}">{{ v.label }}</button></sc-for>
         </div>
       </sc-if>
@@ -391,7 +392,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=8657499195b0").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=f39fbc339744").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -559,7 +560,7 @@ class Component extends DCLogic {
       setTarget: e => this.setForm({ target: Math.max(1, Math.min(20, Math.floor(Number(e.target.value) || 1))), luck: { ...f.luck, protectAt: null } }),
       isFav: favs.includes(f.item), favMark: favs.includes(f.item) ? "\u2605" : "\u2606", favTip: favs.includes(f.item) ? T("Drop this item from your favourites") : T("Keep this item as a favourite"),
       toggleFav: () => this.setForm({ favs: favs.includes(f.item) ? favs.filter(h => h !== f.item) : [...favs, f.item] }, { luck: true }),
-      hasFavs: favs.length > 0, favs: favs.map(h => ({ label: name(h), style: h === f.item ? "color:var(--color-accent-300);border-color:var(--color-accent-700)" : "", pick: () => this.setForm({ item: h, luck: { ...f.luck, protectAt: null } }) })),
+      hasFavs: favs.length > 0, favsTitle: T("Favourites"), favs: favs.map(h => ({ label: name(h), style: h === f.item ? "color:var(--color-accent-300);border-color:var(--color-accent-700)" : "", pick: () => this.setForm({ item: h, luck: { ...f.luck, protectAt: null } }) })),
       hasOut: !!out, hasCraft: false, hasMirror: false,
       sec: {
         enhancer: fold("enhancer", tf("level {level} \u00b7 {tool}", { level: setup.level ?? 1, tool: tool ? `${name(tool.hrid)} +${tool.level}` : T("no tool") })),
@@ -585,7 +586,7 @@ class Component extends DCLogic {
     ];
     const srcTip = src => T({ own: "Your own price", market: "From the market", craft: "The cost of crafting it", shop: "The game shop's price", vendor: "Not on the market: the vendor's price", none: "No price: type one", coin: "" }[src] || "");
     const perDay = v => (v == null ? "\u2013" : C.num(v));
-    const overOf = r => (r.over ? { over: true, overText: tf("+{pct} on the week", { pct: C.pct(r.over, 0) }), overTip: T("The lowest ask is well over what this sold for across the last week") } : { over: false, overText: "", overTip: "" });
+    const overOf = r => (r.unlisted ? { over: true, overText: T("not listed"), overTip: T("Nothing is listed on the market right now; priced at what it last sold for") } : r.over ? { over: true, overText: tf("+{pct} on the week", { pct: C.pct(r.over, 0) }), overTip: T("The lowest ask is well over what this sold for across the last week") } : { over: false, overText: "", overTip: "" });
     const setOwn = hrid => e => { const raw = String(e.target.value || "").trim(), v = raw === "" ? null : C.coinsOf(raw), own = { ...(f.own || {}) }; if (v == null) delete own[hrid]; else own[hrid] = v; this.setForm({ own }); };
     const ownText = hrid => (f.own?.[hrid] != null ? C.full(f.own[hrid]) : "");
     const flowOf = hrid => (out.buys.find(b => b.hrid === hrid) || out.base.craft?.list?.find(b => b.hrid === hrid) || {});
