@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=d5ce89f8b2e4"></script>
+<script src="./support.js?v=102ca724022a"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=d5ce89f8b2e4">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=102ca724022a">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=d5ce89f8b2e4">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=d5ce89f8b2e4"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=102ca724022a">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=102ca724022a"></script>
   <style>
     /* Enhancelator's page, on purpose (operator, 2026-12-27): the setup on the left, the item in the middle, rates and
        materials on the right, then the table, the Philosopher's Mirror and the simulation, each under a rule. */
@@ -198,6 +198,7 @@
       <sc-if value="{{ sec.rates.open }}" hint-placeholder-val="{{ true }}"><div class="enh-part">
       <div class="enh-row" title="What the enhancer's time is charged at, in coins an hour; 0 when it is your own time"><span>Hourly Rate</span><input id="enh-rate" class="input enh-in" style="width:104px;text-align:right" inputmode="decimal" value="{{ rate }}" onChange="{{ setRate }}"></div>
       <div class="enh-row" title="A percentage added on top of the whole cost"><span>% Rate</span><input id="enh-fee" class="input enh-in enh-num" type="number" min="0" max="100" step="0.5" value="{{ fee }}" onChange="{{ setFee }}"></div>
+      <label class="enh-check" title="The finished item reaches the customer through the market, so the total is raised to cover its 4% tax. Untick it when the item is your own."><input id="enh-market-tax" type="checkbox" checked="{{ marketTax }}" onChange="{{ setMarketTax }}">Market tax</label>
       </div></sc-if>
       <div class="enh-rule"></div>
       <sc-if value="{{ hasOut }}" hint-placeholder-val="{{ true }}">
@@ -360,6 +361,8 @@
 // server/enhancingCalc.mjs; this file is the form and the tables.
 class Component extends DCLogic {
   static t = s => s;
+  // A message kept as its template and values, put into words when drawn, so it follows a change of language.
+  static later(template, vars) { return [template, vars]; }
   static tf(template, vars) { let out = Component.t(template); for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v); return out; }
   static KEY = "mwi.zone.enhancing.v1";
   static SLOT_LABELS = { tool: "Tool", hands: "Gloves", body: "Top", legs: "Bottoms", back: "Cape", neck: "Necklace", charm: "Charm", pouch: "Pouch" };
@@ -382,7 +385,7 @@ class Component extends DCLogic {
   state = { choices: null, out: null, error: "", luckOut: null, luckBusy: false, note: "", form: Component.load() };
 
   componentDidMount() {
-    import("./i18n.js?v=d5ce89f8b2e4").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=102ca724022a").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // A player sent from a profile in the game (the Helper's Enhancing sim button, or Toolasha's): the script leaves
     // it in #game-enhancer-to-site and fires this event, at once and again when another is sent.
     this._heard = () => this.hear();
@@ -397,13 +400,13 @@ class Component extends DCLogic {
     if (!pkg || pkg.schema !== "metz-enhancer/1" || !pkg.character || !pkg.at || pkg.at === this.state.form.heardAt) return;
     try {
       const got = await client.zoneEnhancingFromExport(pkg.character), name = String(got?.name || "").slice(0, 40);
-      if (!got?.setup || !name) { this.setForm({ heardAt: pkg.at }, { luck: true }); this.setState({ note: Component.tf("{name}'s profile shows no enhancing level.", { name: name || "?" }) }); return; }
+      if (!got?.setup || !name) { this.setForm({ heardAt: pkg.at }, { luck: true }); this.setState({ note: Component.later("{name}'s profile shows no enhancing level.", { name: name || "?" }) }); return; }
       // A profile that shows its gear replaces every slot, the belt and the talisman lines too (none shown = none worn);
       // one that hides it leaves them as set.
       const cur = this.state.form.setup || {}, shown = Object.keys(got.setup.gear || {}).length > 0;
       const setup = { ...cur, ...(shown ? { belt: null, talismans: [] } : {}), ...got.setup, gear: shown ? got.setup.gear : cur.gear || {} };
       const others = (this.state.form.saved || []).filter(x => x.name !== name), id = "e" + Date.now().toString(36);
-      this.setState({ note: Component.tf(shown ? "{name}, sent from the game, is loaded and saved. What a profile does not show stays as set: check the teas." : "{name}, sent from the game, is loaded and saved. This profile hides its gear: the gear stays as set.", { name }) });
+      this.setState({ note: Component.later(shown ? "{name}, sent from the game, is loaded and saved. What a profile does not show stays as set: check the teas." : "{name}, sent from the game, is loaded and saved. This profile hides its gear: the gear stays as set.", { name }) });
       this.setForm({ setup, heardAt: pkg.at, saved: [...others, { id, name, setup, at: pkg.at }], savedId: id, savedName: name });
     } catch (e) { this.setForm({ heardAt: pkg.at }, { luck: true }); this.setState({ note: String(e?.message || e) }); }
   }
@@ -417,7 +420,7 @@ class Component extends DCLogic {
     const name = String(f.savedName || "").trim().slice(0, 40) || cur?.name || Component.tf("Enhancer {n}", { n: list.length + 1 });
     const setup = JSON.parse(JSON.stringify(f.setup || {})), id = cur ? cur.id : "e" + Date.now().toString(36);
     const saved = cur ? list.map(x => (x.id === id ? { ...x, name, setup } : x)) : [...list, { id, name, setup, at: new Date().toISOString() }];
-    this.setState({ note: Component.tf("Saved as {name}.", { name }) }); this.setForm({ saved, savedId: id, savedName: name }, { luck: true });
+    this.setState({ note: Component.later("Saved as {name}.", { name }) }); this.setForm({ saved, savedId: id, savedName: name }, { luck: true });
   }
   deleteEnhancer() { const f = this.state.form; this.setForm({ saved: (f.saved || []).filter(x => x.id !== f.savedId), savedId: "", savedName: "" }, { luck: true }); }
   componentDidUpdate() { this.boot(); }
@@ -461,9 +464,9 @@ class Component extends DCLogic {
     if (!client || !player) return;
     try {
       const got = await client.zoneEnhancingFromPlayer(player);
-      if (!got) { this.setState({ note: Component.tf("{name}'s export has no enhancing data. Export again with the Metz Combat Sim Helper or Toolasha.", { name }) }); return; }
+      if (!got) { this.setState({ note: Component.later("{name}'s export has no enhancing data. Export again with the Metz Combat Sim Helper or Toolasha.", { name }) }); return; }
       const cur = this.state.form.setup || {};
-      this.setState({ note: Component.tf("Filled from {name}. What the export does not carry stays as set.", { name }) });
+      this.setState({ note: Component.later("Filled from {name}. What the export does not carry stays as set.", { name }) });
       this.setSetup({ belt: null, talismans: [], ...got, gear: { ...(cur.gear || {}), ...got.gear }, ratePerHour: 0 });
     } catch (e) { this.setState({ note: String(e?.message || e) }); }
   }
@@ -511,7 +514,7 @@ class Component extends DCLogic {
         .map(it => ({ value: it.hrid, label: name(it.hrid), iconId: this.iconId(it.hrid), note: tf("level {n}", { n: it.itemLevel }) })) })).sort((a, b) => a.label.localeCompare(b.label)); }
     const favs = (f.favs || []).filter(h => ch.items.some(i => i.hrid === h));
     const vals = {
-      loading: false, ready: true, hasError: !!s.error, error: s.error, hasNote: !!s.note, note: s.note,
+      loading: false, ready: true, hasError: !!s.error, error: s.error, hasNote: !!s.note, note: Array.isArray(s.note) ? tf(s.note[0], s.note[1]) : s.note,
       hasParty: party.length > 0, noParty: party.length === 0, fromName: party.some(p => p.name === f.from) ? f.from : party[0]?.name || "",
       partyOpts: party.map(p => ({ value: p.name, label: p.name })), setFrom: e => this.setForm({ from: e.target.value }, { luck: true }), fill: () => this.fill(),
       fillTip: T("Fills in the enhancing level, tool, gear, Observatory, house rooms, Champion tier, belt and talismans this character's export carries. Your own export from the Metz Combat Sim Helper also carries your enhancing teas, the community buffs and your skilling shrines."),
@@ -598,6 +601,7 @@ class Component extends DCLogic {
       base: { mark: mk(f.item, 26), opts: [["craft", "Crafted", "Priced from its recipe, as Enhancelator does", !out.base.craft], ["market", "Market", "Bought on the market", out.base.market == null]].map(([v, label, tip, off]) => ({ label: T(label), tip: T(tip), disabled: off, style: segStyle(out.base.mode === v) + (off ? ";opacity:0.45" : ""), pick: () => { const own = { ...(f.own || {}) }; delete own[f.item]; this.setForm({ base: v, own }); } })),
         own: ownText(f.item), placeholder: C.full(out.base.coins), sourceTip: srcTip(out.base.mode), setOwn: setOwn(f.item), perDay: out.item.tradable ? "" : T("not tradable") },
       rate: C.full(setup.ratePerHour || 0), setRate: e => this.setSetup({ ratePerHour: Math.max(0, C.coinsOf(e.target.value) || 0) }),
+      marketTax: setup.marketTax !== false, setMarketTax: flag("marketTax"),
       fee: setup.percentRate || 0, setFee: e => this.setSetup({ percentRate: Math.max(0, Number(e.target.value) || 0) }),
       heads: [{ label: T("Prot"), tip: T("A failure at this level or above costs a protection item and one level; below it the item goes back to +0") }, { label: T("Actions"), tip: "" }, { label: T("Time"), tip: "" }, { label: T("Exp"), tip: "" }, { label: T("Exp/h"), tip: "" },
         { label: T("G/E"), tip: T("Material cost for each point of experience") }, ...out.materials.map(m => ({ label: "", mark: mk(m.hrid, 20), tip: name(m.hrid) })), { label: "", mark: mk("/items/coin", 20), tip: T("The coins the attempts themselves cost") },
