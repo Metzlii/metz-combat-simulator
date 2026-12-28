@@ -1588,6 +1588,7 @@
  "A line on one of your skilling talismans that reaches enhancing": "生活スキル護石にある、強化に効くライン",
  "A loadout is built for every member, each from their own gear and abilities, and the search looks for the best party. Tick Keep as set up to leave a member as they are.": "メンバー全員の装備構成を、それぞれの装備とアビリティから作り、最良のパーティを探します。「設定のままにする」にチェックを入れたメンバーは変更しません。",
  "A mage gains nothing from Attack, Melee, Ranged or Swiftness Coffee; melee and ranged gain nothing from Magic or Channeling Coffee. Off, every drink is tested.": "魔法使いは攻撃・近接・遠距離・迅速コーヒーから何も得ず、近接と遠距離は魔法・詠唱コーヒーから何も得ません。オフにするとすべての飲み物をテストします。",
+ "A member's own charm for a skill is used when the import has one. Otherwise the charm picked here is used.": "インポートにそのスキル用のメンバー自身のチャームがあればそれを使います。なければ、ここで選んだチャームを使います。",
  "A monster's first use of each ability comes at 30 to 70% of its cooldown after it spawns (50 to 100% in the released game), and at 10 to 40% for auras, Insanity, Invincible, Promote and Revive.": "モンスターが各アビリティを最初に使うのは、出現後クールダウンの30〜70%の時点です（リリース済みのゲームでは50〜100%）。オーラ、狂気、無敵、昇格、蘇生は10〜40%です。",
  "A monster, then what it hit with": "モンスター、次にその攻撃手段",
  "A name for this loadout. A name already saved here replaces that loadout.": "この装備セットの名前。ここで保存済みの名前を使うと、その装備セットを置き換えます。",

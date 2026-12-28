@@ -1588,6 +1588,7 @@
  "A line on one of your skilling talismans that reaches enhancing": "你的專業符石上作用於強化的一條詞條",
  "A loadout is built for every member, each from their own gear and abilities, and the search looks for the best party. Tick Keep as set up to leave a member as they are.": "搜尋會為每名成員用各自的裝備和技能建構配裝，並找出最好的隊伍。勾選「保持目前設定」的成員不會被改動。",
  "A mage gains nothing from Attack, Melee, Ranged or Swiftness Coffee; melee and ranged gain nothing from Magic or Channeling Coffee. Off, every drink is tested.": "法師從攻擊、近戰、遠程、迅捷咖啡中得不到任何收益；近戰與遠程從魔法、吟唱咖啡中得不到任何收益。關閉時測試所有飲料。",
+ "A member's own charm for a skill is used when the import has one. Otherwise the charm picked here is used.": "匯入資料中有該成員用於此技能的護符時使用它，否則使用此處選擇的護符。",
  "A monster's first use of each ability comes at 30 to 70% of its cooldown after it spawns (50 to 100% in the released game), and at 10 to 40% for auras, Insanity, Invincible, Promote and Revive.": "怪物每個技能的首次使用出現在生成後冷卻時間的 30% 至 70%（已發布的遊戲為 50% 至 100%），光環、瘋狂、無敵光環、晉升和復活則為 10% 至 40%。",
  "A monster, then what it hit with": "怪物，以及牠的攻擊方式",
  "A name for this loadout. A name already saved here replaces that loadout.": "這套配裝的名稱。若與本站已儲存的名稱相同，則取代那套配裝。",

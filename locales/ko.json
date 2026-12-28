@@ -1588,6 +1588,7 @@
  "A line on one of your skilling talismans that reaches enhancing": "생활 호석에 있는, 강화에 적용되는 라인",
  "A loadout is built for every member, each from their own gear and abilities, and the search looks for the best party. Tick Keep as set up to leave a member as they are.": "모든 파티원의 장비 구성을 각자의 장비와 어빌리티로 만들고, 가장 좋은 파티를 찾습니다. '설정된 그대로 두기'에 체크한 파티원은 바꾸지 않습니다.",
  "A mage gains nothing from Attack, Melee, Ranged or Swiftness Coffee; melee and ranged gain nothing from Magic or Channeling Coffee. Off, every drink is tested.": "마법사는 공격·근접·원거리·신속 커피로 얻는 것이 없고, 근접과 원거리는 마법·집중 커피로 얻는 것이 없습니다. 끄면 모든 음료를 테스트합니다.",
+ "A member's own charm for a skill is used when the import has one. Otherwise the charm picked here is used.": "가져온 데이터에 해당 스킬용 멤버 자신의 참이 있으면 그것을 사용합니다. 없으면 여기서 고른 참을 사용합니다.",
  "A monster's first use of each ability comes at 30 to 70% of its cooldown after it spawns (50 to 100% in the released game), and at 10 to 40% for auras, Insanity, Invincible, Promote and Revive.": "몬스터가 각 어빌리티를 처음 쓰는 시점은 등장 후 쿨다운의 30~70%입니다(출시된 게임은 50~100%). 오라, 광기, 무적, 승급, 부활은(는) 10~40%입니다.",
  "A monster, then what it hit with": "몬스터, 그 다음 공격 수단",
  "A name for this loadout. A name already saved here replaces that loadout.": "이 장비 세트의 이름. 여기서 이미 저장한 이름이면 그 장비 세트를 교체합니다.",
