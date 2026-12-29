@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="0073e095d9cc";window.__siteRelease="1.0.205"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="1500c560e9c4";window.__siteRelease="1.0.206"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=0073e095d9cc"></script>
+<script src="./support.js?v=1500c560e9c4"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0073e095d9cc">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=1500c560e9c4">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=0073e095d9cc">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0073e095d9cc"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=1500c560e9c4">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=1500c560e9c4"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -202,12 +202,19 @@
         <button class="btn btn-ghost" style="padding:2px 8px;font-size:12.5px" onClick="{{ up.countClose }}">Close</button>
       </div>
       <div class="text-muted" style="font-size:12.5px">{{ up.countLine }}</div>
+      <!-- SKIP-1: each upgrade can be left out of the search and put back. -->
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-ghost" data-skip-all style="padding:2px 9px;font-size:12.5px" onClick="{{ up.skipAll }}">Leave all out</button>
+        <button class="btn btn-ghost" data-skip-none style="padding:2px 9px;font-size:12.5px" disabled="{{ up.skipNoneOff }}" onClick="{{ up.skipNone }}">Put all back</button>
+        <span class="text-muted" style="font-size:12px">{{ up.skipLine }}</span>
+      </div>
       <div style="overflow-y:auto;min-height:0;flex:1;border-top:1px solid var(--color-divider);padding-top:6px;display:flex;flex-direction:column;gap:3px">
         <sc-for list="{{ up.countRows }}" as="cr" hint-placeholder-count="6">
-          <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:12.5px;padding:3px 0;border-bottom:1px solid color-mix(in srgb, var(--color-divider) 55%, transparent)">
-            <span style="min-width:0;overflow-wrap:anywhere">{{ cr.title }}</span>
+          <div data-skip-row style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;align-items:center;font-size:12.5px;padding:3px 0;border-bottom:1px solid color-mix(in srgb, var(--color-divider) 55%, transparent);{{ cr.style }}">
+            <span style="min-width:0;overflow-wrap:anywhere;{{ cr.titleStyle }}">{{ cr.title }}</span>
             <span style="font-variant-numeric:tabular-nums;white-space:nowrap">{{ cr.cost }}</span>
-            <span class="text-muted" style="font-size:11.5px">{{ cr.who }}</span>
+            <button class="btn btn-ghost" data-skip-one style="grid-row:span 2;padding:0 8px;font-size:13px;min-height:24px" title="{{ cr.skipTip }}" aria-label="{{ cr.skipTip }}" onClick="{{ cr.toggle }}">{{ cr.skipMark }}</button>
+            <span class="text-muted" style="font-size:11.5px;grid-column:1 / span 2">{{ cr.who }}</span>
           </div>
         </sc-for>
       </div>
@@ -2488,6 +2495,14 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-29</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.206</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Upgrades: pick which upgrades get tested.</b> Under Upgrades to test, Show the list now has an X on every upgrade. X one off and the search leaves it out; press it again to put it back. Leave all out and Put all back are at the top, so testing three specific upgrades is Leave all out and then three presses. The list shows up to 1,500 upgrades.</li>
+                <li><b>Queue: Start no longer skips a waiting party.</b> A party could be left counted as started while its row said waiting, and Start then went past it to the entry below. Start and Resume now clear that first, and a party that cannot start says why on its row.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-29</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.205</b></div>
@@ -5213,8 +5228,8 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=0073e095d9cc");
-      import("./gearSets.js?v=0073e095d9cc").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+      const i18n = await import("./i18n.js?v=1500c560e9c4");
+      import("./gearSets.js?v=1500c560e9c4").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -5242,7 +5257,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=0073e095d9cc");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=1500c560e9c4");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -5421,7 +5436,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=0073e095d9cc").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=1500c560e9c4").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5697,7 +5712,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=0073e095d9cc");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=1500c560e9c4");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5718,7 +5733,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=0073e095d9cc");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=1500c560e9c4");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -6035,6 +6050,8 @@ class Component extends DCLogic {
   /** The request for the upgrade finder or the food test: the food test is the same search over consumables. */
   upBodyFor(mode) {
     const body = this.upBody();
+    // SKIP-1: the upgrades X-ed off the count's list.
+    if (mode !== "food" && (this.upVal("skip") || []).length) body.skip = (this.upVal("skip") || []).slice();
     // The food test keeps its own hours and seeds (2026-10-05: 2000 h on 3 seeds).
     if (mode === "food") { const fn = (k, fb) => { const x = Number(this.modeVal("food", k)); return Number.isFinite(x) && x > 0 ? x : fb; };
       body.hours = fn("hours", 2000); body.seeds = fn("seeds", 3); body.budgetMinutes = this.foodCap() || null;
@@ -8144,9 +8161,16 @@ class Component extends DCLogic {
       countPop: !!s.upCountOpen && !!(s.upCount?.rows || []).length,
       countOpen: () => this.setState({ upCountOpen: true }), countClose: () => this.setState({ upCountOpen: false }),
       countTitle: Component.t("What would be simulated"),
-      countRows: (s.upCount?.rows || []).map(r => ({ title: this.upCountTitle(r, itemName), who: r.party ? Component.t("whole party") : (r.player || ""),
+      // SKIP-1 (operator, 2026-12-29): an upgrade X-ed off this list is left out of the search; the list keeps it so it can come back.
+      skipAll: () => set({ skip: [...new Set([...(v("skip") || []), ...(s.upCount?.rows || []).map(r => r.key).filter(Boolean)])] }),
+      skipNone: () => set({ skip: [] }), skipNoneOff: !(v("skip") || []).length,
+      skipLine: (v("skip") || []).length ? Component.tf("{n} left out", { n: nf(Number(s.upCount?.skipped) || 0) }) : "",
+      countRows: (s.upCount?.rows || []).map(r => ({ style: r.skipped ? "opacity:0.5" : "", titleStyle: r.skipped ? "text-decoration:line-through" : "",
+        skipMark: r.skipped ? "\u21ba" : "\u2715", skipTip: r.skipped ? Component.t("Put this upgrade back in the search") : Component.t("Leave this upgrade out of the search"),
+        toggle: () => { const cur = new Set(v("skip") || []); if (cur.has(r.key)) cur.delete(r.key); else cur.add(r.key); set({ skip: [...cur] }); },
+        title: this.upCountTitle(r, itemName), who: r.party ? Component.t("whole party") : (r.player || ""),
         cost: r.coins == null ? Component.t("no price") : Component.tf("{n} coins", { n: nf(Math.round(r.coins)) }) })),
-      countMore: (c => c && c.total > (c.listed || 0) ? Component.tf("and {n} more, not listed here", { n: nf(c.total - (c.listed || 0)) }) : "")(s.upCount),
+      countMore: (c => c && (c.all ?? c.total) > (c.listed || 0) ? Component.tf("and {n} more, not listed here", { n: nf((c.all ?? c.total) - (c.listed || 0)) }) : "")(s.upCount),
       countLine: (c => { if (!c) return ""; if (c.error) return Component.t(c.error);
         const parts = [["enhance", "{n} enhancements"], ["item", "{n} better items"], ["ability", "{n} abilities"], ["room", "{n} rooms"], ["shrine", "{n} shrine levels"], ["refine", "{n} refinements"], ["grade", "{n} higher charm grades"], ["philo", "{n} Philosopher's jewellery"], ["pouch", "{n} Guzzling Pouch levels"], ["belt", "{n} belts"], ["talisman", "{n} crafted talismans"]]
           .map(([k, key]) => [key, (c.byKind?.[k] || 0) - (c.exactByKind?.[k] || 0)]).filter(([, count]) => count > 0).map(([key, count]) => Component.tf(key, { n: nf(count) }));
@@ -8155,7 +8179,8 @@ class Component extends DCLogic {
         const charms = exact ? Component.tf("{n} charm upgrades are calculated from the baseline, with no simulation", { n: nf(exact) }) : "";
         const line = exact && c.total === exact ? charms
           : Component.tf("{n} upgrades would be simulated", { n: nf(c.total - exact) }) + (parts.length ? `: ${parts.join(", ")}` : "") + (charms ? ` \u00b7 ${charms}` : "");
-        return c.capped ? `${line} \u00b7 ${Component.tf("over the cap of {cap}: only the first {cap} run", { cap: nf(c.cap) })}` : line; })(s.upCount),
+        const out = c.capped ? `${line} \u00b7 ${Component.tf("over the cap of {cap}: only the first {cap} run", { cap: nf(c.cap) })}` : line;
+        return Number(c.skipped) > 0 ? `${out} \u00b7 ${Component.tf("{n} left out", { n: nf(c.skipped) })}` : out; })(s.upCount),
       // One sentence, one node: the percentage is substituted after translation so the clause can be ordered
       // however the language needs. It used to be "Ability books are priced up to" + value + "over the lowest
       // ask", which only reads as a sentence in a language shaped like English.

@@ -13,7 +13,7 @@
 //
 // The card carries `sc-interp`, the runtime's marker for data, so i18n.js never re-translates what is already in
 // the visitor's language.
-import { current, t as uiT } from "./i18n.js?v=0073e095d9cc";
+import { current, t as uiT } from "./i18n.js?v=1500c560e9c4";
 
 let data = null;
 // TIP-2: two sets of the game's wording, by folder. The test server's is read while the data is the test server's
