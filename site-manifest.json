@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-29T20:00:00.719Z",
- "commit": "ac64121",
+ "builtAt": "2026-12-29T21:06:04.968Z",
+ "commit": "2b8cd15",
  "page": "9bac88b6af5dc696655418cc7ab07d30c44b63a02873a157dcf3bfb8da3f67c9",
  "firstLoad": {
   "files": [
@@ -13,8 +13,8 @@
  },
  "site": {
   "files": 88,
-  "bytes": 23909354,
-  "gzip": 4699242
+  "bytes": 23913422,
+  "gzip": 4700180
  },
  "files": {
   "assets/abilities_sprite.svg": {
@@ -47,7 +47,7 @@
   },
   "Enhancing.dc.html": {
    "bytes": 67610,
-   "gzip": 17763
+   "gzip": 17764
   },
   "game-text/en.json": {
    "bytes": 28118,
@@ -135,11 +135,11 @@
   },
   "IconPick.dc.html": {
    "bytes": 13422,
-   "gzip": 4561
+   "gzip": 4562
   },
   "index.html": {
-   "bytes": 1028653,
-   "gzip": 252859
+   "bytes": 1032239,
+   "gzip": 253705
   },
   "init_client_data.json": {
    "bytes": 2960823,
@@ -147,47 +147,47 @@
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm.js": {
    "bytes": 3666,
-   "gzip": 1477
+   "gzip": 1478
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm_bg.wasm": {
    "bytes": 4121380,
    "gzip": 519176
   },
   "locales/en.json": {
-   "bytes": 281805,
-   "gzip": 57342
+   "bytes": 281849,
+   "gzip": 57348
   },
   "locales/es.json": {
-   "bytes": 447957,
-   "gzip": 132117
+   "bytes": 448005,
+   "gzip": 132127
   },
   "locales/fr.json": {
-   "bytes": 452510,
-   "gzip": 133661
+   "bytes": 452563,
+   "gzip": 133671
   },
   "locales/ja.json": {
-   "bytes": 479224,
-   "gzip": 148002
+   "bytes": 479283,
+   "gzip": 148006
   },
   "locales/ko.json": {
-   "bytes": 451361,
-   "gzip": 142932
+   "bytes": 451407,
+   "gzip": 142934
   },
   "locales/pt.json": {
-   "bytes": 443227,
-   "gzip": 131189
+   "bytes": 443275,
+   "gzip": 131194
   },
   "locales/ru.json": {
-   "bytes": 588100,
-   "gzip": 159533
+   "bytes": 588147,
+   "gzip": 159537
   },
   "locales/zh-Hant.json": {
-   "bytes": 409141,
-   "gzip": 142770
+   "bytes": 409187,
+   "gzip": 142782
   },
   "locales/zh.json": {
-   "bytes": 449514,
-   "gzip": 160187
+   "bytes": 449560,
+   "gzip": 160201
   },
   "server/abilities.mjs": {
    "bytes": 6802,
@@ -203,11 +203,11 @@
   },
   "server/enhanceCost.mjs": {
    "bytes": 11720,
-   "gzip": 4708
+   "gzip": 4710
   },
   "server/enhancingCalc.mjs": {
    "bytes": 21114,
-   "gzip": 8111
+   "gzip": 8113
   },
   "server/lootValue.mjs": {
    "bytes": 10741,
@@ -227,7 +227,7 @@
   },
   "server/zoneApi.mjs": {
    "bytes": 10657,
-   "gzip": 3385
+   "gzip": 3387
   },
   "server/zoneCatalog.mjs": {
    "bytes": 10434,
@@ -243,7 +243,7 @@
   },
   "server/zoneImport.mjs": {
    "bytes": 17328,
-   "gzip": 6139
+   "gzip": 6140
   },
   "server/zoneInventory.mjs": {
    "bytes": 66764,
@@ -255,23 +255,23 @@
   },
   "server/zoneOptimize.mjs": {
    "bytes": 52109,
-   "gzip": 18635
+   "gzip": 18634
   },
   "server/zoneSim.mjs": {
    "bytes": 22305,
-   "gzip": 8028
+   "gzip": 8029
   },
   "server/zoneTalismanData.mjs": {
    "bytes": 10336,
    "gzip": 1748
   },
   "server/zoneTalismanRolls.mjs": {
-   "bytes": 25622,
-   "gzip": 9666
+   "bytes": 25667,
+   "gzip": 9679
   },
   "server/zoneTalismans.mjs": {
    "bytes": 11854,
-   "gzip": 4877
+   "gzip": 4878
   },
   "server/zoneTestServerData.mjs": {
    "bytes": 441,
@@ -283,7 +283,7 @@
   },
   "server/zoneUpgrades.mjs": {
    "bytes": 65158,
-   "gzip": 22962
+   "gzip": 22963
   },
   "spira-theme.css": {
    "bytes": 3113,
@@ -323,7 +323,7 @@
   },
   "zone-web/zoneClient.js": {
    "bytes": 12905,
-   "gzip": 4741
+   "gzip": 4742
   },
   "zone-web/zoneCountWorker.js": {
    "bytes": 923,
@@ -331,7 +331,7 @@
   },
   "zone-web/zoneProbe.js": {
    "bytes": 1320,
-   "gzip": 743
+   "gzip": 742
   },
   "zone-web/zoneProbeWorker.js": {
    "bytes": 162,
@@ -339,7 +339,7 @@
   },
   "zone-web/zoneRollsWorker.js": {
    "bytes": 380,
-   "gzip": 275
+   "gzip": 274
   },
   "zone-web/zoneRuns.js": {
    "bytes": 4168,
@@ -355,7 +355,7 @@
   },
   "zoneApi.js": {
    "bytes": 10598,
-   "gzip": 3828
+   "gzip": 3829
   },
   "ZoneSim.dc.html": {
    "bytes": 588001,

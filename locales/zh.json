@@ -355,6 +355,7 @@
  "Copy this whole setup, with every change you made, as text another player pastes into Character exports": "把整个配置连同你做的每项改动复制为文本，供其他玩家粘贴到“角色导出”中",
  "Cost Each": "单价",
  "Cost each": "单价成本",
+ "Cost per 1% power": "每 1% 战力成本",
  "Cost per 1% power: {v}": "每 1% 强度的花费：{v}",
  "Costs are less what each start's extra specials save on finding them for another talisman.": "费用已扣除各起点额外特殊词条省下的、在另一个护符上寻找它们的花费。",
  "Could not draw the cards: {error}": "无法绘制卡片：{error}",
