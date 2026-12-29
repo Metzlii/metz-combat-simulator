@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=4de49462ad9c"></script>
+<script src="./support.js?v=60f7349d1d2f"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=4de49462ad9c">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=60f7349d1d2f">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=4de49462ad9c">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=4de49462ad9c"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=60f7349d1d2f">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=60f7349d1d2f"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1863,11 +1863,20 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=4de49462ad9c").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=60f7349d1d2f").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
     this.loadZoneSession();
+    // LEAVE-1 (operator, 2026-12-28: "make in progress sims resilient to accidental browser closures/refreshes"):
+    // the browser asks before a close or a refresh while the queue is at work, and not otherwise. What every running
+    // entry has finished is in the session at most 15 s old (writeZoneSession), so after a close that was not caught
+    // (a crash, a restart) the entry comes back "stopped" with how far it had got, and Start picks it up.
+    this._onLeave = e => { if (this.zoneAtWork()) { e.preventDefault(); e.returnValue = ""; } };
+    globalThis.addEventListener?.("beforeunload", this._onLeave);
+    // Written straight out, not through the debounce: a run re-renders the page twice a second, and each render
+    // puts the debounced write off again, so while something runs it would never happen.
+    this._leaveTick = setInterval(() => { if (this.zoneAtWork()) this.writeZoneSession(); }, 15000);
     // ZONE-95: the Optimize tab hands tuned trigger values back. It is the ONE thing that writes into the party
     // from outside -- an upgrade or a levelling plan is an errand in the game, but a trigger value is a number
     // this page owns, and retyping twelve of them by hand is how they get mistyped.
@@ -1914,7 +1923,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=4de49462ad9c").then(async m => {
+    import("./zone-web/zoneStore.js?v=60f7349d1d2f").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -1953,6 +1962,13 @@ class Component extends DCLogic {
       m.packText(JSON.stringify({ ...p, at: Date.now() })).then(text => { try { localStorage.setItem(Component.ZONE_SESSION_KEY, text); } catch {} });
     } catch {}
   }
+  zoneAtWork() { return !!this._zoneRunningIds?.size; }
+  // LEAVE-1: a running entry as the session keeps it: waiting, with what it has finished so far and the time taken.
+  zoneLiveKept(q) {
+    const search = q.kind === "search", p = search ? this._zoneStreams?.get(q.id)?.progress?.() : { done: Number(q.done) || 0, total: Number(q.total) || (q.cands || []).length };
+    const t0 = this._zoneT0?.get(q.id);
+    return { ...(p && p.done > 0 ? { kept: { done: p.done, total: p.total } } : search ? { kept: { done: 0, total: 0 } } : {}), ...(t0 ? { elapsedMs: Date.now() - t0 } : {}) };
+  }
   queueZoneSession() {
     clearTimeout(this._sessionT);
     this._sessionT = setTimeout(() => this.writeZoneSession(), 1200);
@@ -1972,7 +1988,7 @@ class Component extends DCLogic {
     const party = s.zoneParty || [], sameBase = s.zoneBase && JSON.stringify(s.zoneBase) === JSON.stringify(party);
     const snap = { at: Date.now(), party, base: sameBase ? null : s.zoneBase || null,
       active: s.zoneActive || null, format: s.zoneFormat || null, picks: s.zoneLoadoutPick || {},
-      cands: s.zoneCands || [], queue: (s.zoneQueue || []).map(q => ({ ...q, status: q.status === "done" ? "done" : "waiting", done: 0 })), queueInto: s.zoneQueueInto || "", tasks: s.zoneTasks || {}, runLog: log, baseline: s.zoneBaseline || null };
+      cands: s.zoneCands || [], queue: (s.zoneQueue || []).map(q => ({ ...q, ...(q.status === "running" ? this.zoneLiveKept(q) : {}), status: q.status === "done" ? "done" : "waiting", done: 0 })), queueInto: s.zoneQueueInto || "", tasks: s.zoneTasks || {}, runLog: log, baseline: s.zoneBaseline || null };
     const put = async payload => localStorage.setItem(Component.ZONE_SESSION_KEY, await m.packText(JSON.stringify(payload)));
     (async () => {
       try { await put(snap); }
@@ -1982,6 +1998,8 @@ class Component extends DCLogic {
   }
   componentDidUpdate() { this.queueZoneSession(); }
   componentWillUnmount() {
+    if (this._onLeave) globalThis.removeEventListener?.("beforeunload", this._onLeave);
+    clearInterval(this._leaveTick);
     if (this._onApplyTriggers) globalThis.removeEventListener?.("zone-apply-triggers", this._onApplyTriggers);
     if (this._onQueueSearch) globalThis.removeEventListener?.("zone-queue-search", this._onQueueSearch);
     if (this._onGamePrices) document.removeEventListener("game-prices-to-site", this._onGamePrices);
@@ -2616,12 +2634,13 @@ class Component extends DCLogic {
       if (root.buffs) body.accountBuffs = root.buffs;
     }
     const ctl = { abort: null, pause: null, taken: false, stopped: () => !!this._zoneStopped || !!this._zonePausing?.has(id) };
-    this._zoneStreams.set(id, { abort: () => ctl.abort?.(), pause: () => (ctl.pause || ctl.abort)?.() });
+    this._zoneStreams.set(id, { abort: () => ctl.abort?.(), pause: () => (ctl.pause || ctl.abort)?.(), progress: () => ctl.progress?.() || null });
+    (this._zoneT0 = this._zoneT0 || new Map()).set(id, t0 - (Number(item0.elapsedMs) || 0));
     const out = await new Promise(resolve => {
       globalThis.dispatchEvent?.(new CustomEvent("zone-search-run", { detail: { id, run: item0.search.run, body, priority: item0.at, ctl, done: resolve, runs, simulate: item0.search.simulate !== false, reprice: item0.search.reprice || "", elapsedBeforeMs: Number(item0.elapsedMs) || 0, name: (this.state.zoneQueue || []).find(x => x.id === id)?.name || item0.name || "" } }));
       if (!ctl.taken) resolve({ error: Component.t("This page has no Optimize tools to run a queued search.") });
     });
-    this._zoneStreams?.delete(id); this._zoneRunningIds?.delete(id); this._zoneSearchBusy = null;
+    this._zoneStreams?.delete(id); this._zoneRunningIds?.delete(id); this._zoneSearchBusy = null; this._zoneT0?.delete(id);
     const paused = !!this._zonePausing?.delete(id);
     const stopped = !!out?.stopped || !!this._zoneStopped || paused, error = out?.error || null;
     // Back to waiting with what it had done (`kept`) and the time it had taken, for the row and for the next start.
@@ -3637,8 +3656,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    import("./gearSets.js?v=4de49462ad9c").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
-    if (this.client?.zoneTipData) import("./gameTips.js?v=4de49462ad9c").then(async m => { m.installTips();
+    import("./gearSets.js?v=60f7349d1d2f").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=60f7349d1d2f").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3765,7 +3784,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=4de49462ad9c").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=60f7349d1d2f").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -3890,7 +3909,7 @@ class Component extends DCLogic {
   }
   /** The loadout cards of `players`, marked against `base` (`{ players, head }`, or null to mark nothing): `{ m, cards }`. */
   async zoneDrawCards(players, base, title) {
-    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=4de49462ad9c");
+    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=60f7349d1d2f");
     await this.zoneLoadTalChoices();
     const st = this.state;
     // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
