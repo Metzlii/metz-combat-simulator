@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=3c93ccd09825"></script>
+<script src="./support.js?v=6bd58ed16b30"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=3c93ccd09825">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=6bd58ed16b30">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=3c93ccd09825">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=3c93ccd09825"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=6bd58ed16b30">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=6bd58ed16b30"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -653,6 +653,7 @@
                           <sc-for list="{{ ln.gradeOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
                         </select>
                         <span class="text-muted" style="font-size:12px;width:52px;text-align:right;flex:none;font-variant-numeric:tabular-nums">{{ ln.value }}</span>
+                        <button class="btn btn-ghost" style="padding:0 3px;font-size:12px;flex:none;{{ ln.lockStyle }}" title="{{ ln.lockTitle }}" onClick="{{ ln.toggleLock }}">🔒</button>
                         <button class="btn btn-ghost" style="padding:0 4px;font-size:12px;flex:none" title="Remove this line" onClick="{{ ln.remove }}">✕</button>
                       </div>
                       <sc-if value="{{ ln.dup }}" hint-placeholder-val="{{ false }}"><span class="text-muted" style="font-size:11.5px">A special counts once: this copy adds nothing.</span></sc-if>
@@ -1863,7 +1864,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=3c93ccd09825").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=6bd58ed16b30").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1923,7 +1924,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=3c93ccd09825").then(async m => {
+    import("./zone-web/zoneStore.js?v=6bd58ed16b30").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -3439,6 +3440,7 @@ class Component extends DCLogic {
       l.talismans = (l.talismans || []).map(t => ({ ...t, modifiers: (t.modifiers || []).map(m => ({ ...m })) }));
       fn(l);
       l.talismans = l.talismans.filter(t => (t.modifiers || []).length).map((t, k) => ({ ...t, slotIndex: k + 1 }));
+      for (const t of l.talismans) if (t.lockedModifierHrid && !t.modifiers.some(m => m.hrid === t.lockedModifierHrid)) delete t.lockedModifierHrid;
       const slots = (this.state.zoneTalChoices?.belts || []).find(b => b.hrid === l.belt?.itemHrid)?.slots || 0;
       l.talismans = l.talismans.slice(0, slots);
       if (!l.belt) delete l.belt; if (!l.talismans.length) delete l.talismans; });
@@ -3706,8 +3708,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    import("./gearSets.js?v=3c93ccd09825").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
-    if (this.client?.zoneTipData) import("./gameTips.js?v=3c93ccd09825").then(async m => { m.installTips();
+    import("./gearSets.js?v=6bd58ed16b30").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=6bd58ed16b30").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3834,7 +3836,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=3c93ccd09825").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=6bd58ed16b30").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -3959,7 +3961,7 @@ class Component extends DCLogic {
   }
   /** The loadout cards of `players`, marked against `base` (`{ players, head }`, or null to mark nothing): `{ m, cards }`. */
   async zoneDrawCards(players, base, title) {
-    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=3c93ccd09825");
+    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=6bd58ed16b30");
     await this.zoneLoadTalChoices();
     const st = this.state;
     // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
@@ -5296,7 +5298,12 @@ class Component extends DCLogic {
                 dup: specials.has(m.hrid) && talismans.some((tt, kk) => kk !== k && tt.modifiers.some(x => x.hrid === m.hrid && (x.grade > m.grade || (x.grade === m.grade && kk < k)))),
                 opts: byName.filter(x => x.hrid === m.hrid || !mods.some(y => y.hrid === x.hrid)).map(x => ({ value: x.hrid, label: modName(x.hrid) + (x.group === "special" ? " \u2726" : "") })),
                 gradeOpts: Array.from({ length: ch.info.maxGrade }, (_, g) => ({ value: String(g + 1), label: `G${g + 1}` })),
-                setMod: e => edit(x => { x.talismans[k].modifiers[j].hrid = e.target.value; }),
+                // The line a Binding Orb holds (operator, 2026-12-29: "a lock icon by the locked affix per talisman", so the
+                // import can be checked). Pressing it marks or clears the lock; Talisman Crafting does not buy a lock it knows.
+                locked: t?.lockedModifierHrid === m.hrid, lockStyle: t?.lockedModifierHrid === m.hrid ? "" : "opacity:0.28;filter:grayscale(1)",
+                lockTitle: t?.lockedModifierHrid === m.hrid ? Component.t("Locked with a Binding Orb. Talisman Crafting will not buy this lock again. Press to clear.") : Component.t("Not locked. Press if a Binding Orb holds this line in game."),
+                toggleLock: () => edit(x => { const tt = x.talismans[k]; if (tt.lockedModifierHrid === m.hrid) delete tt.lockedModifierHrid; else tt.lockedModifierHrid = m.hrid; }),
+                setMod: e => edit(x => { const tt = x.talismans[k]; if (tt.lockedModifierHrid === tt.modifiers[j].hrid) tt.lockedModifierHrid = e.target.value; tt.modifiers[j].hrid = e.target.value; }),
                 setGrade: e => edit(x => { x.talismans[k].modifiers[j].grade = Number(e.target.value) || 1; }),
                 remove: () => edit(x => { x.talismans[k].modifiers.splice(j, 1); }) })),
               canAdd: mods.length < ch.info.maxModifierCount,
