@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=3eada776c4e1"></script>
+<script src="./support.js?v=e843347e52cc"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=3eada776c4e1">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=e843347e52cc">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=3eada776c4e1">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=3eada776c4e1"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=e843347e52cc">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=e843347e52cc"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1863,7 +1863,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=3eada776c4e1").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=e843347e52cc").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1923,7 +1923,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=3eada776c4e1").then(async m => {
+    import("./zone-web/zoneStore.js?v=e843347e52cc").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -3052,7 +3052,22 @@ class Component extends DCLogic {
   // The Loadout builder's pick on its player (INV-1): the gear, abilities, their triggers, food and drinks of the
   // result replace the player's; the belt and talismans, the rooms and everything else stay. Reset player brings the
   // import back, Save loadout keeps it. Reported back like the others: only this side knows who is still seated.
-  applyBuiltLoadout({ key, player, loadout }) {
+  // Operator, 2026-12-29: a player of the loadout who is not in the party at all is added as one more character
+  // (`add`: that player as the search ran them), wearing the built loadout, and takes a seat while one is free.
+  applyBuiltLoadout({ key, player, loadout, add = null }) {
+    if (add && add.record && Array.isArray(loadout?.equipment) && !(this.state.zoneParty || []).some(p => (p?.record?.name || "") === player)) {
+      const { taskMonsterHrid: _t, ...record } = JSON.parse(JSON.stringify(add.record)), asRun = { ...JSON.parse(JSON.stringify(add)), record };
+      const fresh = JSON.parse(JSON.stringify(asRun)), l = fresh.loadout = fresh.loadout || {}, copy = JSON.parse(JSON.stringify(loadout));
+      l.equipment = copy.equipment; l.abilities = copy.abilities || []; l.food = copy.food || {}; l.drinks = copy.drinks || {};
+      if (copy.belt) { l.belt = copy.belt; if ((copy.talismans || []).length) l.talismans = copy.talismans; else delete l.talismans; } else { delete l.belt; delete l.talismans; }
+      l.abilityTriggers = { ...(l.abilityTriggers || {}), ...(copy.abilityTriggers || {}) };
+      this.zoneDropFocus();
+      this.setState(s => { const active = this.zoneActiveNames(s);
+        return { zoneParty: [...(s.zoneParty || []), fresh], zoneBase: [...(s.zoneBase || []), asRun],
+          zoneActive: active.length < Component.ZONE_MAX_PARTY ? [...active, player] : active, zoneStale: !!s.zoneResult, zoneDerived: null }; });
+      globalThis.dispatchEvent?.(new CustomEvent("zone-loadout-applied", { detail: { key, player, applied: true } }));
+      return;
+    }
     const i = (this.state.zoneParty || []).findIndex(p => (p?.record?.name || "") === player);
     const ok = i >= 0 && Array.isArray(loadout?.equipment) && Array.isArray(loadout?.abilities);
     if (ok) { this.zoneDropFocus(); const copy = JSON.parse(JSON.stringify(loadout));
@@ -3668,8 +3683,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    import("./gearSets.js?v=3eada776c4e1").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
-    if (this.client?.zoneTipData) import("./gameTips.js?v=3eada776c4e1").then(async m => { m.installTips();
+    import("./gearSets.js?v=e843347e52cc").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=e843347e52cc").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3796,7 +3811,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=3eada776c4e1").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=e843347e52cc").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -3921,7 +3936,7 @@ class Component extends DCLogic {
   }
   /** The loadout cards of `players`, marked against `base` (`{ players, head }`, or null to mark nothing): `{ m, cards }`. */
   async zoneDrawCards(players, base, title) {
-    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=3eada776c4e1");
+    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=e843347e52cc");
     await this.zoneLoadTalChoices();
     const st = this.state;
     // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
@@ -3948,9 +3963,9 @@ class Component extends DCLogic {
   // than just a change list", then "Let's make those have the same popup behavior they do everywhere else"): a row of
   // the Loadout builder's answer opens this popup too. Its cards are the seated players wearing the row's loadouts,
   // marked against the loadout as set up; someone no longer seated has no card.
-  openBuiltCards({ members, base, title, name }) {
+  openBuiltCards({ members, base, title, name, extra = null }) {
     const party = this.state.zoneParty || [];
-    const seat = x => { const p = party.find(y => (y?.record?.name || "") === x?.name), l = x?.loadout; if (!p || !Array.isArray(l?.equipment)) return null;
+    const seat = x => { const p = party.find(y => (y?.record?.name || "") === x?.name) || (extra || []).find(y => (y?.record?.name || "") === x?.name), l = x?.loadout; if (!p || !Array.isArray(l?.equipment)) return null;
       const c = JSON.parse(JSON.stringify(l)), next = { ...(p.loadout || {}), equipment: c.equipment, abilities: c.abilities || [], food: c.food || {}, drinks: c.drinks || {}, abilityTriggers: c.abilityTriggers || {} };
       delete next.belt; delete next.talismans; if (c.belt) { next.belt = c.belt; if ((c.talismans || []).length) next.talismans = c.talismans; }
       return { ...p, loadout: next }; };
