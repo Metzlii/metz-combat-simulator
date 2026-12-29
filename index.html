@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="f72db1987183";window.__siteRelease="1.0.200"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="568b0c6a8f01";window.__siteRelease="1.0.201"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=f72db1987183"></script>
+<script src="./support.js?v=568b0c6a8f01"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=f72db1987183">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=568b0c6a8f01">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=f72db1987183">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=f72db1987183"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=568b0c6a8f01">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=568b0c6a8f01"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -618,6 +618,30 @@
                   <sc-if value="{{ res.sec.invPool.open }}" hint-placeholder-val="{{ false }}">
                     <sc-for list="{{ ans.inv.poolLines }}" as="x" hint-placeholder-count="4">
                       <div class="text-muted" style="font-size:12.5px;padding:1px 10px;text-wrap:pretty">{{ x.text }}</div>
+                    </sc-for>
+                  </sc-if>
+                </div>
+              </sc-if>
+              <sc-if value="{{ ans.inv.hasGroups }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <button class="btn btn-ghost" style="display:flex;gap:9px;align-items:baseline;justify-content:flex-start;width:100%;padding:3px 6px;margin:0 -6px;border:0;background:transparent;text-align:left;border-radius:var(--radius-sm)" onClick="{{ res.sec.invGroups.toggle }}">
+                    <span style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;flex:none;color:var(--color-accent-300)">{{ res.sec.invGroups.caret }} Every group as set up</span>
+                    <span class="text-muted" style="font-size:12px;margin-left:auto">{{ ans.inv.groupCount }}</span>
+                  </button>
+                  <sc-if value="{{ res.sec.invGroups.open }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:grid;grid-template-columns:28px minmax(0,1fr) 44px 92px 92px 76px 60px;gap:9px;padding:1px 10px;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
+                      <span>#</span><span>Group</span><span>Tier</span><span>XP / h</span><span>Profit / day</span><span>Deaths / h</span><span></span>
+                    </div>
+                    <sc-for list="{{ ans.inv.groupRows }}" as="g" hint-placeholder-count="4">
+                      <div style="display:grid;grid-template-columns:28px minmax(0,1fr) 44px 92px 92px 76px 60px;gap:9px;padding:2px 10px;font-size:13px;align-items:baseline;{{ g.style }}">
+                        <span class="text-muted" style="font-variant-numeric:tabular-nums">{{ g.rank }}</span>
+                        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ g.names }}">{{ g.names }}</span>
+                        <span style="font-variant-numeric:tabular-nums">{{ g.tier }}</span>
+                        <span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300)">{{ g.xp }}</span>
+                        <span style="font-variant-numeric:tabular-nums;color:var(--color-accent-300)">{{ g.profit }}</span>
+                        <span style="font-variant-numeric:tabular-nums">{{ g.deaths }}</span>
+                        <span class="text-muted" style="font-size:12px">{{ g.built }}</span>
+                      </div>
                     </sc-for>
                   </sc-if>
                 </div>
@@ -1870,6 +1894,10 @@
                   <input class="input" type="number" min="1" max="4" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.inv.passes }}" onChange="{{ up.inv.setPasses }}">
                   <span class="text-muted" style="font-size:12.5px" title="For each weapon and each measure, this many of the best screened loadouts are run again at the full hours above on fresh seeds. A saved loadout is confirmed with them only while it is still close to the leader">Finalists to confirm</span>
                   <input class="input" type="number" min="1" max="10" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.inv.finalists }}" onChange="{{ up.inv.setFinalists }}">
+                  <sc-if value="{{ up.inv.showTrios }}" hint-placeholder-val="{{ false }}">
+                    <span class="text-muted" style="font-size:12.5px" title="A planet takes fewer members than are seated: every group of that size is run as set up, and this many of the best are each built as a party of their own">Groups to build</span>
+                    <input class="input" id="inv-trios" type="number" min="1" max="10" step="1" style="min-height:29px;padding:2px 6px;font-size:12.5px;width:74px" dc-attr-value="{{ up.inv.trios }}" onChange="{{ up.inv.setTrios }}">
+                  </sc-if>
                 </div>
                 <div class="text-muted" style="font-size:12.5px;text-wrap:pretty">Every choice for a slot starts on a 2 h run. That is far too short to rank close loadouts, but enough to drop the hopeless ones, which is nearly all of them. Only what is still within reach of the leader is run again at 10 h, then 40 h, then 168 h. The finalists are confirmed at the hours and seeds above. A saved loadout that is far behind by then is listed on its screening run instead.</div>
                 </sc-if>
@@ -2454,6 +2482,13 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-29</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.201</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Loadout builder: the best group for a planet out of a bigger party.</b> With more members seated than a planet takes, the builder runs every group of that size as set up and builds loadouts for the best ones. Each built group is its own line in the answer, named by its members. Groups to build, under Screening, sets how many (3 unless you change it), and Every group as set up at the bottom of the answer lists how all of them ranked. Dungeons in the same search still run with the whole party.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-28</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.200</b></div>
@@ -5141,8 +5176,8 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=f72db1987183");
-      import("./gearSets.js?v=f72db1987183").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+      const i18n = await import("./i18n.js?v=568b0c6a8f01");
+      import("./gearSets.js?v=568b0c6a8f01").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -5170,7 +5205,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=f72db1987183");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=568b0c6a8f01");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -5349,7 +5384,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=f72db1987183").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=568b0c6a8f01").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5527,7 +5562,8 @@ class Component extends DCLogic {
   // Where a search ran, from its progress head. INV-3: a Loadout builder search covers several zones, or one zone with
   // the tier searched, and neither has one tier to name.
   headWhere(head, tr = true) {
-    if (Number(head?.parts) > 1) return tr ? Component.tf("{n} zones", { n: head.parts }) : `${head.parts} zones`;
+    const many = Number(head?.zonesCount) || Number(head?.parts) || 0;
+    if (many > 1) return tr ? Component.tf("{n} zones", { n: many }) : `${many} zones`;
     const zone = (this.state.zones || []).find(z => z.hrid === head?.zone);
     return zone ? `${tr ? Component.t(zone.name) : zone.name}${(head.tiers || []).length > 1 ? "" : ` T${head.difficultyTier ?? 0}`}` : "";
   }
@@ -5621,7 +5657,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=f72db1987183");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=568b0c6a8f01");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5642,7 +5678,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=f72db1987183");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=568b0c6a8f01");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
@@ -6326,7 +6362,7 @@ class Component extends DCLogic {
       if (seated.length > 1) { body.members = seated.map(name => ({ name, ...(keep[name] ? { keep: true } : {}), ...listsOf(name) })); if (who) body.player = who; }
       else Object.assign(body, listsOf(who));
       body.goals = this.invJudged(); body.skill = Component.UP_SKILLS.includes(f("skill")) ? f("skill") : null;
-      body.maxDeathsPerHour = num(f("maxDeathsPerHour"), 0); body.maxFailsPerDay = num(f("maxFailsPerDay"), 0); body.width = num(f("width"), 2); body.passes = num(f("passes"), 2); body.finalists = num(this.invFinalists(seated.length), 3);
+      body.maxDeathsPerHour = num(f("maxDeathsPerHour"), 0); body.maxFailsPerDay = num(f("maxFailsPerDay"), 0); body.width = num(f("width"), 2); body.passes = num(f("passes"), 2); body.finalists = num(this.invFinalists(seated.length), 3); body.trios = num((this.state.invForm || {}).trios, 3);
       body.budgetMinutes = this.invCap() || null;
     }
     else {
@@ -7125,8 +7161,8 @@ class Component extends DCLogic {
       const perDay = r => (!r || r.profit == null ? "\u2014" : nf(Math.round(Number(r.profit) * 24)));
       const pct = w && b && !w.baseline && Number(b[g]) > 0 ? (Number(w[g]) / Number(b[g]) - 1) * 100 : null;
       return { sv: { zone: i, tier: tierOf(d), eph: w?.eph, xp: w?.xp, profit: w?.profit, gain: w && !w.baseline ? pct : w ? 0 : null, deaths: w ? Number(w.deathsPerHour) || 0 : null },
-        name: zoneText(d.zone), tier: tierOf(d) == null ? "" : `T${tierOf(d)}`, pace: show(w, "eph"), ...(w ? eachOf(w) : { xp: "\u2014", xpEach: "", xpTip: "", profit: "\u2014", profitEach: "", profitTip: "" }), gain: !w ? "" : w.baseline ? Component.t("as set up") : pct == null ? "" : `${pct >= 0 ? "+" : "\u2212"}${Math.abs(pct).toFixed(Math.abs(pct) < 10 ? 2 : 1)}%`,
-        deaths: w ? (Number(w.deathsPerHour) || 0).toFixed(2) : "", note: [g === "fragments" && w ? `${Component.t("Key fragments / day")} ${show(w, g)}` : "", w && !w.baseline && b ? Component.tf("as set up: {value}", { value: g === "profit" ? perDay(b) : show(b, g) }) : "", w && !w.baseline && b && b.tier != null && w.tier != null && b.tier !== w.tier ? Component.tf("as set up does best at T{n}", { n: b.tier }) : ""].filter(Boolean).join(" \u00b7 "),
+        name: zoneText(d.zone) + (d.trio ? ` \u00b7 ${d.trio.members.join(", ")}` : ""), tier: tierOf(d) == null ? "" : `T${tierOf(d)}`, pace: show(w, "eph"), ...(w ? eachOf(w) : { xp: "\u2014", xpEach: "", xpTip: "", profit: "\u2014", profitEach: "", profitTip: "" }), gain: !w ? "" : w.baseline ? Component.t("as set up") : pct == null ? "" : `${pct >= 0 ? "+" : "\u2212"}${Math.abs(pct).toFixed(Math.abs(pct) < 10 ? 2 : 1)}%`,
+        deaths: w ? (Number(w.deathsPerHour) || 0).toFixed(2) : "", note: [d.trio ? Component.tf("ranked {i} of {n} groups as set up", { i: d.trio.rank, n: d.trio.groups }) : "", g === "fragments" && w ? `${Component.t("Key fragments / day")} ${show(w, g)}` : "", w && !w.baseline && b ? Component.tf("as set up: {value}", { value: g === "profit" ? perDay(b) : show(b, g) }) : "", w && !w.baseline && b && b.tier != null && w.tier != null && b.tier !== w.tier ? Component.tf("as set up does best at T{n}", { n: b.tier }) : ""].filter(Boolean).join(" \u00b7 "),
         style: i === partAt ? "outline:1px solid var(--color-accent-600)" : "", pick: () => this.setState({ invPart: i }) }; }).filter(Boolean);
     // Operator, 2026-12-28: "Loadout Builder results need sort buttons". The same headings as the loadout list below:
     // a click sorts by the column, best first (fewest deaths, lowest tier and the zones' own order first); a second
@@ -7241,6 +7277,9 @@ class Component extends DCLogic {
       skillItems: [{ value: "", label: Component.t("All skills"), glyph: "ph-stack" }, ...Component.UP_SKILLS.map(k => ({ value: k, label: skillName(k), glyph: "ph-chart-line-up" }))],
       maxDeaths: f("maxDeathsPerHour"), setMaxDeaths: e => set({ maxDeathsPerHour: e.target.value }), maxFails: f("maxFailsPerDay"), setMaxFails: e => set({ maxFailsPerDay: e.target.value }),
       width: f("width"), setWidth: e => set({ width: e.target.value }), passes: f("passes"), setPasses: e => set({ passes: e.target.value }), finalists: finNow, setFinalists: e => set({ finalists: e.target.value }),
+      // INV-48: how many groups of a too-large party are built on a planet; shown only when a ticked planet takes fewer than are seated.
+      trios: (s.invForm || {}).trios ?? 3, setTrios: e => set({ trios: e.target.value }),
+      showTrios: this.invZones().some(x => { const z = (s.zones || []).find(y => y.hrid === x.zone); return !!z && !z.isDungeon && Number(z.maxPartySize) > 0 && memberNames.length > Number(z.maxPartySize); }),
       hasPace, formPace: Component.t("Run time"),
       hasPaceNote: hasPace && bestTier && goals.includes("eph") && goals.some(k => k !== "eph"), tiered,
       // INV-7: how far each tier got, by the first measure judged. A tier with no confirmed loadout shows the
@@ -7330,7 +7369,7 @@ class Component extends DCLogic {
       hasLeftOut: own.leftOut.length > 0, leftOut: own.leftOut, leftOutOpen: !!s.invLeftOpen, toggleLeftOut: () => this.setState({ invLeftOpen: !s.invLeftOpen }),
       leftOutCaret: s.invLeftOpen ? "\u25be" : "\u25b8", leftOutTitle: Component.tf("Left out ({n})", { n: nf(own.leftOut.length) }),
       run: () => this.queueSearch({ instant: true }), running: !!s.invRunning, error: s.invError || "",
-      stage: `${head?.parts > 1 ? `${Component.tf("Zone {i} of {n}", { i: (Number(head.part) || 0) + 1, n: head.parts })} \u00b7 ${zoneText(head.zone)} \u00b7 ` : ""}${Component.stageText(String(head?.stage || "starting\u2026").split(" \u00b7 ").map(part => { const slot = Component.t(`/equipment_types/${part}`); if (/^[a-z_]+$/.test(part) && slot !== `/equipment_types/${part}`) return slot;
+      stage: `${head?.parts > 1 ? `${(head.zonesCount || head.parts) > 1 ? `${Component.tf("Zone {i} of {n}", { i: (Number(head.zonesCount ? head.zoneAt : head.part) || 0) + 1, n: head.zonesCount || head.parts })} \u00b7 ` : ""}${zoneText(head.zone)}${head.group ? ` \u00b7 ${head.group.join(", ")}` : ""} \u00b7 ` : ""}${Component.stageText(String(head?.stage || "starting\u2026").split(" \u00b7 ").map(part => { const slot = Component.t(`/equipment_types/${part}`); if (/^[a-z_]+$/.test(part) && slot !== `/equipment_types/${part}`) return slot;
         const m = /^Ability (\d+)$/.exec(part); return m ? Component.tf("Ability {n}", { n: m[1] }) : part; }).join(" \u00b7 "))}${head?.live ? Component.tf(" \u00b7 {n} runs", { n: nf(head.live) }) : ""}${s.invRunning ? ` \u00b7 ${this.runClock()}` : ""}`,
       pct: `${(share * 100).toFixed(1)}%`,
       sims: head ? Component.tf("{n} loadouts tried \u00b7 {done} sims", { n: nf(head.builds || 0), done: nf(head.jobsDone || 0) }) + (left != null ? Component.tf(" \u00b7 about {t} left", { t: Component.durText(left) }) : "") : "",
@@ -7338,6 +7377,10 @@ class Component extends DCLogic {
       sortXp: sortHead("xp", xpUnit), sortProfit: sortHead("profit", Component.t("Profit / h")), sortPace: fragCol ? sortHead("fragments", Component.t("Key fragments / day")) : sortHead("eph", paceLabel), sortDeaths: sortHead("deaths", Component.t("Deaths / h")),
       sortTitle: Component.t("Sort the loadouts by this column. Click again to turn the order round"),
       rowsTitle: all.some(r => r.confirmed) ? Component.t("Finalists, confirmed") : Component.t("Leading so far (screen)"),
+      // INV-48: how every group of the party did on this planet as set up; the ones that were built are marked.
+      hasGroups: (done?.trio?.screen || []).length > 0, groupCount: Component.tf("{n} groups", { n: (done?.trio?.screen || []).length }),
+      groupRows: (done?.trio?.screen || []).map(r => ({ rank: r.rank, names: (r.members || []).join(", "), tier: r.tier == null ? "" : `T${r.tier}`, xp: xpBig(r.xp), profit: r.profit == null ? "\u2014" : coinDay(r.profit),
+        deaths: (Number(r.deathsPerHour) || 0).toFixed(2), built: r.built ? Component.t("built") : "", style: r.built ? "" : "opacity:0.75" })),
       hasPool: !!done?.pool, poolLines: [...used.lines, ...((whole?.multi ? whole : done) ? [{ text: Component.tf("{b} loadouts tried in {j} sims, {h} simulated hours.", { b: nf((whole?.multi ? whole : done).builds || 0), j: nf((whole?.multi ? whole : done).jobs || 0), h: nf(Math.round((whole?.multi ? whole : done).simHours || 0)) }) }] : []), ...used.leftOut],
       poolCount: done ? Component.tf("{n} loadouts tried", { n: nf((whole?.multi ? whole : done).builds || 0) }) : "",
       hasApplyNote: !!s.invApplied && String(s.invApplied.key || "").startsWith(`${done?.ms}|`),
@@ -8223,13 +8266,15 @@ class Component extends DCLogic {
   // opening puts back into the tool's state.
   // RESULTS-5: every section of a results panel folds, and what is folded is remembered.
   static RES_FOLD_KEY = "gts.zone.results.fold.v1";
-  static RES_SECS = ["invRows", "invPool", "ldRanked", "upRanked", "upCombos", "upLower", "upUnpriced", "trigAll", "trigCombos", "trigWalk", "trigTargets", "skillCurves", "skillRanked", "foodRanked", "foodLower"];
+  static RES_SHUT = ["invGroups"];
+  static RES_SECS = ["invRows", "invPool", "invGroups", "ldRanked", "upRanked", "upCombos", "upLower", "upUnpriced", "trigAll", "trigCombos", "trigWalk", "trigTargets", "skillCurves", "skillRanked", "foodRanked", "foodLower"];
   resFold() {
     if (!this._resFold) { try { this._resFold = JSON.parse(localStorage.getItem(Component.RES_FOLD_KEY) || "{}") || {}; } catch { this._resFold = {}; } }
     return this.state.resFold || this._resFold;
   }
   resSec(key) {
-    const shut = !!this.resFold()[key];
+    // A section in RES_SHUT starts folded (operator, 2026-12-29: "a default collapsed tab at the bottom of the results").
+    const kept = this.resFold()[key], shut = kept == null ? Component.RES_SHUT.includes(key) : !!kept;
     return { open: !shut, caret: shut ? "\u25b8" : "\u25be",
       toggle: () => { const next = { ...this.resFold(), [key]: !shut }; try { localStorage.setItem(Component.RES_FOLD_KEY, JSON.stringify(next)); } catch {} this.setState({ resFold: next }); } };
   }
