@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><script>window.__siteVersion="53666b1cba56";window.__siteRelease="1.0.212"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
+<head><script>window.__siteVersion="6166fd5bc1c9";window.__siteRelease="1.0.213"</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d3a13a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22%2F%3E%3Cpath%20d%3D%22M6.6%2015.4c2.1-1.5%203.1-3.6%203.4-6%20.3-2.2-.2-4-.9-5.3%22%2F%3E%3Cpath%20d%3D%22M17.4%208.6c-2.1%201.5-3.1%203.6-3.4%206-.3%202.2.2%204%20.9%205.3%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22%20fill%3D%22%23d3a13a%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react-18.3.1-umd-react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom-18.3.1-umd-react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel-standalone-7.29.0-babel.min.js"};</script><title>Metz Combat Simulator</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The page is dark by design. Dark Reader rewrote the inline style of buttons mounted after load (the Rank by toggles lost
      their colours in Firefox, 2026-09-30); this tag asks it to leave the page alone. -->
 <meta name="darkreader-lock">
-<script src="./support.js?v=53666b1cba56"></script>
+<script src="./support.js?v=6166fd5bc1c9"></script>
 </head>
 <body>
 <x-dc>
@@ -17,12 +17,12 @@
      fetched components, whose text it wraps itself before parsing. -->
 
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=53666b1cba56">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=6166fd5bc1c9">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=53666b1cba56">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=53666b1cba56"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=6166fd5bc1c9">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=6166fd5bc1c9"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a { color: var(--color-accent-300); }
@@ -2303,6 +2303,8 @@
                     </sc-raw-select>
                   </label>
                 </sc-if>
+                <div style="display:flex;flex-direction:column;gap:4px;min-width:0;grid-column:span 2" title="{{ roll.engineTip }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Method</span>
+                  <dc-import name="IconPick" value="{{ roll.engine }}" options="{{ roll.engineItems }}" on-pick="{{ roll.pickEngine }}" height="{{ 29 }}" font-size="{{ 13 }}" hint-size="220px,29px"></dc-import></div>
                 <label style="display:flex;flex-direction:column;gap:4px;min-width:0;grid-column:span 2" title="{{ roll.goalTip }}"><span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Goal</span>
                   <sc-raw-select class="input" style="min-height:29px;padding:2px 6px;font-size:13px;min-width:0" value="{{ roll.goal }}" onChange="{{ roll.setGoal }}">
                     <sc-for list="{{ roll.goalOpts }}" as="o" hint-placeholder-count="2"><option dc-attr-value="{{ o.value }}">{{ o.label }}</option></sc-for>
@@ -2384,6 +2386,7 @@
                       </div>
                       <sc-if value="{{ pl.sameNote }}" hint-placeholder-val="{{ false }}"><div class="text-muted" style="padding-left:42px;font-size:12px;text-wrap:pretty">{{ pl.sameNote }}</div></sc-if>
                       <sc-if value="{{ pl.sendNote }}" hint-placeholder-val="{{ false }}"><div class="text-muted" style="padding-left:42px;font-size:12px;text-wrap:pretty">{{ pl.sendNote }}</div></sc-if>
+                      <sc-if value="{{ pl.sendBar }}" hint-placeholder-val="{{ false }}"><div role="progressbar" style="margin:3px 0 2px 42px;height:4px;max-width:320px;border-radius:2px;background:var(--color-divider);overflow:hidden"><div style="height:100%;width:{{ pl.sendBarWidth }};background:var(--color-accent);transition:width .2s"></div></div></sc-if>
                       <sc-if value="{{ pl.rollText }}" hint-placeholder-val="{{ false }}"><div style="padding-left:42px;font-size:12.5px;text-wrap:pretty;color:var(--color-accent)">{{ pl.rollText }}</div></sc-if>
                       <sc-if value="{{ pl.focusText }}" hint-placeholder-val="{{ false }}"><div class="text-muted" style="padding-left:42px;font-size:12px;text-wrap:pretty" title="{{ pl.focusTip }}">{{ pl.focusText }}</div></sc-if>
                       <sc-if value="{{ pl.hasSteps }}" hint-placeholder-val="{{ false }}">
@@ -2520,6 +2523,13 @@
         <details class="about-fold">
           <summary>Changelog</summary>
           <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;font-size:13.5px;align-items:baseline;padding-top:4px">
+            <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-29</span>
+            <div>
+              <div style="text-wrap:pretty"><b>1.0.213</b></div>
+              <ul class="about-list" style="margin-top:4px;font-size:13.5px">
+                <li><b>Talisman Crafting: named plans are back as an option.</b> Method is a new choice next to Goal. Worked out roll by roll is still the default and finds the most power, but you cannot follow it by hand. Pick Named plans to get the list of fixed plans with their steps, for rolling talismans by hand.</li>
+              </ul>
+            </div>
             <span class="text-muted" style="font-size:12.5px;font-variant-numeric:tabular-nums">2026-12-29</span>
             <div>
               <div style="text-wrap:pretty"><b>1.0.212</b></div>
@@ -4708,6 +4718,9 @@ class Component extends DCLogic {
   }
   // What answers Talisman Crafting's budget goals: "solver" (operator, 2026-12-29) or "plans", the named plans as before.
   static ROLL_ENGINE = "solver";
+  // TABLES-1: Send to game on the solver's rows. Off until the scripts that read the tables are released (the Helper and
+  // Dungeon Stats carry the transport; the talisman window's part is not out), so the site never offers a send no script takes.
+  static SEND_TABLES = false;
   static ROLL_STEP_TEXT = { build: "Build the talisman to its lines", find: "Roll until {mod} shows up, at any grade", lockKey: "Lock {mod}", six: "Roll the other lines until one is G6",
     lockJunk: "Move the lock to the weakest line", unlock: "Unlock it (free)", exchange: "Exchange until {mod} takes the G6", relock: "Lock {mod} at G6", addLine: "Add the fourth line",
     flowReforge: "Reforging until any line is G5+", flowLock: "Lock the first G5+ line", flowReshape: "Reshaping while the other lines are G1\u2013G3",
@@ -4790,7 +4803,7 @@ class Component extends DCLogic {
       goal: "budget",
       // Operator, 2026-12-29: the budget goals are answered by the solver ("1 logic tree that knows how these orbs interact"),
       // the named plans "switched off, not deleted": Component.ROLL_ENGINE "plans" brings them back.
-      engine: Component.ROLL_ENGINE,
+      engine: r.engine === "plans" ? "plans" : Component.ROLL_ENGINE,
       // The weighting's belt: the best talisman shares the specials out across its slots (one each, where that is worth more).
       slots: Number(done.belt?.slots) || null,
       // Keep the ones it has (operator, 2026-11-26): the starting talisman's specials stay in its target.
@@ -4811,10 +4824,10 @@ class Component extends DCLogic {
         const got = await c.zoneTalismanBelt({ ...rest, slots: Number(done.belt?.slots) || 1, talismans: onBelt }, { onProgress: (d, t) => this.setState({ devRollProgress: { done: d, total: t } }) });
         const plans = got.talismans.filter(t => t.plan).map((t, i) => ({ ...t.plan, rk: `belt${i}`, finalValue: { ...t.plan.finalValue, mean: t.gain, by: t.by },
           // Every row against the same best talisman, so the rows compare (a later talisman's own run measures against what is left for it).
-          costPerPoint: t.gain > 1e-12 && got.best?.value > 0 ? t.spend / (100 * t.gain / got.best.value) : null, beltOn: { worn: t.worn, start: t.start, coins: t.coins, locked: t.locked || "", others: t.others || [] } }));
+          costPerPoint: t.gain > 1e-12 && got.best?.value > 0 ? t.spend / (100 * t.gain / got.best.value) : null, beltOn: { worn: t.worn, start: t.start, coins: t.coins, locked: t.locked || "", others: t.others || [], ask: t.ask || null } }));
         const { talismans: _a, single: _b, curves: _d, ...kept } = got;
         this.setState({ devRollRunning: false, devRollDone: { ...kept, goal: "budget", target: null, beltAnswer: { split: got.split, total: got.total, one: got.single.total, tried: got.tried, slots: got.slots }, plans, current: { lines: [], share: 0, value: 0 },
-          from: "belt", player: done.player, unit: planFor ? Component.unitOfKey(planFor, done) : done.unit, planFor, compare: null, keepVsSpread: null, keepSpecials: false } });
+          rollBody: { ...rest, slots: Number(done.belt?.slots) || 1 }, from: "belt", player: done.player, unit: planFor ? Component.unitOfKey(planFor, done) : done.unit, planFor, compare: null, keepVsSpread: null, keepSpecials: false } });
         return;
       }
       let main = await c.zoneTalismanRolls(body, { onProgress: (d, t) => onProgress(d, t, 0) }), compare = null;
@@ -4838,7 +4851,7 @@ class Component extends DCLogic {
         const saving = (main.keepSavings || []).reduce((a, x) => a + (x.meanSpend || 0), 0);
         keepVsSpread = { keep: Component.bestOf(main), spread: Component.bestOf(spread), saving, savings: main.keepSavings || [] };
       }
-      this.setState({ devRollRunning: false, devRollDone: { ...main, from: k, player: done.player, unit: planFor ? Component.unitOfKey(planFor, done) : done.unit, planFor, compare, keepVsSpread, keepSpecials: keepMode } });
+      this.setState({ devRollRunning: false, devRollDone: { ...main, rollBody: body, from: k, player: done.player, unit: planFor ? Component.unitOfKey(planFor, done) : done.unit, planFor, compare, keepVsSpread, keepSpecials: keepMode } });
     }
     catch (e) { this.setState({ devRollRunning: false, devRollError: `${e?.message || e}`.replace(/^\d{3}\s*\{.*?"error"\s*:\s*"([^"]*)".*\}$/, "$1").replace(/^\d{3}\s*/, "") }); }
   }
@@ -4875,6 +4888,12 @@ class Component extends DCLogic {
       target: String(r.target ?? 40), setTarget: e => this.setDevRoll({ target: e.target.value }),
       // Operator, 2026-12-26: the budget is the goal by default ("find the path that gains the most power within that
       // budget"); the target is "a second mode of cheapest way to x% power".
+      // Operator, 2026-12-29: "default to the solver, but have the plans as an option they can enable (with a tooltip saying
+      // it's for manually rolling talismans)... The output from the solver isnt really usable by hand".
+      engine: r.engine === "plans" ? "plans" : "solver", pickEngine: v => this.setDevRoll({ engine: v === "plans" ? "plans" : "solver" }),
+      engineItems: [{ value: "solver", label: Component.t("Worked out roll by roll"), glyph: "ph-tree-structure" }, { value: "plans", label: Component.t("Named plans"), glyph: "ph-list-numbers" }],
+      engineTip: Component.SEND_TABLES ? Component.t("Worked out roll by roll decides after every roll what to do next and finds the most power; it is followed in the game with the Metz Combat Sim Helper or Metz Dungeon Stats. Named plans are a short list of fixed plans you can follow by hand when rolling talismans without a script.")
+        : Component.t("Worked out roll by roll decides after every roll what to do next and finds the most power, but it cannot be followed by hand. Named plans are a short list of fixed plans you can follow by hand when rolling talismans."),
       goal: r.goal === "belt" ? "belt" : "budget", setGoal: e => this.setDevRoll({ goal: e.target.value }), targetMode: false,
       goalOpts: [{ value: "budget", label: Component.t("most power for the budget, this talisman") }, { value: "belt", label: Component.t("most power for the budget, all talismans") }],
       goalTip: Component.t("Most power for the budget: plans are ranked by the power the talisman ends with on average when you spend up to the budget; plans within 5% of the best talisman of each other count as tied, cheapest first. Cheapest way to a target: plans are ranked by what reaching the target costs if you keep trying until it lands."),
@@ -4954,10 +4973,12 @@ class Component extends DCLogic {
         return list; })().map(({ p, i }) => ({ rank: `${i + 1}.`, stepsList: this.rollPlanSteps(p, out),
         // BELT-1: which talisman of the belt the row is, and its share of the budget, before the plan's own title.
         title: p.beltOn ? `${p.beltOn.worn && p.beltOn.start?.length ? this.talLineText(p.beltOn.start, p.beltOn.locked) : Component.t("New talisman")} \u00b7 ${coins(p.beltOn.coins)}: ${this.rollPlanTitle(p)}` : this.rollPlanTitle(p),
-        canSend: !p.unavailable && !p.unreachable && !p.solver && !!done,
-        sendTitle: Component.t("Send this plan and its weights to the game through the Metz Combat Sim Helper: the crafting window shows the plan's next step for the talisman as it stands"),
-        sendToGame: () => this.devSendToGame(this.devAdvicePackage(done, p, out), `plan:${p.rk || p.key}`),
+        canSend: !p.unavailable && !p.unreachable && !!done && (!p.solver || !!(Component.SEND_TABLES && out?.rollBody && (!p.beltOn || p.beltOn.ask))),
+        sendTitle: p.solver ? Component.t("Send this talisman's worked-out tables and its weights to the game: the crafting window then shows the next step after every roll")
+          : Component.t("Send this plan and its weights to the game through the Metz Combat Sim Helper: the crafting window shows the plan's next step for the talisman as it stands"),
+        sendToGame: () => (p.solver ? this.devSendTables(p, out, `plan:${p.rk || p.key}`, this.devAdvicePackage(done)) : this.devSendToGame(this.devAdvicePackage(done, p, out), `plan:${p.rk || p.key}`)),
         sendNote: s.devSendNote?.key === `plan:${p.rk || p.key}` ? s.devSendNote.text : "",
+        ...(() => { const b = s.devSendNote?.key === `plan:${p.rk || p.key}` ? s.devSendNote.bar : null; return { sendBar: !!b, sendBarWidth: b ? `${Math.round(100 * Math.min(1, b.done / Math.max(1, b.total)))}%` : "0%" }; })(),
         // How many modifiers the plan's Focus Orbs favour: the count that did best, out of 1 to 10 (zoneTalismanRolls).
         // Keep or take for this plan, when both starts were worked out.
         rollText: (() => { const c = out?.compare?.plans; const a = c?.current?.[p.key], b = c?.roll?.[p.key]; if (!a || !b) return "";
@@ -5075,6 +5096,67 @@ class Component extends DCLogic {
       try { navigator.clipboard.writeText(json).then(say, () => note(Component.t("Metz Combat Sim Helper was not seen on this page: install it (0.8 or later) and reload."))); } catch { say(); }
     };
     setTimeout(poll, 100);
+  }
+  /** Bytes packed (deflate) and written as text, for the pieces that cross the userscript's storage. */
+  static async packBytes(buffer) {
+    const packed = new Uint8Array(await new Response(new Blob([buffer]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+    let text = ""; for (let i = 0; i < packed.length; i += 0x8000) text += String.fromCharCode.apply(null, packed.subarray(i, i + 0x8000));
+    return btoa(text);
+  }
+  /**
+   * TABLES-1 (operator, 2026-12-29: "send the tables from the site to the game. That way we keep the heavy load on the
+   * site"; "make sure the send to game option has a progress bar so they know when it's done"). The solver's answer is
+   * not a list of steps: what to do next is read from its tables. They are handed to the userscript one price step at a
+   * time through #zone-talisman-tables (each a megabyte or so, packed), the script's reply an attribute on that node as
+   * for a loadout. The script in the game tab takes them into the game tab's own store and says how many it has in
+   * data-talisman-tables-in-game on the root element. The bar's first half is the script storing, the second the game taking.
+   */
+  async devSendTables(p, out, noteKey, advice) {
+    const c = this.state.client;
+    if (this._tablesBusy || !c?.zoneTalismanTables || !out?.rollBody) return;
+    this._tablesBusy = true;
+    const say = (text, bar = null) => this.setState({ devSendNote: { key: noteKey, text, bar } });
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      say(Component.t("Preparing…"), { done: 0, total: 1 });
+      const ask = p.beltOn?.ask, body = ask ? { ...out.rollBody, talisman: ask.talisman, context: ask.context, budget: ask.budget } : out.rollBody;
+      const sent = (await c.zoneTalismanTables(body))?.sent;
+      if (!sent?.manifest || !sent.tables?.length) { say(Component.t("The tables could not be made in this browser.")); return; }
+      if (!sent.kernel) { say(Component.t("The tables could not be made in this browser.")); return; }
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n = sent.tables.length + 2;
+      // The game's own id of the talisman, when the party came from the game with it: the plan is tied to that one.
+      const manifest = { ...sent.manifest, id, at: new Date().toISOString(), k: p.k ?? null, talismanId: body.talisman?.id ?? null, player: advice?.player || null, advice };
+      let node = document.getElementById("zone-talisman-tables");
+      if (!node) { node = document.createElement("script"); node.type = "application/json"; node.id = "zone-talisman-tables"; document.body.appendChild(node); }
+      const put = async (i, meta, data) => {
+        delete node.dataset.stored; node.textContent = JSON.stringify({ schema: "metz-talisman-tables/1", id, i, n, meta, data });
+        document.dispatchEvent(new CustomEvent("zone-talisman-tables"));
+        for (const t0 = Date.now(), limit = i ? 30000 : 2500; ;) { const st = node.dataset.stored;
+          if (st === `${id}:${i}:ok`) return; if (st === `${id}:${i}:error`) throw new Error("store");
+          if (Date.now() - t0 > limit) throw new Error(i ? "store" : "absent"); await wait(30); }
+      };
+      const sending = done => say(Component.tf("Sending to the script: {done} of {total}", { done, total: n }), { done, total: 2 * n });
+      sending(0); await put(0, { kind: "manifest" }, JSON.stringify(manifest));
+      for (let q = 0; q < sent.tables.length; q++) { sending(q + 1); await put(q + 1, { kind: "table", j: manifest.steps[q].j }, await Component.packBytes(sent.tables[q].buffer)); }
+      // The solver's kernel last: the game side reads the tables with the same file that made them.
+      sending(n - 1); await put(n - 1, { kind: "kernel" }, await Component.packBytes(sent.kernel));
+      node.textContent = "";
+      // The weights too, as Send to game on a weighting does, so tooltips and the window judge by them.
+      if (advice) { let a = document.getElementById("zone-talisman-to-game");
+        if (!a) { a = document.createElement("script"); a.type = "application/json"; a.id = "zone-talisman-to-game"; document.body.appendChild(a); }
+        delete a.dataset.stored; a.textContent = JSON.stringify(advice); document.dispatchEvent(new CustomEvent("zone-talisman-to-game")); }
+      this._tablesId = id;
+      for (const t0 = Date.now(); this._tablesId === id && Date.now() - t0 < 30 * 60e3;) {
+        const [gid, got] = String(document.documentElement.dataset.talismanTablesInGame || "").split(":"), have = gid === id ? Number(got) || 0 : 0;
+        if (have >= n) { say(Component.t("Sent to the game. Open this talisman's crafting window."), { done: 1, total: 1 }); return; }
+        say(have ? Component.tf("The game is taking them: {done} of {total}", { done: have, total: n }) : Date.now() - t0 > 4000 ? Component.t("Stored. Open the game in another tab: it takes the tables from there.") : Component.tf("The game is taking them: {done} of {total}", { done: 0, total: n }), { done: n + have, total: 2 * n });
+        await wait(300);
+      }
+    } catch (error) {
+      const d = document.documentElement.dataset;
+      say(error?.message === "absent" ? (d.mwiPartyExport || d.mdsTalisman ? Component.t("The script on this page is too old for this: update Metz Combat Sim Helper or Metz Dungeon Stats and reload.")
+        : Component.t("Metz Combat Sim Helper was not seen on this page: install it and reload.")) : error?.message === "store" ? Component.t("The script could not store the tables.") : String(error?.message || error));
+    } finally { this._tablesBusy = false; }
   }
   /** The finished weighting as a saved weighting reads (the same fields saveWeighting keeps). */
   devWeightingOf(d) {
@@ -5363,8 +5445,8 @@ class Component extends DCLogic {
     // Before anything else renders, so the first paint is already in the reader's language rather than flashing
     // English at them. A failure here must never stop the page: the site in English beats no site.
     try {
-      const i18n = await import("./i18n.js?v=53666b1cba56");
-      import("./gearSets.js?v=53666b1cba56").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+      const i18n = await import("./i18n.js?v=6166fd5bc1c9");
+      import("./gearSets.js?v=6166fd5bc1c9").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
       Component.t = i18n.t;
       this._i18n = i18n;
       await i18n.start();
@@ -5392,7 +5474,7 @@ class Component extends DCLogic {
     try {
       // The browser client fetches the game data and the kernel once (~1.8 MB compressed) and answers every
       // zone request in this page. zoneApi.js imports nothing else, so nothing else is on the wire.
-      const { connectZoneOnly } = await import("./zoneApi.js?v=53666b1cba56");
+      const { connectZoneOnly } = await import("./zoneApi.js?v=6166fd5bc1c9");
       const client = await connectZoneOnly();
       this.setState({ client, booting: false });
       // Setup > Advanced > Workers changed the pool: the header's lane count and Optimize's estimates follow.
@@ -5571,7 +5653,7 @@ class Component extends DCLogic {
   static OPT_MODE_LABEL = { upgrades: "Upgrades", triggers: "Trigger values", skills: "Skill levelling", food: "Food & drinks", loadouts: "Loadouts × planets", inventory: "Loadout builder", talWeights: "Talisman Stat Weighting" };
   // STORE-2 (operator, 2026-12-07): kept answers are compressed (zoneStore.js), as saved runs are. The store loads after
   // the page is up; an answer kept meanwhile joins the stored list, and one the stored list already holds is not doubled.
-  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=53666b1cba56").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
+  optStore() { return this._optStoreP || (this._optStoreP = import("./zone-web/zoneStore.js?v=6166fd5bc1c9").then(m => m.listStore(Component.OPT_SAVES_KEY))); }
   loadOptSaves() {
     return this._optLoadedP = this.optStore().then(store => store.load()).then(list => {
       const sigs = new Set(list.map(x => x.sig).filter(Boolean)), ids = new Set(list.map(x => x.id));
@@ -5847,7 +5929,7 @@ class Component extends DCLogic {
     const s = shown && shown.skillDone ? shown : this.state, head = s.skillHead || null;
     const zone = (s.zones || []).find(z => z.hrid === head?.zone);
     try {
-      const { toCsv } = await import("./server/zoneCsv.mjs?v=53666b1cba56");
+      const { toCsv } = await import("./server/zoneCsv.mjs?v=6166fd5bc1c9");
       const text = toCsv({ mode: "skills", head: { ...head, zoneName: zone?.name },
         ranked: s.skillDone?.ranked || s.skillRows || [], curves: s.skillDone?.curves || [],
         measuredAt: s.optRestoredAt || Date.now() });
@@ -5868,7 +5950,7 @@ class Component extends DCLogic {
     // Cleared straight away, so picking the SAME file twice still fires a change and re-reads it.
     input.value = "";
     try {
-      const { fromCsv } = await import("./server/zoneCsv.mjs?v=53666b1cba56");
+      const { fromCsv } = await import("./server/zoneCsv.mjs?v=6166fd5bc1c9");
       const { meta, ranked, curves } = fromCsv(await file.text());
       if (meta.mode && meta.mode !== "skills") throw new Error(Component.tf("that CSV is a {mode} answer, and this is the skill tool", { mode: meta.mode }));
       this.setState({
