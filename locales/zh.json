@@ -630,6 +630,7 @@
  "In the game data and not in the notes: The Kraken and Captain Fishhook have 100 Tenacity (50 before), and the Demonic Overlord's Fire Amplify is 10% (20%).": "游戏数据里有、更新说明里没有的：克拉肯和鱼钩船长的韧性为 100（原为 50），恶魔霸主的火系增幅为 10%（原为 20%）。",
  "Infinity Rune": "无限符文",
  "Install Metz Combat Sim Helper": "安装 Metz Combat Sim Helper",
+ "Install Metz Dungeon Stats": "安装 Metz Dungeon Stats",
  "Install the Metz Combat Sim Helper script ↗": "安装 Metz Combat Sim Helper 脚本 ↗",
  "Invigoration": "振奋",
  "It builds for one party member at a time, picked under Edit gear and abilities. The Metz Combat Sim Helper's export lists the spare gear and every learned ability of the character it was made from; for anyone else, add what they own there. The other players in the party stay as they are set up. Triggers are not tuned here: a new ability takes the trigger saved for it, or casts whenever ready when the one it replaces did. Run Trigger values on the winner afterwards.": "它每次为一名队伍成员构建配装，在“编辑装备和技能”中选择这名成员。Metz Combat Sim Helper 的导出会列出生成它的那个角色的备用装备和已学会的全部技能；其他人请在那里添加他们拥有的东西。队伍中的其他玩家保持设置不变。这里不调整触发条件：新技能使用为它保存的触发条件；如果被替换的技能是就绪即施放，新技能也一样。之后请对胜出的配装运行“技能触发”。",

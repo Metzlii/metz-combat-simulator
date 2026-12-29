@@ -830,6 +830,7 @@
  "Initial release": "Initial release",
  "Install": "Install",
  "Install Metz Combat Sim Helper": "Install Metz Combat Sim Helper",
+ "Install Metz Dungeon Stats": "Install Metz Dungeon Stats",
  "Install the Metz Combat Sim Helper script ↗": "Install the Metz Combat Sim Helper script ↗",
  "Iron mode values nothing in coins but coins, since an ironcow cannot use the marketplace.": "Iron mode values nothing in coins but coins, since an ironcow cannot use the marketplace.",
  "It builds for one party member at a time, picked under Edit gear and abilities. The Metz Combat Sim Helper's export lists the spare gear and every learned ability of the character it was made from; for anyone else, add what they own there. The other players in the party stay as they are set up. Triggers are not tuned here: a new ability takes the trigger saved for it, or casts whenever ready when the one it replaces did. Run Trigger values on the winner afterwards.": "It builds for one party member at a time, picked under Edit gear and abilities. The Metz Combat Sim Helper's export lists the spare gear and every learned ability of the character it was made from; for anyone else, add what they own there. The other players in the party stay as they are set up. Triggers are not tuned here: a new ability takes the trigger saved for it, or casts whenever ready when the one it replaces did. Run Trigger values on the winner afterwards.",
