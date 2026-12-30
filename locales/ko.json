@@ -4299,6 +4299,7 @@
  "When each player eats their healing food. The HP thresholds are walked one at a time, like ability triggers, and judged on run time, with deaths shown beside it.": "각 플레이어가 회복 음식을 언제 먹는지. HP 임계값을 능력 트리거처럼 하나씩 조정하고 주회 시간으로 판정하며, 사망 수를 함께 표시합니다.",
  "Whenever it is ready": "준비되는 즉시",
  "Where the next party goes: an entry of its own, or under a baseline it is compared with": "다음 파티가 들어갈 위치: 독립된 항목 또는 비교 대상이 되는 기준 아래",
+ "Where the talisman starts and where the plan leaves it, as shares of the best talisman, and what that adds in {unit}. Averaged over every try, reached or not.": "부적의 시작 값과 계획이 끝났을 때의 값(최고의 부적 대비 비율), 그리고 그로 인해 늘어나는 {unit}. 도달 여부와 관계없이 모든 시도의 평균.",
  "Which market price the materials are read at": "재료를 어떤 시장 가격으로 읽을지",
  "Which skill's XP counts. A charm only moves XP between skills, so with All skills the search picks whichever charm adds the most in total": "어느 스킬의 XP를 셀지. 부적은 스킬 사이에서 XP를 옮길 뿐이므로, '모든 스킬'에서는 합계를 가장 많이 늘리는 부적이 선택됩니다",
  "Which unit the plan is made for: the weighting's lines measured in that unit. Send to game sends the plan with these weights.": "계획의 기준 단위: 그 단위로 측정한 가중치의 각 줄. 게임으로 보내기는 이 가중치로 플랜을 보냅니다.",

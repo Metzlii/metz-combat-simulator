@@ -4299,6 +4299,7 @@
  "When each player eats their healing food. The HP thresholds are walked one at a time, like ability triggers, and judged on run time, with deaths shown beside it.": "各プレイヤーが回復用の食べ物をいつ食べるか。HP のしきい値をアビリティのトリガーと同じく 1 つずつ調整し、周回時間で判定します。死亡数も併記します。",
  "Whenever it is ready": "使用可能になり次第",
  "Where the next party goes: an entry of its own, or under a baseline it is compared with": "次のパーティーの追加先：独立した項目、または比較対象となる基準の下",
+ "Where the talisman starts and where the plan leaves it, as shares of the best talisman, and what that adds in {unit}. Averaged over every try, reached or not.": "タリスマンの開始時と計画終了時の値（最良のタリスマンに対する割合）と、それによる {unit} の増加分。到達の有無にかかわらず全試行の平均。",
  "Which market price the materials are read at": "素材をどの市場価格で読むか",
  "Which skill's XP counts. A charm only moves XP between skills, so with All skills the search picks whichever charm adds the most in total": "どのスキルの XP を数えるか。お守りはスキル間で XP を移すだけなので、「全スキル」では合計が最も増えるお守りが選ばれます",
  "Which unit the plan is made for: the weighting's lines measured in that unit. Send to game sends the plan with these weights.": "計画の基準となる単位：その単位で測った重みの各行。「ゲームに送る」はこの重みで計画を送ります。",

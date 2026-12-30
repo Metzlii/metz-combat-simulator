@@ -4302,6 +4302,7 @@
  "When each player eats their healing food. The HP thresholds are walked one at a time, like ability triggers, and judged on run time, with deaths shown beside it.": "每位玩家何時吃回血食物。像技能觸發條件一樣逐個調整 HP 閾值，按通關時間判定，並顯示死亡次數。",
  "Whenever it is ready": "就緒即用",
  "Where the next party goes: an entry of its own, or under a baseline it is compared with": "下一支隊伍的去向：單獨成為一個項目，或放在與之比較的基準之下",
+ "Where the talisman starts and where the plan leaves it, as shares of the best talisman, and what that adds in {unit}. Averaged over every try, reached or not.": "護符的起始值和計畫結束時的值（佔最佳護符的比例），以及由此增加的 {unit}。對每次嘗試取平均，無論是否達成。",
  "Which market price the materials are read at": "材料按哪種市場價格讀取",
  "Which skill's XP counts. A charm only moves XP between skills, so with All skills the search picks whichever charm adds the most in total": "計入哪項技能的經驗。護符只是把經驗在技能之間轉移，所以選「全部技能」時，搜尋會選總量加得最多的護符",
  "Which unit the plan is made for: the weighting's lines measured in that unit. Send to game sends the plan with these weights.": "方案依據的單位：以該單位衡量的權重詞條。傳送到遊戲時會附帶這些權重。",

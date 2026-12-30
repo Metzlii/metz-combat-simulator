@@ -4298,6 +4298,7 @@
  "When each player eats their healing food. The HP thresholds are walked one at a time, like ability triggers, and judged on run time, with deaths shown beside it.": "Когда каждый игрок ест лечебную еду. Пороги HP настраиваются по одному, как триггеры способностей, и оцениваются по времени прохождения; рядом показаны смерти.",
  "Whenever it is ready": "Как только готово",
  "Where the next party goes: an entry of its own, or under a baseline it is compared with": "Куда пойдёт следующая группа: отдельной записью или под базу, с которой она сравнивается",
+ "Where the talisman starts and where the plan leaves it, as shares of the best talisman, and what that adds in {unit}. Averaged over every try, reached or not.": "С чего талисман начинает и где его оставляет план, в долях лучшего талисмана, и сколько это добавляет в {unit}. Среднее по всем попыткам, достигнута цель или нет.",
  "Which market price the materials are read at": "По какой рыночной цене считаются материалы",
  "Which skill's XP counts. A charm only moves XP between skills, so with All skills the search picks whichever charm adds the most in total": "Опыт какого навыка считается. Оберег только перераспределяет опыт между навыками, поэтому при варианте «Все навыки» поиск берёт тот оберег, который даёт больше всего в сумме",
  "Which unit the plan is made for: the weighting's lines measured in that unit. Send to game sends the plan with these weights.": "Единица, под которую строится план: строки взвешивания, измеренные в ней. «Отправить в игру» отправляет план с этими весами.",
