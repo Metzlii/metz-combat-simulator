@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=a431bb7adc57"></script>
+<script src="./support.js?v=c6adace7eb67"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=a431bb7adc57">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=c6adace7eb67">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=a431bb7adc57">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=a431bb7adc57"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=c6adace7eb67">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=c6adace7eb67"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1864,7 +1864,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=a431bb7adc57").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=c6adace7eb67").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1924,7 +1924,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=a431bb7adc57").then(async m => {
+    import("./zone-web/zoneStore.js?v=c6adace7eb67").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -2437,7 +2437,59 @@ class Component extends DCLogic {
     try {
       const before = this.state.zoneMarket?.live?.count || 0, m = await this.client.zoneLivePrices(p.prices), now = m?.live?.count || 0;
       this.setState({ zoneMarket: m, ...(now > before ? { zoneMarketMsg: Component.tf("{n} newer prices taken from your game · revalue or run again to use them", { n: now - before }) } : {}) });
-    } catch { /* the feed's prices stand */ }
+    } catch { /* the feed's prices stand */ return; }
+    // The run the list was made from takes the prices by itself (operator, 2026-12-30: "less clicks"). Prices come a
+    // click apart, and both scripts may hand over the same ones, so they are gathered for a moment first.
+    clearTimeout(this._priceListTimer); this._priceListTimer = setTimeout(() => this.revaluePriceListRun(p), 700);
+  }
+  // What Get live prices last sent, kept over a reload: { at, zone, tier, run, items, used }.
+  priceListSent() { try { return JSON.parse(localStorage.getItem("mwi.zone.priceListSent") || "null"); } catch { return null; } }
+  keepPriceListSent(v) { try { if (v) localStorage.setItem("mwi.zone.priceListSent", JSON.stringify(v)); else localStorage.removeItem("mwi.zone.priceListSent"); } catch { /* until the page closes */ } }
+  // Only that run, with the runs of this session it is read against (a comparison needs both at the same prices),
+  // each with its saved copy. Any other saved run keeps the prices it was run at until its own Revalue is pressed.
+  async revaluePriceListRun(p) {
+    const sent = this.priceListSent();
+    if (!sent?.run || !(p.at > sent.at) || !(p.at > (sent.used || 0)) || !this.client?.zoneRevalue) return;
+    if (this.state.zoneRevaluing || this._priceListBusy) { clearTimeout(this._priceListTimer); this._priceListTimer = setTimeout(() => this.revaluePriceListRun(p), 700); return; }
+    this._priceListBusy = true;
+    try {
+      const log = this.state.zoneRunLog || [], saves = this.state.zoneSaves || [], done = new Map();
+      const own = log.find(r => r.id === sent.run), save = saves.find(x => x.id === sent.run || x.fromRun === sent.run) || null;
+      const with_ = own ? log.filter(r => r !== own && !r.savedRef && r.board === own.board && (r.id === own.basedOn || r.basedOn === own.id || (own.basedOn && r.basedOn === own.basedOn))) : [];
+      let feedAt = 0;
+      for (const r of [own || save, ...with_].filter(Boolean)) {
+        const out = await this.client.zoneRevalue({ candidates: r.candidates || [], pricing: r.pricing || null });
+        if ((out.failed || []).length) { if (r === own || r === save) return; continue; }
+        feedAt = out.marketTimestamp || 0;
+        done.set(r.id, { candidates: out.candidates, marketTimestamp: out.marketTimestamp, revaluedAt: Date.now() });
+      }
+      const first = done.get((own || save)?.id); if (!first) return;
+      this.writeZoneSaves((this.state.zoneSaves || []).map(x => { const v = x.id === save?.id ? first : done.get(x.fromRun); return v ? { ...x, ...v } : x; }));
+      const n = (sent.items || []).filter(h => p.prices[h]?.["0"]?.[2] > feedAt).length;
+      const now = this.priceListSent(); if (now && now.at === sent.at) this.keepPriceListSent({ ...now, used: p.at });
+      this.setState(st => { const was = st.zoneRunLog || [], newest = was[0];
+        return { zoneRunLog: was.map(r => (done.has(r.id) ? { ...r, ...done.get(r.id) } : r)),
+          // The newest run is shown from the copy it left on screen: that copy takes the new values too.
+          ...(st.zoneResult && newest && done.has(newest.id) ? { zoneResult: { ...st.zoneResult, candidates: done.get(newest.id).candidates, marketTimestamp: done.get(newest.id).marketTimestamp } } : {}),
+          ...(n ? { zoneMarketMsg: "", zonePriceSend: { busy: false, zone: sent.zone, tier: sent.tier, text: Component.tf("Live prices from your game used in this result: {n}", { n }) } } : {}) }; });
+    } catch { /* the run stays as it was; Revalue says why */ }
+    finally { this._priceListBusy = false; }
+  }
+  // Simulating another zone takes the last list out of the game (operator, 2026-12-30: a player went on to another
+  // planet and was still asked for the old one's prices). An entry queued before the list was sent leaves it alone.
+  dropPriceList(item) {
+    const sent = this.priceListSent();
+    if (!sent || !(item?.at > sent.at) || !(item.cands || []).length || item.cands.some(c => c.zone === sent.zone)) return;
+    this.keepPriceListSent(null); this.setState({ zonePriceSend: null });
+    this.handPriceList({ schema: "metz-price-list/1", at: Date.now(), from: "metz-combat-simulator", clear: true, items: [] });
+  }
+  handPriceList(sent) {
+    let node = document.getElementById("zone-price-list-to-game");
+    if (!node) { node = document.createElement("script"); node.type = "application/json"; node.id = "zone-price-list-to-game"; document.body.appendChild(node); }
+    delete node.dataset.stored;
+    node.textContent = JSON.stringify(sent);
+    document.dispatchEvent(new CustomEvent("zone-price-list-to-game"));
+    return node;
   }
   // The items the row's profit rides on, handed to the game so the helper's Next price button can open each.
   async sendPriceList(c, label) {
@@ -2449,16 +2501,13 @@ class Component extends DCLogic {
     catch (e) { return note(Component.tf("Could not work out the list: {error}", { error: String(e?.message || e).replace(/^\d{3}\s*\{.*?"error"\s*:\s*"([^"]*)".*\}$/, "$1").replace(/^\d{3}\s*/, "") })); }
     if (!(out.items || []).length) return note(Component.t("Nothing in this run is priced from the market."));
     const sent = { schema: "metz-price-list/1", at: Date.now(), from: "metz-combat-simulator", label: String(label || ""), items: out.items.map(r => ({ itemHrid: r.itemHrid, name: r.name })) };
-    let node = document.getElementById("zone-price-list-to-game");
-    if (!node) { node = document.createElement("script"); node.type = "application/json"; node.id = "zone-price-list-to-game"; document.body.appendChild(node); }
-    delete node.dataset.stored;
-    node.textContent = JSON.stringify(sent);
-    document.dispatchEvent(new CustomEvent("zone-price-list-to-game"));
-    const started = Date.now();
+    const run = this.state.zoneShow || (this.state.zoneResult ? (this.state.zoneRunLog || [])[0]?.id : this.zoneShownResult(this.state)?.id) || null;
+    this.keepPriceListSent({ at: sent.at, zone: c.zone, tier: c.difficultyTier, run, items: sent.items.map(i => i.itemHrid) });
+    const node = this.handPriceList(sent), started = Date.now();
     const poll = () => {
-      if (node.dataset.stored === "ok") return note(Component.tf("{n} items sent to the game: they carry {pct}% of this run's profit. In the game, click Next price until the list is done, then come back and revalue or run again.", { n: sent.items.length, pct: Math.round((out.covered || 0) * 100) }));
+      if (node.dataset.stored === "ok") return note(Component.tf("{n} items sent to the game: they carry {pct}% of this run's profit. In the game, click Next price until the list is done. This result updates by itself.", { n: sent.items.length, pct: Math.round((out.covered || 0) * 100) }));
       if (node.dataset.stored !== "error" && Date.now() - started < 1500) return setTimeout(poll, 100);
-      note(Component.t("Metz Combat Sim Helper 0.8.8 or later was not seen on this page: install or update it, then reload."));
+      note(Component.t("Neither Metz Combat Sim Helper nor Metz Dungeon Stats was seen on this page: install or update one of them, then reload."));
     };
     poll();
   }
@@ -2836,6 +2885,7 @@ class Component extends DCLogic {
       this.setState({ zoneRunError: null, zoneOpen: 0 });
     }
     if (item0.kind === "search") return this.startZoneSearch(id, item0);
+    this.dropPriceList(item0);
     this._zoneBatch.set(id, { done: 0, total: item0.cands.length }); this._zoneRunningIds.add(id);
     // Anything that goes wrong before the run is under way puts the entry back with the reason on its row, instead of
     // leaving it counted as started for good.
@@ -3708,8 +3758,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    import("./gearSets.js?v=a431bb7adc57").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
-    if (this.client?.zoneTipData) import("./gameTips.js?v=a431bb7adc57").then(async m => { m.installTips();
+    import("./gearSets.js?v=c6adace7eb67").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=c6adace7eb67").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3836,7 +3886,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=a431bb7adc57").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=c6adace7eb67").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -3961,7 +4011,7 @@ class Component extends DCLogic {
   }
   /** The loadout cards of `players`, marked against `base` (`{ players, head }`, or null to mark nothing): `{ m, cards }`. */
   async zoneDrawCards(players, base, title) {
-    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=a431bb7adc57");
+    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=c6adace7eb67");
     await this.zoneLoadTalChoices();
     const st = this.state;
     // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
@@ -4505,7 +4555,7 @@ class Component extends DCLogic {
     const entries = [
       // A saved session run goes by its saved name, so a rename on the Saved tab shows here too.
       ...log.map(r => ({ id: r.id, at: r.at, label: saves.find(x => x.fromRun === r.id)?.name || r.name || Component.runTitle(r.title || r.label), where: r.label, rows: (r.candidates || []).length,
-        hours: this.zoneRunHours(r), saved: savedFrom.has(r.id), session: true, saveId: saves.find(x => x.fromRun === r.id)?.id || null, revaluedAt: saves.find(x => x.fromRun === r.id)?.revaluedAt || null,
+        hours: this.zoneRunHours(r), saved: savedFrom.has(r.id), session: true, saveId: saves.find(x => x.fromRun === r.id)?.id || null, revaluedAt: saves.find(x => x.fromRun === r.id)?.revaluedAt || r.revaluedAt || null,
         baseline: !!r.isBaseline, linked: !!r.basedOn, basedOn: r.basedOn || null, players: r.players || null })),
       ...saves.filter(x => !x.fromRun || !log.some(r => r.id === x.fromRun))
         .map(sv => ({ id: sv.id, at: sv.at || 0, label: sv.name || sv.title || "Saved run", where: sv.title || sv.label || "", rows: (sv.candidates || []).length,
