@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-30T14:57:47.525Z",
- "commit": "50549c0",
+ "builtAt": "2026-12-30T17:23:17.795Z",
+ "commit": "f7eac5c",
  "page": "9bac88b6af5dc696655418cc7ab07d30c44b63a02873a157dcf3bfb8da3f67c9",
  "firstLoad": {
   "files": [
@@ -13,8 +13,8 @@
  },
  "site": {
   "files": 91,
-  "bytes": 24283600,
-  "gzip": 4829638
+  "bytes": 24290054,
+  "gzip": 4831668
  },
  "files": {
   "assets/abilities_sprite.svg": {
@@ -47,7 +47,7 @@
   },
   "Enhancing.dc.html": {
    "bytes": 67610,
-   "gzip": 17762
+   "gzip": 17764
   },
   "game-text/en.json": {
    "bytes": 28118,
@@ -123,7 +123,7 @@
   },
   "gameTips.js": {
    "bytes": 21640,
-   "gzip": 7428
+   "gzip": 7430
   },
   "gearSets.js": {
    "bytes": 7206,
@@ -135,23 +135,23 @@
   },
   "IconPick.dc.html": {
    "bytes": 13422,
-   "gzip": 4560
+   "gzip": 4562
   },
   "index.html": {
-   "bytes": 1071655,
-   "gzip": 263383
+   "bytes": 1072327,
+   "gzip": 263498
   },
   "init_client_data.json": {
    "bytes": 2960823,
    "gzip": 222957
   },
   "kernel-talisman/talisman_solver.wasm": {
-   "bytes": 207838,
-   "gzip": 77958
+   "bytes": 213620,
+   "gzip": 79815
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm.js": {
    "bytes": 3666,
-   "gzip": 1476
+   "gzip": 1478
   },
   "kernel-zone/wasm/pkg/mwi_zone_wasm_bg.wasm": {
    "bytes": 4121380,
@@ -207,15 +207,15 @@
   },
   "server/enhanceCost.mjs": {
    "bytes": 11720,
-   "gzip": 4708
+   "gzip": 4709
   },
   "server/enhancingCalc.mjs": {
    "bytes": 21114,
-   "gzip": 8112
+   "gzip": 8113
   },
   "server/lootValue.mjs": {
    "bytes": 10741,
-   "gzip": 4271
+   "gzip": 4274
   },
   "server/marketCore.mjs": {
    "bytes": 4065,
@@ -231,15 +231,15 @@
   },
   "server/testServer.mjs": {
    "bytes": 1652,
-   "gzip": 802
+   "gzip": 805
   },
   "server/zoneApi.mjs": {
    "bytes": 10919,
-   "gzip": 3491
+   "gzip": 3494
   },
   "server/zoneCatalog.mjs": {
    "bytes": 10434,
-   "gzip": 3660
+   "gzip": 3661
   },
   "server/zoneCsv.mjs": {
    "bytes": 3123,
@@ -247,15 +247,15 @@
   },
   "server/zoneDerive.mjs": {
    "bytes": 12003,
-   "gzip": 4512
+   "gzip": 4514
   },
   "server/zoneImport.mjs": {
    "bytes": 17397,
-   "gzip": 6164
+   "gzip": 6166
   },
   "server/zoneInventory.mjs": {
    "bytes": 66764,
-   "gzip": 23741
+   "gzip": 23743
   },
   "server/zoneMemo.mjs": {
    "bytes": 1606,
@@ -263,11 +263,11 @@
   },
   "server/zoneOptimize.mjs": {
    "bytes": 52109,
-   "gzip": 18633
+   "gzip": 18636
   },
   "server/zoneSim.mjs": {
    "bytes": 22305,
-   "gzip": 8026
+   "gzip": 8029
   },
   "server/zoneTalismanData.mjs": {
    "bytes": 10336,
@@ -275,11 +275,11 @@
   },
   "server/zoneTalismanRolls.mjs": {
    "bytes": 36851,
-   "gzip": 13744
+   "gzip": 13745
   },
   "server/zoneTalismans.mjs": {
    "bytes": 11854,
-   "gzip": 4876
+   "gzip": 4878
   },
   "server/zoneTestServerData.mjs": {
    "bytes": 441,
@@ -291,7 +291,7 @@
   },
   "server/zoneUpgrades.mjs": {
    "bytes": 65158,
-   "gzip": 22961
+   "gzip": 22964
   },
   "spira-theme.css": {
    "bytes": 3113,
@@ -323,7 +323,7 @@
   },
   "zone-web/talismanKernel.js": {
    "bytes": 665,
-   "gzip": 351
+   "gzip": 352
   },
   "zone-web/tradeFlow.js": {
    "bytes": 2340,
@@ -335,23 +335,23 @@
   },
   "zone-web/zoneClient.js": {
    "bytes": 14666,
-   "gzip": 5393
+   "gzip": 5395
   },
   "zone-web/zoneCountWorker.js": {
    "bytes": 1022,
-   "gzip": 579
+   "gzip": 582
   },
   "zone-web/zoneProbe.js": {
    "bytes": 1320,
-   "gzip": 742
+   "gzip": 740
   },
   "zone-web/zoneProbeWorker.js": {
    "bytes": 162,
-   "gzip": 144
+   "gzip": 147
   },
   "zone-web/zoneRollsWorker.js": {
    "bytes": 1059,
-   "gzip": 483
+   "gzip": 486
   },
   "zone-web/zoneRuns.js": {
    "bytes": 4168,
@@ -363,15 +363,15 @@
   },
   "zone-web/zoneWorker.js": {
    "bytes": 273,
-   "gzip": 215
+   "gzip": 219
   },
   "zoneApi.js": {
    "bytes": 10804,
-   "gzip": 3856
+   "gzip": 3858
   },
   "ZoneSim.dc.html": {
    "bytes": 592572,
-   "gzip": 153939
+   "gzip": 153943
   },
   "_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css": {
    "bytes": 13029,
