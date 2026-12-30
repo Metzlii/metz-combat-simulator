@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=0d57ddb29762"></script>
+<script src="./support.js?v=cfee18714779"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=0d57ddb29762">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=cfee18714779">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=0d57ddb29762">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=0d57ddb29762"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=cfee18714779">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=cfee18714779"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1709,7 +1709,7 @@ class Component extends DCLogic {
     zoneActive: null,
     // Pirate Cove T2 is the board a party reaches for first, so every zone picker opens there rather than on
     // an empty select. An import that names its own zone still wins.
-    zoneList: null, zoneListError: null, zonePick: "/actions/combat/pirate_cove", zoneTier: 2, zoneCands: [], zoneQueue: [], zoneQueueOpen: {}, zoneQueueInto: "", zoneQDrag: null, zoneQOver: null, zoneQueueEdit: null, zoneRunEdit: null, zoneAutoStart: true, zonePartyOpen: false, zoneZonesOpen: false, zoneQueueSecOpen: false, zoneTasks: {}, zoneSendNote: null,
+    zoneList: null, zoneListError: null, zonePick: "/actions/combat/constellation_temple", zoneTier: 2, zoneCands: [], zoneQueue: [], zoneQueueOpen: {}, zoneQueueInto: "", zoneQDrag: null, zoneQOver: null, zoneQueueEdit: null, zoneRunEdit: null, zoneAutoStart: true, zonePartyOpen: false, zoneZonesOpen: false, zoneQueueSecOpen: false, zoneTasks: {}, zoneSendNote: null,
     // Solo encounters (maxPartySize 1) are the long tail of the zone list and never what a party sims,
     // so the dropdown hides them until asked. They stay in the task-monster select regardless.
     zoneShowSingles: false,
@@ -1864,7 +1864,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=0d57ddb29762").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=cfee18714779").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1924,7 +1924,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=0d57ddb29762").then(async m => {
+    import("./zone-web/zoneStore.js?v=cfee18714779").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -3758,8 +3758,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    import("./gearSets.js?v=0d57ddb29762").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
-    if (this.client?.zoneTipData) import("./gameTips.js?v=0d57ddb29762").then(async m => { m.installTips();
+    import("./gearSets.js?v=cfee18714779").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=cfee18714779").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3886,7 +3886,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=0d57ddb29762").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=cfee18714779").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -4011,7 +4011,7 @@ class Component extends DCLogic {
   }
   /** The loadout cards of `players`, marked against `base` (`{ players, head }`, or null to mark nothing): `{ m, cards }`. */
   async zoneDrawCards(players, base, title) {
-    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=0d57ddb29762");
+    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=cfee18714779");
     await this.zoneLoadTalChoices();
     const st = this.state;
     // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
@@ -6166,7 +6166,8 @@ class Component extends DCLogic {
       editor: this.zoneEditorVals(s, set, { nf, nice }),
       cmp: this.zoneCompareVals(s, set, { nf, nice, coin }),
       listError: s.zoneListError || "", hasListError: !!s.zoneListError,
-      pickZone: pick, setZone: e => set({ zonePick: typeof e === "string" ? e : e.target.value, zoneTier: 0 }),
+      pickZone: pick, // A zone picked starts on its highest tier: T2 for a dungeon, T5 for a planet (operator, 2026-12-30).
+      setZone: e => { const h = typeof e === "string" ? e : e.target.value, top = h === ALL_PLANETS ? Math.max(0, ...fitPlanets.map(z => Number(z.maxDifficulty) || 0)) : Number(byHrid(h)?.maxDifficulty) || 0; set({ zonePick: h, zoneTier: top }); },
       // One grouped list for the picker: batches first, then dungeons, then planets — the same order the
       // native select had.
       // ZONE-66: a zone this party cannot enter is not offered. A five-player party can only run dungeons --
@@ -6186,7 +6187,8 @@ class Component extends DCLogic {
       toggleSingles: () => set({ zoneShowSingles: !showSingles }),
       pickTier: allTiers ? "all" : String(tier),
       setTier: e => set({ zoneTier: e.target.value === "all" ? "all" : (Number(e.target.value) || 0) }),
-      tierOpts: [...Array.from({ length: maxT + 1 }, (_, t) => ({ value: String(t), label: `T${t}` })),
+      // Highest tier first, as the planets are listed (operator, 2026-12-30).
+      tierOpts: [...Array.from({ length: maxT + 1 }, (_, t) => ({ value: String(maxT - t), label: `T${maxT - t}` })),
         { value: "all", label: Component.t("Every tier") }],
       addDisabled: (!def && !bulkZones) || cands.length >= MAX_CANDIDATES,
       addNote: (() => { const targets = bulkZones ? fitPlanets : def ? [def] : [];

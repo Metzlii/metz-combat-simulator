@@ -5155,8 +5155,6 @@
  "nothing yet": "まだなし",
  "rolling…": "ロール中…",
  "{mod} to G6 by lock and Exchange, then {orb} for the other three": "ロックと交換で {mod} を G6 に、その後残り3ラインに {orb}",
- "every line moves (as its description reads)": "全ラインが変わる（説明文どおり）",
- "any shuffle (a line may keep its grade)": "任意のシャッフル（ラインのグレードが変わらない場合あり）",
  "Talisman Stat Weighting": "護石のステータス重み付け",
  "Talisman Crafting": "護石製作",
  "Stat weighting": "ステータス重み付け",
