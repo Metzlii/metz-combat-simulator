@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=08c4f185f8a9"></script>
+<script src="./support.js?v=09047111b7e1"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=08c4f185f8a9">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=09047111b7e1">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=08c4f185f8a9">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=08c4f185f8a9"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=09047111b7e1">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=09047111b7e1"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -1122,6 +1122,10 @@
       <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">
         <span class="text-muted" style="font-size:13px;font-variant-numeric:tabular-nums">{{ zone.header }}</span>
         <span style="display:flex;gap:6px;align-items:baseline;margin-left:auto">
+          <span data-zone-mode style="width:132px;flex:none;align-self:center;margin-right:8px">
+            <dc-import name="IconPick" value="{{ zone.modeValue }}" options="{{ zone.modeItems }}" on-pick="{{ zone.pickMode }}" disabled="{{ zone.running }}"
+              title="{{ zone.modeTip }}" height="{{ 27 }}" font-size="{{ 12.5 }}" hint-size="132px,27px"></dc-import>
+          </span>
           <span class="text-muted" style="font-size:12.5px">Sort</span>
           <sc-for list="{{ zone.sorts }}" as="b" hint-placeholder-count="5">
             <button class="btn btn-ghost" style="padding:1px 7px;font-size:12.5px;border-color:transparent;color:{{ b.color }}" onClick="{{ b.go }}">{{ b.label }}</button>
@@ -1132,7 +1136,7 @@
       <sc-if value="{{ zone.hasRows }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:2px">
         <div style="display:grid;grid-template-columns:175px 90px 78px minmax(0,1fr) minmax(0,1fr) 112px;gap:12px;padding:0 8px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase" class="text-muted">
-          <span>Zone · tier</span><span title="{{ zone.rateHeadTip }}">{{ zone.rateLabel }}</span><span>Deaths / h</span><span>XP / h</span><span>Profit / day</span><span style="text-align:right;white-space:normal;line-height:1.25" title="Cowbells each player earns per day of play, from the loot table (the party total divided by the party size)">Cowbells / day<br>per player</span>
+          <span>Zone · tier</span><span title="{{ zone.rateHeadTip }}">{{ zone.rateLabel }}</span><span>Deaths / h</span><span>XP / h</span><span>{{ zone.profitHead }}</span><span style="text-align:right;white-space:normal;line-height:1.25" title="Cowbells each player earns per day of play, from the loot table (the party total divided by the party size)">Cowbells / day<br>per player</span>
         </div>
         <!-- ZONE-66: the rows scroll, the header does not. A board of every zone at every tier is 66 rows, and
              rendered at full height it pushed the detail card and the refusal list off the bottom of the page. -->
@@ -1419,12 +1423,12 @@
                 </div>
                 <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--color-divider);padding-top:5px">
                   <button class="btn" style="display:flex;gap:8px;align-items:baseline;justify-content:flex-start;width:100%;padding:0;border-color:transparent;background:transparent;text-align:left" style-hover="color:var(--color-accent-300)" onClick="{{ zone.detail.sec.consumables.toggle }}">
-                    <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.sec.consumables.caret }} Consumables / h</span>
+                    <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.detail.sec.consumables.caret }} {{ zone.detail.consumablesHead }}</span>
                     <span style="font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto;color:var(--color-accent-2-300)" title="{{ p.consumablesTip }}">{{ p.consumablesCost }}</span>
                   </button>
                   <sc-if value="{{ zone.detail.sec.consumables.open }}" hint-placeholder-val="{{ false }}">
                     <div style="display:flex;flex-direction:column;gap:2px">
-                      <span class="text-muted" style="font-size:12px">Part of loot out — already deducted from profit.</span>
+                      <sc-if value="{{ zone.detail.priced }}" hint-placeholder-val="{{ true }}"><span class="text-muted" style="font-size:12px">Part of loot out — already deducted from profit.</span></sc-if>
                       <sc-for list="{{ p.consumables }}" as="c" hint-placeholder-count="4">
                         <div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;font-size:12.5px;align-items:baseline">
                           <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{ c.k }}">{{ c.k }}</span>
@@ -1715,7 +1719,7 @@ class Component extends DCLogic {
     zoneShowSingles: false,
     // ZONE-46: an optional fitted per-action delay that models server load. Empty (not 0) is "off" so the
     // field can be blank; it is only sent when above 0, and the suggested value is read from /zone-sim/limits.
-    zoneHours: 1000, zoneSeed: 1, zoneWaveMs: "", zoneAdv: false, zonePriceOpen: false, zoneBuffsOpen: false, zonePricing: {}, zoneConcOverride: false,
+    zoneHours: 1000, zoneSeed: 1, zoneWaveMs: "", zoneAdv: false, zonePriceOpen: false, zoneBuffsOpen: false, zonePricing: {}, zoneModeBy: null, zoneConcOverride: false,
     // Both community buffs default to level 20 — 0.2 + 0.005 × 19 = 0.295 each, which is what the live
     // websocket capture shows for drop quantity too. Local storage overrides these once the operator edits them.
     zoneBuffs: { communityExperience: 0.295, communityDropQuantity: 0.295, personalWisdom: false, personalDamage: false, personalAttackSpeed: false, personalCastSpeed: false, personalCriticalRate: false, personalCombatDrop: false, personalRareFind: false, mooPass: true, _v: 2 },
@@ -1864,7 +1868,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=08c4f185f8a9").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=09047111b7e1").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1924,7 +1928,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=08c4f185f8a9").then(async m => {
+    import("./zone-web/zoneStore.js?v=09047111b7e1").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -2016,7 +2020,7 @@ class Component extends DCLogic {
   // are read back: an unknown key in storage from an older build is ignored rather than restored into state.
   static ZONE_PREFS_KEY = "gts.zone.prefs.v1";
   static ZONE_PREFS_FIELDS = ["zoneHours", "zoneSeed", "zoneWaveMs", "zoneAdv",
-    "zonePricing", "zoneConcOverride", "zonePriceOpen", "zoneBuffsOpen", "zoneAutoStart", "zonePartyOpen", "zoneZonesOpen", "zoneQueueSecOpen"];
+    "zonePricing", "zoneModeBy", "zoneConcOverride", "zonePriceOpen", "zoneBuffsOpen", "zoneAutoStart", "zonePartyOpen", "zoneZonesOpen", "zoneQueueSecOpen"];
   loadZonePrefs() {
     try { const p = JSON.parse(localStorage.getItem(Component.ZONE_PREFS_KEY) || "null");
       if (!p || typeof p !== "object") return;
@@ -2247,6 +2251,38 @@ class Component extends DCLogic {
     const want = new Set(s.zoneActive), keep = names.filter(n => want.has(n));
     return (keep.length ? keep : this.zoneDefaultSeats(s)).slice(0, cap);
   }
+  // IRON-1 (operator, 2026-12-31): the party's own game mode picks standard or iron pricing when it is imported. A mode
+  // picked by hand holds until a different party comes in; a party that does not say leaves a hand-picked mode alone.
+  // `zoneModeBy`: "auto", "hand:<the party's names>", or null for a mode set before this existed.
+  zonePartyKey(s) { return this.zoneActiveNames(s).slice().sort().join("|"); }
+  zoneApplyPartyMode() {
+    const s = this.state, modes = this.zoneActiveParty(s).map(p => p?.record?.gameMode).filter(Boolean);
+    if (s.zoneModeBy === `hand:${this.zonePartyKey(s)}`) return;
+    if (!modes.length && s.zoneModeBy !== "auto") return;
+    const mode = modes.length && modes.every(m => m !== "standard") ? "iron" : "standard";
+    this.setZonePrefs({ zoneModeBy: modes.length ? "auto" : null, zonePricing: { ...(s.zonePricing || {}), mode } });
+  }
+  // The results header's picker: the run on screen is priced again in that mode (nothing is simulated), and the next run uses it.
+  async zonePickMode(mode) {
+    const s = this.state, R = this.zoneShownResult(s);
+    this.setZonePrefs({ zoneModeBy: `hand:${this.zonePartyKey(s)}`, zonePricing: { ...(s.zonePricing || {}), mode } });
+    if (!R || !this.client?.zoneRevalue) return;
+    const log = s.zoneRunLog || [], saves = s.zoneSaves || [];
+    // The run on screen is a listed run, a saved one, or the copy the newest run left behind.
+    const run = R === s.zoneResult ? log[0] || null : log.find(r => r === R) || null;
+    const save = saves.find(x => x === R) || (run && saves.find(x => x.fromRun === run.id)) || null;
+    const pricing = { ...Component.ZONE_PRICE_DEFAULTS, ...(R.pricing || s.zonePricing || {}), mode };
+    try {
+      const at = (R.candidates || []).map((c, i) => (c && c.ok !== false ? i : -1)).filter(i => i >= 0);
+      const got = await this.client.zoneRevalue({ candidates: at.map(i => ({ ...R.candidates[i], pricing: { ...pricing, ...(R.candidates[i].pricing || {}), mode } })), pricing });
+      if ((got.failed || []).length) { this.setState({ zoneRevalueNote: Component.t("This run was saved without its item counts, so it cannot change mode. Run it again.") }); return; }
+      const candidates = R.candidates.slice(); at.forEach((i, k) => { candidates[i] = got.candidates[k]; });
+      const next = { candidates, pricing, marketTimestamp: got.marketTimestamp };
+      if (save) this.writeZoneSaves((this.state.zoneSaves || []).map(x => (x.id === save.id ? { ...x, ...next } : x)));
+      this.setState(st => ({ zoneRevalueNote: "", zoneRunLog: (st.zoneRunLog || []).map(r => (run && r.id === run.id ? { ...r, ...next } : r)),
+        ...(st.zoneResult && !s.zoneShow && st.zoneResult === s.zoneResult ? { zoneResult: { ...st.zoneResult, ...next } } : {}) }));
+    } catch (e) { this.setState({ zoneRevalueNote: Component.tf("Could not revalue: {error}", { error: String(e?.message || e).replace(/^\d{3}\s*/, "") }) }); }
+  }
   zoneActiveParty(s) {
     const act = new Set(this.zoneActiveNames(s));
     return (s.zoneParty || []).filter((p, i) => act.has(this.zonePartyName(p, i)));
@@ -2368,7 +2404,7 @@ class Component extends DCLogic {
         zoneSel: this.zoneFirstSeat({ ...s, zoneParty: party, zoneActive: active }), zoneStale: false, zoneDerived: null, zoneDeriveError: null,
         zoneFormat: "setup",
         zoneWarnings: [...(r.warnings || []), ...(r.errors || [])].filter(w => !/owned:\s*[\d,]+\s*entr(?:y|ies)\b[^.]*not combat gear/i.test(String(w))),
-        zoneResult: null, zoneRunError: null }));
+        zoneResult: null, zoneRunError: null }), () => this.zoneApplyPartyMode());
     } catch (e) { this.setState({ zoneImporting: false, zoneImportError: `${e.message || e}`.replace(/^\d{3}\s*/, "") }); }
   }
   async importZoneParty() {
@@ -2403,7 +2439,7 @@ class Component extends DCLogic {
           // Unanchored: the import may prefix a warning with the character it came from.
           .filter(w => !/owned:\s*[\d,]+\s*entr(?:y|ies)\b[^.]*not combat gear/i.test(String(w))),
         zoneResult: null, zoneRunError: null,
-        zonePick: r.zone && (s.zoneList || []).some(z => z.hrid === r.zone) ? r.zone : s.zonePick }));
+        zonePick: r.zone && (s.zoneList || []).some(z => z.hrid === r.zone) ? r.zone : s.zonePick }), () => this.zoneApplyPartyMode());
     } catch (e) { this.setState({ zoneImporting: false, zoneImportError: `${e.message || e}`.replace(/^\d{3}\s*/, "") }); }
   }
   // ZONE-P7: one streamed request for the whole board. The server's bound is on work (Σ candidates × hours),
@@ -3758,8 +3794,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    import("./gearSets.js?v=08c4f185f8a9").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
-    if (this.client?.zoneTipData) import("./gameTips.js?v=08c4f185f8a9").then(async m => { m.installTips();
+    import("./gearSets.js?v=09047111b7e1").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=09047111b7e1").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3886,7 +3922,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=08c4f185f8a9").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=09047111b7e1").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -4011,7 +4047,7 @@ class Component extends DCLogic {
   }
   /** The loadout cards of `players`, marked against `base` (`{ players, head }`, or null to mark nothing): `{ m, cards }`. */
   async zoneDrawCards(players, base, title) {
-    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=08c4f185f8a9");
+    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=09047111b7e1");
     await this.zoneLoadTalChoices();
     const st = this.state;
     // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
@@ -4330,7 +4366,7 @@ class Component extends DCLogic {
       ...(ps.some(q => q.abilityStats) ? [[T("Crit rate"), q => pc(critOf(q)), "", T("Critical hits out of the hits that landed")]] : []),
       ...(ps.some(q => q.lowHp) ? [[T("Below ½ HP"), q => pc(lowOf(q)), "", T("Share of the time alive this player spent below half HP")]] : []),
       [T("XP / h"), q => xp4(q.experiencePerHour?.total), xp4(ps.reduce((a, q) => a + (q.experiencePerHour?.total || 0), 0)), T("Experience an hour, every skill")],
-      [T("Profit / day"), q => coin((q.profitPerHour || 0) * 24), coin(ps.reduce((a, q) => a + (q.profitPerHour || 0), 0) * 24), T("Profit a day at the run's prices")],
+      [c.pricing?.mode === "iron" ? T("Coins / day") : T("Profit / day"), q => coin((q.profitPerHour || 0) * 24), coin(ps.reduce((a, q) => a + (q.profitPerHour || 0), 0) * 24), c.pricing?.mode === "iron" ? T("Coins earned a day") : T("Profit a day at the run's prices")],
     ];
     const gridCols = `minmax(110px,1.3fr) repeat(${cols.length}, minmax(72px,1fr))`;
     const pickedName = s.zoneMeterPick === undefined ? ps[0].hrid : s.zoneMeterPick;
@@ -4796,6 +4832,9 @@ class Component extends DCLogic {
       .sort((x, y) => ((fn(b) || {})[y] || (fn(a) || {})[y] || 0) - ((fn(b) || {})[x] || (fn(a) || {})[x] || 0));
     const consumableCost = p => { const items = p?.loot?.expenses?.items || [];
       return Object.keys(p?.consumablesUsedPerHour || {}).reduce((t, k) => t + (items.find(x => x.itemHrid === k)?.coinsPerHour || 0), 0); };
+    // Two iron runs: coins are all their profit counts, and what was eaten is a count.
+    const ironPair = !!(A && B) && [A, B].every(x => x.cand?.pricing?.mode === "iron");
+    const usedPerDay = p => Object.values(p?.consumablesUsedPerHour || {}).reduce((t, v) => t + (Number(v) || 0), 0) * 24;
     if (A && B) {
       if (grain === "totals") {
         // Pace as the results table reads it: a dungeon's average run time (lower is better), a planet's encounters
@@ -4811,7 +4850,7 @@ class Component extends DCLogic {
         // no deaths figure, and reading one off it showed 0.00 whatever happened.
         push(Component.t("Deaths / h"), sum(A, p => p.deathsPerHour), sum(B, p => p.deathsPerHour), { d: 2, lowerBetter: true });
         push(Component.t("XP / h, party"), sum(A, p => p.experiencePerHour?.total), sum(B, p => p.experiencePerHour?.total), { fmt: v => `${nf(v / 1e6, 4)}M`, dfmt: xpGap });
-        push(Component.t("Profit / day, party"), sum(A, p => p.profitPerHour) * 24, sum(B, p => p.profitPerHour) * 24, { coins: true });
+        push(ironPair ? Component.t("Coins / day, party") : Component.t("Profit / day, party"), sum(A, p => p.profitPerHour) * 24, sum(B, p => p.profitPerHour) * 24, { coins: true });
         // Cowbells are summed per player by the server; the candidate itself carries none.
         const bellsEach = cand => { const list = cand?.players || []; return list.length ? list.reduce((a, p) => a + (p.cowbellsPerHour || 0), 0) * 24 / list.length : 0; };
         push(Component.t("Cowbells / day per player"), bellsEach(A.cand), bellsEach(B.cand), { d: 0 });
@@ -4822,7 +4861,7 @@ class Component extends DCLogic {
         for (const nm of names()) { const [a, b] = pair(nm);
           const pd = p => (p?.profitPerHour || 0) * 24, dps = p => (p?.damagePerHour || 0) / 3600, xph = p => p?.experiencePerHour?.total || 0;
           group(nm, [Component.tf("{a} \u2192 {b} dmg / s", { a: nf(dps(a), 1), b: nf(dps(b), 1) }), Component.tf("XP / h {a}M \u2192 {b}M", { a: nf(xph(a) / 1e6, 3), b: nf(xph(b) / 1e6, 3) }),
-            Component.tf("profit / day {a} \u2192 {b}", { a: coin(pd(a)), b: coin(pd(b)) })].join(" \u00b7 "), () => {
+            ironPair ? Component.tf("coins / day {a} \u2192 {b}", { a: coin(pd(a)), b: coin(pd(b)) }) : Component.tf("profit / day {a} \u2192 {b}", { a: coin(pd(a)), b: coin(pd(b)) })].join(" \u00b7 "), () => {
             push(Component.t("Damage / s"), (a?.damagePerHour || 0) / 3600, (b?.damagePerHour || 0) / 3600, { d: 1 });
             push(Component.t("Damage taken / s"), ((a?.damageTakenPerHour || 0) + (a?.hpSpentPerHour || 0)) / 3600, ((b?.damageTakenPerHour || 0) + (b?.hpSpentPerHour || 0)) / 3600, { d: 1, lowerBetter: true });
             push(Component.t("Healing / s"), (a?.healingReceivedPerHour ?? a?.healingPerHour ?? 0) / 3600, (b?.healingReceivedPerHour ?? b?.healingPerHour ?? 0) / 3600, { d: 1 });
@@ -4839,7 +4878,7 @@ class Component extends DCLogic {
               if (av != null || bv != null) push(Component.t("Actions / min"), av, bv, { d: 1 }); }
             push(Component.t("Mana exhaustion"), (a?.manaExhaustionFraction || 0) * 100, (b?.manaExhaustionFraction || 0) * 100, { d: 1, unit: "%", lowerBetter: true });
             push(Component.t("XP / h"), a?.experiencePerHour?.total, b?.experiencePerHour?.total, { fmt: v => `${nf(v / 1e6, 4)}M`, dfmt: xpGap });
-            push(Component.t("Profit / day"), pd(a), pd(b), { coins: true }); }); }
+            push(ironPair ? Component.t("Coins / day") : Component.t("Profit / day"), pd(a), pd(b), { coins: true }); }); }
       } else if (grain === "damage") {
         for (const nm of names()) { const [a, b] = pair(nm);
           const dps = p => (p?.damagePerHour || 0) / 3600;
@@ -4861,8 +4900,9 @@ class Component extends DCLogic {
             push(Component.tf("{name} / s", { name: Component.t("Healing received") }), (a?.healingReceivedPerHour ?? a?.healingPerHour ?? 0) / 3600, (b?.healingReceivedPerHour ?? b?.healingPerHour ?? 0) / 3600, { d: 1 }); }); }
       } else if (grain === "consumables") {
         for (const nm of names()) { const [a, b] = pair(nm);
-          group(nm, Component.tf("{a} \u2192 {b} / day", { a: coin(consumableCost(a) * 24), b: coin(consumableCost(b) * 24) }), () => {
-            push(Component.t("Consumables / day"), consumableCost(a) * 24, consumableCost(b) * 24, { coins: true, lowerBetter: true });
+          group(nm, ironPair ? Component.tf("{a} \u2192 {b} / day", { a: nf(usedPerDay(a)), b: nf(usedPerDay(b)) }) : Component.tf("{a} \u2192 {b} / day", { a: coin(consumableCost(a) * 24), b: coin(consumableCost(b) * 24) }), () => {
+            if (ironPair) push(Component.t("Consumables / day"), usedPerDay(a), usedPerDay(b), { d: 0, lowerBetter: true });
+            else push(Component.t("Consumables / day"), consumableCost(a) * 24, consumableCost(b) * 24, { coins: true, lowerBetter: true });
             for (const k of keysOf(p => p?.consumablesUsedPerHour, a, b))
               push(`${nice(k)} / h`, a?.consumablesUsedPerHour?.[k], b?.consumablesUsedPerHour?.[k], { d: 1, lowerBetter: true }); }); }
       } else if (grain === "monsters") {
@@ -5861,7 +5901,7 @@ class Component extends DCLogic {
           // Profit reads like XP: the party total, then each member's own day beside it. When every member's
           // figure is the same the loot is already being shared evenly, and repeating it would read as a split.
           profitEachText: ok && !same ? eachCoin.map(x => x.text).join(" · ") : "",
-          coinTip: ok ? [Component.tf("per day: {in} in · {out} out", { in: coin(income * 24), out: coin(expenses * 24) }),
+          coinTip: ok ? [...((c.pricing || R.pricing)?.mode === "iron" ? [] : [Component.tf("per day: {in} in · {out} out", { in: coin(income * 24), out: coin(expenses * 24) })]),
             same ? Component.t("every member the same — loot shared evenly") : Component.t("party total across members"),
             ...(same ? [] : eachCoin.map(x => `${x.name} ${x.text}`))].join("\n") : "",
           // Per player per day (operator): the party total read as one person's haul, and an hourly figure had no unit.
@@ -5912,7 +5952,7 @@ class Component extends DCLogic {
           // the page; what stays is what the reader must act on (no feed, iron mode, an unpriced item, a missing monster).
           const tax = notes.map(t => /^market sales are net of the (\d+)% marketplace tax/.exec(t)).find(Boolean);
           const DROP = [/^market sales are net of/, /^keys are crafted per player/, /^dungeon completion rewards assume/, /^artisan tea cuts/, /^dungeon monsters drop nothing/];
-          const pr = c.pricing || R.pricing || {};
+          const pr = c.pricing || R.pricing || {}, iron = pr.mode === "iron";
           const facts = [[Component.t("Loot"), sideShort("loot", pr.loot)], [Component.t("Consumables"), sideShort("consumables", pr.consumables)], [Component.t("Keys"), sideShort("keys", pr.keys)],
             ...(pr.keys === "craft" || pr.mode === "iron" ? [[Component.t("Key materials"), sideShort("keyMaterials", pr.keyMaterials)]] : []),
             ...(pr.capes ? [[Component.t("Cape"), Component.t(pr.capes)]] : []),
@@ -5920,11 +5960,11 @@ class Component extends DCLogic {
             ...(pr.mode ? [[Component.t("Mode"), Component.t(pr.mode)]] : []),
             [Component.t("Artisan tea"), Component.t(pr.artisanTea ? "on" : "off")],
             ...(pr.drinkConcentration != null ? [[Component.t("Drink conc."), String(pr.drinkConcentration)]] : [])];
-          return { monsters, hasMonsters: monsters.length > 0,
+          return { priced: !iron, consumablesHead: iron ? Component.t("Consumables / day") : Component.t("Consumables / h"), monsters, hasMonsters: monsters.length > 0,
             monstersLabel: `${Component.t("Kills / h by monster")} (${monsters.length})`,
             monstersOpen: !!s.zoneMonstersOpen, monstersCaret: s.zoneMonstersOpen ? "▾" : "▸",
             monstersToggle: () => this.setState(st => ({ zoneMonstersOpen: !st.zoneMonstersOpen })),
-            profitLabel: tax ? Component.tf("Profit / day − {pct}% tax", { pct: tax[1] }) : Component.t("Profit / day"),
+            profitLabel: iron ? Component.t("Coins / day") : tax ? Component.tf("Profit / day − {pct}% tax", { pct: tax[1] }) : Component.t("Profit / day"),
             pricingLine: facts.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(" · "),
             // LIVE-1: the list of what to open in the game's marketplace for this row.
             canLivePrices: !!this.client?.zonePriceList && pr.mode !== "iron" && (c.players || []).some(p => Array.isArray(p?.loot?.income?.items)),
@@ -5932,7 +5972,12 @@ class Component extends DCLogic {
             livePricesNote: s.zonePriceSend && s.zonePriceSend.zone === c.zone && s.zonePriceSend.tier === c.difficultyTier ? s.zonePriceSend.text : "",
             notes: notes.filter(t => !DROP.some(re => re.test(t))).map(t => ({ text: Component.t(t) })) };
         })(),
-        players: (() => { const built = (c.players || []).map(p => ({
+        players: (() => { const ironRun = (c.pricing || R.pricing)?.mode === "iron";
+          // Iron mode: how many a day, in the place the coins stood. Coins themselves keep the coin format.
+          const perDay = (h, isCoin) => { const d = (Number(h) || 0) * 24; return Component.tf("{n} / day", { n: isCoin ? coin(d) : nf(d, d >= 100 ? 0 : d >= 1 ? 1 : d >= 0.01 || d === 0 ? 2 : 4) }); };
+          const ironRows = items => (items || []).map(x => ({ k: nice(x.itemHrid), meta: "", total: perDay(x.perHour, x.itemHrid === "/items/coin"),
+            tip: `${nice(x.itemHrid)} · ${nf(x.perHour, 2)} / h · ${nf(x.perHour * 24, 2)} / ${Component.t("day")}` }));
+          const built = (c.players || []).map(p => ({
           name: p.hrid, sub: Component.tf("combat {n}", { n: nf(p.combatLevel, 1) }) + (p.debuffOnLevelGap ? Component.tf(" · level-gap debuff {pct}%", { pct: pct(p.debuffOnLevelGap) }) : ""),
           // Healing is the RECEIVED figure (7bce483) — every HP restore credited to this player, which is what the
           // in-game meter reports; healingPerHour is the pre-7bce483 ability-only field, kept as a fallback.
@@ -6030,26 +6075,27 @@ class Component extends DCLogic {
           takenTip: Component.tf("{n} damage taken an hour, landed hits plus the Insanity sacrifice", { n: nf((p.damageTakenPerHour || 0) + (p.hpSpentPerHour || 0)) }),
           consumables: Object.entries(p.consumablesUsedPerHour || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
             const ex = (p.loot?.expenses?.items || []).find(x => x.itemHrid === k);
+            if (ironRun) return { k: nice(k), v: "", cost: perDay(v) };
             return { k: nice(k), v: `${nf(v, 1)} / h`, cost: ex ? `${coin(ex.coinsPerHour)} / h` : "" }; }),
           // Consumable spend is part of loot expenses, so it is already netted out of profit; the header total
           // just surfaces that slice of it.
-          consumablesCost: (() => { const items = p.loot?.expenses?.items || [];
+          consumablesCost: ironRun ? perDay(Object.values(p.consumablesUsedPerHour || {}).reduce((a, v) => a + (Number(v) || 0), 0)) : (() => { const items = p.loot?.expenses?.items || [];
             const t = Object.keys(p.consumablesUsedPerHour || {}).reduce((a, k) =>
               a + (items.find(x => x.itemHrid === k)?.coinsPerHour || 0), 0);
             return t > 0 ? Component.tf("{n} / day", { n: coin(t * 24) }) : ""; })(),
-          consumablesTip: (() => { const items = p.loot?.expenses?.items || [];
+          consumablesTip: ironRun ? "" : (() => { const items = p.loot?.expenses?.items || [];
             const t = Object.keys(p.consumablesUsedPerHour || {}).reduce((a, k) =>
               a + (items.find(x => x.itemHrid === k)?.coinsPerHour || 0), 0);
             return t > 0 ? Component.tf("{day} / day · {hour} / h — counted in loot out, deducted from profit", { day: coin(t * 24), hour: coin(t) }) : ""; })(),
-          income: (p.loot?.income?.items || []).map(x => ({ k: nice(x.itemHrid),
+          income: ironRun ? ironRows(p.loot?.income?.items) : (p.loot?.income?.items || []).map(x => ({ k: nice(x.itemHrid),
             meta: `${nf(x.perHour, 2)} / h @ ${coin(x.coins)}`, total: coin(x.coinsPerHour),
             // The row abbreviates (3K); the tooltip is exact (operator, 2026-09-21): each, per hour, per day.
             tip: `${nice(x.itemHrid)} · ${nf(x.perHour, 2)} / h @ ${nf(x.coins)} ${Component.t("each")} · ${nf(x.coinsPerHour)} / h · ${nf(x.coinsPerHour * 24)} / ${Component.t("day")}${x.via ? ` · ${x.via}` : ""}` })),
-          expenses: (p.loot?.expenses?.items || []).map(x => ({ k: nice(x.itemHrid),
+          expenses: ironRun ? ironRows(p.loot?.expenses?.items) : (p.loot?.expenses?.items || []).map(x => ({ k: nice(x.itemHrid),
             meta: `${nf(x.perHour, 2)} / h @ ${coin(x.coins)}`, total: coin(x.coinsPerHour),
             tip: `${nice(x.itemHrid)} · ${nf(x.perHour, 2)} / h @ ${nf(x.coins)} ${Component.t("each")} · ${nf(x.coinsPerHour)} / h · ${nf(x.coinsPerHour * 24)} / ${Component.t("day")}` })),
-          keys: p.keys ? Component.tf("{entry} entry keys · {chest} chest keys / h", { entry: nf(p.keys.entryKeysPerHour, 2), chest: nf(p.keys.chestKeysPerHour, 2) }) : "",
-          incomeTotal: coin(p.incomePerHour), expensesTotal: coin(p.expensesPerHour),
+          keys: p.keys && !ironRun ? Component.tf("{entry} entry keys · {chest} chest keys / h", { entry: nf(p.keys.entryKeysPerHour, 2), chest: nf(p.keys.chestKeysPerHour, 2) }) : "",
+          incomeTotal: ironRun ? "" : coin(p.incomePerHour), expensesTotal: ironRun ? "" : coin(p.expensesPerHour),
           profit: coin(p.profitPerHour * 24),
           profitColor: p.profitPerHour >= 0 ? "var(--color-accent-300)" : "var(--color-accent-2-300)" }));
           // Every card's sections line up row for row, so shorter lists are padded with blank rows — a
@@ -6317,8 +6363,7 @@ class Component extends DCLogic {
         s.zoneConcOverride ? Component.tf("concentration {n}", { n: pr.drinkConcentration ?? 0 }) : Component.t("concentration per pouch")].join(" · "),
       pricingSel: [["loot", Component.t("Loot sells at"), ["bid", "ask"]], ["consumables", Component.t("Consumables cost"), ["ask", "bid"]],
         ["keys", Component.t("Keys"), ["ask", "bid", "craft"]], ["keyMaterials", Component.t("Key materials"), ["ask", "bid"]], ["capes", Component.t("Cape Value"), ["mirror", "coinify", "decompose", "zero"]],
-        ["catalyst", Component.t("Decompose catalyst"), ["none", "/items/decomposition_catalyst", "/items/prime_catalyst"]],
-        ["mode", Component.t("Mode"), ["standard", "iron"]]]
+        ["catalyst", Component.t("Decompose catalyst"), ["none", "/items/decomposition_catalyst", "/items/prime_catalyst"]]]
         // Key materials only matter when keys are crafted (iron mode always crafts).
         .filter(([k]) => k !== "keyMaterials" || pr.keys === "craft" || pr.mode === "iron")
         .map(([k, label, opts]) => ({ key: k, label, value: pr[k],
@@ -6518,6 +6563,10 @@ class Component extends DCLogic {
       // successful row, and the refusal list lived inside that same condition -- so a board every candidate
       // refused (five players against planets, which cap at three) rendered nothing at all, reason included.
       hasResult: !!R && rows.length > 0, hasRows: rows.length > 0,
+      modeValue: R?.pricing?.mode === "iron" ? "iron" : "standard", pickMode: v => { if (v) this.zonePickMode(v); },
+      modeItems: [{ value: "standard", label: Component.t("Standard"), glyph: "ph-storefront" }, { value: "iron", label: Component.t("Iron Cow"), glyph: "ph-cow" }],
+      modeTip: Component.t("Standard prices loot and costs. Iron Cow counts only coins, and shows loot and consumables as items per day."),
+      profitHead: R?.pricing?.mode === "iron" ? Component.t("Coins / day") : Component.t("Profit / day"),
       hasAnything: !!R && (rows.length > 0 || refused.length > 0),
       allRefused: rows.length === 0 && refused.length > 0,
       allRefusedNote: rows.length === 0 && refused.length > 0
