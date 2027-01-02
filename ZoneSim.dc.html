@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=71cff285de04"></script>
+<script src="./support.js?v=b380a2714e38"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=71cff285de04">
+  <link rel="stylesheet" href="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/styles.css?v=b380a2714e38">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="spira-theme.css?v=71cff285de04">
-  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=71cff285de04"></script>
+  <link rel="stylesheet" href="spira-theme.css?v=b380a2714e38">
+  <script src="_ds/nocturne-f8e0c7c8-c4ee-48b0-8fe1-8869f08dd92c/_ds_bundle.js?v=b380a2714e38"></script>
   <style>
     html, body { margin: 0; min-height: 100%; }
     a:hover { color: var(--color-accent-400); }
@@ -852,6 +852,7 @@
           <button class="btn btn-ghost" style="padding:1px 0;border-color:transparent;justify-content:flex-start;display:flex;gap:7px;align-items:center;width:100%" onClick="{{ zone.editor.sec.buffs.toggle }}">
             <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">{{ zone.editor.sec.buffs.caret }} Guild shrines, achievements and Moo Pass</span>
             <sc-if value="{{ zone.editor.sec.buffs.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--color-accent-300)">{{ zone.editor.sec.buffs.badge }}</span></sc-if>
+            <sc-if value="{{ zone.editor.achievements.anyForced }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--color-accent-2-300)">{{ zone.editor.achievements.forcedLine }}</span></sc-if>
           </button>
           <sc-if value="{{ zone.editor.sec.buffs.open }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;gap:6px">
@@ -872,11 +873,12 @@
                   </div>
                 </sc-for>
               </div>
-              <div style="display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap;font-size:12.5px" title="{{ zone.editor.achievements.tip }}">
+              <div style="display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:12.5px" title="{{ zone.editor.achievements.tip }}">
                 <span class="text-muted" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase">Achievements</span>
                 <sc-if value="{{ zone.editor.achievements.has }}" hint-placeholder-val="{{ true }}">
                   <sc-for list="{{ zone.editor.achievements.tiers }}" as="at" hint-placeholder-count="3">
-                    <span style="display:inline-flex;gap:4px;align-items:baseline;white-space:nowrap" title="{{ at.tip }}"><span style="color:{{ at.color }}">{{ at.mark }}</span><span class="text-muted">{{ at.name }}</span><span class="text-muted" style="font-variant-numeric:tabular-nums;font-size:11.5px">{{ at.count }}</span></span>
+                    <sc-if value="{{ at.done }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;gap:4px;align-items:baseline;white-space:nowrap" title="{{ at.tip }}"><span style="color:var(--color-accent-300)">{{ at.mark }}</span><span class="text-muted">{{ at.name }}</span><span class="text-muted" style="font-variant-numeric:tabular-nums;font-size:11.5px">{{ at.count }}</span></span></sc-if>
+                    <sc-if value="{{ at.open }}" hint-placeholder-val="{{ false }}"><label style="display:inline-flex;gap:5px;align-items:center;white-space:nowrap;cursor:pointer;border:1px solid;border-radius:6px;padding:1px 6px;{{ at.style }}" title="{{ at.tip }}"><input type="checkbox" checked="{{ at.forced }}" onChange="{{ at.toggle }}"><span style="color:{{ at.nameColor }}">{{ at.name }}</span><span class="text-muted" style="font-variant-numeric:tabular-nums;font-size:11.5px">{{ at.count }}</span><sc-if value="{{ at.forced }}" hint-placeholder-val="{{ false }}"><b style="font-size:11px;color:var(--color-accent-2-300)">{{ at.forcedMark }}</b></sc-if></label></sc-if>
                   </sc-for>
                 </sc-if>
                 <sc-if value="{{ zone.editor.achievements.none }}" hint-placeholder-val="{{ false }}"><span class="text-muted">{{ zone.editor.achievements.note }}</span></sc-if>
@@ -1868,7 +1870,7 @@ class Component extends DCLogic {
     return out;
   }
   componentDidMount() {
-    import("./i18n.js?v=71cff285de04").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
+    import("./i18n.js?v=b380a2714e38").then(m => { Component.t = m.t; this.forceUpdate(); }).catch(() => {});
     // Account-wide buffs change slowly and are not in any export — remembered between sessions.
     try { const b = JSON.parse(localStorage.getItem("gts.zoneBuffs") || "null"); if (b) this.setState(st => ({ zoneBuffs: this.migrateZoneBuffs(b, st.zoneBuffs) })); } catch {}
     this.loadZonePrefs();
@@ -1928,7 +1930,7 @@ class Component extends DCLogic {
   // STORE-3 (operator, 2026-12-07): the snapshot is kept compressed (zoneStore.js), and the party before edits is only
   // stored when it differs from the party: one meter session went from 78,650 characters to about 2,800.
   loadZoneSession() {
-    import("./zone-web/zoneStore.js?v=71cff285de04").then(async m => {
+    import("./zone-web/zoneStore.js?v=b380a2714e38").then(async m => {
       this._sessionStore = m;
       let raw = null;
       try { raw = localStorage.getItem(Component.ZONE_SESSION_KEY); } catch {}
@@ -3554,7 +3556,8 @@ class Component extends DCLogic {
         else if (scope === "talismans") { delete p.loadout.belt; delete p.loadout.talismans;
           if (b.loadout?.belt) p.loadout.belt = clone(b.loadout.belt); if (b.loadout?.talismans) p.loadout.talismans = clone(b.loadout.talismans); }
         else if (scope === "rooms") p.record.rooms = clone(b.record?.rooms || {});
-        else if (scope === "buffs") { p.record.guildCombatBuffLevels = clone(b.record?.guildCombatBuffLevels || {}); p.record.combatBuffs = clone(b.record?.combatBuffs || []); }
+        else if (scope === "buffs") { p.record.guildCombatBuffLevels = clone(b.record?.guildCombatBuffLevels || {}); p.record.combatBuffs = clone(b.record?.combatBuffs || []);
+          if (b.record?.forcedAchievements) p.record.forcedAchievements = clone(b.record.forcedAchievements); else delete p.record.forcedAchievements; }
         party[i] = p; }
       return { zoneParty: party, zoneStale: !!s.zoneResult, zoneDerived: null }; });
   }
@@ -3794,8 +3797,8 @@ class Component extends DCLogic {
   }
   async loadZoneCatalog() {
     // TIP-1: the hover cards (gameTips.js) read their own slice of the same world's game data.
-    import("./gearSets.js?v=71cff285de04").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
-    if (this.client?.zoneTipData) import("./gameTips.js?v=71cff285de04").then(async m => { m.installTips();
+    import("./gearSets.js?v=b380a2714e38").then(m => { globalThis.MetzGearSets = m; this.setState({ gearSetsReady: true }); }).catch(() => {});
+    if (this.client?.zoneTipData) import("./gameTips.js?v=b380a2714e38").then(async m => { m.installTips();
       // LEVEL-TIP: the skill-level cards are built at render from the derived stats (this._levelCards).
       m.setTipProvider("level", (skill, idx) => this._levelCards?.[`${idx}|${skill}`] || null);
       m.setTipData(await this.client.zoneTipData()); })
@@ -3922,7 +3925,7 @@ class Component extends DCLogic {
   // STORE-2 (operator, 2026-12-07): saved runs are compressed (zoneStore.js); a meter run went from about 420,000
   // characters to about 32,000. The store loads after the page is up, so a run saved meanwhile joins the stored list.
   zoneStore() {
-    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=71cff285de04").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
+    return this._zoneStoreP || (this._zoneStoreP = import("./zone-web/zoneStore.js?v=b380a2714e38").then(m => m.listStore(Component.ZONE_SAVE_KEY, x => {
       // STORE-3: the results keep their numbers to what the page shows (zoneStore roundFloats); the party is left whole.
       const run = this.zoneSlimRun(x);
       return { ...run, candidates: m.roundFloats(run.candidates), derived: m.roundFloats(run.derived) };
@@ -4047,7 +4050,7 @@ class Component extends DCLogic {
   }
   /** The loadout cards of `players`, marked against `base` (`{ players, head }`, or null to mark nothing): `{ m, cards }`. */
   async zoneDrawCards(players, base, title) {
-    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=71cff285de04");
+    const T = Component.t, m = await import("./zone-web/zoneCards.js?v=b380a2714e38");
     await this.zoneLoadTalChoices();
     const st = this.state;
     // Named by hrid where the language has it, else by the game's own English name (which keeps its punctuation:
@@ -4266,6 +4269,11 @@ class Component extends DCLogic {
       const numSig = o => JSON.stringify(Object.entries(o || {}).map(([k, v]) => [k, Number(v) || 0]).sort());
       if (numSig(b?.record?.rooms) !== numSig(p?.record?.rooms)) changes.push(`${who}${Component.t("house")}`);
       if (numSig(b?.record?.guildCombatBuffLevels) !== numSig(p?.record?.guildCombatBuffLevels)) changes.push(`${who}${Component.t("shrine")}`);
+      // ACH-1: an achievement tier forced on names the run, so its result is not read as the player's own.
+      const fWas = b?.record?.forcedAchievements || {}, fNow = p?.record?.forcedAchievements || {};
+      const tierName = h => { const w = Component.t(h); return w !== h ? w : (this.state.zoneCatalog?.achievementTiers || []).find(x => x.hrid === h)?.name || h.split("/").pop(); };
+      for (const k of new Set([...Object.keys(fWas), ...Object.keys(fNow)])) if (!!fWas[k] !== !!fNow[k])
+        changes.push(`${who}${Component.tf(fNow[k] ? "{tier} achievements forced on" : "{tier} achievements no longer forced", { tier: tierName(k) })}`);
       const lWas = b?.record?.levels || {}, lNow = p?.record?.levels || {};
       for (const k of new Set([...Object.keys(lWas), ...Object.keys(lNow)])) {
         const a = Number(lWas[k]) || 0, c = Number(lNow[k]) || 0;
@@ -5027,7 +5035,7 @@ class Component extends DCLogic {
       consumables: q => Component.zoneLoadoutSig(q?.loadout).consumables,
       talismans: q => Component.zoneLoadoutSig(q?.loadout).talismans,
       house: q => numMapSig(q?.record?.rooms),
-      buffs: q => `${numMapSig(q?.record?.guildCombatBuffLevels)}|moo=${q?.record?.mooPass === true ? 1 : q?.record?.mooPass === false ? 0 : "?"}`,
+      buffs: q => `${numMapSig(q?.record?.guildCombatBuffLevels)}|moo=${q?.record?.mooPass === true ? 1 : q?.record?.mooPass === false ? 0 : "?"}|ach=${Object.keys(q?.record?.forcedAchievements || {}).sort().join(",")}`,
       scrolls: q => Object.keys(q?.record?.scrolls || {}).filter(k2 => q.record.scrolls[k2] === true).sort().join(";"),
       // ZONE-178: the what-if stat offsets.
       offsets: q => Object.keys(q?.record?.statOffsets || {}).filter(k2 => Number(q.record.statOffsets[k2])).sort()
@@ -5559,32 +5567,33 @@ class Component extends DCLogic {
           assumedTip: !inf ? "" : inferredFrom[bd.key] ? Component.tf("Not in this export — read from {who}'s", { who: inferredFrom[bd.key] }) : Component.t("Nobody in the party carries shrine levels — 0, not a guess"),
           dirty: (own[bd.key] ?? null) !== (b?.record?.guildCombatBuffLevels?.[bd.key] ?? null),
           set: e => this.zoneSetBuff(i, bd.key, e.target.value) }; }),
-      // The achievement tiers the import summarised (operator, 2026-09-23): which of the three combat tiers apply,
-      // how many of each tier's achievements are unlocked, and the missing names on hover. Display only -- the
-      // buffs themselves were folded into combatBuffs at import and the game decides what is unlocked.
+      // The achievement tiers (operator, 2026-09-23): what the import says is unlocked, with the missing names on hover.
+      // ACH-1 (operator, 2027-01-02: "let people force achievements even if the player doesn't have them"): a tier the
+      // player has not completed can be ticked on. It lives in record.forcedAchievements, apart from what the import
+      // said, and is marked as forced wherever it shows. Champion prices this player's own cape chain.
       achievements: (() => {
-        const tiers = Array.isArray(p.record?.achievementTiers) ? p.record.achievementTiers : null;
-        if (!tiers) return { has: false, none: true, tiers: [], tip: "", note: Component.t("Not in this export — no achievement tier buffs are applied") };
-        // The three tier buffs are percentages in the game's own wording (+2% wisdom, +2% rare find, +2% damage),
-        // whether the data stores them as a ratio or as a flat 0.02, so both print as a percent here.
+        const own = [...(Array.isArray(p.record?.achievementTiers) ? p.record.achievementTiers : []), ...(p.record?.enhancingTier ? [p.record.enhancingTier] : [])];
+        const defs = cat?.achievementTiers?.length ? cat.achievementTiers : own, forced = p.record?.forcedAchievements || {};
+        // The tier buffs are percentages in the game's own wording, whether the data stores a ratio or a flat 0.02.
         const boost = t => { const v = (Number(t.ratioBoost) || 0) + (Number(t.flatBoost) || 0); return v ? `+${nf(v * 100, 1)}%` : ""; };
-        const tierName = (hrid, fallback) => { const w = Component.t(hrid); return w !== hrid ? w : fallback; };
-        const row = t => {
-          const name = tierName(t.hrid, t.name);
-          const what = `${boost(t)} ${nice(t.buffTypeHrid)}`.trim();
-          return { name, mark: t.complete ? "✓" : "✗", color: t.complete ? "var(--color-accent-300)" : "var(--color-text-muted)",
-            count: Component.tf("{n} of {m}", { n: t.unlocked, m: t.total }),
-            tip: t.complete ? Component.tf("{tier}: complete — {what} applies", { tier: name, what })
-              : Component.tf("{tier}: {n} of {m} unlocked — {what} needs all of them. Missing: {list}", { tier: name, n: t.unlocked, m: t.total, what, list: t.missing.join(", ") }) };
-        };
-        const rows = tiers.map(row);
-        // The Champion tier (ZONE-142): its buff is enhancing success, which prices this player's own cape chain, so it
-        // sits on the same line. An export from the helper before 0.6.4 never mentions it, and the row says so.
-        const champion = p.record?.enhancingTier;
-        if (champion) rows.push(row(champion));
-        else rows.push({ name: tierName("/achievement_tiers/champion", "Champion"), mark: "?", color: "var(--color-text-muted)", count: "",
-          tip: Component.t("Champion tier: not in this export — re-export with the sim helper 0.6.4 or newer to include it") });
-        return { has: true, none: false, tiers: rows, note: "", tip: Component.t("Read from the export; the game decides what is unlocked") };
+        const tiers = defs.map(d => { const t = own.find(x => x.hrid === d.hrid) || null;
+          const w = Component.t(d.hrid), name = w !== d.hrid ? w : d.name, what = `${boost(d)} ${nice(d.buffTypeHrid)}`.trim();
+          const done = !!t?.complete, on = !done && forced[d.hrid] === true;
+          return { hrid: d.hrid, name, done, open: !done, forced: on, mark: "✓",
+            style: on ? "border-color:var(--color-accent-2-300);background:color-mix(in srgb, var(--color-accent-2-300) 14%, transparent)" : "border-color:transparent",
+            nameColor: on ? "var(--color-accent-2-300)" : "var(--color-text-muted)", forcedMark: Component.t("forced"),
+            count: t ? Component.tf("{n} of {m}", { n: t.unlocked, m: t.total }) : "",
+            tip: done ? Component.tf("{tier}: complete — {what} applies", { tier: name, what })
+              : on ? Component.tf("{tier}: forced on — {what} applies, though this player has not completed it", { tier: name, what })
+              : t ? Component.tf("{tier}: {n} of {m} unlocked — {what} needs all of them. Missing: {list}", { tier: name, n: t.unlocked, m: t.total, what, list: t.missing.join(", ") })
+              : Component.tf("{tier}: not in this export. It gives {what}", { tier: name, what }),
+            toggle: () => this.patchPlayer(i, q => { const next = { ...(q.record.forcedAchievements || {}) };
+              if (next[d.hrid]) delete next[d.hrid]; else next[d.hrid] = true;
+              if (Object.keys(next).length) q.record.forcedAchievements = next; else delete q.record.forcedAchievements; }) }; });
+        const n = tiers.filter(t => t.forced).length, said = Array.isArray(p.record?.achievementTiers);
+        return { has: tiers.length > 0, tiers, none: !said && n === 0, note: Component.t("Not in this export — no achievement tier buffs are applied"),
+          anyForced: n > 0, forcedLine: n === 1 ? Component.t("1 achievement tier forced on") : Component.tf("{n} achievement tiers forced on", { n }),
+          tip: Component.t("Read from the export. Tick a missing tier to force it on.") };
       })(),
       // The Moo Pass, per player (operator, 2026-09-23): the helper's export says who has one; a player it never
       // said for is taken to have one and marked as an assumption. Ticking it either way is a stated edit.
